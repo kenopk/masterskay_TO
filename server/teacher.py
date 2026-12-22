@@ -1,0 +1,799 @@
+"""Кабинет преподавателя (CONTRACT.md §4.4, §11.2–11.5, §11.6). Роль teacher|admin, только свои группы.
+
+CSV — модуль csv (docs.python.org/3/library/csv.html), кодировка utf-8-sig (BOM — Excel узнаёт UTF-8),
+разделитель «;», CRLF. Ячейки с = + - @ в начале экранируются апострофом (формулы в Excel).
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import re
+import secrets
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta
+from urllib.parse import quote
+
+from . import bank as bankmod
+from . import security
+from .auth import (audit, create_student, end_sessions, person_name, require_group, require_staff,
+                   require_student_of_mine, teacher_group_ids, ONLINE_MIN)
+from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, check_login, forbidden, id_list, iso,
+                   local_str, ms_between, not_found, now, now_dt, search_norm)
+from .play import (CROCKFORD, act_code, act_json, code_hash, exam_result, exam_summary, norm_code,
+                   recompute_progress, wo_card)
+
+SORTS = {"name", "group", "progress", "date", "lastLogin"}
+FILTERS = {"all", "blocked", "active"}
+
+
+def _in(ids) -> str:
+    return "(" + ",".join("?" * len(ids)) + ")" if ids else "(NULL)"
+
+
+def _name(u) -> dict:
+    return {"last": u["last_name"], "first": u["first_name"], "middle": u["middle_name"]}
+
+
+def _fio(u) -> str:
+    return " ".join(x for x in (u["last_name"], u["first_name"], u["middle_name"]) if x)
+
+
+def _chapter(req: Request, b):
+    cid = req.query.get("chapter") or (b.chapters[0]["id"] if b.chapters else "")
+    return b.chapter(cid)
+
+
+def _group_ids(req: Request) -> list[int]:
+    """{groupId} = id или all (все мои группы)."""
+    g = req.params.get("groupId", "")
+    mine = teacher_group_ids(req.con, req.user)
+    if g == "all":
+        return mine
+    if not g.isdigit():
+        raise not_found()
+    gid = int(g)
+    require_group(req, gid)
+    return [gid]
+
+
+# ---------- область проверки (единый кабинет: глава → наряд → задание, период) ----------
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _day(v: str, field: str) -> date:
+    if not DATE_RE.match(v):
+        raise bad(f"{field} — дата ГГГГ-ММ-ДД", field=field)
+    try:
+        return date.fromisoformat(v)
+    except ValueError:
+        raise bad(f"{field} — нет такой даты", field=field)
+
+
+def _scope(req: Request, b, ch: dict) -> dict:
+    """?wo=&task=&from=&to= (CONTRACT §11.7). Период — даты по Москве включительно, по времени ответа."""
+    wo = req.query.get("wo") or None
+    task = req.query.get("task") or None
+    wo_ids = [w["id"] for w in ch["workOrders"]]
+    if wo and wo not in wo_ids:
+        raise bad("wo — наряд выбранной главы", field="wo")
+    if task:
+        t = b.tasks.get(task)
+        if not t or t.get("workOrder") not in wo_ids or (wo and t.get("workOrder") != wo):
+            raise bad("task — задание выбранного наряда", field="task")
+        wo = t["workOrder"]
+    f, to = req.query.get("from") or "", req.query.get("to") or ""
+    lo = hi = None
+    if f:
+        d = _day(f, "from")
+        lo = iso(datetime(d.year, d.month, d.day, tzinfo=LOCAL_TZ))
+    if to:
+        d = _day(to, "to") + timedelta(days=1)
+        hi = iso(datetime(d.year, d.month, d.day, tzinfo=LOCAL_TZ))
+    if lo and hi and lo >= hi:
+        raise bad("Период: «с» позже «по»", field="from")
+    level = "task" if task else "wo" if wo else "chapter"
+    return {"chapter": ch["id"], "wo": wo, "task": task, "from": f or None, "to": to or None,
+            "lo": lo, "hi": hi, "level": level}
+
+
+def _period_sql(sc: dict, col: str = "a.answered_at") -> tuple[str, list]:
+    sql, args = "", []
+    if sc["lo"]:
+        sql += f" AND {col} >= ?"
+        args.append(sc["lo"])
+    if sc["hi"]:
+        sql += f" AND {col} < ?"
+        args.append(sc["hi"])
+    return sql, args
+
+
+def _scope_sql(sc: dict) -> tuple[str, list]:
+    """Попытки области: глава — все режимы; наряд/задание — тренировка этого наряда (неархивные прохождения)."""
+    sql, args = " AND r.chapter_id = ?", [sc["chapter"]]
+    if sc["wo"]:
+        sql += " AND r.mode = 'train' AND r.archived = 0 AND r.work_order_id = ?"
+        args.append(sc["wo"])
+    if sc["task"]:
+        sql += " AND a.task_key = ?"
+        args.append(sc["task"])
+    p, pa = _period_sql(sc)
+    return sql + p, args + pa
+
+
+def _public_scope(sc: dict) -> dict:
+    return {k: sc[k] for k in ("chapter", "wo", "task", "from", "to", "level")}
+
+
+def answer_text(b, t: dict, item: dict, response: dict | None, marks: list | None) -> str:
+    """Последний ответ студента словами (для таблицы задания и CSV): что выбрал, без верного ответа."""
+    if response is None:
+        return ""
+    p = item["public"]["payload"]
+    opt = lambda lst, i: next((o.get("text", i) for o in (lst or []) if o.get("id") == i), i)
+    e = t["engine"]
+    if e == "find":
+        if not marks:
+            return "нет отметок"
+        return "; ".join(b.zone_name(item["photo"], m.get("zoneId")) or "?" for m in marks)
+    if e == "label":
+        n = len(p.get("zones", []))
+        return f"подписано {len(response.get('assign') or {})} из {n}"
+    if e == "choice":
+        return "; ".join(opt(p.get("options"), x) for x in response.get("selected") or []) or "ничего не выбрано"
+    if e == "match":
+        return "; ".join(f"{opt(p.get('left'), l)} → {opt(p.get('right'), r)}" for l, r in (response.get("pairs") or {}).items())
+    if e in ("input", "uart"):
+        return str(response.get("value", ""))
+    if e == "diag":
+        return f"{opt(p.get('causes'), response.get('cause'))} / {opt(p.get('actions'), response.get('action'))}"
+    return ""
+
+
+# ---------- группы ----------
+def groups(req: Request):
+    u = require_staff(req)
+    con = req.con
+    ids = teacher_group_ids(con, u)
+    since = iso(now_dt() - timedelta(minutes=ONLINE_MIN))
+    out = []
+    for g in con.execute(f"SELECT * FROM study_group WHERE id IN {_in(ids)} ORDER BY name", ids):
+        n = con.execute("SELECT COUNT(*), COALESCE(SUM(blocked_at IS NOT NULL), 0) FROM user "
+                        "WHERE group_id = ? AND role = 'student'", (g["id"],)).fetchone()
+        online = con.execute("SELECT COUNT(DISTINCT s.user_id) FROM session s JOIN user u ON u.id = s.user_id "
+                             "WHERE u.group_id = ? AND s.last_seen >= ?", (g["id"], since)).fetchone()[0]
+        out.append({"id": g["id"], "name": g["name"], "specialty": g["specialty"], "students": n[0],
+                    "online": online, "blocked": n[1]})
+    return 200, {"groups": out}
+
+
+def group_create(req: Request):
+    u = require_staff(req)
+    con = req.con
+    name = check_group_name(req.json().get("name"))
+    if con.execute("SELECT 1 FROM study_group WHERE name = ?", (name,)).fetchone():
+        raise ApiError(409, "conflict", f"Группа {name} уже есть. Привязать её к вам может администратор.")
+    cur = con.execute("INSERT INTO study_group(name, created_at) VALUES (?, ?)", (name, now()))
+    con.execute("INSERT INTO teacher_group(teacher_id, group_id) VALUES (?, ?)", (u["id"], cur.lastrowid))
+    audit(con, u["id"], "group_create", f"group:{cur.lastrowid}", {"name": name})
+    return 200, {"group": {"id": cur.lastrowid, "name": name}}
+
+
+# ---------- таблица группы (К2) ----------
+def _task_cell(lst: list) -> dict:
+    """Ячейка задания (уровень «наряд»): попытки тренировки в области; total = число попыток."""
+    if not lst:
+        return {"status": "not_started", "firstTryPct": None, "correct": 0, "total": 0, "flags": 0,
+                "closedAt": None, "attempts": 0, "lastAt": None}
+    ok = [a for a in lst if a["result"] == "correct"]
+    return {"status": "closed" if ok else "in_progress", "firstTryPct": 100 if lst[0]["result"] == "correct" else 0,
+            "correct": len(ok), "total": len(lst), "flags": 0, "closedAt": ok[0]["answered_at"] if ok else None,
+            "attempts": len(lst), "lastAt": lst[-1]["answered_at"]}
+
+
+def _task_stat(con, lst: list) -> dict:
+    """Строка уровня «задание»: попыток, верно с первой, последний ответ словами, дата, ссылка на разбор."""
+    if not lst:
+        return {"attempts": 0, "firstTry": None, "correct": 0, "lastResult": None, "lastAnswer": None, "lastAt": None,
+                "lastAttemptId": None, "solvedAt": None, "hintMax": 0}
+    last = lst[-1]
+    bb = bankmod.by_id(con, last["bank_version_id"])
+    t = bb.task(last["task_key"])
+    item = bb.item(last["task_key"], last["instance_no"])
+    ok = [a for a in lst if a["result"] == "correct"]
+    return {"attempts": len(lst), "firstTry": lst[0]["result"] == "correct", "correct": len(ok),
+            "lastResult": last["result"],
+            "lastAnswer": answer_text(bb, t, item, json.loads(last["response_json"]) if last["response_json"] else None,
+                                      json.loads(last["marks_json"]) if last["marks_json"] else None),
+            "lastAt": last["answered_at"], "lastAttemptId": last["id"], "solvedAt": ok[0]["answered_at"] if ok else None,
+            "hintMax": max(a["hint_level"] or 0 for a in lst)}
+
+
+def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] | None = None,
+                sc: dict | None = None) -> dict:
+    con = req.con
+    b = bankmod.current(con)
+    sc = sc or {"chapter": ch["id"], "wo": None, "task": None, "from": None, "to": None, "lo": None, "hi": None,
+                "level": "chapter"}
+    params: list = list(gids)
+    sql = (f"SELECT u.*, g.name AS gname FROM user u JOIN study_group g ON g.id = u.group_id "
+           f"WHERE u.role = 'student' AND u.group_id IN {_in(gids)}")
+    if ids_filter is not None:
+        sql += f" AND u.id IN {_in(ids_filter)}"
+        params += ids_filter
+    students = con.execute(sql, params).fetchall()
+    uids = [s["id"] for s in students]
+    wo_ids = [w["id"] for w in ch["workOrders"]]
+    prog: dict = defaultdict(dict)
+    for p in con.execute(f"SELECT * FROM progress WHERE user_id IN {_in(uids)} AND work_order_id IN {_in(wo_ids)}",
+                         uids + wo_ids):
+        prog[p["user_id"]][p["work_order_id"]] = p
+    flags: dict = defaultdict(Counter)
+    for f in con.execute(f"SELECT f.user_id, r.work_order_id, r.mode, r.chapter_id, SUM(f.count) AS n FROM flag f "
+                         f"LEFT JOIN run r ON r.id = f.run_id WHERE f.user_id IN {_in(uids)} "
+                         f"GROUP BY f.user_id, r.work_order_id, r.mode, r.chapter_id", uids):
+        flags[f["user_id"]]["total"] += f["n"]
+        if f["work_order_id"]:
+            flags[f["user_id"]][f["work_order_id"]] += f["n"]
+        elif f["mode"] == "exam" and f["chapter_id"] == ch["id"]:
+            flags[f["user_id"]]["attestation"] += f["n"]
+    rows = []
+    for s in students:
+        cells = {}
+        closed = 0
+        for w in ch["workOrders"]:
+            p = prog[s["id"]].get(w["id"])
+            if p and p["status"] == "closed":
+                closed += 1
+            cells[w["id"]] = {"status": p["status"] if p else "not_started",
+                              "firstTryPct": round(p["first_try_pct"]) if p and p["first_try_pct"] is not None else None,
+                              "correct": p["correct"] if p else 0, "total": len(w["tasks"]),
+                              "flags": flags[s["id"]][w["id"]], "closedAt": p["closed_at"] if p else None}
+        ex = exam_summary(con, s["id"], ch["id"])
+        last = ex["last"]
+        lr = exam_result(con, last) if last else None
+        cells["attestation"] = {"status": "not_started" if ex["passed"] is None else ("passed" if ex["passed"] else "failed"),
+                                "firstTryPct": None, "correct": lr["correct"] if lr else 0,
+                                "total": lr["total"] if lr else 0, "flags": flags[s["id"]]["attestation"],
+                                "closedAt": ex["completedAt"] or (last["finished_at"] if last else None),
+                                "scorePct": ex["scorePct"]}
+        rows.append({"student": {"id": s["id"], "login": s["login"], "name": _name(s),
+                                 "variant": bankmod.student_variant(con, s, ch["id"])},
+                     "group": {"id": s["group_id"], "name": s["gname"]}, "blocked": s["blocked_at"] is not None,
+                     "progressPct": round(100 * closed / len(wo_ids)) if wo_ids else 0,
+                     "completedAt": ex["completedAt"], "lastLoginAt": s["last_login_at"], "cells": cells,
+                     "flags": flags[s["id"]]["total"],
+                     "_search": search_norm(f"{_fio(s)} {s['login']}"), "_exam": last, "_row": s})
+    columns = [{"id": w["id"], "no": w["no"], "title": w["title"], "kind": "wo"} for w in ch["workOrders"]]
+    columns.append({"id": "attestation", "no": "А", "title": "Аттестация", "kind": "attestation"})
+    # §11.7: наряд / задание / период — по попыткам области
+    if sc["level"] != "chapter" or sc["lo"] or sc["hi"]:
+        by: dict = defaultdict(lambda: defaultdict(list))
+        sql_s, args_s = _scope_sql(sc)
+        for a in con.execute(f"SELECT a.id, a.user_id, a.task_key, a.instance_no, a.result, a.answered_at, a.hint_level, "
+                             f"a.response_json, a.marks_json, r.bank_version_id FROM attempt a JOIN run r ON r.id = a.run_id "
+                             f"WHERE a.user_id IN {_in(uids)} AND a.answered_at IS NOT NULL{sql_s} ORDER BY a.id",
+                             uids + args_s):
+            by[a["user_id"]][a["task_key"]].append(a)
+        if sc["lo"] or sc["hi"]:  # период сужает список до тех, кто отвечал в эти даты
+            rows = [r for r in rows if r["student"]["id"] in by]
+        if sc["level"] == "wo":
+            w = b.wo[sc["wo"]]
+            keys = w["tasks"]
+            columns = [{"id": k, "no": str(b.task(k)["no"]), "title": b.task(k)["title"], "kind": "task",
+                        "type": b.task(k)["type"]} for k in keys]
+            for r in rows:
+                woc = r["cells"][sc["wo"]]
+                r["cells"] = {k: _task_cell(by[r["student"]["id"]].get(k, [])) for k in keys}
+                r["cells"]["wo"] = woc
+                solved = sum(1 for k in keys if r["cells"][k]["status"] == "closed")
+                r["progressPct"] = round(100 * solved / len(keys)) if keys else 0
+        elif sc["level"] == "task":
+            t = b.task(sc["task"])
+            columns = [{"id": sc["task"], "no": str(t["no"]), "title": t["title"], "kind": "task", "type": t["type"]}]
+            for r in rows:
+                lst = by[r["student"]["id"]].get(sc["task"], [])
+                woc = r["cells"][sc["wo"]]
+                r["cells"] = {sc["task"]: _task_cell(lst), "wo": woc}
+                r["task"] = _task_stat(con, lst)
+                r["progressPct"] = 100 if r["cells"][sc["task"]]["status"] == "closed" else 0
+    return {"columns": columns, "rows": rows, "bank": b}
+
+
+def _sort_filter(rows: list[dict], q: str, sort: str, direction: str, flt: str) -> list[dict]:
+    if q:
+        nq = search_norm(q)
+        rows = [r for r in rows if nq in r["_search"]]
+    if flt == "blocked":
+        rows = [r for r in rows if r["blocked"]]
+    elif flt == "active":
+        rows = [r for r in rows if not r["blocked"]]
+    name_key = lambda r: (search_norm(r["student"]["name"]["last"]), search_norm(r["student"]["name"]["first"]),
+                          search_norm(r["student"]["name"]["middle"]), r["student"]["login"].lower())
+    rev = direction == "desc"
+    if sort in ("date", "lastLogin"):  # пустые даты — всегда в конце
+        f = "completedAt" if sort == "date" else "lastLoginAt"
+        have = sorted([r for r in rows if r[f]], key=lambda r: (r[f], name_key(r)), reverse=rev)
+        return have + sorted([r for r in rows if not r[f]], key=name_key)
+    key = {"name": name_key, "group": lambda r: (r["group"]["name"], name_key(r)),
+           "progress": lambda r: (r["progressPct"], name_key(r))}[sort]
+    return sorted(rows, key=key, reverse=rev)
+
+
+def _public_row(r: dict) -> dict:
+    return {k: v for k, v in r.items() if not k.startswith("_")}
+
+
+def table(req: Request):
+    u = require_staff(req)
+    gids = _group_ids(req)
+    b = bankmod.current(req.con)
+    ch = _chapter(req, b)
+    sort = req.query.get("sort") or "name"
+    direction = req.query.get("dir") or "asc"
+    flt = req.query.get("filter") or "all"
+    if sort not in SORTS or direction not in ("asc", "desc") or flt not in FILTERS:
+        raise bad("sort: name|group|progress|date|lastLogin, dir: asc|desc, filter: all|blocked|active")
+    q = (req.query.get("q") or "")[:100]
+    sc = _scope(req, b, ch)
+    data = _table_data(req, gids, ch, None, sc)
+    rows = _sort_filter(data["rows"], q, sort, direction, flt)
+    mine = teacher_group_ids(req.con, u)
+    groups_ = [{"id": g["id"], "name": g["name"]} for g in
+               req.con.execute(f"SELECT id, name FROM study_group WHERE id IN {_in(mine)} ORDER BY name", mine)]
+    return 200, {"columns": data["columns"], "groups": groups_, "total": len(rows), "level": sc["level"],
+                 "scope": _public_scope(sc), "rows": [_public_row(r) for r in rows]}
+
+
+def outline(req: Request):
+    """Дерево для панели выбора области: главы → наряды → задания (+ будущие главы «скоро» из плана банка)."""
+    require_staff(req)
+    b = bankmod.current(req.con)
+    chapters = [{"id": c["id"], "no": c["no"], "title": c["title"], "available": True,
+                 "workOrders": [{"id": w["id"], "no": w["no"], "title": w["title"],
+                                 "tasks": [{"key": k, "no": b.task(k)["no"], "title": b.task(k)["title"],
+                                            "type": b.task(k)["type"], "engine": b.task(k)["engine"]}
+                                           for k in w["tasks"] if k in b.tasks]}
+                                for w in c["workOrders"]]} for c in b.chapters]
+    have = {c["no"] for c in b.chapters}
+    soon = [{"no": p["no"], "title": p["title"]} for p in b.plan if p.get("no") not in have]
+    return 200, {"chapters": chapters, "soon": soon}
+
+
+# ---------- карточка студента и разбор попытки (К3, К4) ----------
+def _attempt_row(b, a, mode: str) -> dict:
+    return {"id": a["id"], "taskKey": a["task_key"], "label": b.task_label(a["task_key"]), "mode": mode,
+            "attemptNo": a["attempt_no"], "isReturn": bool(a["is_return"]), "result": a["result"],
+            "errorCode": a["error_code"], "hintLevel": a["hint_level"], "shownAt": a["shown_at"],
+            "answeredAt": a["answered_at"], "durationMs": ms_between(a["shown_at"], a["answered_at"]),
+            "variant": a["variant"]}
+
+
+def student(req: Request):
+    require_staff(req)
+    con = req.con
+    s = require_student_of_mine(req, req.int_param("userId"))
+    b = bankmod.current(con)
+    ch = _chapter(req, b)
+    g = con.execute("SELECT id, name FROM study_group WHERE id = ?", (s["group_id"],)).fetchone()
+    sc = _scope(req, b, ch)
+    sql_s, args_s = _scope_sql(sc)
+    attempts = []
+    for a in con.execute(f"SELECT a.*, r.mode, r.bank_version_id FROM attempt a JOIN run r ON r.id = a.run_id "
+                         f"WHERE a.user_id = ? AND a.answered_at IS NOT NULL{sql_s} ORDER BY a.id",
+                         [s["id"]] + args_s):
+        attempts.append(_attempt_row(bankmod.by_id(con, a["bank_version_id"]), a, a["mode"]))
+    flags = [{"kind": f["kind"], "at": f["at"], "count": f["count"], "attemptId": f["attempt_id"]}
+             for f in con.execute("SELECT * FROM flag WHERE user_id = ? ORDER BY at DESC, id DESC LIMIT 500", (s["id"],))]
+    ex = exam_summary(con, s["id"], ch["id"])
+    return 200, {"student": {"id": s["id"], "login": s["login"], "name": _name(s),
+                             "variant": bankmod.student_variant(con, s, ch["id"])},
+                 "group": {"id": g["id"], "name": g["name"]}, "blocked": s["blocked_at"] is not None,
+                 "lastLoginAt": s["last_login_at"], "completedAt": ex["completedAt"],
+                 "workOrders": [wo_card(con, b, s["id"], w) for w in ch["workOrders"]],
+                 "attempts": attempts, "flags": flags, "exams": [exam_result(con, r) for r in ex["rows"]],
+                 "scope": _public_scope(sc)}
+
+
+def attempt(req: Request):
+    from .play import _zones_for
+    require_staff(req)
+    con = req.con
+    a = con.execute("SELECT a.*, r.mode, r.bank_version_id FROM attempt a JOIN run r ON r.id = a.run_id WHERE a.id = ?",
+                    (req.int_param("attemptId"),)).fetchone()
+    if not a:
+        raise not_found("Нет такой попытки")
+    require_student_of_mine(req, a["user_id"])
+    b = bankmod.by_id(con, a["bank_version_id"])
+    t = b.task(a["task_key"])
+    item = b.item(a["task_key"], a["instance_no"])
+    ans = item["answer"]
+    zones, _, _ = _zones_for(b, t, item)
+    zone_out = []
+    if t["engine"] == "find":
+        targets = set(ans.get("targets", []))
+        zone_out = [{"id": z["id"], "name": z.get("name", z["id"]), "poly": z["poly"], "target": z["id"] in targets}
+                    for z in zones if z.get("poly")]
+    elif t["engine"] == "label":
+        zone_out = [{**z, "target": True} for z in zones]
+    names = {z["id"]: z.get("name", z["id"]) for z in zones}
+    if t["engine"] == "diag":
+        names.update({p["id"]: p["label"] for p in item["public"]["payload"].get("points", [])})
+    actions = [{"seq": x["seq"], "kind": x["kind"], "tMs": x["t_ms"],
+                **({"x": x["x"], "y": x["y"]} if x["x"] is not None else {}),
+                **({"zoom": x["zoom"]} if x["zoom"] is not None else {}),
+                **({"data": json.loads(x["data_json"])} if x["data_json"] else {}),
+                "zoneName": names.get(x["zone_id"], "фон" if x["zone_id"] == "background" else x["zone_id"])
+                if x["zone_id"] else None}
+               for x in con.execute("SELECT * FROM action WHERE attempt_id = ? ORDER BY t_ms, seq", (a["id"],))]
+    prev = con.execute("SELECT MAX(id) FROM attempt WHERE user_id = ? AND id < ? AND answered_at IS NOT NULL",
+                       (a["user_id"], a["id"])).fetchone()[0]
+    nxt = con.execute("SELECT MIN(id) FROM attempt WHERE user_id = ? AND id > ? AND answered_at IS NOT NULL",
+                      (a["user_id"], a["id"])).fetchone()[0]
+    pub = item["public"]
+    detail = {**_attempt_row(b, a, a["mode"]),
+              "task": {"key": t["key"], "no": a["queue_pos"] + 1, "of": None, "type": t["type"], "engine": t["engine"],
+                       "level": t.get("level", ""), "pk": t.get("pk", []), "title": pub.get("title") or t["title"],
+                       "sub": pub.get("sub", t.get("sub"))},
+              "photo": b.photo_view(item["photo"]), "zones": zone_out, "payload": pub["payload"],
+              "response": json.loads(a["response_json"]) if a["response_json"] else None, "answer": ans,
+              "marks": json.loads(a["marks_json"]) if a["marks_json"] else None,
+              "inspected": json.loads(a["inspected_json"] or "[]"),
+              "actions": actions, "neighbors": {"prevId": prev, "nextId": nxt}}
+    detail["task"]["of"] = con.execute("SELECT COUNT(*) FROM queue WHERE run_id = ?", (a["run_id"],)).fetchone()[0]
+    return 200, {"attempt": detail}
+
+
+# ---------- частые ошибки группы (К5) ----------
+def frequent_errors(req: Request):
+    require_staff(req)
+    con = req.con
+    gids = _group_ids(req)
+    b = bankmod.current(con)
+    ch = _chapter(req, b)
+    sc = _scope(req, b, ch)
+    sql_s, args_s = _scope_sql(sc)
+    tried: dict = defaultdict(set)
+    wrong: dict = defaultdict(set)
+    top: dict = defaultdict(Counter)
+    for a in con.execute(f"SELECT a.user_id, a.task_key, a.instance_no, a.result, a.error_code, a.marks_json, "
+                         f"r.bank_version_id FROM attempt a JOIN run r ON r.id = a.run_id JOIN user u ON u.id = a.user_id "
+                         f"WHERE u.role = 'student' AND u.group_id IN {_in(gids)} AND a.answered_at IS NOT NULL{sql_s}",
+                         gids + args_s):
+        k = a["task_key"]
+        tried[k].add(a["user_id"])
+        if a["result"] == "correct":
+            continue
+        wrong[k].add(a["user_id"])
+        label = a["error_code"] or "без кода"
+        if a["marks_json"]:
+            bb = bankmod.by_id(con, a["bank_version_id"])
+            item = bb.item(k, a["instance_no"])
+            targets = set(item["answer"].get("targets", []))
+            miss = next((m["zoneId"] for m in json.loads(a["marks_json"]) if m["zoneId"] not in targets), None)
+            if miss:
+                label += " · " + (bb.zone_name(item["photo"], miss) or miss)
+            elif not json.loads(a["marks_json"]):
+                label += " · нет отметок"
+            else:
+                label += " · найдено не всё"
+        top[k][label] += 1
+    rows = [{"taskKey": k, "label": b.task_label(k) if k in b.tasks else k, "wrongStudents": len(wrong[k]),
+             "totalStudents": len(tried[k]),
+             "top": [{"label": lab, "count": n} for lab, n in top[k].most_common(8 if sc["task"] else 3)]} for k in wrong]
+    rows.sort(key=lambda r: (-r["wrongStudents"], -r["totalStudents"], r["taskKey"]))
+    return 200, {"rows": rows[:10] if sc["level"] == "chapter" else rows, "scope": _public_scope(sc)}
+
+
+# ---------- CSV (К8) ----------
+def _cell(v) -> str:
+    s = "" if v is None else str(v)
+    return "'" + s if s[:1] in ("=", "+", "-", "@", "\t", "\r") else s
+
+
+STATUS_RU = {"not_started": "не начат", "in_progress": "в работе", "closed": "закрыт",
+             "passed": "допуск", "failed": "нет допуска"}
+RESULT_RU = {"correct": "верно", "wrong": "неверно", "partial": "частично"}
+MODE_RU = {"train": "наряд", "endless": "бесконечный тест", "exam": "аттестация"}
+
+
+def export_csv(req: Request):
+    u = require_staff(req)
+    con = req.con
+    gids = _group_ids(req)
+    b = bankmod.current(con)
+    ch = _chapter(req, b)
+    kind = req.query.get("kind") or "grades"
+    if kind not in ("grades", "attempts"):
+        raise bad("kind: grades|attempts")
+    ids = None
+    if req.query.get("ids"):
+        try:
+            ids = [int(x) for x in req.query["ids"].split(",") if x.strip()][:500]
+        except ValueError:
+            raise bad("ids — числа через запятую")
+    sc = _scope(req, b, ch)
+    data = _table_data(req, gids, ch, ids, sc)
+    rows = _sort_filter(data["rows"], "", "name", "asc", "all")
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    if kind == "grades" and sc["level"] == "wo":
+        keys = [c["id"] for c in data["columns"]]
+        wo = b.wo[sc["wo"]]
+        head = ["ФИО", "Группа", "Логин", "Вариант"]
+        for k in keys:
+            no = b.task(k)["no"]
+            head += [f"№{no}: попыток", f"№{no}: верно с 1-й", f"№{no}: решено"]
+        head += [f"Наряд {wo['no']}: статус", f"Наряд {wo['no']}: закрыт", "Решено заданий, %"]
+        w.writerow(head)
+        for r in rows:
+            s = r["_row"]
+            line = [_fio(s), r["group"]["name"], s["login"], r["student"]["variant"]]
+            for k in keys:
+                c = r["cells"][k]
+                line += [c["attempts"], "" if c["firstTryPct"] is None else ("да" if c["firstTryPct"] == 100 else "нет"),
+                         local_str(c["closedAt"])]
+            woc = r["cells"]["wo"]
+            line += [STATUS_RU[woc["status"]], local_str(woc["closedAt"]), r["progressPct"]]
+            w.writerow([_cell(x) for x in line])
+    elif kind == "grades" and sc["level"] == "task":
+        w.writerow(["ФИО", "Группа", "Логин", "Вариант", "Попыток", "Верно с первой", "Последний результат",
+                    "Последний ответ", "Дата последнего ответа", "Решено", "Подсказка ТАКТ (макс.)"])
+        for r in rows:
+            s, t = r["_row"], r["task"]
+            w.writerow([_cell(x) for x in (
+                _fio(s), r["group"]["name"], s["login"], r["student"]["variant"], t["attempts"],
+                "" if t["firstTry"] is None else ("да" if t["firstTry"] else "нет"),
+                RESULT_RU.get(t["lastResult"], ""), t["lastAnswer"] or "", local_str(t["lastAt"]),
+                local_str(t["solvedAt"]), t["hintMax"])])
+    elif kind == "grades":
+        head = ["ФИО", "Группа", "Логин", "Вариант"]
+        for wo in ch["workOrders"]:
+            head += [f"Наряд {wo['no']}: статус", f"Наряд {wo['no']}: закрыт"]
+        head += ["Прогресс, %", "Аттестация, %", "Допуск", "Дата аттестации", "Устная защита", "Пройдено",
+                 "Последний вход", "Заблокирован"]
+        w.writerow(head)
+        for r in rows:
+            s, ex = r["_row"], r["_exam"]
+            line = [_fio(s), r["group"]["name"], s["login"], r["student"]["variant"]]
+            for wo in ch["workOrders"]:
+                c = r["cells"][wo["id"]]
+                line += [STATUS_RU[c["status"]], local_str(c["closedAt"])]
+            att = r["cells"]["attestation"]
+            line += [r["progressPct"], att["scorePct"] if att["scorePct"] is not None else "",
+                     {"passed": "да", "failed": "нет"}.get(att["status"], ""),
+                     local_str(ex["finished_at"]) if ex else "",
+                     ({1: "сдана", 0: "не сдана"}.get(ex["oral_ok"], "") if ex else ""),
+                     local_str(r["completedAt"]), local_str(r["lastLoginAt"]), "да" if r["blocked"] else ""]
+            w.writerow([_cell(x) for x in line])
+    else:
+        w.writerow(["ФИО", "Группа", "Логин", "Режим", "Задание", "Тип", "Вариант", "№ попытки", "Возврат", "Результат",
+                    "Код ошибки", "Подсказка ТАКТ", "Показано", "Ответ дан", "Длительность, с", "Ответ студента",
+                    "Действий"])
+        by_id = {r["student"]["id"]: r for r in rows}
+        uids = list(by_id)
+        sql_s, args_s = _scope_sql(sc)
+        for a in con.execute(f"SELECT a.*, r.mode, r.bank_version_id, (SELECT COUNT(*) FROM action x "
+                             f"WHERE x.attempt_id = a.id) AS nact FROM attempt a JOIN run r ON r.id = a.run_id "
+                             f"WHERE a.user_id IN {_in(uids)} AND a.answered_at IS NOT NULL{sql_s} "
+                             f"ORDER BY a.user_id, a.id", uids + args_s):
+            r = by_id[a["user_id"]]
+            bb = bankmod.by_id(con, a["bank_version_id"])
+            t = bb.task(a["task_key"])
+            w.writerow([_cell(x) for x in (
+                _fio(r["_row"]), r["group"]["name"], r["_row"]["login"], MODE_RU[a["mode"]], bb.task_label(a["task_key"]),
+                t["type"], a["variant"], a["attempt_no"], "да" if a["is_return"] else "", RESULT_RU[a["result"]],
+                a["error_code"] or "", a["hint_level"], local_str(a["shown_at"]), local_str(a["answered_at"]),
+                f"{ms_between(a['shown_at'], a['answered_at']) / 1000:.0f}", a["response_json"], a["nact"])])
+    gname = "all" if req.params.get("groupId") == "all" else data["rows"][0]["group"]["name"] if data["rows"] else "group"
+    part = sc["task"].rsplit("/", 2)[-2] + "-" + sc["task"].rsplit("/", 1)[-1] if sc["task"] else (sc["wo"] or ch["id"])
+    period = f"-{sc['from'] or ''}_{sc['to'] or ''}" if sc["from"] or sc["to"] else ""
+    fname = f"ksik-{gname}-{part}{period}-{kind}.csv"
+    audit(con, u["id"], "export_csv", f"groups:{','.join(map(str, gids))}",
+          {"kind": kind, "rows": len(rows), "scope": _public_scope(sc)})
+    return 200, Raw(buf.getvalue().encode("utf-8-sig"), "text/csv; charset=utf-8",
+                    [("Content-Disposition", f"attachment; filename=\"{fname}\"; filename*=UTF-8''{quote(fname)}")])
+
+
+# ---------- управление студентами ----------
+def reset_password(req: Request):
+    u = require_staff(req)
+    con = req.con
+    s = require_student_of_mine(req, req.int_param("userId"))
+    tmp = security.temp_password()
+    con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 1, failed_logins = 0, locked_until = NULL WHERE id = ?",
+                (security.hash_password(tmp), s["id"]))
+    end_sessions(con, s["id"])
+    audit(con, u["id"], "reset_password", f"user:{s['id']}")
+    return 200, {"login": s["login"], "tempPassword": tmp}
+
+
+TRANSLIT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+                    ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s",
+                     "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"]))
+
+
+def translit(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", "".join(TRANSLIT.get(ch, ch) for ch in (s or "").lower()))
+
+
+def make_login(con, group_id: int, last: str, first: str, middle: str | None) -> str:
+    base = translit(last)[:24] or "student"
+    ini = translit(first)[:1] + translit(middle or "")[:1]
+    base = f"{base}.{ini}" if ini else base
+    if len(base) < 3:
+        base = (base + "student")[:8]
+    cand, n = base, 1
+    while con.execute("SELECT 1 FROM user WHERE group_id = ? AND login = ?", (group_id, cand)).fetchone():
+        n += 1
+        cand = f"{base}{n}"
+    return cand
+
+
+def add_students(req: Request):
+    u = require_staff(req)
+    con = req.con
+    gid = req.int_param("groupId")
+    require_group(req, gid)
+    lst = req.json().get("students")
+    if not isinstance(lst, list) or not (1 <= len(lst) <= 200):
+        raise bad("students — список (1–200)", field="students")
+    created = []
+    for i, st in enumerate(lst):
+        if not isinstance(st, dict):
+            raise bad("студент — объект", field=f"students.{i}")
+        last, first, middle = person_name(st, f"students.{i}.")
+        lg = check_login(st["login"], f"students.{i}.login") if st.get("login") else make_login(con, gid, last, first, middle)
+        tmp = security.temp_password()
+        uid = create_student(con, gid, lg, last, first, middle, tmp, must_change=True)
+        created.append({"id": uid, "login": lg, "tempPassword": tmp})
+    audit(con, u["id"], "students_create", f"group:{gid}", {"count": len(created), "ids": [c["id"] for c in created]})
+    return 200, {"created": created}
+
+
+def _my_students(req: Request, ids: list[int]) -> list:
+    mine = teacher_group_ids(req.con, req.user)
+    rows = req.con.execute(f"SELECT * FROM user WHERE role = 'student' AND id IN {_in(ids)}", ids).fetchall()
+    if len(rows) != len(ids) or any(r["group_id"] not in mine for r in rows):
+        raise forbidden("В списке есть студенты не из ваших групп — ничего не изменено")
+    return rows
+
+
+def delete_students(req: Request):
+    """§11.4: необратимо, каскадом; в audit_log — кто, когда, сколько (+ id), без ФИО."""
+    u = require_staff(req)
+    con = req.con
+    ids = id_list(req.json())
+    _my_students(req, ids)
+    ph = _in(ids)
+    con.executemany("INSERT INTO purge_user(user_id) VALUES (?)", [(i,) for i in ids])
+    runs = f"(SELECT id FROM run WHERE user_id IN {ph})"
+    atts = f"(SELECT id FROM attempt WHERE user_id IN {ph})"
+    con.execute(f"DELETE FROM flag WHERE user_id IN {ph} OR run_id IN {runs} OR attempt_id IN {atts}", ids * 3)
+    con.execute(f"DELETE FROM action WHERE attempt_id IN {atts}", ids)
+    con.execute(f"DELETE FROM attempt WHERE user_id IN {ph}", ids)
+    con.execute(f"DELETE FROM exam_attempt WHERE user_id IN {ph}", ids)
+    con.execute(f"DELETE FROM queue WHERE run_id IN {runs}", ids)
+    for t in ("run", "progress", "variant_assignment", "session", "enrollment"):
+        con.execute(f"DELETE FROM {t} WHERE user_id IN {ph}", ids)
+    cur = con.execute(f"DELETE FROM user WHERE id IN {ph}", ids)
+    con.execute(f"DELETE FROM purge_user WHERE user_id IN {ph}", ids)
+    audit(con, u["id"], "students_delete", f"users:{len(ids)}", {"count": cur.rowcount, "ids": ids})
+    return 200, {"deleted": cur.rowcount}
+
+
+def block_students(req: Request):
+    u = require_staff(req)
+    con = req.con
+    body = req.json()
+    ids = id_list(body)
+    blocked = body.get("blocked")
+    if not isinstance(blocked, bool):
+        raise bad("blocked — true или false", field="blocked")
+    _my_students(req, ids)
+    if blocked:
+        cur = con.execute(f"UPDATE user SET blocked_at = ?, blocked_by = ? WHERE blocked_at IS NULL AND id IN {_in(ids)}",
+                          [now(), u["id"]] + ids)
+        closed = con.execute(f"DELETE FROM session WHERE user_id IN {_in(ids)}", ids).rowcount
+    else:
+        cur = con.execute(f"UPDATE user SET blocked_at = NULL, blocked_by = NULL WHERE blocked_at IS NOT NULL "
+                          f"AND id IN {_in(ids)}", ids)
+        closed = 0
+    audit(con, u["id"], "students_block" if blocked else "students_unblock", f"users:{len(ids)}",
+          {"count": cur.rowcount, "ids": ids, "sessionsClosed": closed})
+    return 200, {"updated": cur.rowcount, "sessionsClosed": closed}
+
+
+def set_variant(req: Request):
+    u = require_staff(req)
+    con = req.con
+    s = require_student_of_mine(req, req.int_param("userId"))
+    body = req.json()
+    b = bankmod.current(con)
+    ch = b.chapter(body.get("chapterId") if isinstance(body.get("chapterId"), str) else "")
+    v = body.get("variant")
+    if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 100:
+        raise bad("variant — 1..100", field="variant")
+    con.execute("INSERT INTO variant_assignment(user_id, chapter_id, variant, assigned_by, at) VALUES (?, ?, ?, ?, ?) "
+                "ON CONFLICT(user_id, chapter_id) DO UPDATE SET variant = excluded.variant, "
+                "assigned_by = excluded.assigned_by, at = excluded.at", (s["id"], ch["id"], v, u["id"], now()))
+    audit(con, u["id"], "set_variant", f"user:{s['id']}", {"chapter": ch["id"], "variant": v})
+    return 200, {"ok": True}
+
+
+def reset_run(req: Request):
+    u = require_staff(req)
+    con = req.con
+    r = con.execute("SELECT * FROM run WHERE id = ?", (req.int_param("runId"),)).fetchone()
+    if not r:
+        raise not_found("Нет такого прохождения")
+    require_student_of_mine(req, r["user_id"])
+    con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
+    if r["mode"] == "train" and r["work_order_id"]:
+        recompute_progress(con, r["user_id"], r["work_order_id"])
+    audit(con, u["id"], "reset_run", f"run:{r['id']}")
+    return 200, {"ok": True}
+
+
+# ---------- аттестация и акты ----------
+def attestation_code(req: Request):
+    u = require_staff(req)
+    con = req.con
+    body = req.json()
+    gid, cid = body.get("groupId"), body.get("chapterId")
+    minutes, max_att = body.get("minutes", 90), body.get("maxAttempts", 1)
+    if not isinstance(gid, int) or isinstance(gid, bool):
+        raise bad("groupId — число", field="groupId")
+    if not isinstance(minutes, int) or isinstance(minutes, bool) or not 5 <= minutes <= 240:
+        raise bad("minutes — 5..240", field="minutes")
+    if not isinstance(max_att, int) or isinstance(max_att, bool) or not 1 <= max_att <= 5:
+        raise bad("maxAttempts — 1..5", field="maxAttempts")
+    require_group(req, gid)
+    ch = bankmod.current(con).chapter(cid if isinstance(cid, str) else "")
+    while True:
+        code = "".join(secrets.choice(CROCKFORD) for _ in range(8))
+        if not con.execute("SELECT 1 FROM exam WHERE code_sha256 = ?", (code_hash(code),)).fetchone():
+            break
+    t = now_dt()
+    closes = iso(t + timedelta(minutes=minutes))
+    cur = con.execute("INSERT INTO exam(group_id, chapter_id, teacher_id, code_sha256, opens_at, closes_at, max_attempts) "
+                      "VALUES (?, ?, ?, ?, ?, ?, ?)", (gid, ch["id"], u["id"], code_hash(code), iso(t), closes, max_att))
+    audit(con, u["id"], "exam_code", f"exam:{cur.lastrowid}", {"group": gid, "chapter": ch["id"], "minutes": minutes})
+    return 200, {"examId": cur.lastrowid, "code": code, "closesAt": closes}
+
+
+def act_check(req: Request):
+    require_staff(req)
+    con = req.con
+    c = norm_code(req.params.get("code", ""))
+    if len(c) != 10:
+        return 200, {"valid": False}
+    ea = con.execute("SELECT * FROM exam_attempt WHERE act_code = ?", (c[:5] + "-" + c[5:],)).fetchone()
+    if not ea or act_code(con, ea) != ea["act_code"]:
+        return 200, {"valid": False}
+    owner = con.execute("SELECT group_id FROM user WHERE id = ?", (ea["user_id"],)).fetchone()
+    if owner["group_id"] in teacher_group_ids(con, req.user):
+        return 200, {"valid": True, "act": act_json(con, ea)}
+    return 200, {"valid": True}
+
+
+def oral(req: Request):
+    u = require_staff(req)
+    con = req.con
+    ea = con.execute("SELECT * FROM exam_attempt WHERE id = ?", (req.int_param("examAttemptId"),)).fetchone()
+    if not ea:
+        raise not_found("Нет такой аттестации")
+    require_student_of_mine(req, ea["user_id"])
+    body = req.json()
+    ok = body.get("ok")
+    comment = body.get("comment")
+    if not isinstance(ok, bool):
+        raise bad("ok — true или false", field="ok")
+    if comment is not None and (not isinstance(comment, str) or len(comment) > 500):
+        raise bad("comment — до 500 символов", field="comment")
+    if not ea["finished_at"]:
+        raise ApiError(409, "conflict", "Аттестация ещё не завершена")
+    con.execute("UPDATE exam_attempt SET oral_ok = ?, oral_by = ?, oral_comment = ? WHERE id = ?",
+                (int(ok), u["id"], (comment or "").strip() or None, ea["id"]))
+    audit(con, u["id"], "oral", f"exam_attempt:{ea['id']}", {"ok": ok})
+    return 200, {"ok": True}

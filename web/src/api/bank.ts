@@ -1,0 +1,49 @@
+// Демо-банк (dist/bank/bank.demo.json): публичная часть + ключи ответов. Формат — tools/build_bank.py, content/SCHEMA.md.
+// Типы описывают только то, что читает клиент; лишние поля банка игнорируются (банк наполняют методист и искатель).
+import type { Credit, Engine, LectureRef, TaskType } from "./types.ts";
+
+export type BankInstance = { id: string; photo: string | null; payload: Record<string, any>; title?: string; sub?: string };
+export type BankTask = {
+  key: string; no: number; type: TaskType; engine: Engine; level: string; pk: string[];
+  title: string; sub: string | null; lecture: LectureRef | null; draft?: boolean;
+  instances: BankInstance[]; variantMap: number[];
+};
+export type BankZone = { id: string; name: string; poly?: [number, number][]; background?: true };
+export type BankPhoto = { id: string; src: string; width: number; height: number; caption: string; credit: Credit };
+export type BankWorkOrder = { id: string; no: string; section: string; title: string; client: string; request: string; types: string[]; tasks: string[] };
+export type BankChapter = {
+  id: string; no: number; title: string; room: string; pk: string[];
+  sections: { id: string; no: string; title: string; lecture: LectureRef | null; workOrders: string[] }[];
+  workOrders: BankWorkOrder[];
+  endless?: { tasks: string[]; roundSize?: number };
+  attestation?: { tasks: string[]; size?: number; passPct?: number; minutes?: number };
+  oral?: (string | { text: string })[];
+};
+export type DemoBank = {
+  bankVersion: string; demo: true; builtAt?: string; warning?: string;
+  chapters: BankChapter[];
+  plan: { no: number; title: string; room?: string; state: "locked" | "soon" }[];
+  tasks: Record<string, BankTask>;
+  photos: Record<string, BankPhoto>;
+  answers: Record<string, Record<string, any>[]>;
+  zones: Record<string, BankZone[]>;
+  errorCodes?: Record<string, { what?: string; takt?: Record<string, string>; lecture?: LectureRef | null } | string>;
+  oral?: Record<string, { pick?: number; questions: { id: string; task: string; text: string }[] }>;
+};
+
+/** Человеческое описание кода ошибки, если методист положил словарь в банк. */
+export function errorLabel(bank: DemoBank, code: string | null): string | null {
+  if (!code) return null;
+  const e = bank.errorCodes?.[code];
+  if (!e) return null;
+  return typeof e === "string" ? e : (e.what ?? null);
+}
+
+/** Наряд и участок по ключу задания ch1/wo-1.3/t2. */
+export function locateTask(bank: DemoBank, key: string): { chapter: BankChapter; wo: BankWorkOrder | null } | null {
+  for (const ch of bank.chapters) {
+    const wo = ch.workOrders.find((w) => w.tasks.includes(key)) ?? null;
+    if (wo || key.startsWith(ch.id + "/")) return { chapter: ch, wo };
+  }
+  return null;
+}

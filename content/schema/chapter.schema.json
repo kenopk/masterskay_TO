@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "chapter.schema.json",
+ "title": "Глава",
+ "type": "object",
+ "required": ["id", "no", "title", "room", "pk", "sections", "workOrders"],
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"type": "string", "pattern": "^ch[0-9]+$"},
+  "no": {"type": "integer", "minimum": 1},
+  "title": {"type": "string"},
+  "room": {"type": "string", "description": "Помещение на плане здания"},
+  "pk": {"type": "array", "items": {"type": "string"}},
+  "sections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "title", "lecture"],
+    "properties": {
+     "id": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+     "title": {"type": "string"},
+     "lecture": {"oneOf": [{"type": "null"}, {"$ref": "task.schema.json#/$defs/lecture"}]}
+    },
+    "additionalProperties": false
+   }
+  },
+  "workOrders": {"type": "array", "items": {"type": "string", "pattern": "^wo-[0-9.]+\\.json$"}},
+  "endless": {"type": "string"},
+  "attestation": {"type": "string"}
+ },
+ "additionalProperties": false
+}

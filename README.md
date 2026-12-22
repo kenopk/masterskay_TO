@@ -50,3 +50,9 @@ python3 design/mockups/build.py 01 04        # выборочно (после п
 | atlas-backpanel | Jacek Halicki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg) |
 
 Шрифты: Golos, Onest, JetBrains Mono — SIL Open Font License; Evolventa — GPLv2 / LPPL (тексты лицензий в `site/fonts/`). Логотип — Петровский колледж, используется по брендбуку колледжа.
+
+## Игра: Глава 1 (версия 0.1)
+- **Демо на GitHub Pages:** https://kenopk.github.io/masterskay_TO/play/ — прогресс хранится в браузере; вход студента `student` (группа 53-55), преподавателя `teacher` / `ksik-demo`, код аттестации `DEMO-0000`. В демо ответы есть в браузере, это не аттестация.
+- **Сервер для колледжа:** `server/` (Python, стандартная библиотека, SQLite) — логины с группой NN-NN, база ответов с каждым кликом на фото, единый кабинет преподавателя (выбор группы, главы, наряда, задания, периода; поиск, сортировка, даты, удаление и блокировка, CSV). Развёртывание и что попросить у ИТ колледжа — `README_SERVER.md`.
+- **Банк заданий:** `content/chapter-1/` (155 заданий, ~1600 экземпляров), фото с Wikimedia Commons с авторами и лицензиями — `content/photos/credits.json`.
+- Сборка и тесты: `npm ci && npm test && npm run build:demo` (или `build:college`). Контракт API — `CONTRACT.md`.

@@ -1,0 +1,274 @@
+{
+ "$schema": "../schema/pool.schema.json",
+ "id": "endless",
+ "kind": "endless",
+ "roundSize": 10,
+ "items": [
+  {
+   "id": "q1",
+   "no": 1,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Какой сокет у процессоров Intel Core 12–14 поколения для настольных ПК?",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Сокеты Intel и AMD»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "lga1200",
+        "text": "LGA1200"
+       },
+       {
+        "id": "lga1700",
+        "text": "LGA1700"
+       },
+       {
+        "id": "lga1851",
+        "text": "LGA1851"
+       },
+       {
+        "id": "am5",
+        "text": "AM5"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "no": 2,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Какой сокет у процессоров Intel Core Ultra 200S (Arrow Lake-S)?",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Сокеты Intel и AMD»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "lga1700",
+        "text": "LGA1700"
+       },
+       {
+        "id": "lga1851",
+        "text": "LGA1851"
+       },
+       {
+        "id": "am4",
+        "text": "AM4"
+       },
+       {
+        "id": "am5",
+        "text": "AM5"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "no": 3,
+   "type": "Q",
+   "engine": "input",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сколько контактов у сокета AMD AM5? Введи число.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Сокеты Intel и AMD»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "no": 4,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Где находится контроллер памяти DDR5 на платформе Intel LGA1700?",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Чипсет и южный мост»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "cpu",
+        "text": "в процессоре"
+       },
+       {
+        "id": "pch",
+        "text": "в чипсете PCH"
+       },
+       {
+        "id": "nb",
+        "text": "в северном мосту на плате"
+       },
+       {
+        "id": "dimm",
+        "text": "на модуле памяти"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "no": 5,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Какой уровень кэша у процессора Intel Core 12–14 поколения общий для всех ядер?",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Кэш-память L1, L2, L3»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "l1",
+        "text": "L1"
+       },
+       {
+        "id": "l2",
+        "text": "L2"
+       },
+       {
+        "id": "l3",
+        "text": "L3"
+       },
+       {
+        "id": "none",
+        "text": "у каждого ядра свой кэш всех уровней"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "no": 6,
+   "type": "Q",
+   "engine": "input",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Как называется чипсет Intel, который выполняет работу бывшего южного моста? Введи аббревиатуру.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Чипсет и южный мост»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "kind": "text",
+      "unit": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "no": 7,
+   "type": "Q",
+   "engine": "match",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Соотнеси интерфейс и его признак.",
+   "lecture": {
+    "label": "Лекция 1.2, п. [?] «UART: линии TX и RX»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "UART"
+       },
+       {
+        "id": "l2",
+        "text": "RS-485"
+       },
+       {
+        "id": "l3",
+        "text": "CAN"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "два устройства, линии TX и RX"
+       },
+       {
+        "id": "r2",
+        "text": "дифференциальная пара A/B, много устройств, Modbus RTU"
+       },
+       {
+        "id": "r3",
+        "text": "шина с арбитражем, линии CAN_H и CAN_L"
+       },
+       {
+        "id": "r4",
+        "text": "одна линия данных и 64-битный номер датчика"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

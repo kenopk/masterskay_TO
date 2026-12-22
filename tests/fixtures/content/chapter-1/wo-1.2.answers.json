@@ -1,0 +1,51 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.2",
+ "answers": {
+  "t1": {
+   "rxrx": {
+    "cause": "rxrx",
+    "action": "cross",
+    "mustInspect": [
+     "rx",
+     "tx"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Мультиметр на VCC–GND модуля: 4,96 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод идёт на вывод RX модуля. Осциллограф на D0: импульсов нет.",
+      "norm": false,
+      "extra": "RX · 1 В/дел · 200 мкс"
+     },
+     "tx": {
+      "text": "Провод идёт на вывод TX модуля.",
+      "norm": false
+     },
+     "baud": {
+      "text": "Serial.begin(9600); // как у модуля",
+      "norm": true
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "nognd": "E-DIAG-GND",
+     "baud": "E-DIAG-BAUD",
+     "v33": "E-DIAG-POWER"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. В UART выход TX одной стороны идёт на вход RX другой."
+   }
+  },
+  "t2": "generated"
+ }
+}

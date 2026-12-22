@@ -1,0 +1,18 @@
+// Общие случаи проверки ответов: та же таблица гоняется в tests/server/test_checks.py.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { check } from "../../web/src/core/check.ts";
+
+const fx = JSON.parse(readFileSync(new URL("../fixtures/check-cases.json", import.meta.url), "utf8"));
+
+for (const c of fx.cases) {
+  test(`check: ${c.name}`, () => {
+    const ctx = { ...(c.photo ? fx.ctxPhoto : {}), inspected: c.inspected ?? [] };
+    const r = check(c.engine, c.payload, c.answer, c.response, ctx);
+    assert.equal(r.result, c.expect.result);
+    assert.equal(r.errorCode, c.expect.errorCode);
+    assert.equal(r.score, c.expect.score);
+    if (c.expect.marks) assert.deepEqual(r.marks?.map((m) => m.zoneId), c.expect.marks);
+  });
+}

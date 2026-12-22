@@ -1,0 +1,263 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.7",
+ "answers": {
+  "t1": {
+   "p00": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 10.68.113.208 из частного диапазона RFC 1918."
+   },
+   "p01": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 172.31.112.226 из частного диапазона RFC 1918."
+   },
+   "p02": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 192.168.82.111 из частного диапазона RFC 1918."
+   },
+   "p03": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 10.234.155.144 из частного диапазона RFC 1918."
+   },
+   "p04": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 172.18.78.47 из частного диапазона RFC 1918."
+   },
+   "p05": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 192.168.93.11 из частного диапазона RFC 1918."
+   },
+   "p06": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 10.250.201.68 из частного диапазона RFC 1918."
+   },
+   "p07": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 172.19.95.157 из частного диапазона RFC 1918."
+   },
+   "p08": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 192.168.188.33 из частного диапазона RFC 1918."
+   },
+   "p09": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 10.255.166.24 из частного диапазона RFC 1918."
+   },
+   "p10": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 172.23.4.3 из частного диапазона RFC 1918."
+   },
+   "p11": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IP-PRIV",
+     "o3": "E-IP-PRIV",
+     "o4": "E-IP-PRIV"
+    },
+    "okText": "Верно. 192.168.124.144 из частного диапазона RFC 1918."
+   }
+  },
+  "t2": {
+   "m20": {
+    "number": {
+     "value": 4094,
+     "tol": 0
+    },
+    "errors": {
+     "4096": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^12 − 2 = 4094."
+   },
+   "m21": {
+    "number": {
+     "value": 2046,
+     "tol": 0
+    },
+    "errors": {
+     "2048": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^11 − 2 = 2046."
+   },
+   "m22": {
+    "number": {
+     "value": 1022,
+     "tol": 0
+    },
+    "errors": {
+     "1024": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^10 − 2 = 1022."
+   },
+   "m23": {
+    "number": {
+     "value": 510,
+     "tol": 0
+    },
+    "errors": {
+     "512": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^9 − 2 = 510."
+   },
+   "m24": {
+    "number": {
+     "value": 254,
+     "tol": 0
+    },
+    "errors": {
+     "256": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^8 − 2 = 254."
+   },
+   "m25": {
+    "number": {
+     "value": 126,
+     "tol": 0
+    },
+    "errors": {
+     "128": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^7 − 2 = 126."
+   },
+   "m26": {
+    "number": {
+     "value": 62,
+     "tol": 0
+    },
+    "errors": {
+     "64": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^6 − 2 = 62."
+   },
+   "m27": {
+    "number": {
+     "value": 30,
+     "tol": 0
+    },
+    "errors": {
+     "32": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^5 − 2 = 30."
+   },
+   "m28": {
+    "number": {
+     "value": 14,
+     "tol": 0
+    },
+    "errors": {
+     "16": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^4 − 2 = 14."
+   },
+   "m29": {
+    "number": {
+     "value": 6,
+     "tol": 0
+    },
+    "errors": {
+     "8": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^3 − 2 = 6."
+   },
+   "m30": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-IP-HOSTS"
+    },
+    "defaultError": "E-IP-HOSTS",
+    "okText": "Верно. 2^2 − 2 = 2."
+   }
+  }
+ }
+}

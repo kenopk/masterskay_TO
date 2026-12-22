@@ -1,0 +1,136 @@
+// MockApi — «сервер в браузере» для демо на GitHub Pages (CONTRACT.md §3).
+// Тот же интерфейс Api и тот же JSON, что у сервера. Логика — DemoServer (mock-server.ts), данные — localStorage
+// (ключ ksik-demo-v1), банк — content/bank.demo.json (С ОТВЕТАМИ: демо, не аттестация).
+import { ApiError } from "./types.ts";
+import type { Action, Api, EventKind, RegisterBody, Response, Scope } from "./types.ts";
+import type { DemoBank } from "./bank.ts";
+import { DemoServer, emptyStore, sha256hex } from "./mock-server.ts";
+import type { Store } from "./mock-server.ts";
+import { seedDemo } from "./mock-seed.ts";
+import { toCsv } from "../core/csv.ts";
+
+export { DEMO_CODE, DEMO_SALT } from "./mock-server.ts";
+export { DEMO_TEACHER, DEMO_STUDENT, SEED_PASSWORD } from "./mock-seed.ts";
+export const STORE_KEY = "ksik-demo-v1";
+
+/** Хранилище: в браузере localStorage, в тестах Node — память. */
+export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem?(k: string): void }
+export class MemoryKV implements KV {
+  private m = new Map<string, string>();
+  getItem(k: string) { return this.m.get(k) ?? null; }
+  setItem(k: string, v: string) { this.m.set(k, v); }
+  removeItem(k: string) { this.m.delete(k); }
+}
+
+export class MockApi implements Api {
+  readonly mode = "demo" as const;
+  private bankP: Promise<DemoBank>;
+  private kv: KV;
+  private now: () => Date;
+  private seed: boolean;
+  private chain: Promise<unknown> = Promise.resolve();
+
+  constructor(opts: { bankUrl?: string; bank?: DemoBank; kv?: KV; now?: () => Date; seed?: boolean } = {}) {
+    this.kv = opts.kv ?? globalThis.localStorage;
+    this.now = opts.now ?? (() => new Date());
+    this.seed = opts.seed ?? true;
+    this.bankP = opts.bank
+      ? Promise.resolve(opts.bank)
+      : fetch(opts.bankUrl ?? "content/bank.demo.json").then((r) => {
+          if (!r.ok) throw new ApiError(500, "internal", "Демо: не загрузился банк заданий");
+          return r.json() as Promise<DemoBank>;
+        });
+  }
+
+  private load(): Store | null {
+    try {
+      const s = JSON.parse(this.kv.getItem(STORE_KEY) ?? "null") as Store | null;
+      if (s && s.v === 2) return s;
+    } catch { /* повреждённое хранилище — начинаем заново */ }
+    return null;
+  }
+
+  /** Все вызовы — по очереди (как запросы к одному серверу), состояние сохраняется после каждого. */
+  private exec<T>(fn: (srv: DemoServer) => T | Promise<T>): Promise<T> {
+    const run = async () => {
+      const bank = await this.bankP;
+      let st = this.load();
+      if (!st) {
+        st = emptyStore();
+        if (this.seed) await seedDemo(st, bank, this.now());
+        else st.seeded = true;
+      }
+      const srv = new DemoServer(st, bank, this.now);
+      try {
+        return await fn(srv);
+      } finally {
+        try { this.kv.setItem(STORE_KEY, JSON.stringify(st)); }
+        catch { /* квота localStorage — демо продолжит работать до перезагрузки */ }
+      }
+    };
+    const p = this.chain.then(run, run);
+    this.chain = p.catch(() => undefined);
+    return p;
+  }
+
+  /** Банк демо (для экранов «Источники фото» и «Атлас»). */
+  bank(): Promise<DemoBank> { return this.bankP; }
+
+  /** «Сбросить демо»: стереть прогресс этого браузера, демо-группы сгенерируются заново. */
+  async resetDemo(): Promise<void> {
+    await this.chain.catch(() => undefined);
+    if (this.kv.removeItem) this.kv.removeItem(STORE_KEY);
+    else this.kv.setItem(STORE_KEY, "null");
+  }
+
+  // 4.1
+  login(group: string | null, login: string, password: string) { return this.exec((s) => s.login(group, login, password)); }
+  register(body: RegisterBody) { return this.exec((s) => s.register(body)); }
+  logout() { return this.exec((s) => { s.st.session = null; return { ok: true as const }; }); }
+  me() { return this.exec((s) => { try { return { user: s.me(s.sessionUser()) }; } catch { return null; } }); }
+  changePassword(_old: string, newPassword: string) {
+    return this.exec(async (s) => {
+      const u = s.sessionUser();
+      if (newPassword.length < 8) throw new ApiError(400, "bad_request", "Новый пароль — не короче 8 символов");
+      u.pw = await sha256hex(newPassword); u.mustChange = false;
+      return { ok: true as const };
+    });
+  }
+  // 4.2
+  chapters() { return this.exec((s) => s.chapters()); }
+  chapter(id: string) { return this.exec((s) => s.chapter(id)); }
+  startWorkOrder(woId: string) { return this.exec((s) => s.startWorkOrder(woId)); }
+  startEndless(chapterId: string) { return this.exec((s) => s.startEndless(chapterId)); }
+  run(runId: number) { return this.exec((s) => s.run(runId)); }
+  next(runId: number) { return this.exec((s) => s.next(runId)); }
+  answer(attemptId: number, response: Response, actions: Action[]) { return this.exec((s) => s.answer(attemptId, response as Record<string, any>, actions)); }
+  inspect(attemptId: number, pointId: string) { return this.exec((s) => s.inspect(attemptId, pointId)); }
+  events(runId: number, events: { kind: EventKind; at: string; data?: object }[]) { return this.exec((s) => s.events(runId, events)); }
+  // 4.3
+  attestationJoin(code: string) { return this.exec((s) => s.attestationJoin(code)); }
+  attestationFinish(id: number) { return this.exec((s) => s.attestationFinish(id)); }
+  attestation(id: number) { return this.exec((s) => s.attestation(id)); }
+  act(id: number) { return this.exec((s) => s.act(id)); }
+  // 4.4
+  tGroups() { return this.exec((s) => s.tGroups()); }
+  tGroupTable(g: number | "all", sc: Scope | string) { return this.exec((s) => s.tGroupTable(g, sc)); }
+  tOutline() { return this.exec((s) => s.tOutline()); }
+  tStudent(u: number, sc: Scope | string) { return this.exec((s) => s.tStudent(u, sc)); }
+  tAttempt(a: number) { return this.exec((s) => s.tAttempt(a)); }
+  tFrequentErrors(g: number | "all", sc: Scope | string) { return this.exec((s) => s.tFrequentErrors(g, sc)); }
+  tExportUrl(_g: number | "all", _sc: Scope | string, _kind: "grades" | "attempts", _ids?: number[]) { return ""; }
+  /** Демо: CSV собирается в браузере (у сервера — ссылка tExportUrl). */
+  tExportFile(g: number | "all", sc: Scope | string, kind: "grades" | "attempts", ids?: number[]) {
+    return this.exec(async (s) => new Blob([toCsv(await s.exportRows(g, sc, kind, ids))], { type: "text/csv;charset=utf-8" }));
+  }
+  tResetPassword(u: number) { return this.exec((s) => s.tResetPassword(u)); }
+  tAttestationCode(body: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }) { return this.exec((s) => s.tAttestationCode(body)); }
+  tActCheck(code: string) { return this.exec((s) => s.tActCheck(code)); }
+  tOral(id: number, ok: boolean, comment?: string) { return this.exec((s) => s.tOral(id, ok, comment)); }
+  tResetRun(runId: number) { return this.exec((s) => s.tResetRun(runId)); }
+  tSetVariant(u: number, chapterId: string, variant: number) { return this.exec((s) => s.tSetVariant(u, chapterId, variant)); }
+  tAddStudents(g: number, students: { last: string; first: string; middle?: string }[]) { return this.exec((s) => s.tAddStudents(g, students)); }
+  tDeleteStudents(ids: number[]) { return this.exec((s) => s.tDeleteStudents(ids)); }
+  tBlockStudents(ids: number[], blocked: boolean) { return this.exec((s) => s.tBlockStudents(ids, blocked)); }
+  tCreateGroup(name: string) { return this.exec((s) => s.tCreateGroup(name)); }
+}

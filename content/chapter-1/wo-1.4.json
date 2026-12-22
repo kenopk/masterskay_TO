@@ -1,0 +1,313 @@
+{
+ "$schema": "../schema/work-order.schema.json",
+ "id": "wo-1.4",
+ "section": "1.4",
+ "no": "1.4",
+ "title": "Шина молчит",
+ "client": "Учебная теплица",
+ "request": "Три датчика на шине RS-485. Третий не отвечает на запросы Modbus.",
+ "tasks": [
+  {
+   "id": "t1",
+   "no": 1,
+   "type": "T05",
+   "engine": "choice",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Где на шине RS-485 ставят терминаторы?",
+   "lecture": {
+    "label": "Лекция 1.4, п. [?] «RS-485: терминаторы»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "n3",
+     "title": "Шина RS-485: три устройства в линию, кабель 150 м. Где поставить резисторы 120 Ом?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "на двух крайних устройствах линии"
+       },
+       {
+        "id": "o2",
+        "text": "в середине линии"
+       },
+       {
+        "id": "o3",
+        "text": "только у ведущего"
+       },
+       {
+        "id": "o4",
+        "text": "на каждом устройстве"
+       }
+      ]
+     }
+    },
+    {
+     "id": "n4",
+     "title": "Шина RS-485: четыре устройства, кабель 300 м. Где поставить резисторы 120 Ом?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "на двух крайних устройствах линии"
+       },
+       {
+        "id": "o2",
+        "text": "только у ведущего"
+       },
+       {
+        "id": "o3",
+        "text": "у второго и третьего устройства"
+       },
+       {
+        "id": "o4",
+        "text": "на каждом устройстве"
+       }
+      ]
+     }
+    },
+    {
+     "id": "n6",
+     "title": "Шина RS-485: ведущий стоит в середине линии, по три ведомых в обе стороны. Где поставить резисторы 120 Ом?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "на двух самых дальних ведомых, на концах линии"
+       },
+       {
+        "id": "o2",
+        "text": "у ведущего и у одного ведомого"
+       },
+       {
+        "id": "o3",
+        "text": "на каждом устройстве"
+       },
+       {
+        "id": "o4",
+        "text": "у ведущего"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "no": 2,
+   "type": "Q",
+   "engine": "input",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Разбери кадр Modbus RTU.",
+   "sub": "Кадр: адрес, функция, данные, CRC (младший байт первым).",
+   "lecture": {
+    "label": "Лекция 1.4, п. [?] «Кадр Modbus RTU»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "a00",
+     "title": "Кадр Modbus RTU (HEX): 01 01 00 38 00 07 FC 05. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f01",
+     "title": "Кадр Modbus RTU (HEX): 02 04 01 E0 00 06 70 31. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a02",
+     "title": "Кадр Modbus RTU (HEX): 05 0F 00 80 00 07 14 65. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f03",
+     "title": "Кадр Modbus RTU (HEX): 0A 02 00 39 00 03 E9 7D. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a04",
+     "title": "Кадр Modbus RTU (HEX): 11 05 00 42 00 04 6E 8D. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f05",
+     "title": "Кадр Modbus RTU (HEX): 17 10 00 EC 00 09 C3 0C. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a06",
+     "title": "Кадр Modbus RTU (HEX): 1F 03 01 9A 00 04 66 64. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f07",
+     "title": "Кадр Modbus RTU (HEX): 2F 06 01 D9 00 01 9E 43. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a08",
+     "title": "Кадр Modbus RTU (HEX): 40 01 00 9F 00 09 C3 33. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f09",
+     "title": "Кадр Modbus RTU (HEX): 64 04 00 19 00 07 69 FA. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a10",
+     "title": "Кадр Modbus RTU (HEX): 7F 0F 01 B7 00 03 AE 0E. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f11",
+     "title": "Кадр Modbus RTU (HEX): C8 02 01 72 00 01 09 B4. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a12",
+     "title": "Кадр Modbus RTU (HEX): F7 05 01 82 00 08 79 4E. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f13",
+     "title": "Кадр Modbus RTU (HEX): 01 10 01 43 00 08 31 E7. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a14",
+     "title": "Кадр Modbus RTU (HEX): 02 03 01 80 00 06 C5 EF. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f15",
+     "title": "Кадр Modbus RTU (HEX): 05 06 01 47 00 03 79 A6. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a16",
+     "title": "Кадр Modbus RTU (HEX): 0A 01 01 BA 00 03 5D 69. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f17",
+     "title": "Кадр Modbus RTU (HEX): 11 04 00 5B 00 09 43 4F. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a18",
+     "title": "Кадр Modbus RTU (HEX): 17 0F 01 FF 00 02 E7 30. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f19",
+     "title": "Кадр Modbus RTU (HEX): 1F 02 01 F4 00 05 FB B9. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a20",
+     "title": "Кадр Modbus RTU (HEX): 2F 05 00 31 00 03 DA 4A. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f21",
+     "title": "Кадр Modbus RTU (HEX): 40 10 00 DF 00 08 FF 24. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    },
+    {
+     "id": "a22",
+     "title": "Кадр Modbus RTU (HEX): 64 03 00 3F 00 09 BC 35. Какой адрес ведомого? Ответ десятичным числом.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f23",
+     "title": "Кадр Modbus RTU (HEX): 7F 06 01 AE 00 05 23 CA. Какой код функции? Ответ в HEX.",
+     "payload": {
+      "kind": "hex",
+      "unit": null
+     }
+    }
+   ]
+  }
+ ]
+}

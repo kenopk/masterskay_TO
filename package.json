@@ -1,0 +1,26 @@
+{
+  "name": "masterskay-to",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Мастерская КСиК — учебная игра 09.02.01 (Петровский колледж): клиент, сервер, банк заданий",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build:bank": "python3 -I tools/build_bank.py",
+    "compile": "tsc -p tsconfig.json",
+    "build:demo": "npm run build:bank && npm run compile && node tools/build_web.mjs demo",
+    "build:college": "npm run build:bank && npm run compile && node tools/build_web.mjs college",
+    "typecheck": "tsc -p tsconfig.tests.json",
+    "test:web": "node --test \"tests/web/*.test.ts\"",
+    "test:server": "python3 -m unittest discover -s tests/server -t . -v",
+    "test": "npm run typecheck && npm run test:web && npm run test:server",
+    "tokens": "python3 -I tools/tokens_to_css.py web/styles/tokens.source.json web/styles/tokens.css",
+    "dev:server": "KSIK_DEV=1 python3 -m server.app"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "@types/node": "22.20.8"
+  }
+}

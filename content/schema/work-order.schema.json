@@ -1,0 +1,18 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "work-order.schema.json",
+ "title": "Наряд (публичная часть; ответы — в <имя>.answers.json)",
+ "type": "object",
+ "required": ["id", "section", "no", "title", "client", "request", "tasks"],
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"type": "string", "pattern": "^wo-[0-9.]+$"},
+  "section": {"type": "string"},
+  "no": {"type": "string"},
+  "title": {"type": "string"},
+  "client": {"type": "string"},
+  "request": {"type": "string"},
+  "tasks": {"type": "array", "items": {"$ref": "task.schema.json"}, "minItems": 1}
+ },
+ "additionalProperties": false
+}

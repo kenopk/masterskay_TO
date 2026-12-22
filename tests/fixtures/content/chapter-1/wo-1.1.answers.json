@@ -1,0 +1,52 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.1",
+ "answers": {
+  "t1": {
+   "skylake": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB",
+     "l2": "E-DIE-L2L3",
+     "l1": "E-DIE-L1",
+     "flash": "E-DIE-MCU",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. Все 10 зон подписаны: 4 ядра, 3 полосы общего кэша L3, графика, системный агент, интерфейс памяти."
+   }
+  }
+ }
+}

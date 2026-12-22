@@ -1,0 +1,5117 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.2",
+ "answers": {
+  "t1": {
+   "rxrx": {
+    "cause": "rxrx",
+    "action": "cross",
+    "mustInspect": [
+     "rx",
+     "tx"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Мультиметр на VCC–GND модуля: 4,96 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод идёт на вывод RX модуля. Осциллограф на D0: импульсов нет.",
+      "norm": false,
+      "extra": "RX · 1 В/дел · 200 мкс"
+     },
+     "tx": {
+      "text": "Провод идёт на вывод TX модуля.",
+      "norm": false
+     },
+     "baud": {
+      "text": "Serial.begin(9600); // как у модуля",
+      "norm": true
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "nognd": "E-DIAG-GND",
+     "baud": "E-DIAG-BAUD",
+     "v33": "E-DIAG-POWER"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. В UART выход TX одной стороны идёт на вход RX другой."
+   },
+   "nognd": {
+    "cause": "nognd",
+    "action": "gnd",
+    "mustInspect": [
+     "gnd"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "GND модуля никуда не подключён. Прозвонка GND модуля и GND платы: обрыв (OL).",
+      "norm": false
+     },
+     "vcc": {
+      "text": "Адаптер 5 В на VCC–GND модуля: 5,01 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод от TX модуля идёт на D0. Осциллограф на D0 относительно GND платы: сигнал плавает, чётких импульсов нет.",
+      "norm": false
+     },
+     "tx": {
+      "text": "Провод от RX модуля идёт на D1.",
+      "norm": true
+     },
+     "baud": {
+      "text": "Serial.begin(9600);",
+      "norm": true
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "rxrx": "E-DIAG-RXRX",
+     "baud": "E-DIAG-BAUD",
+     "v33": "E-DIAG-POWER"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Без общей земли приёмник не видит уровней сигнала."
+   },
+   "baud": {
+    "cause": "baud",
+    "action": "setbaud",
+    "mustInspect": [
+     "baud",
+     "rx"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Мультиметр на VCC–GND модуля: 4,96 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод от TX модуля идёт на D0. Осциллограф на D0: импульсы есть, самый короткий длится 104 мкс.",
+      "norm": true
+     },
+     "tx": {
+      "text": "Провод от RX модуля идёт на D1.",
+      "norm": true
+     },
+     "baud": {
+      "text": "Serial.begin(115200);",
+      "norm": false
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "rxrx": "E-DIAG-RXRX",
+     "nognd": "E-DIAG-GND",
+     "v33": "E-DIAG-POWER"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Скорость на обеих сторонах должна совпадать."
+   },
+   "v33": {
+    "cause": "v33",
+    "action": "v5",
+    "mustInspect": [
+     "vcc"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Питание модуля взято с вывода 3.3V платы. Мультиметр на VCC–GND модуля: 3,29 В.",
+      "norm": false
+     },
+     "rx": {
+      "text": "Провод от TX модуля идёт на D0. Осциллограф на D0: импульсов нет.",
+      "norm": false
+     },
+     "tx": {
+      "text": "Провод от RX модуля идёт на D1.",
+      "norm": true
+     },
+     "baud": {
+      "text": "Serial.begin(9600);",
+      "norm": true
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "rxrx": "E-DIAG-RXRX",
+     "nognd": "E-DIAG-GND",
+     "baud": "E-DIAG-BAUD"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Модулю на 5 В мало 3,3 В: светодиод горит, а UART не работает."
+   },
+   "esp-rxrx": {
+    "cause": "rxrx",
+    "action": "cross",
+    "mustInspect": [
+     "rx",
+     "tx"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Мультиметр на VCC–GND модуля: 4,96 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод от GPIO16 идёт на вывод RX модуля. Осциллограф на GPIO16: импульсов нет.",
+      "norm": false
+     },
+     "tx": {
+      "text": "Провод от GPIO17 идёт на вывод TX модуля.",
+      "norm": false
+     },
+     "code": {
+      "text": "Serial2.begin(9600, SERIAL_8N1, 16, 17);",
+      "norm": true
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "nognd": "E-DIAG-GND",
+     "baud": "E-DIAG-BAUD",
+     "pins": "E-DIAG-PINS"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. В UART выход TX одной стороны идёт на вход RX другой."
+   },
+   "esp-pins": {
+    "cause": "pins",
+    "action": "setpins",
+    "mustInspect": [
+     "code",
+     "rx"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Мультиметр на VCC–GND модуля: 4,96 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод от TX модуля идёт на GPIO16. Осциллограф на GPIO16: импульсы есть, бит 104 мкс.",
+      "norm": true
+     },
+     "tx": {
+      "text": "Провод от RX модуля идёт на GPIO17.",
+      "norm": true
+     },
+     "code": {
+      "text": "Serial2.begin(9600, SERIAL_8N1, 26, 27);",
+      "norm": false
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "rxrx": "E-DIAG-RXRX",
+     "nognd": "E-DIAG-GND",
+     "baud": "E-DIAG-BAUD"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Выводы в программе должны совпадать с проводами."
+   },
+   "esp-nognd": {
+    "cause": "nognd",
+    "action": "gnd",
+    "mustInspect": [
+     "gnd"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "GND модуля никуда не подключён. Прозвонка GND модуля и GND платы: обрыв (OL).",
+      "norm": false
+     },
+     "vcc": {
+      "text": "Адаптер 5 В на VCC–GND модуля: 5,02 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод от TX модуля идёт на GPIO16. Осциллограф относительно GND платы: сигнал плавает.",
+      "norm": false
+     },
+     "tx": {
+      "text": "Провод от RX модуля идёт на GPIO17.",
+      "norm": true
+     },
+     "code": {
+      "text": "Serial2.begin(9600, SERIAL_8N1, 16, 17);",
+      "norm": true
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "rxrx": "E-DIAG-RXRX",
+     "baud": "E-DIAG-BAUD",
+     "pins": "E-DIAG-PINS"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Без общей земли приёмник не видит уровней сигнала."
+   },
+   "esp-baud": {
+    "cause": "baud",
+    "action": "setbaud",
+    "mustInspect": [
+     "code",
+     "rx"
+    ],
+    "facts": {
+     "gnd": {
+      "text": "Провод от GND модуля идёт на GND платы. Прозвонка: 0,2 Ом.",
+      "norm": true
+     },
+     "vcc": {
+      "text": "Мультиметр на VCC–GND модуля: 4,96 В.",
+      "norm": true
+     },
+     "rx": {
+      "text": "Провод от TX модуля идёт на GPIO16. Осциллограф: самый короткий импульс 104 мкс.",
+      "norm": true
+     },
+     "tx": {
+      "text": "Провод от RX модуля идёт на GPIO17.",
+      "norm": true
+     },
+     "code": {
+      "text": "Serial2.begin(115200, SERIAL_8N1, 16, 17);",
+      "norm": false
+     }
+    },
+    "errors": {
+     "replace": "E-DIAG-REPLACE",
+     "usb": "E-DIAG-REPLACE",
+     "up": "E-DIAG-BAUD",
+     "broken": "E-DIAG-REPLACE",
+     "rxrx": "E-DIAG-RXRX",
+     "nognd": "E-DIAG-GND",
+     "pins": "E-DIAG-PINS"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Скорость на обеих сторонах должна совпадать."
+   }
+  },
+  "t2": "generated",
+  "t3": {
+   "bit1200": {
+    "number": {
+     "value": 833.33,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,83": "E-UART-UNITS",
+     "0.83": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 1200 с ≈ 833.33 мкс."
+   },
+   "frame1200": {
+    "number": {
+     "value": 8333.3,
+     "tol": 0.051
+    },
+    "errors": {
+     "6666,7": "E-UART-BITTIME",
+     "6666.7": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 833.33 ≈ 8333.3 мкс."
+   },
+   "bps1200": {
+    "number": {
+     "value": 120.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "150": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1200 бод / 10 бит в кадре = 120 байт в секунду."
+   },
+   "bit2400": {
+    "number": {
+     "value": 416.67,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,42": "E-UART-UNITS",
+     "0.42": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 2400 с ≈ 416.67 мкс."
+   },
+   "frame2400": {
+    "number": {
+     "value": 4166.7,
+     "tol": 0.051
+    },
+    "errors": {
+     "3333,3": "E-UART-BITTIME",
+     "3333.3": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 416.67 ≈ 4166.7 мкс."
+   },
+   "bps2400": {
+    "number": {
+     "value": 240.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "300": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 2400 бод / 10 бит в кадре = 240 байт в секунду."
+   },
+   "bit4800": {
+    "number": {
+     "value": 208.33,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,21": "E-UART-UNITS",
+     "0.21": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 4800 с ≈ 208.33 мкс."
+   },
+   "frame4800": {
+    "number": {
+     "value": 2083.3,
+     "tol": 0.051
+    },
+    "errors": {
+     "1666,7": "E-UART-BITTIME",
+     "1666.7": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 208.33 ≈ 2083.3 мкс."
+   },
+   "bps4800": {
+    "number": {
+     "value": 480.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "600": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 4800 бод / 10 бит в кадре = 480 байт в секунду."
+   },
+   "bit9600": {
+    "number": {
+     "value": 104.17,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,10": "E-UART-UNITS",
+     "0.10": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 9600 с ≈ 104.17 мкс."
+   },
+   "frame9600": {
+    "number": {
+     "value": 1041.7,
+     "tol": 0.051
+    },
+    "errors": {
+     "833,3": "E-UART-BITTIME",
+     "833.3": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 104.17 ≈ 1041.7 мкс."
+   },
+   "bps9600": {
+    "number": {
+     "value": 960.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "1200": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 9600 бод / 10 бит в кадре = 960 байт в секунду."
+   },
+   "bit14400": {
+    "number": {
+     "value": 69.44,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,07": "E-UART-UNITS",
+     "0.07": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 14400 с ≈ 69.44 мкс."
+   },
+   "frame14400": {
+    "number": {
+     "value": 694.4,
+     "tol": 0.051
+    },
+    "errors": {
+     "555,6": "E-UART-BITTIME",
+     "555.6": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 69.44 ≈ 694.4 мкс."
+   },
+   "bps14400": {
+    "number": {
+     "value": 1440.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "1800": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 14400 бод / 10 бит в кадре = 1440 байт в секунду."
+   },
+   "bit19200": {
+    "number": {
+     "value": 52.08,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,05": "E-UART-UNITS",
+     "0.05": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 19200 с ≈ 52.08 мкс."
+   },
+   "frame19200": {
+    "number": {
+     "value": 520.8,
+     "tol": 0.051
+    },
+    "errors": {
+     "416,7": "E-UART-BITTIME",
+     "416.7": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 52.08 ≈ 520.8 мкс."
+   },
+   "bps19200": {
+    "number": {
+     "value": 1920.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "2400": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 19200 бод / 10 бит в кадре = 1920 байт в секунду."
+   },
+   "bit28800": {
+    "number": {
+     "value": 34.72,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,03": "E-UART-UNITS",
+     "0.03": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 28800 с ≈ 34.72 мкс."
+   },
+   "frame28800": {
+    "number": {
+     "value": 347.2,
+     "tol": 0.051
+    },
+    "errors": {
+     "277,8": "E-UART-BITTIME",
+     "277.8": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 34.72 ≈ 347.2 мкс."
+   },
+   "bps28800": {
+    "number": {
+     "value": 2880.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "3600": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 28800 бод / 10 бит в кадре = 2880 байт в секунду."
+   },
+   "bit38400": {
+    "number": {
+     "value": 26.04,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,03": "E-UART-UNITS",
+     "0.03": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 38400 с ≈ 26.04 мкс."
+   },
+   "frame38400": {
+    "number": {
+     "value": 260.4,
+     "tol": 0.051
+    },
+    "errors": {
+     "208,3": "E-UART-BITTIME",
+     "208.3": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 26.04 ≈ 260.4 мкс."
+   },
+   "bps38400": {
+    "number": {
+     "value": 3840.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "4800": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 38400 бод / 10 бит в кадре = 3840 байт в секунду."
+   },
+   "bit57600": {
+    "number": {
+     "value": 17.36,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,02": "E-UART-UNITS",
+     "0.02": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 57600 с ≈ 17.36 мкс."
+   },
+   "frame57600": {
+    "number": {
+     "value": 173.6,
+     "tol": 0.051
+    },
+    "errors": {
+     "138,9": "E-UART-BITTIME",
+     "138.9": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 17.36 ≈ 173.6 мкс."
+   },
+   "bps57600": {
+    "number": {
+     "value": 5760.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "7200": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 57600 бод / 10 бит в кадре = 5760 байт в секунду."
+   },
+   "bit76800": {
+    "number": {
+     "value": 13.02,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,01": "E-UART-UNITS",
+     "0.01": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 76800 с ≈ 13.02 мкс."
+   },
+   "frame76800": {
+    "number": {
+     "value": 130.2,
+     "tol": 0.051
+    },
+    "errors": {
+     "104,2": "E-UART-BITTIME",
+     "104.2": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 13.02 ≈ 130.2 мкс."
+   },
+   "bps76800": {
+    "number": {
+     "value": 7680.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "9600": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 76800 бод / 10 бит в кадре = 7680 байт в секунду."
+   },
+   "bit115200": {
+    "number": {
+     "value": 8.68,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,01": "E-UART-UNITS",
+     "0.01": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 115200 с ≈ 8.68 мкс."
+   },
+   "frame115200": {
+    "number": {
+     "value": 86.8,
+     "tol": 0.051
+    },
+    "errors": {
+     "69,4": "E-UART-BITTIME",
+     "69.4": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 8.68 ≈ 86.8 мкс."
+   },
+   "bps115200": {
+    "number": {
+     "value": 11520.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "14400": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 115200 бод / 10 бит в кадре = 11520 байт в секунду."
+   },
+   "bit230400": {
+    "number": {
+     "value": 4.34,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,00": "E-UART-UNITS",
+     "0.00": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 230400 с ≈ 4.34 мкс."
+   },
+   "frame230400": {
+    "number": {
+     "value": 43.4,
+     "tol": 0.051
+    },
+    "errors": {
+     "34,7": "E-UART-BITTIME",
+     "34.7": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 4.34 ≈ 43.4 мкс."
+   },
+   "bps230400": {
+    "number": {
+     "value": 23040.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "28800": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 230400 бод / 10 бит в кадре = 23040 байт в секунду."
+   },
+   "bit250000": {
+    "number": {
+     "value": 4.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,00": "E-UART-UNITS",
+     "0.00": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 250000 с ≈ 4.00 мкс."
+   },
+   "frame250000": {
+    "number": {
+     "value": 40.0,
+     "tol": 0.051
+    },
+    "errors": {
+     "32,0": "E-UART-BITTIME",
+     "32.0": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 4.00 ≈ 40.0 мкс."
+   },
+   "bps250000": {
+    "number": {
+     "value": 25000.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "31250": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 250000 бод / 10 бит в кадре = 25000 байт в секунду."
+   },
+   "bit460800": {
+    "number": {
+     "value": 2.17,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,00": "E-UART-UNITS",
+     "0.00": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 460800 с ≈ 2.17 мкс."
+   },
+   "frame460800": {
+    "number": {
+     "value": 21.7,
+     "tol": 0.051
+    },
+    "errors": {
+     "17,4": "E-UART-BITTIME",
+     "17.4": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 2.17 ≈ 21.7 мкс."
+   },
+   "bps460800": {
+    "number": {
+     "value": 46080.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "57600": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 460800 бод / 10 бит в кадре = 46080 байт в секунду."
+   },
+   "bit500000": {
+    "number": {
+     "value": 2.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,00": "E-UART-UNITS",
+     "0.00": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 500000 с ≈ 2.00 мкс."
+   },
+   "frame500000": {
+    "number": {
+     "value": 20.0,
+     "tol": 0.051
+    },
+    "errors": {
+     "16,0": "E-UART-BITTIME",
+     "16.0": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 2.00 ≈ 20.0 мкс."
+   },
+   "bps500000": {
+    "number": {
+     "value": 50000.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "62500": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 500000 бод / 10 бит в кадре = 50000 байт в секунду."
+   },
+   "bit921600": {
+    "number": {
+     "value": 1.09,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,00": "E-UART-UNITS",
+     "0.00": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 921600 с ≈ 1.09 мкс."
+   },
+   "frame921600": {
+    "number": {
+     "value": 10.9,
+     "tol": 0.051
+    },
+    "errors": {
+     "8,7": "E-UART-BITTIME",
+     "8.7": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 1.09 ≈ 10.9 мкс."
+   },
+   "bps921600": {
+    "number": {
+     "value": 92160.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "115200": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 921600 бод / 10 бит в кадре = 92160 байт в секунду."
+   },
+   "bit1000000": {
+    "number": {
+     "value": 1.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "0,00": "E-UART-UNITS",
+     "0.00": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 1000000 с ≈ 1.00 мкс."
+   },
+   "frame1000000": {
+    "number": {
+     "value": 10.0,
+     "tol": 0.051
+    },
+    "errors": {
+     "8,0": "E-UART-BITTIME",
+     "8.0": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. Кадр 8N1 = 10 бит: 10 × 1.00 ≈ 10.0 мкс."
+   },
+   "bps1000000": {
+    "number": {
+     "value": 100000.0,
+     "tol": 0.01
+    },
+    "errors": {
+     "125000": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1000000 бод / 10 бит в кадре = 100000 байт в секунду."
+   },
+   "n10_9600": {
+    "number": {
+     "value": 10.42,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 10 × 10 бит / 9600 бод ≈ 10.42 мс."
+   },
+   "n32_9600": {
+    "number": {
+     "value": 33.33,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 32 × 10 бит / 9600 бод ≈ 33.33 мс."
+   },
+   "n64_115200": {
+    "number": {
+     "value": 5.56,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 64 × 10 бит / 115200 бод ≈ 5.56 мс."
+   },
+   "n100_19200": {
+    "number": {
+     "value": 52.08,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 100 × 10 бит / 19200 бод ≈ 52.08 мс."
+   },
+   "n256_57600": {
+    "number": {
+     "value": 44.44,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 256 × 10 бит / 57600 бод ≈ 44.44 мс."
+   },
+   "n20_4800": {
+    "number": {
+     "value": 41.67,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 20 × 10 бит / 4800 бод ≈ 41.67 мс."
+   },
+   "n128_38400": {
+    "number": {
+     "value": 33.33,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 128 × 10 бит / 38400 бод ≈ 33.33 мс."
+   },
+   "n50_2400": {
+    "number": {
+     "value": 208.33,
+     "tol": 0.011
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 50 × 10 бит / 2400 бод ≈ 208.33 мс."
+   }
+  },
+  "t4": {
+   "uno-uart": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-UART",
+    "okText": "Верно. TX модуля на RX платы, RX на TX, общая земля."
+   },
+   "uno-i2c": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-BUS",
+    "okText": "Верно. У Uno I²C на A4 (SDA) и A5 (SCL)."
+   },
+   "uno-spi": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-BUS",
+    "okText": "Верно. Аппаратный SPI Uno: D11 MOSI, D12 MISO, D13 SCK."
+   },
+   "uno-1w": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-WIRE-BUS",
+    "okText": "Верно. 1-Wire: одна линия данных с подтяжкой к питанию."
+   },
+   "esp-uart": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-UART",
+    "okText": "Верно. Serial2 у ESP32 в Arduino: RX = GPIO16, TX = GPIO17."
+   },
+   "esp-i2c": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-BUS",
+    "okText": "Верно. По умолчанию у ESP32 в Arduino SDA = GPIO21, SCL = GPIO22."
+   },
+   "esp-spi": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-BUS",
+    "okText": "Верно. VSPI: MOSI 23, MISO 19, SCK 18, CS 5."
+   },
+   "nuc-uart": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-UART",
+    "okText": "Верно. USART1 у STM32F446: PA9 = TX, PA10 = RX."
+   },
+   "nuc-i2c": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-WIRE-BUS",
+    "okText": "Верно. На Nucleo-64 D15 = PB8 (SCL), D14 = PB9 (SDA)."
+   }
+  },
+  "t5": {
+   "uart": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o2": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это UART."
+   },
+   "spi": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o4": "E-IFACE-ID",
+     "o3": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это SPI."
+   },
+   "i_c": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o2": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это I²C."
+   },
+   "1_wire": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o2": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это 1-Wire."
+   },
+   "rs_485": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID",
+     "o2": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это RS-485."
+   },
+   "can": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID",
+     "o2": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это CAN."
+   },
+   "i_s": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o2": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это I²S."
+   },
+   "rs_232": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID",
+     "o2": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это RS-232."
+   },
+   "usb": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID",
+     "o2": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это USB."
+   },
+   "ps_2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID",
+     "o2": "E-IFACE-ID"
+    },
+    "okText": "Верно. Это PS/2."
+   }
+  },
+  "t6": {
+   "a3cw": {
+    "hex": 120,
+    "errors": {
+     "0x3c": "E-I2C-ADDR",
+     "3c": "E-I2C-ADDR",
+     "0x79": "E-I2C-RW",
+     "79": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x3C << 1 = 0x78, бит R/W = 0: 0x78."
+   },
+   "a3cr": {
+    "hex": 121,
+    "errors": {
+     "0x3c": "E-I2C-ADDR",
+     "3c": "E-I2C-ADDR",
+     "0x78": "E-I2C-RW",
+     "78": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x3C << 1 = 0x78, бит R/W = 1: 0x79."
+   },
+   "a27w": {
+    "hex": 78,
+    "errors": {
+     "0x27": "E-I2C-ADDR",
+     "27": "E-I2C-ADDR",
+     "0x4f": "E-I2C-RW",
+     "4f": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x27 << 1 = 0x4E, бит R/W = 0: 0x4E."
+   },
+   "a27r": {
+    "hex": 79,
+    "errors": {
+     "0x27": "E-I2C-ADDR",
+     "27": "E-I2C-ADDR",
+     "0x4e": "E-I2C-RW",
+     "4e": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x27 << 1 = 0x4E, бит R/W = 1: 0x4F."
+   },
+   "a68w": {
+    "hex": 208,
+    "errors": {
+     "0x68": "E-I2C-ADDR",
+     "68": "E-I2C-ADDR",
+     "0xd1": "E-I2C-RW",
+     "d1": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x68 << 1 = 0xD0, бит R/W = 0: 0xD0."
+   },
+   "a68r": {
+    "hex": 209,
+    "errors": {
+     "0x68": "E-I2C-ADDR",
+     "68": "E-I2C-ADDR",
+     "0xd0": "E-I2C-RW",
+     "d0": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x68 << 1 = 0xD0, бит R/W = 1: 0xD1."
+   },
+   "a76w": {
+    "hex": 236,
+    "errors": {
+     "0x76": "E-I2C-ADDR",
+     "76": "E-I2C-ADDR",
+     "0xed": "E-I2C-RW",
+     "ed": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x76 << 1 = 0xEC, бит R/W = 0: 0xEC."
+   },
+   "a76r": {
+    "hex": 237,
+    "errors": {
+     "0x76": "E-I2C-ADDR",
+     "76": "E-I2C-ADDR",
+     "0xec": "E-I2C-RW",
+     "ec": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x76 << 1 = 0xEC, бит R/W = 1: 0xED."
+   },
+   "a48w": {
+    "hex": 144,
+    "errors": {
+     "0x48": "E-I2C-ADDR",
+     "48": "E-I2C-ADDR",
+     "0x91": "E-I2C-RW",
+     "91": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x48 << 1 = 0x90, бит R/W = 0: 0x90."
+   },
+   "a48r": {
+    "hex": 145,
+    "errors": {
+     "0x48": "E-I2C-ADDR",
+     "48": "E-I2C-ADDR",
+     "0x90": "E-I2C-RW",
+     "90": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x48 << 1 = 0x90, бит R/W = 1: 0x91."
+   },
+   "a50w": {
+    "hex": 160,
+    "errors": {
+     "0x50": "E-I2C-ADDR",
+     "50": "E-I2C-ADDR",
+     "0xa1": "E-I2C-RW",
+     "a1": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x50 << 1 = 0xA0, бит R/W = 0: 0xA0."
+   },
+   "a50r": {
+    "hex": 161,
+    "errors": {
+     "0x50": "E-I2C-ADDR",
+     "50": "E-I2C-ADDR",
+     "0xa0": "E-I2C-RW",
+     "a0": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x50 << 1 = 0xA0, бит R/W = 1: 0xA1."
+   },
+   "a40w": {
+    "hex": 128,
+    "errors": {
+     "0x40": "E-I2C-ADDR",
+     "40": "E-I2C-ADDR",
+     "0x81": "E-I2C-RW",
+     "81": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x40 << 1 = 0x80, бит R/W = 0: 0x80."
+   },
+   "a40r": {
+    "hex": 129,
+    "errors": {
+     "0x40": "E-I2C-ADDR",
+     "40": "E-I2C-ADDR",
+     "0x80": "E-I2C-RW",
+     "80": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x40 << 1 = 0x80, бит R/W = 1: 0x81."
+   },
+   "a23w": {
+    "hex": 70,
+    "errors": {
+     "0x23": "E-I2C-ADDR",
+     "23": "E-I2C-ADDR",
+     "0x47": "E-I2C-RW",
+     "47": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x23 << 1 = 0x46, бит R/W = 0: 0x46."
+   },
+   "a23r": {
+    "hex": 71,
+    "errors": {
+     "0x23": "E-I2C-ADDR",
+     "23": "E-I2C-ADDR",
+     "0x46": "E-I2C-RW",
+     "46": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x23 << 1 = 0x46, бит R/W = 1: 0x47."
+   },
+   "a5aw": {
+    "hex": 180,
+    "errors": {
+     "0x5a": "E-I2C-ADDR",
+     "5a": "E-I2C-ADDR",
+     "0xb5": "E-I2C-RW",
+     "b5": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x5A << 1 = 0xB4, бит R/W = 0: 0xB4."
+   },
+   "a5ar": {
+    "hex": 181,
+    "errors": {
+     "0x5a": "E-I2C-ADDR",
+     "5a": "E-I2C-ADDR",
+     "0xb4": "E-I2C-RW",
+     "b4": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x5A << 1 = 0xB4, бит R/W = 1: 0xB5."
+   },
+   "a20w": {
+    "hex": 64,
+    "errors": {
+     "0x20": "E-I2C-ADDR",
+     "20": "E-I2C-ADDR",
+     "0x41": "E-I2C-RW",
+     "41": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x20 << 1 = 0x40, бит R/W = 0: 0x40."
+   },
+   "a20r": {
+    "hex": 65,
+    "errors": {
+     "0x20": "E-I2C-ADDR",
+     "20": "E-I2C-ADDR",
+     "0x40": "E-I2C-RW",
+     "40": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x20 << 1 = 0x40, бит R/W = 1: 0x41."
+   },
+   "a29w": {
+    "hex": 82,
+    "errors": {
+     "0x29": "E-I2C-ADDR",
+     "29": "E-I2C-ADDR",
+     "0x53": "E-I2C-RW",
+     "53": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x29 << 1 = 0x52, бит R/W = 0: 0x52."
+   },
+   "a29r": {
+    "hex": 83,
+    "errors": {
+     "0x29": "E-I2C-ADDR",
+     "29": "E-I2C-ADDR",
+     "0x52": "E-I2C-RW",
+     "52": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x29 << 1 = 0x52, бит R/W = 1: 0x53."
+   },
+   "a77w": {
+    "hex": 238,
+    "errors": {
+     "0x77": "E-I2C-ADDR",
+     "77": "E-I2C-ADDR",
+     "0xef": "E-I2C-RW",
+     "ef": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x77 << 1 = 0xEE, бит R/W = 0: 0xEE."
+   },
+   "a77r": {
+    "hex": 239,
+    "errors": {
+     "0x77": "E-I2C-ADDR",
+     "77": "E-I2C-ADDR",
+     "0xee": "E-I2C-RW",
+     "ee": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x77 << 1 = 0xEE, бит R/W = 1: 0xEF."
+   },
+   "a1ew": {
+    "hex": 60,
+    "errors": {
+     "0x1e": "E-I2C-ADDR",
+     "1e": "E-I2C-ADDR",
+     "0x3d": "E-I2C-RW",
+     "3d": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x1E << 1 = 0x3C, бит R/W = 0: 0x3C."
+   },
+   "a1er": {
+    "hex": 61,
+    "errors": {
+     "0x1e": "E-I2C-ADDR",
+     "1e": "E-I2C-ADDR",
+     "0x3c": "E-I2C-RW",
+     "3c": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x1E << 1 = 0x3C, бит R/W = 1: 0x3D."
+   },
+   "a57w": {
+    "hex": 174,
+    "errors": {
+     "0x57": "E-I2C-ADDR",
+     "57": "E-I2C-ADDR",
+     "0xaf": "E-I2C-RW",
+     "af": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x57 << 1 = 0xAE, бит R/W = 0: 0xAE."
+   },
+   "a57r": {
+    "hex": 175,
+    "errors": {
+     "0x57": "E-I2C-ADDR",
+     "57": "E-I2C-ADDR",
+     "0xae": "E-I2C-RW",
+     "ae": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x57 << 1 = 0xAE, бит R/W = 1: 0xAF."
+   },
+   "a44w": {
+    "hex": 136,
+    "errors": {
+     "0x44": "E-I2C-ADDR",
+     "44": "E-I2C-ADDR",
+     "0x89": "E-I2C-RW",
+     "89": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x44 << 1 = 0x88, бит R/W = 0: 0x88."
+   },
+   "a44r": {
+    "hex": 137,
+    "errors": {
+     "0x44": "E-I2C-ADDR",
+     "44": "E-I2C-ADDR",
+     "0x88": "E-I2C-RW",
+     "88": "E-I2C-RW"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 0x44 << 1 = 0x88, бит R/W = 1: 0x89."
+   }
+  },
+  "t7": {
+   "i2c": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-DIAG-REPLACE"
+    },
+    "okText": "Верно: поставить резисторы подтяжки на SDA и SCL к питанию.",
+    "defaultError": "E-BUS-FIX"
+   },
+   "1w": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-BUS-FIX"
+    },
+    "okText": "Верно: поставить резистор 4,7 кОм между линией данных и питанием.",
+    "defaultError": "E-BUS-FIX"
+   },
+   "rs485": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно: поставить резисторы 120 Ом на двух концах линии.",
+    "defaultError": "E-BUS-FIX"
+   },
+   "spi": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-BUS-FIX",
+     "o3": "E-DIAG-REPLACE"
+    },
+    "okText": "Верно: дать каждому ведомому свою линию CS.",
+    "defaultError": "E-BUS-FIX"
+   },
+   "lvl": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-BUS-FIX"
+    },
+    "okText": "Верно: поставить преобразователь уровней 5 В ↔ 3,3 В.",
+    "defaultError": "E-BUS-FIX"
+   },
+   "gnd": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно: соединить GND модуля и платы.",
+    "defaultError": "E-BUS-FIX"
+   }
+  },
+  "t8": {
+   "b1200": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 833.33 мкс ≈ 1200 бод."
+   },
+   "b2400": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-UART-BAUD-ID",
+     "o4": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 416.67 мкс ≈ 2400 бод."
+   },
+   "b4800": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID",
+     "o4": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 208.33 мкс ≈ 4800 бод."
+   },
+   "b9600": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 104.17 мкс ≈ 9600 бод."
+   },
+   "b19200": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID",
+     "o4": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 52.08 мкс ≈ 19200 бод."
+   },
+   "b38400": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 26.04 мкс ≈ 38400 бод."
+   },
+   "b57600": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID",
+     "o4": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 17.36 мкс ≈ 57600 бод."
+   },
+   "b115200": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 8.68 мкс ≈ 115200 бод."
+   },
+   "b230400": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 4.34 мкс ≈ 230400 бод."
+   },
+   "b460800": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-UART-BAUD-ID",
+     "o2": "E-UART-BAUD-ID",
+     "o4": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 2.17 мкс ≈ 460800 бод."
+   },
+   "b921600": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-BAUD-ID",
+     "o4": "E-UART-BAUD-ID",
+     "o3": "E-UART-BAUD-ID"
+    },
+    "okText": "Верно. 1 / 1.09 мкс ≈ 921600 бод."
+   }
+  },
+  "t9": {
+   "m925lr-com": {
+    "targets": [
+     "com"
+    ],
+    "focus": {
+     "x": 0.078,
+     "y": 0.45,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-DSUB",
+     "game": "E-IO-DSUB",
+     "lpt": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это порт COM (RS-232)."
+   },
+   "b550-tomahawk-audio-csub": {
+    "targets": [
+     "a_csout"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.03,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_linein": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_rsout": "E-IO-AUDIO",
+     "a_lout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это выход центр/сабвуфер."
+   },
+   "b550-tomahawk-audio-linein": {
+    "targets": [
+     "a_linein"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.03,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_mic": "E-IO-AUDIO",
+     "a_rsout": "E-IO-AUDIO",
+     "a_csout": "E-IO-AUDIO",
+     "a_lout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "rog-strix-antenna": {
+    "targets": [
+     "ant2",
+     "ant1"
+    ],
+    "focus": {
+     "x": 0.461,
+     "y": 0.22,
+     "w": 0.5,
+     "h": 0.53
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это разъём антенны."
+   },
+   "computer-ports-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "b550-tomahawk-hdmi": {
+    "targets": [
+     "hdmi"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dp": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это HDMI."
+   },
+   "b550-tomahawk-usb-usb2": {
+    "targets": [
+     "usb2_1",
+     "usb2_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usbc": "E-IO-USB",
+     "usb3_red": "E-IO-USB",
+     "usb3_1": "E-IO-USB",
+     "usb3_2": "E-IO-USB",
+     "rj45_1g": "E-IO-USB",
+     "rj45_25g": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB 2.0."
+   },
+   "b85-plus-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.105,
+     "y": 0.035,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "vb8004-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "b550-tomahawk-audio-mic": {
+    "targets": [
+     "a_mic"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.435,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_linein": "E-IO-AUDIO",
+     "a_rsout": "E-IO-AUDIO",
+     "a_csout": "E-IO-AUDIO",
+     "a_lout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "b550-tomahawk-dp": {
+    "targets": [
+     "dp"
+    ],
+    "focus": {
+     "x": 0.098,
+     "y": 0.315,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DisplayPort."
+   },
+   "b550-tomahawk-usb-usb3": {
+    "targets": [
+     "usb3_red",
+     "usb3_1",
+     "usb3_2"
+    ],
+    "focus": {
+     "x": 0.307,
+     "y": 0.435,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usbc": "E-IO-USB",
+     "usb2_1": "E-IO-USB",
+     "usb2_2": "E-IO-USB",
+     "rj45_1g": "E-IO-USB",
+     "rj45_25g": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB 3.x."
+   },
+   "shuttle-xs29f-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.182,
+     "y": 0.26,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "com": "E-IO-VIDEO",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "b550-tomahawk-btn-btn_flash": {
+    "targets": [
+     "btn_flash"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это кнопка Flash BIOS."
+   },
+   "b550-tomahawk-spdif-spdif": {
+    "targets": [
+     "spdif"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.435,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это оптический S/PDIF."
+   },
+   "b550-tomahawk-ps2": {
+    "targets": [
+     "ps2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.11,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Это порт PS/2."
+   },
+   "b85-plus-usb-any": {
+    "targets": [
+     "usb_lan",
+     "usb3",
+     "usb2"
+    ],
+    "focus": {
+     "x": 0.417,
+     "y": 0.4,
+     "w": 0.5,
+     "h": 0.55
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "p5q-em-spdif-spdif": {
+    "targets": [
+     "spdif"
+    ],
+    "focus": {
+     "x": 0.005,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это оптический S/PDIF."
+   },
+   "vb8004-dvi": {
+    "targets": [
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.185,
+     "y": 0.465,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DVI."
+   },
+   "b85-plus-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.26,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "b85-plus-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "epia-m910-rj45": {
+    "targets": [
+     "rj45_1",
+     "rj45_2"
+    ],
+    "focus": {
+     "x": 0.397,
+     "y": 0.125,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_1": "E-IO-NET",
+     "usb_2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "rog-strix-audio-csub": {
+    "targets": [
+     "a_csub"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.11,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_linein": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_lineout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это выход центр/сабвуфер."
+   },
+   "epia-m910-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.45,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "fm2a75m-audio-linein": {
+    "targets": [
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.24,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "ve-900-usb-any": {
+    "targets": [
+     "usb_1",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.4,
+     "y": 0.43,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "epia-m910-com": {
+    "targets": [
+     "com1",
+     "com2"
+    ],
+    "focus": {
+     "x": 0.167,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.74
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это порт COM (RS-232)."
+   },
+   "epia-m910-usb-any": {
+    "targets": [
+     "usb_1",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.397,
+     "y": 0.43,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45_1": "E-IO-USB",
+     "rj45_2": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "computer-ports-com": {
+    "targets": [
+     "com"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.085,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-DSUB",
+     "lpt": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это порт COM (RS-232)."
+   },
+   "epia-m910-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.075,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO",
+     "com1": "E-IO-VIDEO",
+     "com2": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "computer-ports-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.132,
+     "y": 0.49,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "com": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "b85-plus-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_lan": "E-IO-NET",
+     "usb3": "E-IO-NET",
+     "usb2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "epia-m910-audio-linein": {
+    "targets": [
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "ve-900-audio-linein": {
+    "targets": [
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "fm2a75m-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "shuttle-xs29f-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.475,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_blue": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "fm2a75m-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.32,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "zotac-ion-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.495,
+     "y": 0.145,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_1": "E-IO-NET",
+     "usb_3": "E-IO-NET",
+     "usb_2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "b85-plus-audio-linein": {
+    "targets": [
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.04,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "b85-plus-dvi": {
+    "targets": [
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.11,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DVI."
+   },
+   "fm2a75m-usb-usb3": {
+    "targets": [
+     "usb3"
+    ],
+    "focus": {
+     "x": 0.367,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB",
+     "usb_lan": "E-IO-USB",
+     "usb2": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB 3.x."
+   },
+   "fm2a75m-usb-usb2": {
+    "targets": [
+     "usb_lan",
+     "usb2"
+    ],
+    "focus": {
+     "x": 0.37,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB",
+     "usb3": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB 2.0."
+   },
+   "b550-tomahawk-usb-any": {
+    "targets": [
+     "usb3_red",
+     "usb2_1",
+     "usb3_1",
+     "usb3_2",
+     "usb2_2"
+    ],
+    "focus": {
+     "x": 0.105,
+     "y": 0.44,
+     "w": 0.615,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usbc": "E-IO-USB",
+     "rj45_1g": "E-IO-USB",
+     "rj45_25g": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "m925lr-lpt": {
+    "targets": [
+     "lpt"
+    ],
+    "focus": {
+     "x": 0.185,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "com": "E-IO-DSUB",
+     "game": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это LPT."
+   },
+   "fm2a75m-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.45,
+     "y": 0.295,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_lan": "E-IO-NET",
+     "usb3": "E-IO-NET",
+     "usb2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "p5q-em-audio-rear": {
+    "targets": [
+     "a_black"
+    ],
+    "focus": {
+     "x": 0.333,
+     "y": 0.31,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_cyan": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO",
+     "a_orange": "E-IO-AUDIO",
+     "a_grey": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это выход тыловых колонок."
+   },
+   "vb8004-dc_in": {
+    "targets": [
+     "dc_in"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.47,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это гнездо питания."
+   },
+   "fm2a75m-dvi": {
+    "targets": [
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.165,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DVI."
+   },
+   "b550-tomahawk-audio-lineout": {
+    "targets": [
+     "a_lout"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_linein": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_rsout": "E-IO-AUDIO",
+     "a_csout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "vb8004-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.018,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "m925lr-audio-mic": {
+    "targets": [
+     "a_3"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_1": "E-IO-AUDIO",
+     "a_2": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "b85-plus-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "vb8004-usb-any": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.018,
+     "y": 0.395,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "zotac-ion-ps2": {
+    "targets": [
+     "ps2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Это порт PS/2."
+   },
+   "m925lr-usb-any": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.41,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "vb8004-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.445,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "p5q-em-audio-linein": {
+    "targets": [
+     "a_cyan"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.14,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_black": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO",
+     "a_orange": "E-IO-AUDIO",
+     "a_grey": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "zotac-ion-antenna": {
+    "targets": [
+     "antenna"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.08,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это разъём антенны."
+   },
+   "m925lr-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.45,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "m925lr-game": {
+    "targets": [
+     "game"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "com": "E-IO-DSUB",
+     "vga": "E-IO-DSUB",
+     "lpt": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это игровой порт."
+   },
+   "m925lr-audio-lineout": {
+    "targets": [
+     "a_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_3": "E-IO-AUDIO",
+     "a_1": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "rog-strix-audio-lineout": {
+    "targets": [
+     "a_lineout"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_csub": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "fm2a75m-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.395,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "m925lr-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.115,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "fm2a75m-usb-any": {
+    "targets": [
+     "usb_lan",
+     "usb3",
+     "usb2"
+    ],
+    "focus": {
+     "x": 0.37,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "p5q-em-hdmi": {
+    "targets": [
+     "hdmi"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это HDMI."
+   },
+   "p5q-em-ps2": {
+    "targets": [
+     "ps2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.215,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Это порт PS/2."
+   },
+   "rog-strix-usb-any": {
+    "targets": [
+     "usb3_3",
+     "usb_red1",
+     "usb3_4",
+     "usb3_1",
+     "usb3_2",
+     "usb_red2",
+     "usb2",
+     "usb_flashback"
+    ],
+    "focus": {
+     "x": 0.206,
+     "y": 0.25,
+     "w": 0.5,
+     "h": 0.53
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usbc_10g": "E-IO-USB",
+     "usbc_20g": "E-IO-USB",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "m925lr-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.3,
+     "y": 0.45,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "com": "E-IO-VIDEO",
+     "game": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "b550-tomahawk-rj45": {
+    "targets": [
+     "rj45_1g",
+     "rj45_25g"
+    ],
+    "focus": {
+     "x": 0.307,
+     "y": 0.13,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_red": "E-IO-NET",
+     "usb2_1": "E-IO-NET",
+     "usb3_1": "E-IO-NET",
+     "usb3_2": "E-IO-NET",
+     "usb2_2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "p5q-em-usb-any": {
+    "targets": [
+     "usb_1",
+     "usb_2",
+     "usb_3"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.48,
+     "w": 0.595,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "p5q-em-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.31,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_cyan": "E-IO-AUDIO",
+     "a_black": "E-IO-AUDIO",
+     "a_orange": "E-IO-AUDIO",
+     "a_grey": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "shuttle-xs29f-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.448,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_1": "E-IO-NET",
+     "usb_2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "rog-strix-btn-btn_cmos": {
+    "targets": [
+     "btn_cmos"
+    ],
+    "focus": {
+     "x": 0.022,
+     "y": 0.455,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это кнопка сброса настроек BIOS."
+   },
+   "p5q-em-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.24,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_1": "E-IO-NET",
+     "usb_2": "E-IO-NET",
+     "usb_3": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "zotac-ion-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_blue": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "p5q-em-dvi": {
+    "targets": [
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.12,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DVI."
+   },
+   "p5q-em-audio-csub": {
+    "targets": [
+     "a_orange"
+    ],
+    "focus": {
+     "x": 0.333,
+     "y": 0.14,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_cyan": "E-IO-AUDIO",
+     "a_black": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO",
+     "a_grey": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это выход центр/сабвуфер."
+   },
+   "b550-tomahawk-audio-rear": {
+    "targets": [
+     "a_rsout"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_linein": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_csout": "E-IO-AUDIO",
+     "a_lout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это выход тыловых колонок."
+   },
+   "fm2a75m-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "ve-900-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "p5q-em-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.12,
+     "y": 0.24,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "rog-strix-audio-mic": {
+    "targets": [
+     "a_mic"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.41,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_csub": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_lineout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "epia-m910-hdmi": {
+    "targets": [
+     "hdmi"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это HDMI."
+   },
+   "b550-tomahawk-usbc": {
+    "targets": [
+     "usbc"
+    ],
+    "focus": {
+     "x": 0.375,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_red": "E-IO-USB",
+     "usb2_1": "E-IO-USB",
+     "usb3_1": "E-IO-USB",
+     "usb3_2": "E-IO-USB",
+     "usb2_2": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-C."
+   },
+   "rog-strix-hdmi": {
+    "targets": [
+     "hdmi"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.445,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dp": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это HDMI."
+   },
+   "zotac-ion-usb-any": {
+    "targets": [
+     "usb_1",
+     "usb_3",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.35,
+     "w": 0.86,
+     "h": 0.6
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "epia-m910-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.215,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_blue": "E-IO-AUDIO",
+     "a_pink": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "rog-strix-audio-rear": {
+    "targets": [
+     "a_rear"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_csub": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_lineout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это выход тыловых колонок."
+   },
+   "rog-strix-dp": {
+    "targets": [
+     "dp"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.245,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DisplayPort."
+   },
+   "ve-900-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.46,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_1": "E-IO-NET",
+     "usb_2": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "computer-ports-usb-any": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.45,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "rog-strix-usbc": {
+    "targets": [
+     "usbc_10g",
+     "usbc_20g"
+    ],
+    "focus": {
+     "x": 0.406,
+     "y": 0.435,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_3": "E-IO-USB",
+     "usb_red1": "E-IO-USB",
+     "usb3_4": "E-IO-USB",
+     "usb3_1": "E-IO-USB",
+     "usb3_2": "E-IO-USB",
+     "usb_red2": "E-IO-USB",
+     "usb2": "E-IO-USB",
+     "usb_flashback": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-C."
+   },
+   "rog-strix-audio-linein": {
+    "targets": [
+     "a_linein"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.11,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_csub": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_lineout": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "m925lr-audio-linein": {
+    "targets": [
+     "a_1"
+    ],
+    "focus": {
+     "x": 0.48,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_3": "E-IO-AUDIO",
+     "a_2": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "epia-m910-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.465,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "fm2a75m-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "epia-m910-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.115,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "rog-strix-btn-btn_flashback": {
+    "targets": [
+     "btn_flashback"
+    ],
+    "focus": {
+     "x": 0.068,
+     "y": 0.455,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это кнопка BIOS FlashBack."
+   },
+   "shuttle-xs29f-dvi": {
+    "targets": [
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.185,
+     "y": 0.48,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DVI."
+   },
+   "shuttle-xs29f-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.28,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "shuttle-xs29f-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.335,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "rog-strix-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.367,
+     "y": 0.175,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_3": "E-IO-NET",
+     "usb_red1": "E-IO-NET",
+     "usb3_4": "E-IO-NET",
+     "usb3_1": "E-IO-NET",
+     "usb3_2": "E-IO-NET",
+     "usb_red2": "E-IO-NET",
+     "usb2": "E-IO-NET",
+     "usb_flashback": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "b85-plus-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.47,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "shuttle-xs29f-usb-any": {
+    "targets": [
+     "usb_1",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.46,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "okText": "Верно. Это порт USB Type-A."
+   },
+   "shuttle-xs29f-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.495,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "ve-900-ps2-ms": {
+    "targets": [
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.075,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Зелёный PS/2: мышь."
+   },
+   "shuttle-xs29f-com": {
+    "targets": [
+     "com"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.475,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это порт COM (RS-232)."
+   },
+   "vb8004-com": {
+    "targets": [
+     "com"
+    ],
+    "focus": {
+     "x": 0.165,
+     "y": 0.075,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это порт COM (RS-232)."
+   },
+   "ve-900-ps2-kb": {
+    "targets": [
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.445,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура."
+   },
+   "shuttle-xs29f-audio-linein": {
+    "targets": [
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.205,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "ve-900-com": {
+    "targets": [
+     "com"
+    ],
+    "focus": {
+     "x": 0.15,
+     "y": 0.045,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это порт COM (RS-232)."
+   },
+   "ve-900-hdmi": {
+    "targets": [
+     "hdmi"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это HDMI."
+   },
+   "ve-900-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.47,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "computer-ports-firewire": {
+    "targets": [
+     "firewire"
+    ],
+    "focus": {
+     "x": 0.355,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это FireWire."
+   },
+   "ve-900-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.15,
+     "y": 0.455,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-VIDEO",
+     "com": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "zotac-ion-audio-lineout": {
+    "targets": [
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.345,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_blue": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный выход."
+   },
+   "zotac-ion-vga": {
+    "targets": [
+     "vga"
+    ],
+    "focus": {
+     "x": 0.19,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это VGA."
+   },
+   "zotac-ion-audio-linein": {
+    "targets": [
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.115,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это линейный вход."
+   },
+   "p5q-em-audio-mic": {
+    "targets": [
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.49,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_cyan": "E-IO-AUDIO",
+     "a_black": "E-IO-AUDIO",
+     "a_green": "E-IO-AUDIO",
+     "a_orange": "E-IO-AUDIO",
+     "a_grey": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "okText": "Верно. Это вход микрофона."
+   },
+   "computer-ports-lpt": {
+    "targets": [
+     "lpt"
+    ],
+    "focus": {
+     "x": 0.248,
+     "y": 0.085,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "com": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Это LPT."
+   },
+   "zotac-ion-spdif-coax": {
+    "targets": [
+     "coax"
+    ],
+    "focus": {
+     "x": 0.013,
+     "y": 0.13,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-IO-OTHER",
+    "okText": "Верно. Это коаксиальный S/PDIF."
+   },
+   "m925lr-rj45": {
+    "targets": [
+     "rj45"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.07,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "okText": "Верно. Это сетевой порт RJ-45."
+   },
+   "zotac-ion-dvi": {
+    "targets": [
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.188,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "okText": "Верно. Это DVI."
+   }
+  },
+  "t10": {
+   "epia-m910-com-all": {
+    "targets": [
+     "com1",
+     "com2"
+    ],
+    "focus": {
+     "x": 0.167,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.74
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45_1": "E-IO-ALL",
+     "rj45_2": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "shuttle-xs29f-video-all": {
+    "targets": [
+     "vga",
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.185,
+     "y": 0.37,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "dc_in": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "epia-m910-video-all": {
+    "targets": [
+     "hdmi",
+     "vga"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.75
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45_1": "E-IO-ALL",
+     "rj45_2": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com1": "E-IO-ALL",
+     "com2": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "shuttle-xs29f-audio-all": {
+    "targets": [
+     "a_pink",
+     "a_blue",
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.34,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dc_in": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "m925lr-audio-all": {
+    "targets": [
+     "a_3",
+     "a_1",
+     "a_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "game": "E-IO-ALL",
+     "lpt": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "ve-900-usb-all": {
+    "targets": [
+     "usb_1",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.4,
+     "y": 0.43,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "b550-tomahawk-usb-all": {
+    "targets": [
+     "usbc",
+     "usb3_red",
+     "usb2_1",
+     "usb3_1",
+     "usb3_2",
+     "usb2_2"
+    ],
+    "focus": {
+     "x": 0.105,
+     "y": 0.44,
+     "w": 0.615,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_flash": "E-IO-ALL",
+     "a_linein": "E-IO-ALL",
+     "a_mic": "E-IO-ALL",
+     "a_rsout": "E-IO-ALL",
+     "a_csout": "E-IO-ALL",
+     "a_lout": "E-IO-ALL",
+     "spdif": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "dp": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "rj45_1g": "E-IO-ALL",
+     "rj45_25g": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 6."
+   },
+   "epia-m910-rj45-all": {
+    "targets": [
+     "rj45_1",
+     "rj45_2"
+    ],
+    "focus": {
+     "x": 0.397,
+     "y": 0.125,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com1": "E-IO-ALL",
+     "com2": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "p5q-em-usb-all": {
+    "targets": [
+     "usb_1",
+     "usb_2",
+     "usb_3"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.48,
+     "w": 0.595,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_cyan": "E-IO-ALL",
+     "a_black": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "a_orange": "E-IO-ALL",
+     "a_grey": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "spdif": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "rog-strix-antenna-all": {
+    "targets": [
+     "ant2",
+     "ant1"
+    ],
+    "focus": {
+     "x": 0.461,
+     "y": 0.22,
+     "w": 0.5,
+     "h": 0.53
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_cmos": "E-IO-ALL",
+     "btn_flashback": "E-IO-ALL",
+     "a_csub": "E-IO-ALL",
+     "a_linein": "E-IO-ALL",
+     "a_mic": "E-IO-ALL",
+     "a_rear": "E-IO-ALL",
+     "a_lineout": "E-IO-ALL",
+     "usbc_10g": "E-IO-ALL",
+     "usbc_20g": "E-IO-ALL",
+     "usb3_3": "E-IO-ALL",
+     "usb_red1": "E-IO-ALL",
+     "usb3_4": "E-IO-ALL",
+     "usb3_1": "E-IO-ALL",
+     "usb3_2": "E-IO-ALL",
+     "usb_red2": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "usb_flashback": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "dp": "E-IO-ALL",
+     "rj45": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "vb8004-ps2-all": {
+    "targets": [
+     "ps2_kb",
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.79
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-ALL",
+     "dc_in": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "p5q-em-video-all": {
+    "targets": [
+     "hdmi",
+     "vga",
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.042,
+     "y": 0.33,
+     "w": 0.5,
+     "h": 0.6
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_cyan": "E-IO-ALL",
+     "a_black": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "a_orange": "E-IO-ALL",
+     "a_grey": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "spdif": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "usb_3": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "shuttle-xs29f-ps2-all": {
+    "targets": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.39,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "dc_in": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "fm2a75m-usb-all": {
+    "targets": [
+     "usb_lan",
+     "usb3",
+     "usb2"
+    ],
+    "focus": {
+     "x": 0.37,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "epia-m910-usb-all": {
+    "targets": [
+     "usb_1",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.397,
+     "y": 0.43,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45_1": "E-IO-ALL",
+     "rj45_2": "E-IO-ALL",
+     "com1": "E-IO-ALL",
+     "com2": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "b550-tomahawk-audio-all": {
+    "targets": [
+     "a_linein",
+     "a_mic",
+     "a_rsout",
+     "a_csout",
+     "a_lout"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.67
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_flash": "E-IO-ALL",
+     "usbc": "E-IO-ALL",
+     "spdif": "E-IO-ALL",
+     "usb3_red": "E-IO-ALL",
+     "usb2_1": "E-IO-ALL",
+     "usb3_1": "E-IO-ALL",
+     "usb3_2": "E-IO-ALL",
+     "usb2_2": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "dp": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "rj45_1g": "E-IO-ALL",
+     "rj45_25g": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 5."
+   },
+   "b85-plus-video-all": {
+    "targets": [
+     "vga",
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.11,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.87
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_lan": "E-IO-ALL",
+     "usb3": "E-IO-ALL",
+     "usb2": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "ve-900-audio-all": {
+    "targets": [
+     "a_green",
+     "a_pink",
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.09,
+     "w": 0.5,
+     "h": 0.78
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "computer-ports-audio-all": {
+    "targets": [
+     "a_1",
+     "a_3",
+     "a_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_kb": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb": "E-IO-ALL",
+     "firewire": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "lpt": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "shuttle-xs29f-usb-all": {
+    "targets": [
+     "usb_1",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.46,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "dc_in": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "rog-strix-audio-all": {
+    "targets": [
+     "a_csub",
+     "a_linein",
+     "a_mic",
+     "a_rear",
+     "a_lineout"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.26,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_cmos": "E-IO-ALL",
+     "btn_flashback": "E-IO-ALL",
+     "usbc_10g": "E-IO-ALL",
+     "usbc_20g": "E-IO-ALL",
+     "usb3_3": "E-IO-ALL",
+     "ant2": "E-IO-ALL",
+     "ant1": "E-IO-ALL",
+     "usb_red1": "E-IO-ALL",
+     "usb3_4": "E-IO-ALL",
+     "usb3_1": "E-IO-ALL",
+     "usb3_2": "E-IO-ALL",
+     "usb_red2": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "usb_flashback": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "dp": "E-IO-ALL",
+     "rj45": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 5."
+   },
+   "zotac-ion-usb-all": {
+    "targets": [
+     "usb_1",
+     "usb_3",
+     "usb_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.35,
+     "w": 0.86,
+     "h": 0.6
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "esata": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "antenna": "E-IO-ALL",
+     "optical": "E-IO-ALL",
+     "coax": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "dvi": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "zotac-ion-audio-all": {
+    "targets": [
+     "a_pink",
+     "a_blue",
+     "a_green"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.22,
+     "w": 0.5,
+     "h": 0.73
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "esata": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "antenna": "E-IO-ALL",
+     "optical": "E-IO-ALL",
+     "coax": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_3": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "dvi": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "rog-strix-usb-all": {
+    "targets": [
+     "usbc_10g",
+     "usbc_20g",
+     "usb3_3",
+     "usb_red1",
+     "usb3_4",
+     "usb3_1",
+     "usb3_2",
+     "usb_red2",
+     "usb2",
+     "usb_flashback"
+    ],
+    "focus": {
+     "x": 0.21,
+     "y": 0.25,
+     "w": 0.675,
+     "h": 0.53
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_cmos": "E-IO-ALL",
+     "btn_flashback": "E-IO-ALL",
+     "a_csub": "E-IO-ALL",
+     "a_linein": "E-IO-ALL",
+     "a_mic": "E-IO-ALL",
+     "a_rear": "E-IO-ALL",
+     "a_lineout": "E-IO-ALL",
+     "ant2": "E-IO-ALL",
+     "ant1": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "dp": "E-IO-ALL",
+     "rj45": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 10."
+   },
+   "ve-900-video-all": {
+    "targets": [
+     "hdmi",
+     "vga"
+    ],
+    "focus": {
+     "x": 0.088,
+     "y": 0.46,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "ve-900-ps2-all": {
+    "targets": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.72
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "b85-plus-ps2-all": {
+    "targets": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.19,
+     "w": 0.5,
+     "h": 0.72
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_lan": "E-IO-ALL",
+     "usb3": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "epia-m910-ps2-all": {
+    "targets": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.2,
+     "w": 0.5,
+     "h": 0.67
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "rj45_1": "E-IO-ALL",
+     "rj45_2": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com1": "E-IO-ALL",
+     "com2": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "epia-m910-audio-all": {
+    "targets": [
+     "a_green",
+     "a_blue",
+     "a_pink"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.08,
+     "w": 0.5,
+     "h": 0.77
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdmi": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45_1": "E-IO-ALL",
+     "rj45_2": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_2": "E-IO-ALL",
+     "com1": "E-IO-ALL",
+     "com2": "E-IO-ALL",
+     "vga": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "fm2a75m-ps2-all": {
+    "targets": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.425,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "usb_lan": "E-IO-ALL",
+     "usb3": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "rog-strix-video-all": {
+    "targets": [
+     "hdmi",
+     "dp"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.345,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_cmos": "E-IO-ALL",
+     "btn_flashback": "E-IO-ALL",
+     "a_csub": "E-IO-ALL",
+     "a_linein": "E-IO-ALL",
+     "a_mic": "E-IO-ALL",
+     "a_rear": "E-IO-ALL",
+     "a_lineout": "E-IO-ALL",
+     "usbc_10g": "E-IO-ALL",
+     "usbc_20g": "E-IO-ALL",
+     "usb3_3": "E-IO-ALL",
+     "ant2": "E-IO-ALL",
+     "ant1": "E-IO-ALL",
+     "usb_red1": "E-IO-ALL",
+     "usb3_4": "E-IO-ALL",
+     "usb3_1": "E-IO-ALL",
+     "usb3_2": "E-IO-ALL",
+     "usb_red2": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "usb_flashback": "E-IO-ALL",
+     "rj45": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "computer-ports-ps2-all": {
+    "targets": [
+     "ps2_kb",
+     "ps2_ms"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.22,
+     "w": 0.5,
+     "h": 0.73
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_1": "E-IO-ALL",
+     "a_3": "E-IO-ALL",
+     "a_2": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb": "E-IO-ALL",
+     "firewire": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "lpt": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "b85-plus-usb-all": {
+    "targets": [
+     "usb_lan",
+     "usb3",
+     "usb2"
+    ],
+    "focus": {
+     "x": 0.417,
+     "y": 0.4,
+     "w": 0.5,
+     "h": 0.55
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_green": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "zotac-ion-video-all": {
+    "targets": [
+     "dvi",
+     "vga"
+    ],
+    "focus": {
+     "x": 0.188,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.74
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_pink": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "esata": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "antenna": "E-IO-ALL",
+     "optical": "E-IO-ALL",
+     "coax": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_1": "E-IO-ALL",
+     "usb_3": "E-IO-ALL",
+     "usb_2": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "b550-tomahawk-rj45-all": {
+    "targets": [
+     "rj45_1g",
+     "rj45_25g"
+    ],
+    "focus": {
+     "x": 0.307,
+     "y": 0.13,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_flash": "E-IO-ALL",
+     "usbc": "E-IO-ALL",
+     "a_linein": "E-IO-ALL",
+     "a_mic": "E-IO-ALL",
+     "a_rsout": "E-IO-ALL",
+     "a_csout": "E-IO-ALL",
+     "a_lout": "E-IO-ALL",
+     "spdif": "E-IO-ALL",
+     "usb3_red": "E-IO-ALL",
+     "usb2_1": "E-IO-ALL",
+     "usb3_1": "E-IO-ALL",
+     "usb3_2": "E-IO-ALL",
+     "usb2_2": "E-IO-ALL",
+     "hdmi": "E-IO-ALL",
+     "dp": "E-IO-ALL",
+     "ps2": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "b550-tomahawk-video-all": {
+    "targets": [
+     "hdmi",
+     "dp"
+    ],
+    "focus": {
+     "x": 0.098,
+     "y": 0.415,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_flash": "E-IO-ALL",
+     "usbc": "E-IO-ALL",
+     "a_linein": "E-IO-ALL",
+     "a_mic": "E-IO-ALL",
+     "a_rsout": "E-IO-ALL",
+     "a_csout": "E-IO-ALL",
+     "a_lout": "E-IO-ALL",
+     "spdif": "E-IO-ALL",
+     "usb3_red": "E-IO-ALL",
+     "usb2_1": "E-IO-ALL",
+     "usb3_1": "E-IO-ALL",
+     "usb3_2": "E-IO-ALL",
+     "usb2_2": "E-IO-ALL",
+     "ps2": "E-IO-ALL",
+     "rj45_1g": "E-IO-ALL",
+     "rj45_25g": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "fm2a75m-video-all": {
+    "targets": [
+     "vga",
+     "dvi"
+    ],
+    "focus": {
+     "x": 0.083,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-ALL",
+     "a_pink": "E-IO-ALL",
+     "a_green": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "a_blue": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_lan": "E-IO-ALL",
+     "usb3": "E-IO-ALL",
+     "usb2": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "fm2a75m-audio-all": {
+    "targets": [
+     "a_pink",
+     "a_green",
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.37,
+     "w": 0.5,
+     "h": 0.54
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "usb_lan": "E-IO-ALL",
+     "usb3": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "b85-plus-audio-all": {
+    "targets": [
+     "a_green",
+     "a_pink",
+     "a_blue"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.13,
+     "w": 0.5,
+     "h": 0.78
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ps2_ms": "E-IO-ALL",
+     "ps2_kb": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb_lan": "E-IO-ALL",
+     "usb3": "E-IO-ALL",
+     "usb2": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "dvi": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "m925lr-ps2-all": {
+    "targets": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.2,
+     "w": 0.5,
+     "h": 0.67
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "a_3": "E-IO-ALL",
+     "a_1": "E-IO-ALL",
+     "a_2": "E-IO-ALL",
+     "rj45": "E-IO-ALL",
+     "usb": "E-IO-ALL",
+     "com": "E-IO-ALL",
+     "vga": "E-IO-ALL",
+     "game": "E-IO-ALL",
+     "lpt": "E-IO-ALL"
+    },
+    "defaultError": "E-IO-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+// Чистые функции клиента: группа «52-55», поиск по ФИО (ё=е), CSV, код акта, лестница ТАКТ.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { groupDigits, joinGroup, splitGroup, isGroup } from "../../web/src/core/group.ts";
+import { matchName, normName, plural } from "../../web/src/core/text.ts";
+import { toCsv } from "../../web/src/core/csv.ts";
+import { actCode, crockford50 } from "../../web/src/core/actcode.ts";
+import { taktText } from "../../web/src/core/takt.ts";
+
+test("группа: вставка «52-55» и «5255» раскладывается, дефис ставится сам", () => {
+  assert.deepEqual(splitGroup("52-55"), ["52", "55"]);
+  assert.deepEqual(splitGroup("5255"), ["52", "55"]);
+  assert.deepEqual(splitGroup(" 52 55 7"), ["52", "55"]);
+  assert.equal(groupDigits("ab5c"), "5");
+  assert.equal(joinGroup("52", "55"), "52-55");
+  assert.equal(joinGroup("5", "55"), null);
+  assert.ok(isGroup("53-55") && !isGroup("5355") && !isGroup("53-5"));
+});
+
+test("поиск по ФИО: регистр, ё=е, частично, имя или фамилия", () => {
+  const n = { last: "Ковалёва", first: "Екатерина", middle: "Олеговна" };
+  assert.ok(matchName("ковалева", n));
+  assert.ok(matchName("КОВАЛ", n));
+  assert.ok(matchName("екат", n));
+  assert.ok(matchName("екатерина ковалёва", n));
+  assert.ok(!matchName("смирнов", n));
+  assert.equal(normName("  ЁЛКИНА  Дарья "), "елкина дарья");
+  assert.equal(plural(21, "студент", "студента", "студентов"), "студент");
+  assert.equal(plural(12, "студент", "студента", "студентов"), "студентов");
+  assert.equal(plural(3, "студент", "студента", "студентов"), "студента");
+});
+
+test("CSV: BOM, «;», кавычки", () => {
+  const s = toCsv([["ФИО", "Комментарий"], ["Иванов И.", 'сказал "да"; ушёл']]);
+  assert.ok(s.startsWith("\uFEFFФИО;Комментарий\r\n"));
+  assert.ok(s.includes('"сказал ""да""; ушёл"'));
+});
+
+test("код акта: 10 символов Crockford, детерминирован", async () => {
+  assert.equal(crockford50(new Uint8Array(8)), "00000-00000");
+  assert.equal(crockford50(new Uint8Array([255, 255, 255, 255, 255, 255, 255, 255])), "ZZZZZ-ZZZZZ");
+  const a = await actCode("demo", "act|x|52-55|ch1|47|85|2026-12-22");
+  assert.equal(a, await actCode("demo", "act|x|52-55|ch1|47|85|2026-12-22"));
+  assert.notEqual(a, await actCode("demo", "act|x|52-55|ch1|47|90|2026-12-22"));
+});
+
+test("ТАКТ: ступени не раскрывают ответ", () => {
+  const base = { engine: "find", result: "wrong" as const, errorCode: "E-X", payload: { mode: "all" }, answer: { targets: ["m2"], takt1: { sata: "Ты отметил разъёмы SATA." } }, response: {},
+    marks: [{ verdict: "miss" as const, zoneName: "разъёмы SATA", zoneId: "sata" }], lecture: { label: "Лекция 1.3, п. 4", url: null } };
+  assert.equal(taktText({ ...base, level: 1 }), "Ты отметил разъёмы SATA.");
+  assert.match(taktText({ ...base, level: 2 }), /зоне поиска/);
+  assert.match(taktText({ ...base, level: 3 }), /Лекция 1\.3, п\. 4/);
+  const ch = taktText({ ...base, engine: "choice", level: 1, payload: { multiple: false, options: [{ id: "a", text: "AM5" }] }, response: { selected: ["a"] }, marks: undefined });
+  assert.match(ch, /AM5/);
+});

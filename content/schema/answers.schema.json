@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "answers.schema.json",
+ "title": "Ответы к наряду или пулу (НИКОГДА не попадают в браузер в режиме колледжа)",
+ "type": "object",
+ "required": ["for", "answers"],
+ "properties": {
+  "$schema": {"type": "string"},
+  "for": {"type": "string", "description": "id наряда (wo-1.3) или пула (endless | attestation)"},
+  "answers": {
+   "type": "object",
+   "description": "taskId → (instanceId → ключ) или \"generated\" для заданий с генератором",
+   "additionalProperties": {"oneOf": [
+    {"const": "generated"},
+    {"type": "object", "additionalProperties": {"$ref": "#/$defs/answer"}}
+   ]}
+  }
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "common": {
+   "type": "object",
+   "properties": {
+    "okText": {"type": "string", "description": "Короткий факт по делу при верном ответе"},
+    "errors": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^E-[A-Z0-9-]+$"}, "description": "id выбранной зоны/варианта/подписи → код ошибки (словарь методиста)"},
+    "defaultError": {"type": "string", "pattern": "^E-[A-Z0-9-]+$"}
+   }
+  },
+  "answer": {
+   "allOf": [{"$ref": "#/$defs/common"}],
+   "anyOf": [
+    {"title": "find", "required": ["targets", "focus"], "properties": {
+      "targets": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+      "tol": {"type": "number", "minimum": 0, "maximum": 0.05, "description": "Допуск у границы, доля длинной стороны (по умолчанию 0.006)"},
+      "focus": {"$ref": "#/$defs/rect"},
+      "takt1": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Свои реплики ТАКТ 1-й ступени по id зоны"}}},
+    {"title": "label", "required": ["accept"], "properties": {"accept": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}},
+    {"title": "diag", "required": ["cause", "action", "mustInspect", "facts"], "properties": {
+      "cause": {"type": "string"}, "action": {"type": "string"},
+      "mustInspect": {"type": "array", "items": {"type": "string"}},
+      "facts": {"type": "object", "additionalProperties": {"type": "object", "required": ["text", "norm"], "properties": {"text": {"type": "string"}, "norm": {"type": "boolean"}, "extra": {"type": "string"}}, "additionalProperties": false}}}},
+    {"title": "choice", "required": ["correct"], "properties": {"correct": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+    {"title": "match", "required": ["pairs"], "properties": {"pairs": {"type": "object", "additionalProperties": {"type": "string"}}}},
+    {"title": "input-number", "required": ["number"], "properties": {"number": {"type": "object", "required": ["value", "tol"], "properties": {"value": {"type": "number"}, "tol": {"type": "number", "minimum": 0}}, "additionalProperties": false}}},
+    {"title": "input-hex", "required": ["hex"], "properties": {"hex": {"type": "integer", "minimum": 0}}},
+    {"title": "input-text", "required": ["text"], "properties": {"text": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Допустимые ответы, сравнение после trim + casefold"}}}
+   ]
+  },
+  "rect": {"type": "object", "required": ["x", "y", "w", "h"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "w": {"type": "number"}, "h": {"type": "number"}}, "additionalProperties": false}
+ }
+}

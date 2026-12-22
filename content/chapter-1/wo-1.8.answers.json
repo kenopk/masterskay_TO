@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.8",
+ "answers": {
+  "t1": {
+   "esp32": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-RADIO",
+     "o2": "E-RADIO"
+    },
+    "okText": "Верно. Классический ESP32: Wi-Fi 802.11 b/g/n только 2,4 ГГц."
+   },
+   "c6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-RADIO"
+    },
+    "okText": "Верно. ESP32-C6: Wi-Fi 6 на 2,4 ГГц."
+   },
+   "field": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-RADIO",
+     "o3": "E-RADIO"
+    },
+    "okText": "Верно. LoRa: большая дальность при малом потреблении, малая скорость."
+   },
+   "ru864": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-RADIO"
+    },
+    "okText": "Верно. В России план RU864; полосы задают решения ГКРЧ."
+   }
+  }
+ }
+}

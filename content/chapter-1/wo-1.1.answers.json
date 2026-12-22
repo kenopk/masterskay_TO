@@ -1,0 +1,5452 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.1",
+ "answers": {
+  "t1": {
+   "zen2-ccd-14": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "pcie": "E-DIE-IOD",
+     "adc": "E-DIE-MCU",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-16": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "sb": "E-DIE-SB",
+     "adc": "E-DIE-MCU",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-16": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-2": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "l2": "E-DIE-L2L3",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-6": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "flash": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-15": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sata": "E-DIE-SB",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-6": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-10": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "flash": "E-DIE-MCU",
+     "pcie": "E-DIE-IOD",
+     "nb": "E-DIE-NB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-8": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "sb": "E-DIE-SB",
+     "eeprom": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-7": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "adc": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-12": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "ddr": "E-DIE-IOD",
+     "sb": "E-DIE-SB",
+     "adc": "E-DIE-MCU",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-12": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "flash": "E-DIE-MCU",
+     "eeprom": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-3": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "nb": "E-DIE-NB",
+     "eeprom": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-9": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "nb": "E-DIE-NB",
+     "eeprom": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-11": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "ddr": "E-DIE-IOD",
+     "nb": "E-DIE-NB",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-13": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "eeprom": "E-DIE-MCU",
+     "sata": "E-DIE-SB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-4": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "flash": "E-DIE-MCU",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-2": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "phy": "E-DIE-MCU",
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-9": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-5": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "ddr": "E-DIE-IOD",
+     "flash": "E-DIE-MCU",
+     "pcie": "E-DIE-IOD",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-15": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "sb": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-16": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "flash": "E-DIE-MCU",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-13": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "pcie": "E-DIE-IOD",
+     "nb": "E-DIE-NB",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-11": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "nb": "E-DIE-NB",
+     "sata": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-15": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "adc": "E-DIE-MCU",
+     "rf": "E-DIE-MCU",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-1": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "nb": "E-DIE-NB",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-14": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "sata": "E-DIE-SB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-6": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "flash": "E-DIE-MCU",
+     "pcie": "E-DIE-IOD",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-7": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "pcie": "E-DIE-IOD",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-10": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "phy": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-14": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "flash": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-1": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-13": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "gpu": "E-DIE-GPU",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-3": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "ddr": "E-DIE-IOD",
+     "flash": "E-DIE-MCU",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-4": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "adc": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-7": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "gpu": "E-DIE-GPU",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-10": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "nb": "E-DIE-NB",
+     "sata": "E-DIE-SB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-8": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "phy": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-12": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-8": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "ddr": "E-DIE-IOD",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-9": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "flash": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-11": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "phy": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-5": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "gpu": "E-DIE-GPU",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-5": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "flash": "E-DIE-MCU",
+     "eeprom": "E-DIE-MCU",
+     "sata": "E-DIE-SB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-4": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "phy": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-2": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "flash": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-1": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "adc": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "eeprom": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-3": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "phy": "E-DIE-MCU",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   }
+  },
+  "t2": {
+   "zen2-iod-ddr": {
+    "targets": [
+     "ddr_phy"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.86
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie_phy": "E-DIE-PHYIO",
+     "soc": "E-DIE-PHYIO"
+    },
+    "defaultError": "E-DIE-PHYIO",
+    "okText": "Верно. Через этот PHY идут сигналы к модулям DDR4."
+   },
+   "zen2-ccd-core": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d",
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-CORE",
+     "l3_2": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это ядро Zen 2."
+   },
+   "1986ve91t-logic": {
+    "targets": [
+     "logic"
+    ],
+    "focus": {
+     "x": 0.04,
+     "y": 0.32,
+     "w": 0.92,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это цифровая логика."
+   },
+   "skylake-sa": {
+    "targets": [
+     "sa"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "gpu": "E-DIE-SA"
+    },
+    "defaultError": "E-DIE-SA",
+    "okText": "Верно. В системном агенте контроллер памяти, линии PCIe, контроллер дисплея."
+   },
+   "skylake-l3": {
+    "targets": [
+     "l3a",
+     "l3b",
+     "l3c"
+    ],
+    "focus": {
+     "x": 0.332,
+     "y": 0.0,
+     "w": 0.537,
+     "h": 1.0
+    },
+    "errors": {
+     "core1": "E-DIE-L3",
+     "core2": "E-DIE-L3",
+     "core3": "E-DIE-L3",
+     "core4": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это полоса общего кэша L3."
+   },
+   "skylake-gpu": {
+    "targets": [
+     "gpu"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "sa": "E-DIE-GPU",
+     "core1": "E-DIE-GPU",
+     "core2": "E-DIE-GPU",
+     "core3": "E-DIE-GPU",
+     "core4": "E-DIE-GPU"
+    },
+    "defaultError": "E-DIE-GPU",
+    "okText": "Верно. Встроенная графика занимает почти треть кристалла."
+   },
+   "esp32-pads": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_right",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "digital": "E-DIE-PADS",
+     "rf": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это контактные площадки."
+   },
+   "zen2-iod-soc": {
+    "targets": [
+     "soc"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.1,
+     "w": 0.73,
+     "h": 0.81
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ddr_phy": "E-DIE-LOGIC",
+     "pcie_phy": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это Data Fabric и контроллеры."
+   },
+   "skylake-core": {
+    "targets": [
+     "core1",
+     "core2",
+     "core3",
+     "core4"
+    ],
+    "focus": {
+     "x": 0.349,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "l3a": "E-DIE-CORE",
+     "l3b": "E-DIE-CORE",
+     "l3c": "E-DIE-CORE",
+     "gpu": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это одно из четырёх ядер."
+   },
+   "ps5-ccx-l3": {
+    "targets": [
+     "l3"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.84
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "apu_rest": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это общий L3 комплекса CCX."
+   },
+   "skylake-phy": {
+    "targets": [
+     "phy"
+    ],
+    "focus": {
+     "x": 0.168,
+     "y": 0.0,
+     "w": 0.832,
+     "h": 0.5
+    },
+    "defaultError": "E-DIE-PHY",
+    "okText": "Верно. По этой полосе идут сигналы к модулям DDR."
+   },
+   "sh79f1616-pads": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_right",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это контактные площадки."
+   },
+   "esp32-rf": {
+    "targets": [
+     "rf"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.56
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "digital": "E-DIE-RF"
+    },
+    "defaultError": "E-DIE-RF",
+    "okText": "Верно. Радиочасть видно по спиральным катушкам."
+   },
+   "zen2-ccd-core1": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-CORE",
+     "l3_2": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE",
+     "core2a": "E-DIE-CORE",
+     "core2b": "E-DIE-CORE",
+     "core2c": "E-DIE-CORE",
+     "core2d": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это ядро верхнего комплекса CCX."
+   },
+   "ny8a051-pads": {
+    "targets": [
+     "pads_top",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.3,
+     "y": 0.0,
+     "w": 0.7,
+     "h": 0.99
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "logic": "E-DIE-PADS",
+     "otp": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это площадки разварки."
+   },
+   "ny8a051-logic": {
+    "targets": [
+     "logic"
+    ],
+    "focus": {
+     "x": 0.12,
+     "y": 0.15,
+     "w": 0.53,
+     "h": 0.62
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "otp": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это цифровая логика."
+   },
+   "zen2-iod-pcie": {
+    "targets": [
+     "pcie_phy"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.5,
+     "w": 0.73,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ddr_phy": "E-DIE-PHYIO",
+     "soc": "E-DIE-PHYIO"
+    },
+    "defaultError": "E-DIE-PHYIO",
+    "okText": "Верно. Через этот PHY идут линии PCIe 4.0."
+   },
+   "esp32-digital": {
+    "targets": [
+     "digital"
+    ],
+    "focus": {
+     "x": 0.005,
+     "y": 0.01,
+     "w": 0.985,
+     "h": 0.98
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rf": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это цифровая часть под заполнением металла."
+   },
+   "1986ve91t-pads": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_right",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "logic": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это контактные площадки и ячейки ввода-вывода."
+   },
+   "zen5-ccd-fabric": {
+    "targets": [
+     "fabric"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3": "E-DIE-FABRIC"
+    },
+    "defaultError": "E-DIE-FABRIC",
+    "okText": "Верно. Это Infinity Fabric."
+   },
+   "zen5-ccd-l3": {
+    "targets": [
+     "l3"
+    ],
+    "focus": {
+     "x": 0.247,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.935
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fabric": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это общий L3: его делят все 8 ядер."
+   },
+   "zen2-ccd-core2": {
+    "targets": [
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.455,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-CORE",
+     "l3_2": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE",
+     "core1a": "E-DIE-CORE",
+     "core1b": "E-DIE-CORE",
+     "core1c": "E-DIE-CORE",
+     "core1d": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это ядро нижнего комплекса CCX."
+   },
+   "zen2-ccd-l3": {
+    "targets": [
+     "l3_1",
+     "l3_2"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "core1a": "E-DIE-L3",
+     "core1b": "E-DIE-L3",
+     "core1c": "E-DIE-L3",
+     "core1d": "E-DIE-L3",
+     "core2a": "E-DIE-L3",
+     "core2b": "E-DIE-L3",
+     "core2c": "E-DIE-L3",
+     "core2d": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это общий L3 комплекса CCX."
+   },
+   "mldr32f2-pads": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_right",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "logic": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это контактные площадки."
+   },
+   "ny8a051-otp": {
+    "targets": [
+     "otp"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.195,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "logic": "E-DIE-MEM"
+    },
+    "defaultError": "E-DIE-MEM",
+    "okText": "Верно. Это массив памяти программ OTP."
+   },
+   "zen2-ccd-fabric": {
+    "targets": [
+     "fabric"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.25,
+     "w": 1.0,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-FABRIC",
+     "l3_2": "E-DIE-FABRIC"
+    },
+    "defaultError": "E-DIE-FABRIC",
+    "okText": "Верно. По Infinity Fabric кристалл CCD связан с I/O-кристаллом."
+   }
+  },
+  "t3": {
+   "nano-gravitech-hdr-all": {
+    "targets": [
+     "pins_l_b",
+     "pins_l_a",
+     "pins_r_b",
+     "pins_r_a"
+    ],
+    "focus": {
+     "x": 0.135,
+     "y": 0.05,
+     "w": 0.725,
+     "h": 0.9
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "leds_b": "E-MCU-ALL",
+     "leds_a": "E-MCU-ALL",
+     "usb_b": "E-MCU-ALL",
+     "usb_a": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 4."
+   },
+   "nano-gravitech-leds-all": {
+    "targets": [
+     "leds_b",
+     "leds_a"
+    ],
+    "focus": {
+     "x": 0.179,
+     "y": 0.07,
+     "w": 0.625,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "usb_b": "E-MCU-ALL",
+     "usb_a": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "zen2-ccd-ccx1-all": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "core2a": "E-DIE-ALL",
+     "core2c": "E-DIE-ALL",
+     "core2b": "E-DIE-ALL",
+     "core2d": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL",
+     "l3_2": "E-DIE-ALL",
+     "l3_1": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. В комплексе CCX четыре ядра вокруг общего L3."
+   },
+   "zen2-ccd-cores-all": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d",
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL",
+     "l3_2": "E-DIE-ALL",
+     "l3_1": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. У Ryzen 5 3600 на кристалле 8 ядер (2 отключены)."
+   },
+   "leonardo-hdr-all": {
+    "targets": [
+     "hdr_analog",
+     "hdr_power",
+     "hdr_digital"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.045,
+     "w": 0.71,
+     "h": 0.94
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_reset": "E-MCU-ALL",
+     "icsp": "E-MCU-ALL",
+     "leds": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "dc_jack": "E-MCU-ALL",
+     "logo": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "esp32-c6-btn-all": {
+    "targets": [
+     "btn_rst",
+     "btn_boot"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 1.0,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-ALL",
+     "pins_right": "E-MCU-ALL",
+     "pins_left": "E-MCU-ALL",
+     "usbc": "E-MCU-ALL",
+     "antenna": "E-MCU-ALL",
+     "module": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nano-gravitech-mcu-all": {
+    "targets": [
+     "mcu_b",
+     "mcu_a"
+    ],
+    "focus": {
+     "x": 0.179,
+     "y": 0.335,
+     "w": 0.584,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "leds_b": "E-MCU-ALL",
+     "leds_a": "E-MCU-ALL",
+     "usb_b": "E-MCU-ALL",
+     "usb_a": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f401-mcu-all": {
+    "targets": [
+     "stlink_mcu",
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.135,
+     "w": 0.5,
+     "h": 0.66
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "label": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "arduino_l": "E-MCU-ALL",
+     "arduino_r": "E-MCU-ALL",
+     "morpho_l": "E-MCU-ALL",
+     "morpho_r": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "mldr32f2-pads-all": {
+    "targets": [
+     "pads_right",
+     "pads_left",
+     "pads_bottom",
+     "pads_top"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "analog_br": "E-DIE-ALL",
+     "io_cells": "E-DIE-ALL",
+     "analog_r": "E-DIE-ALL",
+     "mem": "E-DIE-ALL",
+     "logic": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "nucleo-f411-btn-all": {
+    "targets": [
+     "btn_user",
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.228,
+     "y": 0.118,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld2": "E-MCU-ALL",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "arduino_r": "E-MCU-ALL",
+     "arduino_l": "E-MCU-ALL",
+     "morpho_r": "E-MCU-ALL",
+     "morpho_l": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "esp32-c3-hdr-all": {
+    "targets": [
+     "pins_right",
+     "pins_left"
+    ],
+    "focus": {
+     "x": 0.09,
+     "y": 0.06,
+     "w": 0.87,
+     "h": 0.83
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "leds": "E-MCU-ALL",
+     "btn_right": "E-MCU-ALL",
+     "btn_left": "E-MCU-ALL",
+     "rgb_led": "E-MCU-ALL",
+     "uart": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "antenna": "E-MCU-ALL",
+     "module": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f411-arduino-all": {
+    "targets": [
+     "arduino_r",
+     "arduino_l"
+    ],
+    "focus": {
+     "x": 0.08,
+     "y": 0.345,
+     "w": 0.79,
+     "h": 0.655
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld2": "E-MCU-ALL",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "morpho_r": "E-MCU-ALL",
+     "morpho_l": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "ny8a051-pads-all": {
+    "targets": [
+     "pads_bottom",
+     "pads_top"
+    ],
+    "focus": {
+     "x": 0.3,
+     "y": 0.0,
+     "w": 0.7,
+     "h": 0.99
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sram": "E-DIE-ALL",
+     "io_left": "E-DIE-ALL",
+     "analog": "E-DIE-ALL",
+     "decoder": "E-DIE-ALL",
+     "otp": "E-DIE-ALL",
+     "logic": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "nano-gravitech-usb-all": {
+    "targets": [
+     "usb_b",
+     "usb_a"
+    ],
+    "focus": {
+     "x": 0.205,
+     "y": 0.5,
+     "w": 0.586,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "leds_b": "E-MCU-ALL",
+     "leds_a": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f401-hdr-all": {
+    "targets": [
+     "arduino_l",
+     "arduino_r",
+     "morpho_l",
+     "morpho_r"
+    ],
+    "focus": {
+     "x": 0.025,
+     "y": 0.335,
+     "w": 0.905,
+     "h": 0.665
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "label": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 4."
+   },
+   "1986ve91t-pads-all": {
+    "targets": [
+     "pads_right",
+     "pads_left",
+     "pads_bottom",
+     "pads_top"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dac": "E-DIE-ALL",
+     "adc": "E-DIE-ALL",
+     "osc": "E-DIE-ALL",
+     "rom": "E-DIE-ALL",
+     "mem": "E-DIE-ALL",
+     "logic": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "olimexino-32u4-hdr-all": {
+    "targets": [
+     "hdr_power",
+     "hdr_analog",
+     "hdr_digital"
+    ],
+    "focus": {
+     "x": 0.115,
+     "y": 0.0,
+     "w": 0.795,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_user": "E-MCU-ALL",
+     "crystal": "E-MCU-ALL",
+     "btn_rst": "E-MCU-ALL",
+     "icsp": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "battery": "E-MCU-ALL",
+     "logo": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "dc_jack": "E-MCU-ALL",
+     "uext": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 3."
+   },
+   "esp32-devkit-hdr-all": {
+    "targets": [
+     "pins_top",
+     "pins_bottom"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.78,
+     "h": 0.82
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_boot": "E-MCU-ALL",
+     "btn_en": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "uart": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "antenna": "E-MCU-ALL",
+     "module": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f401-morpho-all": {
+    "targets": [
+     "morpho_l",
+     "morpho_r"
+    ],
+    "focus": {
+     "x": 0.025,
+     "y": 0.335,
+     "w": 0.905,
+     "h": 0.65
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "label": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "arduino_l": "E-MCU-ALL",
+     "arduino_r": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "sh79f1616-pads-all": {
+    "targets": [
+     "pads_top",
+     "pads_left",
+     "pads_bottom",
+     "pads_right"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "analog": "E-DIE-ALL",
+     "ram": "E-DIE-ALL",
+     "mixed": "E-DIE-ALL",
+     "logic": "E-DIE-ALL",
+     "flash": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "nucleo-f401-btn-all": {
+    "targets": [
+     "btn_user",
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.228,
+     "y": 0.122,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "label": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "arduino_l": "E-MCU-ALL",
+     "arduino_r": "E-MCU-ALL",
+     "morpho_l": "E-MCU-ALL",
+     "morpho_r": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "esp32-devkit-btn-all": {
+    "targets": [
+     "btn_boot",
+     "btn_en"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.475,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-ALL",
+     "uart": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "pins_top": "E-MCU-ALL",
+     "antenna": "E-MCU-ALL",
+     "pins_bottom": "E-MCU-ALL",
+     "module": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nano-gravitech-btn-all": {
+    "targets": [
+     "btn_b",
+     "btn_a"
+    ],
+    "focus": {
+     "x": 0.234,
+     "y": 0.175,
+     "w": 0.524,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "leds_b": "E-MCU-ALL",
+     "leds_a": "E-MCU-ALL",
+     "usb_b": "E-MCU-ALL",
+     "usb_a": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "iskra-nano-hdr-all": {
+    "targets": [
+     "pins_bottom",
+     "pins_top"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.1,
+     "w": 0.99,
+     "h": 0.81
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "crystal": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "icsp": "E-MCU-ALL",
+     "leds": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "usb": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f411-hdr-all": {
+    "targets": [
+     "arduino_r",
+     "arduino_l",
+     "morpho_r",
+     "morpho_l"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.33,
+     "w": 0.985,
+     "h": 0.67
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld2": "E-MCU-ALL",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 4."
+   },
+   "nucleo-f411-mcu-all": {
+    "targets": [
+     "stlink_mcu",
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.203,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.665
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld2": "E-MCU-ALL",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "arduino_r": "E-MCU-ALL",
+     "arduino_l": "E-MCU-ALL",
+     "morpho_r": "E-MCU-ALL",
+     "morpho_l": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "zen2-ccd-ccx2-all": {
+    "targets": [
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.455,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "core1c": "E-DIE-ALL",
+     "core1a": "E-DIE-ALL",
+     "core1b": "E-DIE-ALL",
+     "core1d": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL",
+     "l3_2": "E-DIE-ALL",
+     "l3_1": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. В комплексе CCX четыре ядра вокруг общего L3."
+   },
+   "zen2-iod-phy-all": {
+    "targets": [
+     "ddr_phy",
+     "pcie_phy"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.98,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "umc": "E-DIE-ALL",
+     "misc_phy": "E-DIE-ALL",
+     "ifop": "E-DIE-ALL",
+     "io_right": "E-DIE-ALL",
+     "soc": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Оба PHY отмечены."
+   },
+   "nano-gravitech-icsp-all": {
+    "targets": [
+     "icsp_b",
+     "icsp_a"
+    ],
+    "focus": {
+     "x": 0.213,
+     "y": 0.0,
+     "w": 0.571,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "leds_b": "E-MCU-ALL",
+     "leds_a": "E-MCU-ALL",
+     "usb_b": "E-MCU-ALL",
+     "usb_a": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f411-morpho-all": {
+    "targets": [
+     "morpho_r",
+     "morpho_l"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.33,
+     "w": 0.985,
+     "h": 0.655
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld2": "E-MCU-ALL",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "arduino_r": "E-MCU-ALL",
+     "arduino_l": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "esp32-pads-all": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_bottom",
+     "pads_right"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rf": "E-DIE-ALL",
+     "digital": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "zen2-ccd-l3-all": {
+    "targets": [
+     "l3_1",
+     "l3_2"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "core2a": "E-DIE-ALL",
+     "core2c": "E-DIE-ALL",
+     "core1c": "E-DIE-ALL",
+     "core1a": "E-DIE-ALL",
+     "core1b": "E-DIE-ALL",
+     "core1d": "E-DIE-ALL",
+     "core2b": "E-DIE-ALL",
+     "core2d": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. У каждого CCX свой L3: два блока."
+   },
+   "skylake-cores-all": {
+    "targets": [
+     "core1",
+     "core2",
+     "core3",
+     "core4"
+    ],
+    "focus": {
+     "x": 0.349,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "gpu": "E-DIE-ALL",
+     "l3a": "E-DIE-ALL",
+     "l3b": "E-DIE-ALL",
+     "l3c": "E-DIE-ALL",
+     "sa": "E-DIE-ALL",
+     "phy": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. У Core i7-6700 четыре ядра."
+   },
+   "nano-make-hdr-all": {
+    "targets": [
+     "pins_bottom",
+     "pins_top"
+    ],
+    "focus": {
+     "x": 0.07,
+     "y": 0.0,
+     "w": 0.89,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "crystal": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "leds": "E-MCU-ALL",
+     "icsp": "E-MCU-ALL",
+     "usb": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "esp32-c6-hdr-all": {
+    "targets": [
+     "pins_right",
+     "pins_left"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.0,
+     "w": 0.99,
+     "h": 0.73
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-ALL",
+     "btn_rst": "E-MCU-ALL",
+     "btn_boot": "E-MCU-ALL",
+     "usbc": "E-MCU-ALL",
+     "antenna": "E-MCU-ALL",
+     "module": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "nucleo-f401-arduino-all": {
+    "targets": [
+     "arduino_l",
+     "arduino_r"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.345,
+     "w": 0.75,
+     "h": 0.655
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ld1": "E-MCU-ALL",
+     "jp_stlink": "E-MCU-ALL",
+     "swd": "E-MCU-ALL",
+     "crystal_stlink": "E-MCU-ALL",
+     "logo_st": "E-MCU-ALL",
+     "btn_user": "E-MCU-ALL",
+     "btn_reset": "E-MCU-ALL",
+     "label": "E-MCU-ALL",
+     "ldo": "E-MCU-ALL",
+     "stlink_mcu": "E-MCU-ALL",
+     "usb": "E-MCU-ALL",
+     "mcu": "E-MCU-ALL",
+     "morpho_l": "E-MCU-ALL",
+     "morpho_r": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "skylake-l3-all": {
+    "targets": [
+     "l3a",
+     "l3b",
+     "l3c"
+    ],
+    "focus": {
+     "x": 0.332,
+     "y": 0.0,
+     "w": 0.537,
+     "h": 1.0
+    },
+    "errors": {
+     "gpu": "E-DIE-ALL",
+     "core1": "E-DIE-ALL",
+     "core2": "E-DIE-ALL",
+     "core3": "E-DIE-ALL",
+     "core4": "E-DIE-ALL",
+     "sa": "E-DIE-ALL",
+     "phy": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Все три полосы L3 отмечены."
+   }
+  },
+  "t4": {
+   "bus": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. Адрес, данные и сигналы управления идут по трём разным шинам."
+   },
+   "arch": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2"
+    },
+    "defaultError": "E-ARCH-VN-H",
+    "okText": "Верно. У ATmega328P гарвардская архитектура: программа во флеш, данные в SRAM."
+   },
+   "core": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-CPU-BLOCK",
+    "okText": "Верно. Команда идёт по цепочке: кэш L1, декодер, АЛУ, регистр."
+   },
+   "mcu": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4",
+     "l5": "r5"
+    },
+    "defaultError": "E-MCU-MEM",
+    "okText": "Верно. Все эти блоки у ATmega328P на одном кристалле."
+   },
+   "cache": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-CACHE-LEVEL",
+    "okText": "Верно. У Core i7-6700: L1 32 + 32 КБ и L2 256 КБ на ядро, L3 8 МБ общий."
+   }
+  },
+  "t5": {
+   "pc": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r1",
+     "l3": "r2",
+     "l4": "r1",
+     "l5": "r3"
+    },
+    "defaultError": "E-WHERE-BLOCK",
+    "okText": "Верно. Работу северного моста забрал процессор, работу южного моста делает чипсет PCH."
+   },
+   "am5": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r1",
+     "l3": "r2",
+     "l4": "r3"
+    },
+    "defaultError": "E-WHERE-BLOCK",
+    "okText": "Верно. У AM5 контроллер памяти и основные линии PCIe в процессоре."
+   },
+   "mcu": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r1",
+     "l3": "r2",
+     "l4": "r3"
+    },
+    "defaultError": "E-WHERE-BLOCK",
+    "okText": "Верно. Флеш и АЦП внутри ATmega328P, преобразователь USB и кварц стоят рядом на плате."
+   }
+  },
+  "t6": {
+   "k01": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CORE",
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. ATmega328P (Arduino Uno): 8-битное ядро AVR."
+   },
+   "k02": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CORE",
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. ATmega2560 (Arduino Mega 2560): 8-битное ядро AVR."
+   },
+   "k03": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CORE",
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. ESP32 (ESP32-WROOM-32): два 32-битных ядра Xtensa LX6."
+   },
+   "k04": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. ESP32-S3: два 32-битных ядра Xtensa LX7."
+   },
+   "k05": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CORE",
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. ESP32-C6: 32-битное ядро RISC-V."
+   },
+   "k06": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. STM32F446RE (Nucleo-F446RE): 32-битное ядро Arm Cortex-M4 с блоком FPU."
+   },
+   "k07": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CORE",
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. STM32F103C8 (Blue Pill): 32-битное ядро Arm Cortex-M3."
+   },
+   "k08": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. RP2040 (Raspberry Pi Pico): два 32-битных ядра Arm Cortex-M0+."
+   },
+   "k09": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CORE",
+     "o3": "E-MCU-CORE",
+     "o2": "E-MCU-CORE"
+    },
+    "okText": "Верно. RP2350 (Raspberry Pi Pico 2): два ядра Arm Cortex-M33 или два ядра RISC-V Hazard3 (выбор при запуске)."
+   },
+   "k10": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. ATtiny85: 8-битное ядро AVR."
+   },
+   "k11": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. nRF52840: 32-битное ядро Arm Cortex-M4 с блоком FPU."
+   },
+   "k12": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o2": "E-MCU-CORE"
+    },
+    "okText": "Верно. ATSAMD21G18 (Arduino Zero): 32-битное ядро Arm Cortex-M0+."
+   },
+   "k13": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. STM32G431KB: 32-битное ядро Arm Cortex-M4 с блоком FPU."
+   },
+   "k14": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CORE",
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE"
+    },
+    "okText": "Верно. STM32H743: 32-битное ядро Arm Cortex-M7."
+   },
+   "k15": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. ESP8266EX: 32-битное ядро Tensilica L106."
+   },
+   "k16": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CORE",
+     "o4": "E-MCU-CORE",
+     "o2": "E-MCU-CORE"
+    },
+    "okText": "Верно. 1986ВЕ92У (Миландр): 32-битное ядро Arm Cortex-M3."
+   }
+  },
+  "t7": {
+   "m01": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATmega328P: 32 КБ флеш-памяти."
+   },
+   "m02": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATmega328P: 2 КБ SRAM."
+   },
+   "m03": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATmega328P: 1 КБ EEPROM."
+   },
+   "m04": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATmega2560: 256 КБ флеш-памяти."
+   },
+   "m05": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATmega2560: 8 КБ SRAM."
+   },
+   "m06": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATmega2560: 4 КБ EEPROM."
+   },
+   "m07": {
+    "number": {
+     "value": 512,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32F446RE: 512 КБ флеш-памяти."
+   },
+   "m08": {
+    "number": {
+     "value": 128,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32F446RE: 128 КБ SRAM."
+   },
+   "m09": {
+    "number": {
+     "value": 64,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32F103C8: 64 КБ флеш-памяти."
+   },
+   "m10": {
+    "number": {
+     "value": 20,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32F103C8: 20 КБ SRAM."
+   },
+   "m11": {
+    "number": {
+     "value": 520,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ESP32 (кристалл ESP32-D0WD): 520 КБ встроенной SRAM."
+   },
+   "m12": {
+    "number": {
+     "value": 264,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. RP2040: 264 КБ SRAM."
+   },
+   "m13": {
+    "number": {
+     "value": 512,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ESP32-C6: 512 КБ SRAM основного ядра (HP SRAM)."
+   },
+   "m14": {
+    "number": {
+     "value": 512,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ESP32-S3: 512 КБ встроенной SRAM."
+   },
+   "m15": {
+    "number": {
+     "value": 520,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. RP2350: 520 КБ SRAM."
+   },
+   "m16": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATtiny85: 8 КБ флеш-памяти."
+   },
+   "m17": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATSAMD21G18: 256 КБ флеш-памяти."
+   },
+   "m18": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ATSAMD21G18: 32 КБ SRAM."
+   },
+   "m19": {
+    "number": {
+     "value": 1024,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. nRF52840: 1024 КБ флеш-памяти."
+   },
+   "m20": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. nRF52840: 256 КБ SRAM."
+   },
+   "m21": {
+    "number": {
+     "value": 128,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32G431KB: 128 КБ флеш-памяти."
+   },
+   "m22": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32G431KB: 32 КБ SRAM."
+   },
+   "m23": {
+    "number": {
+     "value": 128,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. 1986ВЕ92У (Миландр): 128 КБ флеш-памяти."
+   },
+   "m24": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. 1986ВЕ92У (Миландр): 32 КБ ОЗУ."
+   }
+  },
+  "t8": {
+   "shared": {
+    "correct": [
+     "o3"
+    ],
+    "errors": {
+     "o2": "E-CACHE-LEVEL",
+     "o4": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. У Intel Core 12–14 поколения L3 общий для всех ядер."
+   },
+   "fast": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-CACHE-LEVEL",
+     "o3": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. L1 самый быстрый и самый маленький."
+   },
+   "big": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-CACHE-LEVEL",
+     "o3": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. L3 самый большой и самый медленный из кэшей."
+   },
+   "l1split": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. L1 разделён на кэш команд (L1i) и кэш данных (L1d)."
+   },
+   "sky_l2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-CACHE-LEVEL",
+     "o2": "E-CACHE-LEVEL",
+     "o4": "E-CACHE-SIZE"
+    },
+    "okText": "Верно. У Skylake 256 КБ L2 на ядро, общий L3 8 МБ."
+   },
+   "zen4_l2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CACHE-LEVEL",
+     "o3": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. У Zen 4 L2 1 МБ на ядро, L3 32 МБ общий для ядер кристалла CCD."
+   },
+   "zen_l3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. У Ryzen L3 общий в пределах одного CCD."
+   },
+   "x3d": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-CACHE-SIZE",
+     "o2": "E-CACHE-SIZE"
+    },
+    "okText": "Верно. 32 МБ на кристалле CCD и ещё 64 МБ 3D V-Cache сверху."
+   }
+  },
+  "t9": {
+   "bluepill-ldo": {
+    "targets": [
+     "ldo"
+    ],
+    "focus": {
+     "x": 0.453,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "crystal": "E-MCU-PART",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это линейный стабилизатор."
+   },
+   "nucleo-f411-morpho": {
+    "targets": [
+     "morpho_r",
+     "morpho_l"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.33,
+     "w": 0.985,
+     "h": 0.655
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "arduino_r": "E-MCU-PROG",
+     "arduino_l": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы ST morpho."
+   },
+   "iskra-nano-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.135,
+     "y": 0.225,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "crystal": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "bluepill-btn_reset": {
+    "targets": [
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.025,
+     "y": 0.175,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "nucleo-f401-jp_stlink": {
+    "targets": [
+     "jp_stlink"
+    ],
+    "focus": {
+     "x": 0.07,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "swd": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Перемычки CN2 подключают ST-LINK к целевому МК."
+   },
+   "bluepill-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.245,
+     "y": 0.06,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-PART",
+     "crystal": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "esp32-c6-btn_reset": {
+    "targets": [
+     "btn_rst"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_boot": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "iskra-nano-leds": {
+    "targets": [
+     "leds"
+    ],
+    "focus": {
+     "x": 0.43,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это светодиоды индикации."
+   },
+   "nano-gravitech-pins": {
+    "targets": [
+     "pins_l_b",
+     "pins_l_a",
+     "pins_r_b",
+     "pins_r_a"
+    ],
+    "focus": {
+     "x": 0.135,
+     "y": 0.05,
+     "w": 0.725,
+     "h": 0.9
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "leonardo-leds": {
+    "targets": [
+     "leds"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.3,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это светодиоды индикации."
+   },
+   "olimexino-32u4-hdr_digital": {
+    "targets": [
+     "hdr_digital"
+    ],
+    "focus": {
+     "x": 0.115,
+     "y": 0.0,
+     "w": 0.795,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_analog": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы DIGITAL."
+   },
+   "esp32-c6-pins": {
+    "targets": [
+     "pins_right",
+     "pins_left"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.0,
+     "w": 0.99,
+     "h": 0.73
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "nano-make-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.2,
+     "w": 0.5,
+     "h": 0.59
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "esp32-c3-module": {
+    "targets": [
+     "module"
+    ],
+    "focus": {
+     "x": 0.22,
+     "y": 0.055,
+     "w": 0.58,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "uart": "E-MCU-PART",
+     "antenna": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это модуль: под экраном МК и флеш-память."
+   },
+   "nano-gravitech-leds": {
+    "targets": [
+     "leds_b",
+     "leds_a"
+    ],
+    "focus": {
+     "x": 0.179,
+     "y": 0.07,
+     "w": 0.625,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это светодиоды индикации."
+   },
+   "nano-make-btn_reset": {
+    "targets": [
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.325,
+     "y": 0.205,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "esp32-devkit-pins": {
+    "targets": [
+     "pins_top",
+     "pins_bottom"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.78,
+     "h": 0.82
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "esp32-devkit-btn_reset": {
+    "targets": [
+     "btn_en"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.39,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_boot": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "iskra-nano-pins": {
+    "targets": [
+     "pins_bottom",
+     "pins_top"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.1,
+     "w": 0.99,
+     "h": 0.81
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "nucleo-f411-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.368,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "iskra-nano-icsp": {
+    "targets": [
+     "icsp"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.26,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pins_bottom": "E-MCU-PROG",
+     "pins_top": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём ICSP."
+   },
+   "leonardo-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.06,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "nucleo-f411-jp_stlink": {
+    "targets": [
+     "jp_stlink"
+    ],
+    "focus": {
+     "x": 0.045,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "swd": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Перемычки CN2 подключают ST-LINK к целевому МК."
+   },
+   "nucleo-f401-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.188,
+     "y": 0.427,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "stlink_mcu": "E-MCU-PART",
+     "ldo": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "nano-gravitech-btn_reset": {
+    "targets": [
+     "btn_b",
+     "btn_a"
+    ],
+    "focus": {
+     "x": 0.234,
+     "y": 0.175,
+     "w": 0.524,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "leonardo-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.422,
+     "y": 0.405,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "esp32-devkit-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.465,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "esp32-devkit-module": {
+    "targets": [
+     "module"
+    ],
+    "focus": {
+     "x": 0.325,
+     "y": 0.085,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "uart": "E-MCU-PART",
+     "antenna": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это модуль: под экраном МК и флеш-память."
+   },
+   "leonardo-icsp": {
+    "targets": [
+     "icsp"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.25,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём ICSP."
+   },
+   "esp32-c3-antenna": {
+    "targets": [
+     "antenna"
+    ],
+    "focus": {
+     "x": 0.22,
+     "y": 0.0,
+     "w": 0.62,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "module": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это антенна на плате модуля."
+   },
+   "nano-make-leds": {
+    "targets": [
+     "leds"
+    ],
+    "focus": {
+     "x": 0.417,
+     "y": 0.19,
+     "w": 0.5,
+     "h": 0.54
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это светодиоды индикации."
+   },
+   "iskra-nano-crystal": {
+    "targets": [
+     "crystal"
+    ],
+    "focus": {
+     "x": 0.282,
+     "y": 0.07,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это резонатор."
+   },
+   "bluepill-swd": {
+    "targets": [
+     "swd"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pins_top": "E-MCU-PROG",
+     "pins_bottom": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём SWD."
+   },
+   "leonardo-hdr_digital": {
+    "targets": [
+     "hdr_digital"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.0,
+     "w": 0.71,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_analog": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы DIGITAL."
+   },
+   "leonardo-btn_reset": {
+    "targets": [
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "leonardo-hdr_analog": {
+    "targets": [
+     "hdr_analog"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы ANALOG IN."
+   },
+   "nano-make-crystal": {
+    "targets": [
+     "crystal"
+    ],
+    "focus": {
+     "x": 0.252,
+     "y": 0.03,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это резонатор."
+   },
+   "olimexino-32u4-hdr_analog": {
+    "targets": [
+     "hdr_analog"
+    ],
+    "focus": {
+     "x": 0.478,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы ANALOG IN."
+   },
+   "leonardo-hdr_power": {
+    "targets": [
+     "hdr_power"
+    ],
+    "focus": {
+     "x": 0.305,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_analog": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы POWER."
+   },
+   "esp32-c6-btn_boot": {
+    "targets": [
+     "btn_boot"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_rst": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. BOOT: удерживают при сбросе, чтобы войти в загрузчик."
+   },
+   "nucleo-f401-btn_user": {
+    "targets": [
+     "btn_user"
+    ],
+    "focus": {
+     "x": 0.125,
+     "y": 0.122,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_reset": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. USER: кнопка для своей программы."
+   },
+   "nucleo-f401-arduino": {
+    "targets": [
+     "arduino_l",
+     "arduino_r"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.345,
+     "w": 0.75,
+     "h": 0.655
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "morpho_l": "E-MCU-PROG",
+     "morpho_r": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это гнёзда Arduino."
+   },
+   "nano-make-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.14,
+     "y": 0.28,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "crystal": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "esp32-devkit-btn_boot": {
+    "targets": [
+     "btn_boot"
+    ],
+    "focus": {
+     "x": 0.075,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_en": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. BOOT: удерживают при сбросе, чтобы войти в загрузчик."
+   },
+   "esp32-devkit-antenna": {
+    "targets": [
+     "antenna"
+    ],
+    "focus": {
+     "x": 0.455,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "module": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это антенна на плате модуля."
+   },
+   "nucleo-f401-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.373,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "nucleo-f401-swd": {
+    "targets": [
+     "swd"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "jp_stlink": "E-MCU-PROG",
+     "morpho_l": "E-MCU-PROG",
+     "morpho_r": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём SWD."
+   },
+   "nucleo-f401-morpho": {
+    "targets": [
+     "morpho_l",
+     "morpho_r"
+    ],
+    "focus": {
+     "x": 0.025,
+     "y": 0.335,
+     "w": 0.905,
+     "h": 0.65
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "arduino_l": "E-MCU-PROG",
+     "arduino_r": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы ST morpho."
+   },
+   "esp32-devkit-uart": {
+    "targets": [
+     "uart"
+    ],
+    "focus": {
+     "x": 0.13,
+     "y": 0.43,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "module": "E-MCU-UART",
+     "ldo": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это мост USB-UART."
+   },
+   "bluepill-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.105,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "bluepill-pins": {
+    "targets": [
+     "pins_top",
+     "pins_bottom"
+    ],
+    "focus": {
+     "x": 0.035,
+     "y": 0.07,
+     "w": 0.905,
+     "h": 0.58
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "olimexino-32u4-uext": {
+    "targets": [
+     "uext"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.35,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. UEXT: UART, I²C и SPI на одном разъёме Olimex."
+   },
+   "nucleo-f401-stlink_mcu": {
+    "targets": [
+     "stlink_mcu"
+    ],
+    "focus": {
+     "x": 0.225,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это МК программатора ST-LINK (STM32F103)."
+   },
+   "nucleo-f411-btn_user": {
+    "targets": [
+     "btn_user"
+    ],
+    "focus": {
+     "x": 0.112,
+     "y": 0.118,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_reset": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. USER: кнопка для своей программы."
+   },
+   "nucleo-f411-arduino": {
+    "targets": [
+     "arduino_r",
+     "arduino_l"
+    ],
+    "focus": {
+     "x": 0.08,
+     "y": 0.345,
+     "w": 0.79,
+     "h": 0.655
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "morpho_r": "E-MCU-PROG",
+     "morpho_l": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это гнёзда Arduino."
+   },
+   "nucleo-f411-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.198,
+     "y": 0.42,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "stlink_mcu": "E-MCU-PART",
+     "ldo": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "esp32-c6-module": {
+    "targets": [
+     "module"
+    ],
+    "focus": {
+     "x": 0.17,
+     "y": 0.095,
+     "w": 0.69,
+     "h": 0.555
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "antenna": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это модуль: под экраном МК и флеш-память."
+   },
+   "nano-gravitech-icsp": {
+    "targets": [
+     "icsp_b",
+     "icsp_a"
+    ],
+    "focus": {
+     "x": 0.213,
+     "y": 0.0,
+     "w": 0.571,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pins_l_b": "E-MCU-PROG",
+     "pins_l_a": "E-MCU-PROG",
+     "pins_r_b": "E-MCU-PROG",
+     "pins_r_a": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём ICSP."
+   },
+   "nucleo-f411-stlink_mcu": {
+    "targets": [
+     "stlink_mcu"
+    ],
+    "focus": {
+     "x": 0.22,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это МК программатора ST-LINK (STM32F103)."
+   },
+   "olimexino-32u4-dc_jack": {
+    "targets": [
+     "dc_jack"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это гнездо питания."
+   },
+   "esp32-c3-pins": {
+    "targets": [
+     "pins_right",
+     "pins_left"
+    ],
+    "focus": {
+     "x": 0.09,
+     "y": 0.06,
+     "w": 0.87,
+     "h": 0.83
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "leonardo-dc_jack": {
+    "targets": [
+     "dc_jack"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это гнездо питания."
+   },
+   "nucleo-f411-swd": {
+    "targets": [
+     "swd"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "jp_stlink": "E-MCU-PROG",
+     "morpho_r": "E-MCU-PROG",
+     "morpho_l": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём SWD."
+   },
+   "nucleo-f411-ldo": {
+    "targets": [
+     "ldo"
+    ],
+    "focus": {
+     "x": 0.155,
+     "y": 0.208,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это линейный стабилизатор."
+   },
+   "olimexino-32u4-mcu": {
+    "targets": [
+     "mcu"
+    ],
+    "focus": {
+     "x": 0.29,
+     "y": 0.28,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-PART",
+     "crystal": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "nano-gravitech-mcu": {
+    "targets": [
+     "mcu_b",
+     "mcu_a"
+    ],
+    "focus": {
+     "x": 0.179,
+     "y": 0.335,
+     "w": 0.584,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это микроконтроллер."
+   },
+   "nucleo-f401-ldo": {
+    "targets": [
+     "ldo"
+    ],
+    "focus": {
+     "x": 0.157,
+     "y": 0.21,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это линейный стабилизатор."
+   },
+   "bluepill-crystal": {
+    "targets": [
+     "crystal"
+    ],
+    "focus": {
+     "x": 0.377,
+     "y": 0.07,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-PART",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это резонатор."
+   },
+   "nano-make-icsp": {
+    "targets": [
+     "icsp"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pins_bottom": "E-MCU-PROG",
+     "pins_top": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём ICSP."
+   },
+   "esp32-c6-usb": {
+    "targets": [
+     "usbc"
+    ],
+    "focus": {
+     "x": 0.285,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "nucleo-f401-btn_reset": {
+    "targets": [
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.328,
+     "y": 0.122,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_user": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "bluepill-boot_jp": {
+    "targets": [
+     "boot_jp"
+    ],
+    "focus": {
+     "x": 0.013,
+     "y": 0.025,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_reset": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Перемычки BOOT0/BOOT1 выбирают, откуда загружаться."
+   },
+   "iskra-nano-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.25,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "esp32-c3-rgb_led": {
+    "targets": [
+     "rgb_led"
+    ],
+    "focus": {
+     "x": 0.27,
+     "y": 0.305,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это RGB-светодиод."
+   },
+   "esp32-c6-antenna": {
+    "targets": [
+     "antenna"
+    ],
+    "focus": {
+     "x": 0.15,
+     "y": 0.0,
+     "w": 0.74,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "module": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это антенна на плате модуля."
+   },
+   "olimexino-32u4-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.08,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "olimexino-32u4-battery": {
+    "targets": [
+     "battery"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.425,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём аккумулятора."
+   },
+   "olimexino-32u4-crystal": {
+    "targets": [
+     "crystal"
+    ],
+    "focus": {
+     "x": 0.46,
+     "y": 0.145,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ldo": "E-MCU-PART",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это резонатор."
+   },
+   "esp32-devkit-ldo": {
+    "targets": [
+     "ldo"
+    ],
+    "focus": {
+     "x": 0.005,
+     "y": 0.3,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "uart": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это линейный стабилизатор."
+   },
+   "esp32-c3-usb": {
+    "targets": [
+     "usb"
+    ],
+    "focus": {
+     "x": 0.26,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   },
+   "esp32-c3-ldo": {
+    "targets": [
+     "ldo"
+    ],
+    "focus": {
+     "x": 0.05,
+     "y": 0.41,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "uart": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это линейный стабилизатор."
+   },
+   "olimexino-32u4-hdr_power": {
+    "targets": [
+     "hdr_power"
+    ],
+    "focus": {
+     "x": 0.237,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_analog": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъёмы POWER."
+   },
+   "olimexino-32u4-ldo": {
+    "targets": [
+     "ldo"
+    ],
+    "focus": {
+     "x": 0.09,
+     "y": 0.395,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "crystal": "E-MCU-PART",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это линейный стабилизатор."
+   },
+   "olimexino-32u4-icsp": {
+    "targets": [
+     "icsp"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.045,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это разъём ICSP."
+   },
+   "iskra-nano-btn_reset": {
+    "targets": [
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "nucleo-f411-btn_reset": {
+    "targets": [
+     "btn_reset"
+    ],
+    "focus": {
+     "x": 0.333,
+     "y": 0.118,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_user": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "okText": "Верно. Это кнопка сброса."
+   },
+   "esp32-c3-uart": {
+    "targets": [
+     "uart"
+    ],
+    "focus": {
+     "x": 0.315,
+     "y": 0.465,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "module": "E-MCU-UART",
+     "ldo": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это мост USB-UART."
+   },
+   "nano-make-pins": {
+    "targets": [
+     "pins_bottom",
+     "pins_top"
+    ],
+    "focus": {
+     "x": 0.07,
+     "y": 0.0,
+     "w": 0.89,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PROG",
+    "okText": "Верно. Это ряд выводов."
+   },
+   "nano-gravitech-usb": {
+    "targets": [
+     "usb_b",
+     "usb_a"
+    ],
+    "focus": {
+     "x": 0.205,
+     "y": 0.5,
+     "w": 0.586,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MCU-PART",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка."
+   }
+  }
+ }
+}

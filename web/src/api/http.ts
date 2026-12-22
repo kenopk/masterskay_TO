@@ -1,0 +1,90 @@
+// HttpApi — клиент настоящего сервера колледжа (CONTRACT.md §4). Cookie сессии ставит сервер (HttpOnly).
+import { ApiError, scopeQuery } from "./types.ts";
+import type { Api, ErrorCode, Me, RegisterBody, Scope } from "./types.ts";
+
+type Method = "GET" | "POST" | "PUT";
+
+export class HttpApi implements Api {
+  readonly mode = "college" as const;
+  private readonly base: string;
+
+  constructor(base = "/api") {
+    this.base = base;
+  }
+
+  private async req<T>(method: Method, path: string, body?: unknown): Promise<T> {
+    let res: globalThis.Response;
+    try {
+      res = await fetch(this.base + path, {
+        method,
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-KSIK": "1" },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+    } catch {
+      throw new ApiError(0, "network", "Нет связи с сервером. Ответ не потерян — повтори через минуту.");
+    }
+    const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const e = (data as { error?: { code?: ErrorCode; message?: string } }).error ?? {};
+      const { code: _c, message: _m, ...extra } = e as Record<string, unknown>;
+      throw new ApiError(res.status, e.code ?? "internal", e.message ?? `Ошибка ${res.status}`, extra);
+    }
+    return data as T;
+  }
+
+  private q(params: Record<string, string>): string {
+    return "?" + new URLSearchParams(params).toString();
+  }
+
+  // 4.1
+  login(group: string | null, login: string, password: string) { return this.req<{ user: Me }>("POST", "/auth/login", { group: group ?? "", login, password }); }
+  register(body: RegisterBody) { return this.req<{ user: Me }>("POST", "/auth/register", body); }
+  logout() { return this.req<{ ok: true }>("POST", "/auth/logout"); }
+  async me() {
+    try {
+      return await this.req<{ user: Me }>("GET", "/auth/me");
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) return null;
+      throw e;
+    }
+  }
+  changePassword(oldPassword: string, newPassword: string) { return this.req<{ ok: true }>("POST", "/auth/change-password", { oldPassword, newPassword }); }
+  // 4.2
+  chapters() { return this.req<Awaited<ReturnType<Api["chapters"]>>>("GET", "/chapters"); }
+  chapter(id: string) { return this.req<Awaited<ReturnType<Api["chapter"]>>>("GET", `/chapters/${encodeURIComponent(id)}`); }
+  startWorkOrder(woId: string) { return this.req<Awaited<ReturnType<Api["startWorkOrder"]>>>("POST", `/work-orders/${encodeURIComponent(woId)}/run`); }
+  startEndless(chapterId: string) { return this.req<Awaited<ReturnType<Api["startEndless"]>>>("POST", `/chapters/${encodeURIComponent(chapterId)}/endless`); }
+  run(runId: number) { return this.req<Awaited<ReturnType<Api["run"]>>>("GET", `/runs/${runId}`); }
+  next(runId: number) { return this.req<Awaited<ReturnType<Api["next"]>>>("POST", `/runs/${runId}/next`); }
+  answer(attemptId: number, response: Parameters<Api["answer"]>[1], actions: Parameters<Api["answer"]>[2]) {
+    return this.req<Awaited<ReturnType<Api["answer"]>>>("POST", `/attempts/${attemptId}/answer`, { response, actions });
+  }
+  inspect(attemptId: number, pointId: string) { return this.req<Awaited<ReturnType<Api["inspect"]>>>("POST", `/attempts/${attemptId}/inspect`, { pointId }); }
+  events(runId: number, events: Parameters<Api["events"]>[1]) { return this.req<{ ok: true }>("POST", `/runs/${runId}/events`, { events }); }
+  // 4.3
+  attestationJoin(code: string) { return this.req<Awaited<ReturnType<Api["attestationJoin"]>>>("POST", "/attestation/join", { code }); }
+  attestationFinish(id: number) { return this.req<Awaited<ReturnType<Api["attestationFinish"]>>>("POST", `/attestation/${id}/finish`); }
+  attestation(id: number) { return this.req<Awaited<ReturnType<Api["attestation"]>>>("GET", `/attestation/${id}`); }
+  act(id: number) { return this.req<Awaited<ReturnType<Api["act"]>>>("GET", `/acts/${id}`); }
+  // 4.4
+  tGroups() { return this.req<Awaited<ReturnType<Api["tGroups"]>>>("GET", "/t/groups"); }
+  tGroupTable(g: number | "all", sc: Scope | string) { return this.req<Awaited<ReturnType<Api["tGroupTable"]>>>("GET", `/t/groups/${g}/table` + this.q(scopeQuery(sc))); }
+  tOutline() { return this.req<Awaited<ReturnType<Api["tOutline"]>>>("GET", "/t/outline"); }
+  tStudent(u: number, sc: Scope | string) { return this.req<Awaited<ReturnType<Api["tStudent"]>>>("GET", `/t/students/${u}` + this.q(scopeQuery(sc))); }
+  tAttempt(a: number) { return this.req<Awaited<ReturnType<Api["tAttempt"]>>>("GET", `/t/attempts/${a}`); }
+  tFrequentErrors(g: number | "all", sc: Scope | string) { return this.req<Awaited<ReturnType<Api["tFrequentErrors"]>>>("GET", `/t/groups/${g}/frequent-errors` + this.q(scopeQuery(sc))); }
+  tExportUrl(g: number | "all", sc: Scope | string, kind: "grades" | "attempts", ids?: number[]) {
+    return `${this.base}/t/groups/${g}/export.csv` + this.q(ids?.length ? { ...scopeQuery(sc), kind, ids: ids.join(",") } : { ...scopeQuery(sc), kind });
+  }
+  tDeleteStudents(ids: number[]) { return this.req<{ deleted: number }>("POST", "/t/students/delete", { ids }); }
+  tBlockStudents(ids: number[], blocked: boolean) { return this.req<{ updated: number; sessionsClosed?: number }>("POST", "/t/students/block", { ids, blocked }); }
+  tCreateGroup(name: string) { return this.req<{ group: { id: number; name: string } }>("POST", "/t/groups", { name }); }
+  tResetPassword(u: number) { return this.req<Awaited<ReturnType<Api["tResetPassword"]>>>("POST", `/t/students/${u}/reset-password`); }
+  tAttestationCode(body: Parameters<Api["tAttestationCode"]>[0]) { return this.req<Awaited<ReturnType<Api["tAttestationCode"]>>>("POST", "/t/attestation-codes", body); }
+  tActCheck(code: string) { return this.req<Awaited<ReturnType<Api["tActCheck"]>>>("GET", `/t/acts/check/${encodeURIComponent(code)}`); }
+  tOral(id: number, ok: boolean, comment?: string) { return this.req<{ ok: true }>("POST", `/t/exam-attempts/${id}/oral`, { ok, comment }); }
+  tResetRun(runId: number) { return this.req<{ ok: true }>("POST", `/t/runs/${runId}/reset`); }
+  tSetVariant(u: number, chapterId: string, variant: number) { return this.req<{ ok: true }>("PUT", `/t/students/${u}/variant`, { chapterId, variant }); }
+  tAddStudents(g: number, students: Parameters<Api["tAddStudents"]>[1]) { return this.req<Awaited<ReturnType<Api["tAddStudents"]>>>("POST", `/t/groups/${g}/students`, { students }); }
+}

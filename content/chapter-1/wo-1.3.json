@@ -1,0 +1,7545 @@
+{
+ "$schema": "../schema/work-order.schema.json",
+ "id": "wo-1.3",
+ "section": "1.3",
+ "no": "1.3",
+ "title": "Плата: что куда",
+ "client": "Компьютерный класс 214",
+ "request": "Пришли новые материнские платы. Перед сборкой отметьте разъёмы и слоты, чтобы сборщики не перепутали.",
+ "tasks": [
+  {
+   "id": "t1",
+   "no": 1,
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате то, что названо в задании.",
+   "sub": "Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Слоты PCIe»",
+    "url": null
+   },
+   "draft": "зоны плат по миниатюрам (zonesStatus draft); board-atx: прямоугольники МЕТОДИСТА на глаз",
+   "instances": [
+    {
+     "id": "atx-chipset",
+     "photo": "board-atx",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-atx",
+     "photo": "board-atx",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-f_panel",
+     "photo": "board-atx",
+     "title": "Найди на плате колодку передней панели F_PANEL.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-m2",
+     "photo": "board-atx",
+     "title": "Найди на плате слот M.2 (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-io",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-ide",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-eps",
+     "photo": "board-atx",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-usb3_hdr",
+     "photo": "board-atx",
+     "title": "Найди на плате колодку USB 3.x для передней панели (19 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-pcie1",
+     "photo": "board-atx",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-pcie16",
+     "photo": "board-atx",
+     "title": "Найди на плате верхний слот PCIe x16 (ближе всех к процессору).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-dimm",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-audio_hdr",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате колодку передней аудиопанели HD Audio.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-eps",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-f_panel",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате колодку передней панели F_PANEL.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-usb3_hdr",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате колодку USB 3.x для передней панели (19 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-cpu_fan",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате колодку вентилятора процессора CPU_FAN.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-pcie1",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-atx",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-io",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-chipset",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-cmos",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-sata",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-io",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-io",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-pcie16",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-vrm",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-cmos",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-chipset",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-io",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-cmos",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-sata",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-eps",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-atx",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-atx",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-io",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-atx",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-dimm",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "abit-kt7-agp",
+     "photo": "mb-abit-kt7",
+     "title": "Найди на плате слот AGP для видеокарты.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "abit-kt7-sb",
+     "photo": "mb-abit-kt7",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-dimm",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-eps",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-pcie16",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-sata",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-vrm",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-pcie1",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-sata",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-dimm",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-cmos",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-chipset",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-eps",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-io",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-agp",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате слот AGP для видеокарты.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-vrm",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-dimm",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-btn_pwr",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате кнопку включения на плате.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-sata",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-io",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-dimm",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-fdd",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате разъём дисковода FDD.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-cmos",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-atx",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-sb",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-ide",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-cmos",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-io",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-atx",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-chipset",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-usb_hdr",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате колодку USB 2.0 для передней панели (9 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-chipset",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-vrm",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-io",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-sata",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-pcie16",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-pcie16",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-pci",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-atx",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-pcie16",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-sb",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-sata",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-atx",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-atx",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате основной разъём питания платы ATX (20 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-dimm",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-ide",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-pcie1",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-cmos",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-nb",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-atx",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате основной разъём питания платы ATX (20 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-eps",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-pcie16",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-pci",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-fdd",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате разъём дисковода FDD.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-sb",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-usb_hdr",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате колодку USB 2.0 для передней панели (9 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-ide",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-dimm",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-pcie1",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-io",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-pci",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-m2",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате слот M.2 (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-vrm",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-dimm",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-dimm",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-nb",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-io",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-nb",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-agp",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате слот AGP для видеокарты.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-io",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-pcie1",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-cmos",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-pcie16",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-atx",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате основной разъём питания платы ATX (20 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-pci",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-ide",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-sata",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-sb",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-ide",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-cmos",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-sata",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-dimm",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-eps",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-ide",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-io",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-nb",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-pcie16",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-dimm",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-eps",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-pci",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-io",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-chipset",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-cmos",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-pcie1",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-sata",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-atx",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-sb",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-eps",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-vrm",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-sio",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате микросхему Super I/O.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-pcie16",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-pcie16",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-pci",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-sata",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-sata",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-sata",
+     "photo": "board-atx",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-pcie16",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-dimm",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-pcie1",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-nb",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-dimm",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-cmos",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-io",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-post_led",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате индикатор POST-кодов.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-sata",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-atx",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-cmos",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-vrm",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-atx",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-io",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-pci",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-sb",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-pcie1",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-nb",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-usb3_hdr",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате колодку USB 3.x для передней панели (19 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-ide",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-pci",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-pcie1",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-sb",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-dimm",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-vrm",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-agp",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате слот AGP для видеокарты.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-cmos",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-pcie16",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-sata",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-atx",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-dimm",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-nb",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-pci",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-nb",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-isa",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате слот шины ISA (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-dimm",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-io",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-ide",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-sb",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-atx",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-cmos",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-eps",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-sata",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-pci",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-pcie16",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-chipset",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-pcie1",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-cmos",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-atx",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-nb",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "abit-kt7-pci",
+     "photo": "mb-abit-kt7",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-cpu_fan",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате колодку вентилятора процессора CPU_FAN.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-io",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-sata",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-dimm",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-eps",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-bios",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате микросхему BIOS.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-cmos",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-cmos",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "abit-kt7-io",
+     "photo": "mb-abit-kt7",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-ide",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-pci",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-sb",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-sata",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-dimm",
+     "photo": "board-atx",
+     "title": "Найди на плате слот памяти DIMM_A2.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-ide",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-pcie16",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-atx",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-dimm",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-cmos",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-vrm",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-pcie1",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-ide",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-dimm",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-pci",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-nb",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-io",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-atx",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-pci",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-pcie16",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-m2",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате слот M.2 (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-ide",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-eps",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-cmos",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-chipset",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-sata",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-cmos",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-cmos",
+     "photo": "board-atx",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-pcie16",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-eps",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-nb",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-sb",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-vrm",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-io",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "cuv4x-c-atx",
+     "photo": "mb-cuv4x-c",
+     "title": "Найди на плате основной разъём питания платы ATX (20 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-eps",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-pcie1",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-vrm",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-pci",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-dimm",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-dimm",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-eps",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5wd2-eps",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-sb",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-cmos",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-atx",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-btn_pwr",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате кнопку включения на плате.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-pcie16",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-io",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-nb",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-vrm",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-ide",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате разъём IDE (40 контактов, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-atx",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-cmos",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-btn_pwr",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате кнопку включения на плате.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-dimm",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-post_led",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате индикатор POST-кодов.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-chipset",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "cuv4x-c-pci",
+     "photo": "mb-cuv4x-c",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-cmos",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-atx",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-io",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-btn_pwr",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате кнопку включения на плате.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-eps",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-cpu_fan",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате колодку вентилятора процессора CPU_FAN.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-bios",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате резервную микросхему BIOS (B_BIOS).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-nb",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-vrm",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-pcie16",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-dimm",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-chipset",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-cmos",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате батарейку CMOS (CR2032).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-pcie16",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-vrm",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-atx",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-sb",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате южный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-io",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-pci",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-eps",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-pcie1",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате короткий слот PCIe x1 (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-vrm",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-usb3_hdr",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате колодку USB 3.x для передней панели (19 контактов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-cpu_fan",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате колодку вентилятора процессора CPU_FAN.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-pcie16",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-dimm",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате слот памяти DIMM (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-sata",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате разъёмы SATA.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "abit-kt7-nb",
+     "photo": "mb-abit-kt7",
+     "title": "Найди на плате северный мост (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-chipset",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате чипсет (или его радиатор).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-io",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате блок разъёмов задней панели (I/O).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-sio",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате микросхему Super I/O.",
+     "payload": {
+      "mode": "single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "no": 2,
+   "type": "T02",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Отметь все объекты, названные в задании.",
+   "sub": "Их может быть несколько. Отметь каждый, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Слоты PCIe»",
+    "url": null
+   },
+   "draft": "зоны плат по миниатюрам (zonesStatus draft)",
+   "instances": [
+    {
+     "id": "m5ala-isa-all",
+     "photo": "mb-m5ala",
+     "title": "Отметь на плате все слоты шины ISA.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "crosshair-iv-pcie16-all",
+     "photo": "mb-crosshair-iv",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "atx-eps-all",
+     "photo": "board-atx",
+     "title": "Отметь на плате все разъёмы питания процессора ATX12V/EPS12V.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5a99x-dimm-all",
+     "photo": "mb-m5a99x",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "atx-dimm-all",
+     "photo": "board-atx",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ab350m-vrm-all",
+     "photo": "mb-ab350m",
+     "title": "Отметь на плате все радиаторы VRM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "b450-tuf-sata-all",
+     "photo": "mb-b450-tuf",
+     "title": "Отметь на плате все разъёмы SATA (все группы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "b450-tuf-dimm-all",
+     "photo": "mb-b450-tuf",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-m5-pcie16-all",
+     "photo": "mb-sniper-m5",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m4a78t-e-dimm-all",
+     "photo": "mb-m4a78t-e",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m4a78t-e-pcie16-all",
+     "photo": "mb-m4a78t-e",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "z490-i-m2-all",
+     "photo": "mb-z490-i",
+     "title": "Отметь на плате все слоты M.2 (они могут быть под радиаторами).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "b450-tuf-m2-all",
+     "photo": "mb-b450-tuf",
+     "title": "Отметь на плате все слоты M.2 (они могут быть под радиаторами).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-5-pcie16-all",
+     "photo": "mb-sniper-5",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "b450-tuf-vrm-all",
+     "photo": "mb-b450-tuf",
+     "title": "Отметь на плате все радиаторы VRM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "b450-tuf-pcie1-all",
+     "photo": "mb-b450-tuf",
+     "title": "Отметь на плате все короткие слоты PCIe x1.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "crosshair-iv-dimm-all",
+     "photo": "mb-crosshair-iv",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ga-ma790xt-dimm-all",
+     "photo": "mb-ga-ma790xt",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "k7vt4a-pci-all",
+     "photo": "mb-k7vt4a",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p4i65g-ide-all",
+     "photo": "mb-p4i65g",
+     "title": "Отметь на плате все разъёмы IDE.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ab350m-pcie16-all",
+     "photo": "mb-ab350m",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m4a78t-e-pci-all",
+     "photo": "mb-m4a78t-e",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ab350m-dimm-all",
+     "photo": "mb-ab350m",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "abit-kt7-pci-all",
+     "photo": "mb-abit-kt7",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "n68c-s-pci-all",
+     "photo": "mb-n68c-s",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5a99x-pcie1-all",
+     "photo": "mb-m5a99x",
+     "title": "Отметь на плате все короткие слоты PCIe x1.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5a87-dimm-all",
+     "photo": "mb-m5a87",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5wd2-pcie16-all",
+     "photo": "mb-p5wd2",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-m5-dimm-all",
+     "photo": "mb-sniper-m5",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ga-ma790xt-pci-all",
+     "photo": "mb-ga-ma790xt",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p7p55d-e-pcie16-all",
+     "photo": "mb-p7p55d-e",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "n68c-s-dimm-all",
+     "photo": "mb-n68c-s",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "z490-i-dimm-all",
+     "photo": "mb-z490-i",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-5-dimm-all",
+     "photo": "mb-sniper-5",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "k7vt4a-dimm-all",
+     "photo": "mb-k7vt4a",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5n7a-vm-pci-all",
+     "photo": "mb-p5n7a-vm",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "a320m-dvs-dimm-all",
+     "photo": "mb-a320m-dvs",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m4a78t-e-pcie1-all",
+     "photo": "mb-m4a78t-e",
+     "title": "Отметь на плате все короткие слоты PCIe x1.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5n32-e-vrm-all",
+     "photo": "mb-p5n32-e",
+     "title": "Отметь на плате все радиаторы VRM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5ala-pci-all",
+     "photo": "mb-m5ala",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5a99x-pcie16-all",
+     "photo": "mb-m5a99x",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5n32-e-pcie16-all",
+     "photo": "mb-p5n32-e",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5a87-pcie1-all",
+     "photo": "mb-m5a87",
+     "title": "Отметь на плате все короткие слоты PCIe x1.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p4i65g-dimm-all",
+     "photo": "mb-p4i65g",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "k9mm-v-pci-all",
+     "photo": "mb-k9mm-v",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5wd2-pci-all",
+     "photo": "mb-p5wd2",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p7p55d-e-dimm-all",
+     "photo": "mb-p7p55d-e",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "f1a75-m-dimm-all",
+     "photo": "mb-f1a75-m",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5a87-pci-all",
+     "photo": "mb-m5a87",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m2n68-la-dimm-all",
+     "photo": "mb-m2n68-la",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ta990fxe-pci-all",
+     "photo": "mb-ta990fxe",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p4i65g-pci-all",
+     "photo": "mb-p4i65g",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p7p55d-e-sata-all",
+     "photo": "mb-p7p55d-e",
+     "title": "Отметь на плате все разъёмы SATA (все группы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ga-ma790xt-sata-all",
+     "photo": "mb-ga-ma790xt",
+     "title": "Отметь на плате все разъёмы SATA (все группы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5n7a-vm-dimm-all",
+     "photo": "mb-p5n7a-vm",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "k7vt4a-ide-all",
+     "photo": "mb-k7vt4a",
+     "title": "Отметь на плате все разъёмы IDE.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ga-ma790xt-pcie16-all",
+     "photo": "mb-ga-ma790xt",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5wd2-dimm-all",
+     "photo": "mb-p5wd2",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "g31mg-dimm-all",
+     "photo": "mb-g31mg",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "atx-m2-all",
+     "photo": "board-atx",
+     "title": "Отметь на плате все слоты M.2 (они могут быть под радиаторами).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "b450-tuf-pcie16-all",
+     "photo": "mb-b450-tuf",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-m5-bios-all",
+     "photo": "mb-sniper-m5",
+     "title": "Отметь на плате все микросхемы BIOS.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m2n68-la-pcie1-all",
+     "photo": "mb-m2n68-la",
+     "title": "Отметь на плате все короткие слоты PCIe x1.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-5-vrm-all",
+     "photo": "mb-sniper-5",
+     "title": "Отметь на плате все радиаторы VRM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "p5n32-e-dimm-all",
+     "photo": "mb-p5n32-e",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sniper-m5-vrm-all",
+     "photo": "mb-sniper-m5",
+     "title": "Отметь на плате все радиаторы VRM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "g31mg-pci-all",
+     "photo": "mb-g31mg",
+     "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "dsbv-d-dimm-all",
+     "photo": "mb-dsbv-d",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5ala-dimm-all",
+     "photo": "mb-m5ala",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ta990fxe-dimm-all",
+     "photo": "mb-ta990fxe",
+     "title": "Отметь на плате все слоты памяти DIMM.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "f1a75-m-pcie16-all",
+     "photo": "mb-f1a75-m",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ta990fxe-pcie16-all",
+     "photo": "mb-ta990fxe",
+     "title": "Отметь на плате все слоты PCIe длиной x16.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "m5ala-ide-all",
+     "photo": "mb-m5ala",
+     "title": "Отметь на плате все разъёмы IDE.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "z490-i-vrm-all",
+     "photo": "mb-z490-i",
+     "title": "Отметь на плате все радиаторы VRM.",
+     "payload": {
+      "mode": "all"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "no": 3,
+   "type": "T11",
+   "engine": "input",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сосчитай точно по фото. Введи число.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Слоты PCIe»",
+    "url": null
+   },
+   "verify": true,
+   "verifyNote": "Числа = количество зон ИСКАТЕЛЯ данного типа (по миниатюрам): сверить по фото или руководству платы",
+   "instances": [
+    {
+     "id": "ta990fxe-pci",
+     "photo": "mb-ta990fxe",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5wd2-pcie16",
+     "photo": "mb-p5wd2",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ga-ma790xt-pci",
+     "photo": "mb-ga-ma790xt",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5n32-e-dimm",
+     "photo": "mb-p5n32-e",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m4a78t-e-pcie16",
+     "photo": "mb-m4a78t-e",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m4a78t-e-pci",
+     "photo": "mb-m4a78t-e",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "sniper-m5-pcie16",
+     "photo": "mb-sniper-m5",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5a87-pci",
+     "photo": "mb-m5a87",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "k7vt4a-dimm",
+     "photo": "mb-k7vt4a",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p4i65g-pci",
+     "photo": "mb-p4i65g",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "sniper-5-pcie16",
+     "photo": "mb-sniper-5",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f1a75-m-dimm",
+     "photo": "mb-f1a75-m",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "z490-i-dimm",
+     "photo": "mb-z490-i",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "crosshair-iv-dimm",
+     "photo": "mb-crosshair-iv",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ga-ma790xt-dimm",
+     "photo": "mb-ga-ma790xt",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "dsbv-d-dimm",
+     "photo": "mb-dsbv-d",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "k9mm-v-dimm",
+     "photo": "mb-k9mm-v",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5n32-e-pcie16",
+     "photo": "mb-p5n32-e",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m4a78t-e-pcie1",
+     "photo": "mb-m4a78t-e",
+     "title": "Сколько коротких слотов PCIe x1 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "atx-dimm",
+     "photo": "board-atx",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5a99x-pcie16",
+     "photo": "mb-m5a99x",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5a87-pcie1",
+     "photo": "mb-m5a87",
+     "title": "Сколько коротких слотов PCIe x1 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "b450-tuf-dimm",
+     "photo": "mb-b450-tuf",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "b450-tuf-pcie1",
+     "photo": "mb-b450-tuf",
+     "title": "Сколько коротких слотов PCIe x1 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p4i65g-dimm",
+     "photo": "mb-p4i65g",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5a99x-pcie1",
+     "photo": "mb-m5a99x",
+     "title": "Сколько коротких слотов PCIe x1 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "g31mg-pci",
+     "photo": "mb-g31mg",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5a99x-dimm",
+     "photo": "mb-m5a99x",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5n7a-vm-pci",
+     "photo": "mb-p5n7a-vm",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5a87-dimm",
+     "photo": "mb-m5a87",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ga-ma790xt-pcie16",
+     "photo": "mb-ga-ma790xt",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "b450-tuf-pcie16",
+     "photo": "mb-b450-tuf",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m2n68-la-pcie1",
+     "photo": "mb-m2n68-la",
+     "title": "Сколько коротких слотов PCIe x1 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "crosshair-iv-pcie16",
+     "photo": "mb-crosshair-iv",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "a320m-dvs-dimm",
+     "photo": "mb-a320m-dvs",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "k7vt4a-pci",
+     "photo": "mb-k7vt4a",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ta990fxe-dimm",
+     "photo": "mb-ta990fxe",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m4a78t-e-dimm",
+     "photo": "mb-m4a78t-e",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "sniper-m5-dimm",
+     "photo": "mb-sniper-m5",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5wd2-dimm",
+     "photo": "mb-p5wd2",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "f1a75-m-pcie16",
+     "photo": "mb-f1a75-m",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p7p55d-e-pcie16",
+     "photo": "mb-p7p55d-e",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "sniper-5-dimm",
+     "photo": "mb-sniper-5",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ta990fxe-pcie16",
+     "photo": "mb-ta990fxe",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5ala-pci",
+     "photo": "mb-m5ala",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m5ala-dimm",
+     "photo": "mb-m5ala",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "n68c-s-pci",
+     "photo": "mb-n68c-s",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "m2n68-la-dimm",
+     "photo": "mb-m2n68-la",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ab350m-pcie16",
+     "photo": "mb-ab350m",
+     "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "abit-kt7-pci",
+     "photo": "mb-abit-kt7",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "g31mg-dimm",
+     "photo": "mb-g31mg",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "k9mm-v-pci",
+     "photo": "mb-k9mm-v",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p7p55d-e-dimm",
+     "photo": "mb-p7p55d-e",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5wd2-pci",
+     "photo": "mb-p5wd2",
+     "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "p5n7a-vm-dimm",
+     "photo": "mb-p5n7a-vm",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "ab350m-dimm",
+     "photo": "mb-ab350m",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    },
+    {
+     "id": "n68c-s-dimm",
+     "photo": "mb-n68c-s",
+     "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "no": 4,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сокет на фото: выбери верный ответ.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Сокеты Intel и AMD»",
+    "url": null
+   },
+   "verify": true,
+   "verifyNote": "Сокет платы взят из подписи зоны ИСКАТЕЛЯ (по модели платы): сверить; поколения процессоров старых сокетов",
+   "instances": [
+    {
+     "id": "ab350m-cpu",
+     "photo": "mb-ab350m",
+     "title": "На этой плате сокет AM4. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium III и Celeron (Coppermine, Tualatin)"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p5n32-e-cpu",
+     "photo": "mb-p5n32-e",
+     "title": "На этой плате сокет LGA775. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium (P54C, MMX), AMD K5 и K6"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am4-cpu",
+     "photo": "sock-am4",
+     "title": "На фото сокет AM4. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Xeon 5000, 5100, 5300 и 5400"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m5ala-cpu",
+     "photo": "mb-m5ala",
+     "title": "На этой плате сокет Socket 7. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium (P54C, MMX), AMD K5 и K6"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o4",
+        "text": "AMD A4, A6, A8 первого поколения (Llano)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sniper-5-type",
+     "photo": "mb-sniper-5",
+     "title": "На этой плате сокет LGA1150. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "atx-type",
+     "photo": "board-atx",
+     "title": "На этой плате сокет LGA1700. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "ножки у процессора, в сокете отверстия"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m4a78t-e-cpu",
+     "photo": "mb-m4a78t-e",
+     "title": "На этой плате сокет AM3. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Xeon 5000, 5100, 5300 и 5400"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am4-type",
+     "photo": "sock-am4",
+     "title": "На фото сокет AM4. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "контакты на краю процессора, как у слота"
+       },
+       {
+        "id": "o4",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am5-type",
+     "photo": "sock-am5",
+     "title": "На фото сокет AM5. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o4",
+        "text": "контакты на краю процессора, как у слота"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am5-cpu",
+     "photo": "sock-am5",
+     "title": "На фото сокет AM5. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium (P54C, MMX), AMD K5 и K6"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am5-mem",
+     "photo": "sock-am5",
+     "title": "На фото сокет AM5. Какую память поддерживает эта платформа?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "только DDR5"
+       },
+       {
+        "id": "o2",
+        "text": "DDR4"
+       },
+       {
+        "id": "o3",
+        "text": "DDR4 или DDR5, в зависимости от модели платы"
+       },
+       {
+        "id": "o4",
+        "text": "DDR3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1200-type",
+     "photo": "sock-lga1200",
+     "title": "На фото сокет LGA1200. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "контакты на краю процессора, как у слота"
+       },
+       {
+        "id": "o4",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sniper-m5-cpu",
+     "photo": "mb-sniper-m5",
+     "title": "На этой плате сокет LGA1150. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Phenom II и Athlon II"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ga-ma790xt-type",
+     "photo": "mb-ga-ma790xt",
+     "title": "На этой плате сокет AM3. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m5ala-type",
+     "photo": "mb-m5ala",
+     "title": "На этой плате сокет Socket 7. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "abit-kt7-type",
+     "photo": "mb-abit-kt7",
+     "title": "На этой плате сокет Socket A. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1200-mem",
+     "photo": "sock-lga1200",
+     "title": "На фото сокет LGA1200. Какую память поддерживает эта платформа?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "DDR4"
+       },
+       {
+        "id": "o2",
+        "text": "DDR4 или DDR5, в зависимости от модели платы"
+       },
+       {
+        "id": "o3",
+        "text": "только DDR5"
+       },
+       {
+        "id": "o4",
+        "text": "DDR3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ga-ma790xt-cpu",
+     "photo": "mb-ga-ma790xt",
+     "title": "На этой плате сокет AM3. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k9mm-v-cpu",
+     "photo": "mb-k9mm-v",
+     "title": "На этой плате сокет AM2. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium (P54C, MMX), AMD K5 и K6"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b450-tuf-cpu",
+     "photo": "mb-b450-tuf",
+     "title": "На этой плате сокет AM4. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1700-mem",
+     "photo": "sock-lga1700",
+     "title": "На фото сокет LGA1700. Какую память поддерживает эта платформа?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "DDR4 или DDR5, в зависимости от модели платы"
+       },
+       {
+        "id": "o2",
+        "text": "только DDR5"
+       },
+       {
+        "id": "o3",
+        "text": "DDR3"
+       },
+       {
+        "id": "o4",
+        "text": "DDR4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1700-type",
+     "photo": "sock-lga1700",
+     "title": "На фото сокет LGA1700. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o4",
+        "text": "контакты на краю процессора, как у слота"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m5a87-type",
+     "photo": "mb-m5a87",
+     "title": "На этой плате сокет AM3+. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p4i65g-cpu",
+     "photo": "mb-p4i65g",
+     "title": "На этой плате сокет Socket 478. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Xeon 5000, 5100, 5300 и 5400"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p7p55d-e-type",
+     "photo": "mb-p7p55d-e",
+     "title": "На этой плате сокет LGA1156. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p5n7a-vm-cpu",
+     "photo": "mb-p5n7a-vm",
+     "title": "На этой плате сокет LGA775. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m2n68-la-type",
+     "photo": "mb-m2n68-la",
+     "title": "На этой плате сокет AM2. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a320m-dvs-type",
+     "photo": "mb-a320m-dvs",
+     "title": "На этой плате сокет AM4. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p7p55d-e-cpu",
+     "photo": "mb-p7p55d-e",
+     "title": "На этой плате сокет LGA1156. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium III и Celeron (Coppermine, Tualatin)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "atx-cpu",
+     "photo": "board-atx",
+     "title": "На этой плате сокет LGA1700. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core 12, 13 и 14 поколения"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "abit-kt7-cpu",
+     "photo": "mb-abit-kt7",
+     "title": "На этой плате сокет Socket A. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Xeon 5000, 5100, 5300 и 5400"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Pentium III и Celeron (Coppermine, Tualatin)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ta990fxe-cpu",
+     "photo": "mb-ta990fxe",
+     "title": "На этой плате сокет AM3+. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD FX"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core 12, 13 и 14 поколения"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ta990fxe-type",
+     "photo": "mb-ta990fxe",
+     "title": "На этой плате сокет AM3+. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "crosshair-iv-type",
+     "photo": "mb-crosshair-iv",
+     "title": "На этой плате сокет AM3. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k7vt4a-cpu",
+     "photo": "mb-k7vt4a",
+     "title": "На этой плате сокет Socket A. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Phenom II и Athlon II"
+       }
+      ]
+     }
+    },
+    {
+     "id": "z490-i-cpu",
+     "photo": "mb-z490-i",
+     "title": "На этой плате сокет LGA1200. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o4",
+        "text": "AMD A4, A6, A8 первого поколения (Llano)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g31mg-cpu",
+     "photo": "mb-g31mg",
+     "title": "На этой плате сокет LGA775. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       },
+       {
+        "id": "o4",
+        "text": "AMD FX"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1700-cpu",
+     "photo": "sock-lga1700",
+     "title": "На фото сокет LGA1700. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core 12, 13 и 14 поколения"
+       },
+       {
+        "id": "o2",
+        "text": "AMD FX"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1851-type",
+     "photo": "sock-lga1851",
+     "title": "На фото сокет LGA1851. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o4",
+        "text": "контакты на краю процессора, как у слота"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m2n68-la-cpu",
+     "photo": "mb-m2n68-la",
+     "title": "На этой плате сокет AM2. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "o4",
+        "text": "AMD A4, A6, A8 первого поколения (Llano)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sniper-m5-type",
+     "photo": "mb-sniper-m5",
+     "title": "На этой плате сокет LGA1150. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p5wd2-cpu",
+     "photo": "mb-p5wd2",
+     "title": "На этой плате сокет LGA775. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium III и Celeron (Coppermine, Tualatin)"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m5a87-cpu",
+     "photo": "mb-m5a87",
+     "title": "На этой плате сокет AM3+. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD FX"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core 12, 13 и 14 поколения"
+       },
+       {
+        "id": "o4",
+        "text": "AMD A4, A6, A8 первого поколения (Llano)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ab350m-type",
+     "photo": "mb-ab350m",
+     "title": "На этой плате сокет AM4. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p5n32-e-type",
+     "photo": "mb-p5n32-e",
+     "title": "На этой плате сокет LGA775. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "ножки у процессора, в сокете отверстия"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p4i65g-type",
+     "photo": "mb-p4i65g",
+     "title": "На этой плате сокет Socket 478. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1200-cpu",
+     "photo": "sock-lga1200",
+     "title": "На фото сокет LGA1200. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuv4x-c-cpu",
+     "photo": "mb-cuv4x-c",
+     "title": "На этой плате сокет Socket 370. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Pentium III и Celeron (Coppermine, Tualatin)"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 12, 13 и 14 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1851-cpu",
+     "photo": "sock-lga1851",
+     "title": "На фото сокет LGA1851. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "o2",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "f1a75-m-type",
+     "photo": "mb-f1a75-m",
+     "title": "На этой плате сокет FM1. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuv4x-c-type",
+     "photo": "mb-cuv4x-c",
+     "title": "На этой плате сокет Socket 370. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lga1851-mem",
+     "photo": "sock-lga1851",
+     "title": "На фото сокет LGA1851. Какую память поддерживает эта платформа?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "только DDR5"
+       },
+       {
+        "id": "o2",
+        "text": "DDR4"
+       },
+       {
+        "id": "o3",
+        "text": "DDR3"
+       },
+       {
+        "id": "o4",
+        "text": "DDR4 или DDR5, в зависимости от модели платы"
+       }
+      ]
+     }
+    },
+    {
+     "id": "crosshair-iv-cpu",
+     "photo": "mb-crosshair-iv",
+     "title": "На этой плате сокет AM3. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Phenom II и Athlon II"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "f1a75-m-cpu",
+     "photo": "mb-f1a75-m",
+     "title": "На этой плате сокет FM1. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD A4, A6, A8 первого поколения (Llano)"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4 и Celeron (Northwood, Prescott)"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Pentium (P54C, MMX), AMD K5 и K6"
+       },
+       {
+        "id": "o4",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g31mg-type",
+     "photo": "mb-g31mg",
+     "title": "На этой плате сокет LGA775. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "ножки у процессора, в сокете отверстия"
+       }
+      ]
+     }
+    },
+    {
+     "id": "z490-i-type",
+     "photo": "mb-z490-i",
+     "title": "На этой плате сокет LGA1200. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "ножки у процессора, в сокете отверстия"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am4-mem",
+     "photo": "sock-am4",
+     "title": "На фото сокет AM4. Какую память поддерживает эта платформа?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "DDR4"
+       },
+       {
+        "id": "o2",
+        "text": "DDR4 или DDR5, в зависимости от модели платы"
+       },
+       {
+        "id": "o3",
+        "text": "DDR3"
+       },
+       {
+        "id": "o4",
+        "text": "только DDR5"
+       }
+      ]
+     }
+    },
+    {
+     "id": "dsbv-d-type",
+     "photo": "mb-dsbv-d",
+     "title": "На этой плате сокет LGA771. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "ножки у процессора, в сокете отверстия"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m5a99x-type",
+     "photo": "mb-m5a99x",
+     "title": "На этой плате сокет AM3+. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "процессор припаян к плате шариками"
+       },
+       {
+        "id": "o3",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       }
+      ]
+     }
+    },
+    {
+     "id": "dsbv-d-cpu",
+     "photo": "mb-dsbv-d",
+     "title": "На этой плате сокет LGA771. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Xeon 5000, 5100, 5300 и 5400"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o4",
+        "text": "AMD FX"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b450-tuf-type",
+     "photo": "mb-b450-tuf",
+     "title": "На этой плате сокет AM4. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o2",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a320m-dvs-cpu",
+     "photo": "mb-a320m-dvs",
+     "title": "На этой плате сокет AM4. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium III и Celeron (Coppermine, Tualatin)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD FX"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon, Athlon XP, Duron"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p5wd2-type",
+     "photo": "mb-p5wd2",
+     "title": "На этой плате сокет LGA775. Где у этой платформы контакты?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "подпружиненные контакты в сокете, у процессора плоские площадки"
+       },
+       {
+        "id": "o2",
+        "text": "ножки у процессора, в сокете отверстия"
+       },
+       {
+        "id": "o3",
+        "text": "процессор припаян к плате шариками"
+       }
+      ]
+     }
+    },
+    {
+     "id": "m5a99x-cpu",
+     "photo": "mb-m5a99x",
+     "title": "На этой плате сокет AM3+. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "AMD FX"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)"
+       },
+       {
+        "id": "o3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Ryzen 7000, 8000 и 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sniper-5-cpu",
+     "photo": "mb-sniper-5",
+     "title": "На этой плате сокет LGA1150. Какие процессоры в него ставят?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)"
+       },
+       {
+        "id": "o2",
+        "text": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad"
+       },
+       {
+        "id": "o3",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "o4",
+        "text": "AMD Athlon 64, Athlon 64 X2, Sempron"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "no": 5,
+   "type": "T04",
+   "engine": "match",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Соедини сокет и процессоры, которые в него ставят.",
+   "sub": "Справа есть лишний вариант.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Сокеты Intel и AMD»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "s01",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "sTR5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s02",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "sTR5"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s03",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s04",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l4",
+        "text": "sTR5"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r4",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 1000–5000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s05",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l2",
+        "text": "AM5"
+       },
+       {
+        "id": "l3",
+        "text": "AM4"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 12–14 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s06",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "sTR5"
+       },
+       {
+        "id": "l3",
+        "text": "LGA4677"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r3",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s07",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l2",
+        "text": "AM5"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 1000–5000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s08",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "AM4"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s09",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "AM5"
+       },
+       {
+        "id": "l4",
+        "text": "AM4"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r4",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "AM5"
+       },
+       {
+        "id": "l2",
+        "text": "AM4"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "AM5"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Xeon 6900"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "AM4"
+       },
+       {
+        "id": "l4",
+        "text": "SP5"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r4",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Xeon 6900"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "AM4"
+       },
+       {
+        "id": "l4",
+        "text": "sTR5"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r4",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l3",
+        "text": "AM4"
+       },
+       {
+        "id": "l4",
+        "text": "SP5"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r4",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l4",
+        "text": "AM5"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r4",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 1000–5000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "AM4"
+       },
+       {
+        "id": "l3",
+        "text": "sTR5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l2",
+        "text": "AM4"
+       },
+       {
+        "id": "l3",
+        "text": "sTR5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 12–14 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l3",
+        "text": "AM4"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 12–14 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l3",
+        "text": "AM5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "AM4"
+       },
+       {
+        "id": "l2",
+        "text": "sTR5"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "AMD Ryzen 1000–5000"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "AM5"
+       },
+       {
+        "id": "l2",
+        "text": "sTR5"
+       },
+       {
+        "id": "l3",
+        "text": "SP5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA4677"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "AMD Ryzen 7000, 8000, 9000"
+       },
+       {
+        "id": "r2",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r3",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 10 и 11 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l3",
+        "text": "sTR5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 12–14 поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l3",
+        "text": "sTR5"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1700"
+       },
+       {
+        "id": "l2",
+        "text": "LGA1851"
+       },
+       {
+        "id": "l3",
+        "text": "sTR5"
+       },
+       {
+        "id": "l4",
+        "text": "SP5"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 12–14 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "Intel Core Ultra 200S"
+       },
+       {
+        "id": "r3",
+        "text": "AMD Ryzen Threadripper 7000 и 9000"
+       },
+       {
+        "id": "r4",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "title": "Соедини сокет и процессоры, которые в него ставят.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "LGA1200"
+       },
+       {
+        "id": "l2",
+        "text": "SP5"
+       },
+       {
+        "id": "l3",
+        "text": "LGA4677"
+       },
+       {
+        "id": "l4",
+        "text": "LGA7529"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "Intel Core 10 и 11 поколения"
+       },
+       {
+        "id": "r2",
+        "text": "AMD EPYC 9004 и 9005"
+       },
+       {
+        "id": "r3",
+        "text": "Intel Xeon Scalable 4-го и 5-го поколения"
+       },
+       {
+        "id": "r4",
+        "text": "Intel Xeon 6900"
+       },
+       {
+        "id": "r5",
+        "text": "Intel Core 12–14 поколения"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "no": 6,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Чипсет и южный мост: выбери верный ответ.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Чипсет и южный мост»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "pch",
+     "title": "Как называется чипсет Intel, который выполняет работу бывшего южного моста?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "PCH (Platform Controller Hub)"
+       },
+       {
+        "id": "o2",
+        "text": "северный мост (MCH)"
+       },
+       {
+        "id": "o3",
+        "text": "системный агент"
+       },
+       {
+        "id": "o4",
+        "text": "Super I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "dmi",
+     "title": "Какой шиной процессор Intel соединён с чипсетом PCH?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "DMI"
+       },
+       {
+        "id": "o2",
+        "text": "LPC"
+       },
+       {
+        "id": "o3",
+        "text": "SPI"
+       },
+       {
+        "id": "o4",
+        "text": "SATA"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am5link",
+     "title": "Чем процессор AMD AM5 соединён с чипсетом?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "линиями PCIe 4.0 x4"
+       },
+       {
+        "id": "o2",
+        "text": "шиной SPI"
+       },
+       {
+        "id": "o3",
+        "text": "линиями SATA"
+       },
+       {
+        "id": "o4",
+        "text": "шиной DMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "onpch",
+     "title": "Плата Intel Z690. Что из этого подключено к чипсету PCH?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "разъёмы SATA"
+       },
+       {
+        "id": "o2",
+        "text": "верхний слот PCIe x16"
+       },
+       {
+        "id": "o3",
+        "text": "встроенное графическое ядро"
+       },
+       {
+        "id": "o4",
+        "text": "слоты памяти DIMM"
+       }
+      ]
+     }
+    },
+    {
+     "id": "bios",
+     "title": "Куда подключена микросхема флеш-памяти BIOS/UEFI на плате Intel?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "к чипсету по шине SPI"
+       },
+       {
+        "id": "o2",
+        "text": "к слоту M.2"
+       },
+       {
+        "id": "o3",
+        "text": "к контроллеру памяти DDR"
+       },
+       {
+        "id": "o4",
+        "text": "к процессору по шине DMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "nb",
+     "title": "Какой блок раньше стоял в северном мосту, а теперь встроен в процессор?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "контроллер памяти"
+       },
+       {
+        "id": "o2",
+        "text": "контроллер USB 2.0"
+       },
+       {
+        "id": "o3",
+        "text": "звуковой кодек"
+       },
+       {
+        "id": "o4",
+        "text": "контроллер SATA"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mc",
+     "title": "Где находится контроллер памяти DDR5 на платформе Intel LGA1851?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "в процессоре"
+       },
+       {
+        "id": "o2",
+        "text": "на модуле памяти"
+       },
+       {
+        "id": "o3",
+        "text": "в северном мосту на плате"
+       },
+       {
+        "id": "o4",
+        "text": "в чипсете PCH"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "no": 7,
+   "type": "T17",
+   "engine": "input",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Рассчитай пропускную способность PCIe.",
+   "sub": "Учти кодирование: PCIe 1.0 и 2.0 код 8b/10b, PCIe 3.0 и новее код 128b/130b.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Пропускная способность PCIe»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "g1x1",
+     "title": "Какая пропускная способность PCIe 1.0 x1 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g1x2",
+     "title": "Какая пропускная способность PCIe 1.0 x2 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g1x4",
+     "title": "Какая пропускная способность PCIe 1.0 x4 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g1x8",
+     "title": "Какая пропускная способность PCIe 1.0 x8 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g1x16",
+     "title": "Какая пропускная способность PCIe 1.0 x16 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g2x1",
+     "title": "Какая пропускная способность PCIe 2.0 x1 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g2x2",
+     "title": "Какая пропускная способность PCIe 2.0 x2 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g2x4",
+     "title": "Какая пропускная способность PCIe 2.0 x4 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g2x8",
+     "title": "Какая пропускная способность PCIe 2.0 x8 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g2x16",
+     "title": "Какая пропускная способность PCIe 2.0 x16 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g3x1",
+     "title": "Какая пропускная способность PCIe 3.0 x1 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g3x2",
+     "title": "Какая пропускная способность PCIe 3.0 x2 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g3x4",
+     "title": "Какая пропускная способность PCIe 3.0 x4 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g3x8",
+     "title": "Какая пропускная способность PCIe 3.0 x8 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g3x16",
+     "title": "Какая пропускная способность PCIe 3.0 x16 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g4x1",
+     "title": "Какая пропускная способность PCIe 4.0 x1 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g4x2",
+     "title": "Какая пропускная способность PCIe 4.0 x2 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g4x4",
+     "title": "Какая пропускная способность PCIe 4.0 x4 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g4x8",
+     "title": "Какая пропускная способность PCIe 4.0 x8 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g4x16",
+     "title": "Какая пропускная способность PCIe 4.0 x16 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g5x1",
+     "title": "Какая пропускная способность PCIe 5.0 x1 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g5x2",
+     "title": "Какая пропускная способность PCIe 5.0 x2 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g5x4",
+     "title": "Какая пропускная способность PCIe 5.0 x4 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g5x8",
+     "title": "Какая пропускная способность PCIe 5.0 x8 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    },
+    {
+     "id": "g5x16",
+     "title": "Какая пропускная способность PCIe 5.0 x16 в одну сторону? Ответ в ГБ/с, округли до сотых.",
+     "payload": {
+      "kind": "number",
+      "unit": "ГБ/с"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "no": 8,
+   "type": "T08",
+   "engine": "diag",
+   "level": "Р",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "ПК не включается. Найди причину и выбери действие.",
+   "sub": "Сначала осмотри нужные места. Засчитываются верная причина и верное действие вместе.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «ПК не включается: порядок проверки»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "fp",
+     "payload": {
+      "client": {
+       "name": "Компьютерный класс 214",
+       "request": "Новый ПК после сборки: кнопка корпуса не включает его, вентиляторы не крутятся.",
+       "specs": "Плата ATX с сокетом LGA1700, блок питания ATX 650 Вт, корпус с кнопкой питания"
+      },
+      "points": [
+       {
+        "id": "psu",
+        "label": "Выключатель блока питания и дежурное +5VSB"
+       },
+       {
+        "id": "atx24",
+        "label": "Разъём ATX 24-pin"
+       },
+       {
+        "id": "eps",
+        "label": "Разъём питания процессора EPS12V"
+       },
+       {
+        "id": "fpanel",
+        "label": "Колодка F_PANEL"
+       },
+       {
+        "id": "dimm",
+        "label": "Слоты памяти DIMM"
+       },
+       {
+        "id": "leds",
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
+       }
+      ],
+      "causes": [
+       {
+        "id": "c_fp",
+        "text": "Кнопка корпуса подключена к контактам индикатора HDD_LED"
+       },
+       {
+        "id": "c_eps",
+        "text": "Не подключено питание процессора EPS12V"
+       },
+       {
+        "id": "c_atx",
+        "text": "Разъём ATX 24-pin вставлен не до конца"
+       },
+       {
+        "id": "c_dimm",
+        "text": "Модуль памяти вставлен не до конца"
+       },
+       {
+        "id": "c_psu",
+        "text": "Блок питания выключен выключателем"
+       },
+       {
+        "id": "c_cpu",
+        "text": "Неисправен процессор"
+       }
+      ],
+      "actions": [
+       {
+        "id": "a_fp",
+        "text": "Перенести провода кнопки на контакты PWR_SW"
+       },
+       {
+        "id": "a_eps",
+        "text": "Подключить 8-контактный кабель EPS12V от блока питания"
+       },
+       {
+        "id": "a_atx",
+        "text": "Вставить разъём 24-pin до щелчка защёлки"
+       },
+       {
+        "id": "a_dimm",
+        "text": "Вставить модуль до щелчка обеих защёлок"
+       },
+       {
+        "id": "a_psu",
+        "text": "Включить выключатель блока питания (положение I)"
+       },
+       {
+        "id": "a_mb",
+        "text": "Заменить материнскую плату"
+       },
+       {
+        "id": "a_cpu",
+        "text": "Заменить процессор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "atx",
+     "payload": {
+      "client": {
+       "name": "Компьютерный класс 214",
+       "request": "Новый ПК после сборки: кнопка корпуса не включает его, вентиляторы не крутятся.",
+       "specs": "Плата ATX с сокетом LGA1700, блок питания ATX 650 Вт, корпус с кнопкой питания"
+      },
+      "points": [
+       {
+        "id": "psu",
+        "label": "Выключатель блока питания и дежурное +5VSB"
+       },
+       {
+        "id": "atx24",
+        "label": "Разъём ATX 24-pin"
+       },
+       {
+        "id": "eps",
+        "label": "Разъём питания процессора EPS12V"
+       },
+       {
+        "id": "fpanel",
+        "label": "Колодка F_PANEL"
+       },
+       {
+        "id": "dimm",
+        "label": "Слоты памяти DIMM"
+       },
+       {
+        "id": "leds",
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
+       }
+      ],
+      "causes": [
+       {
+        "id": "c_fp",
+        "text": "Кнопка корпуса подключена к контактам индикатора HDD_LED"
+       },
+       {
+        "id": "c_eps",
+        "text": "Не подключено питание процессора EPS12V"
+       },
+       {
+        "id": "c_atx",
+        "text": "Разъём ATX 24-pin вставлен не до конца"
+       },
+       {
+        "id": "c_dimm",
+        "text": "Модуль памяти вставлен не до конца"
+       },
+       {
+        "id": "c_psu",
+        "text": "Блок питания выключен выключателем"
+       },
+       {
+        "id": "c_cpu",
+        "text": "Неисправен процессор"
+       }
+      ],
+      "actions": [
+       {
+        "id": "a_fp",
+        "text": "Перенести провода кнопки на контакты PWR_SW"
+       },
+       {
+        "id": "a_eps",
+        "text": "Подключить 8-контактный кабель EPS12V от блока питания"
+       },
+       {
+        "id": "a_atx",
+        "text": "Вставить разъём 24-pin до щелчка защёлки"
+       },
+       {
+        "id": "a_dimm",
+        "text": "Вставить модуль до щелчка обеих защёлок"
+       },
+       {
+        "id": "a_psu",
+        "text": "Включить выключатель блока питания (положение I)"
+       },
+       {
+        "id": "a_mb",
+        "text": "Заменить материнскую плату"
+       },
+       {
+        "id": "a_cpu",
+        "text": "Заменить процессор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "psu",
+     "payload": {
+      "client": {
+       "name": "Компьютерный класс 214",
+       "request": "Новый ПК после сборки: кнопка корпуса не включает его, вентиляторы не крутятся.",
+       "specs": "Плата ATX с сокетом LGA1700, блок питания ATX 650 Вт, корпус с кнопкой питания"
+      },
+      "points": [
+       {
+        "id": "psu",
+        "label": "Выключатель блока питания и дежурное +5VSB"
+       },
+       {
+        "id": "atx24",
+        "label": "Разъём ATX 24-pin"
+       },
+       {
+        "id": "eps",
+        "label": "Разъём питания процессора EPS12V"
+       },
+       {
+        "id": "fpanel",
+        "label": "Колодка F_PANEL"
+       },
+       {
+        "id": "dimm",
+        "label": "Слоты памяти DIMM"
+       },
+       {
+        "id": "leds",
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
+       }
+      ],
+      "causes": [
+       {
+        "id": "c_fp",
+        "text": "Кнопка корпуса подключена к контактам индикатора HDD_LED"
+       },
+       {
+        "id": "c_eps",
+        "text": "Не подключено питание процессора EPS12V"
+       },
+       {
+        "id": "c_atx",
+        "text": "Разъём ATX 24-pin вставлен не до конца"
+       },
+       {
+        "id": "c_dimm",
+        "text": "Модуль памяти вставлен не до конца"
+       },
+       {
+        "id": "c_psu",
+        "text": "Блок питания выключен выключателем"
+       },
+       {
+        "id": "c_cpu",
+        "text": "Неисправен процессор"
+       }
+      ],
+      "actions": [
+       {
+        "id": "a_fp",
+        "text": "Перенести провода кнопки на контакты PWR_SW"
+       },
+       {
+        "id": "a_eps",
+        "text": "Подключить 8-контактный кабель EPS12V от блока питания"
+       },
+       {
+        "id": "a_atx",
+        "text": "Вставить разъём 24-pin до щелчка защёлки"
+       },
+       {
+        "id": "a_dimm",
+        "text": "Вставить модуль до щелчка обеих защёлок"
+       },
+       {
+        "id": "a_psu",
+        "text": "Включить выключатель блока питания (положение I)"
+       },
+       {
+        "id": "a_mb",
+        "text": "Заменить материнскую плату"
+       },
+       {
+        "id": "a_cpu",
+        "text": "Заменить процессор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "eps",
+     "payload": {
+      "client": {
+       "name": "Компьютерный класс 214",
+       "request": "Новый ПК после сборки: вентиляторы крутятся, изображения нет.",
+       "specs": "Плата ATX с сокетом LGA1700, блок питания ATX 650 Вт, корпус с кнопкой питания"
+      },
+      "points": [
+       {
+        "id": "psu",
+        "label": "Выключатель блока питания и дежурное +5VSB"
+       },
+       {
+        "id": "atx24",
+        "label": "Разъём ATX 24-pin"
+       },
+       {
+        "id": "eps",
+        "label": "Разъём питания процессора EPS12V"
+       },
+       {
+        "id": "fpanel",
+        "label": "Колодка F_PANEL"
+       },
+       {
+        "id": "dimm",
+        "label": "Слоты памяти DIMM"
+       },
+       {
+        "id": "leds",
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
+       }
+      ],
+      "causes": [
+       {
+        "id": "c_fp",
+        "text": "Кнопка корпуса подключена к контактам индикатора HDD_LED"
+       },
+       {
+        "id": "c_eps",
+        "text": "Не подключено питание процессора EPS12V"
+       },
+       {
+        "id": "c_atx",
+        "text": "Разъём ATX 24-pin вставлен не до конца"
+       },
+       {
+        "id": "c_dimm",
+        "text": "Модуль памяти вставлен не до конца"
+       },
+       {
+        "id": "c_psu",
+        "text": "Блок питания выключен выключателем"
+       },
+       {
+        "id": "c_cpu",
+        "text": "Неисправен процессор"
+       }
+      ],
+      "actions": [
+       {
+        "id": "a_fp",
+        "text": "Перенести провода кнопки на контакты PWR_SW"
+       },
+       {
+        "id": "a_eps",
+        "text": "Подключить 8-контактный кабель EPS12V от блока питания"
+       },
+       {
+        "id": "a_atx",
+        "text": "Вставить разъём 24-pin до щелчка защёлки"
+       },
+       {
+        "id": "a_dimm",
+        "text": "Вставить модуль до щелчка обеих защёлок"
+       },
+       {
+        "id": "a_psu",
+        "text": "Включить выключатель блока питания (положение I)"
+       },
+       {
+        "id": "a_mb",
+        "text": "Заменить материнскую плату"
+       },
+       {
+        "id": "a_cpu",
+        "text": "Заменить процессор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "dimm",
+     "payload": {
+      "client": {
+       "name": "Компьютерный класс 214",
+       "request": "Новый ПК после сборки: вентиляторы крутятся, изображения нет.",
+       "specs": "Плата ATX с сокетом LGA1700, блок питания ATX 650 Вт, корпус с кнопкой питания"
+      },
+      "points": [
+       {
+        "id": "psu",
+        "label": "Выключатель блока питания и дежурное +5VSB"
+       },
+       {
+        "id": "atx24",
+        "label": "Разъём ATX 24-pin"
+       },
+       {
+        "id": "eps",
+        "label": "Разъём питания процессора EPS12V"
+       },
+       {
+        "id": "fpanel",
+        "label": "Колодка F_PANEL"
+       },
+       {
+        "id": "dimm",
+        "label": "Слоты памяти DIMM"
+       },
+       {
+        "id": "leds",
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
+       }
+      ],
+      "causes": [
+       {
+        "id": "c_fp",
+        "text": "Кнопка корпуса подключена к контактам индикатора HDD_LED"
+       },
+       {
+        "id": "c_eps",
+        "text": "Не подключено питание процессора EPS12V"
+       },
+       {
+        "id": "c_atx",
+        "text": "Разъём ATX 24-pin вставлен не до конца"
+       },
+       {
+        "id": "c_dimm",
+        "text": "Модуль памяти вставлен не до конца"
+       },
+       {
+        "id": "c_psu",
+        "text": "Блок питания выключен выключателем"
+       },
+       {
+        "id": "c_cpu",
+        "text": "Неисправен процессор"
+       }
+      ],
+      "actions": [
+       {
+        "id": "a_fp",
+        "text": "Перенести провода кнопки на контакты PWR_SW"
+       },
+       {
+        "id": "a_eps",
+        "text": "Подключить 8-контактный кабель EPS12V от блока питания"
+       },
+       {
+        "id": "a_atx",
+        "text": "Вставить разъём 24-pin до щелчка защёлки"
+       },
+       {
+        "id": "a_dimm",
+        "text": "Вставить модуль до щелчка обеих защёлок"
+       },
+       {
+        "id": "a_psu",
+        "text": "Включить выключатель блока питания (положение I)"
+       },
+       {
+        "id": "a_mb",
+        "text": "Заменить материнскую плату"
+       },
+       {
+        "id": "a_cpu",
+        "text": "Заменить процессор"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "no": 9,
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сокет: найди то, что названо в задании.",
+   "sub": "Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Сокеты Intel и AMD»",
+    "url": null
+   },
+   "draft": "зоны по миниатюрам (zonesStatus draft)",
+   "instances": [
+    {
+     "id": "p5wd2-socket",
+     "photo": "mb-p5wd2",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-5-socket",
+     "photo": "mb-sniper-5",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m4a78t-e-cooler",
+     "photo": "mb-m4a78t-e",
+     "title": "Найди на плате место установки процессора (сокет закрыт кулером).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "atx-socket",
+     "photo": "board-atx",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a87-socket",
+     "photo": "mb-m5a87",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "am5-contacts",
+     "photo": "sock-am5",
+     "title": "Сокет AM5. Найди контактное поле сокета (подпружиненные контакты LGA).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "g31mg-socket",
+     "photo": "mb-g31mg",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k9mm-v-cooler",
+     "photo": "mb-k9mm-v",
+     "title": "Найди на плате место установки процессора (сокет закрыт кулером).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1851-cavity",
+     "photo": "sock-lga1851",
+     "title": "Сокет LGA1851. Найди центральную нишу сокета с SMD-конденсаторами.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "am5-load_plate",
+     "photo": "sock-am5",
+     "title": "Сокет AM5. Найди прижимную пластину (она поднята).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n7a-vm-cooler",
+     "photo": "mb-p5n7a-vm",
+     "title": "Найди на плате место установки процессора (сокет закрыт кулером).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "dsbv-d-socket",
+     "photo": "mb-dsbv-d",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p5n32-e-socket",
+     "photo": "mb-p5n32-e",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m2n68-la-socket",
+     "photo": "mb-m2n68-la",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5a99x-socket",
+     "photo": "mb-m5a99x",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p4i65g-socket",
+     "photo": "mb-p4i65g",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "am4-cavity",
+     "photo": "sock-am4",
+     "title": "Сокет AM4. Найди центральную нишу сокета с SMD-конденсаторами.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1700-contacts",
+     "photo": "sock-lga1700",
+     "title": "Сокет LGA1700. Найди контактное поле сокета (подпружиненные контакты LGA).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "am4-lever",
+     "photo": "sock-am4",
+     "title": "Сокет AM4. Найди рычаг фиксации процессора.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sniper-m5-socket",
+     "photo": "mb-sniper-m5",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "p7p55d-e-socket",
+     "photo": "mb-p7p55d-e",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "z490-i-socket",
+     "photo": "mb-z490-i",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1200-cavity",
+     "photo": "sock-lga1200",
+     "title": "Сокет LGA1200. Найди центральную нишу сокета с SMD-конденсаторами.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "m5ala-socket",
+     "photo": "mb-m5ala",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "n68c-s-socket",
+     "photo": "mb-n68c-s",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "am4-holes",
+     "photo": "sock-am4",
+     "title": "Сокет AM4. Найди поле гнёзд под ножки процессора (PGA).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1700-silk",
+     "photo": "sock-lga1700",
+     "title": "Сокет LGA1700. Найди надпись с названием сокета на плате.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1851-contacts",
+     "photo": "sock-lga1851",
+     "title": "Сокет LGA1851. Найди контактное поле сокета (подпружиненные контакты LGA).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ab350m-socket",
+     "photo": "mb-ab350m",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "am4-label",
+     "photo": "sock-am4",
+     "title": "Сокет AM4. Найди надпись с названием сокета.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "abit-kt7-socket",
+     "photo": "mb-abit-kt7",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "f1a75-m-socket",
+     "photo": "mb-f1a75-m",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "crosshair-iv-socket",
+     "photo": "mb-crosshair-iv",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "k7vt4a-cooler",
+     "photo": "mb-k7vt4a",
+     "title": "Найди на плате место установки процессора (сокет закрыт кулером).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "b450-tuf-socket",
+     "photo": "mb-b450-tuf",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1200-contacts",
+     "photo": "sock-lga1200",
+     "title": "Сокет LGA1200. Найди контактное поле сокета (подпружиненные контакты LGA).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ga-ma790xt-socket",
+     "photo": "mb-ga-ma790xt",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1700-lever",
+     "photo": "sock-lga1700",
+     "title": "Сокет LGA1700. Найди рычаг фиксации процессора.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ta990fxe-socket",
+     "photo": "mb-ta990fxe",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "a320m-dvs-socket",
+     "photo": "mb-a320m-dvs",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "lga1700-cavity",
+     "photo": "sock-lga1700",
+     "title": "Сокет LGA1700. Найди центральную нишу сокета с SMD-конденсаторами.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "cuv4x-c-socket",
+     "photo": "mb-cuv4x-c",
+     "title": "Найди на плате процессорный сокет.",
+     "payload": {
+      "mode": "single"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.6",
+ "answers": {
+  "t1": {
+   "u3_3i5": {
+    "number": {
+     "value": 420,
+     "tol": 1
+    },
+    "errors": {
+     "660": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (3.3 − 1.2) / 0.005 ≈ 420 Ом."
+   },
+   "u3_3i10": {
+    "number": {
+     "value": 210,
+     "tol": 1
+    },
+    "errors": {
+     "330": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (3.3 − 1.2) / 0.01 ≈ 210 Ом."
+   },
+   "u3_3i15": {
+    "number": {
+     "value": 140,
+     "tol": 1
+    },
+    "errors": {
+     "220": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (3.3 − 1.2) / 0.015 ≈ 140 Ом."
+   },
+   "u3_3i20": {
+    "number": {
+     "value": 105,
+     "tol": 1
+    },
+    "errors": {
+     "165": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (3.3 − 1.2) / 0.02 ≈ 105 Ом."
+   },
+   "u5i5": {
+    "number": {
+     "value": 760,
+     "tol": 1
+    },
+    "errors": {
+     "1000": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (5 − 1.2) / 0.005 ≈ 760 Ом."
+   },
+   "u5i10": {
+    "number": {
+     "value": 380,
+     "tol": 1
+    },
+    "errors": {
+     "500": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (5 − 1.2) / 0.01 ≈ 380 Ом."
+   },
+   "u5i15": {
+    "number": {
+     "value": 253,
+     "tol": 1
+    },
+    "errors": {
+     "333": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (5 − 1.2) / 0.015 ≈ 253 Ом."
+   },
+   "u5i20": {
+    "number": {
+     "value": 190,
+     "tol": 1
+    },
+    "errors": {
+     "250": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (5 − 1.2) / 0.02 ≈ 190 Ом."
+   },
+   "u9i5": {
+    "number": {
+     "value": 1560,
+     "tol": 1
+    },
+    "errors": {
+     "1800": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (9 − 1.2) / 0.005 ≈ 1560 Ом."
+   },
+   "u9i10": {
+    "number": {
+     "value": 780,
+     "tol": 1
+    },
+    "errors": {
+     "900": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (9 − 1.2) / 0.01 ≈ 780 Ом."
+   },
+   "u9i15": {
+    "number": {
+     "value": 520,
+     "tol": 1
+    },
+    "errors": {
+     "600": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (9 − 1.2) / 0.015 ≈ 520 Ом."
+   },
+   "u9i20": {
+    "number": {
+     "value": 390,
+     "tol": 1
+    },
+    "errors": {
+     "450": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (9 − 1.2) / 0.02 ≈ 390 Ом."
+   },
+   "u12i5": {
+    "number": {
+     "value": 2160,
+     "tol": 1
+    },
+    "errors": {
+     "2400": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (12 − 1.2) / 0.005 ≈ 2160 Ом."
+   },
+   "u12i10": {
+    "number": {
+     "value": 1080,
+     "tol": 1
+    },
+    "errors": {
+     "1200": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (12 − 1.2) / 0.01 ≈ 1080 Ом."
+   },
+   "u12i15": {
+    "number": {
+     "value": 720,
+     "tol": 1
+    },
+    "errors": {
+     "800": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (12 − 1.2) / 0.015 ≈ 720 Ом."
+   },
+   "u12i20": {
+    "number": {
+     "value": 540,
+     "tol": 1
+    },
+    "errors": {
+     "600": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (12 − 1.2) / 0.02 ≈ 540 Ом."
+   },
+   "u24i5": {
+    "number": {
+     "value": 4560,
+     "tol": 1
+    },
+    "errors": {
+     "4800": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (24 − 1.2) / 0.005 ≈ 4560 Ом."
+   },
+   "u24i10": {
+    "number": {
+     "value": 2280,
+     "tol": 1
+    },
+    "errors": {
+     "2400": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (24 − 1.2) / 0.01 ≈ 2280 Ом."
+   },
+   "u24i15": {
+    "number": {
+     "value": 1520,
+     "tol": 1
+    },
+    "errors": {
+     "1600": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (24 − 1.2) / 0.015 ≈ 1520 Ом."
+   },
+   "u24i20": {
+    "number": {
+     "value": 1140,
+     "tol": 1
+    },
+    "errors": {
+     "1200": "E-OPTO-CALC"
+    },
+    "defaultError": "E-OPTO-CALC",
+    "okText": "Верно. R = (24 − 1.2) / 0.02 ≈ 1140 Ом."
+   }
+  }
+ }
+}

@@ -1,0 +1,9507 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.3",
+ "answers": {
+  "t1": {
+   "atx-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.453,
+     "y": 0.389,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2_1": "E-CHIPSET",
+     "m2_2": "E-CHIPSET",
+     "m2_34": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "atx-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.049,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps_1": "E-MB-ATX",
+     "eps_2": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "atx-f_panel": {
+    "targets": [
+     "f_panel"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это F_PANEL."
+   },
+   "atx-m2": {
+    "targets": [
+     "m2_1",
+     "m2_2",
+     "m2_34"
+    ],
+    "focus": {
+     "x": 0.046,
+     "y": 0.428,
+     "w": 0.925,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-M2-SATA",
+     "pcie16_1": "E-MB-M2-PCIE",
+     "pcie16_2": "E-MB-M2-PCIE",
+     "chipset": "E-MB-M2"
+    },
+    "defaultError": "E-MB-M2",
+    "okText": "Верно. Это слот M.2."
+   },
+   "m5a99x-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.625,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "m2n68-la-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "atx-eps": {
+    "targets": [
+     "eps_1",
+     "eps_2"
+    ],
+    "focus": {
+     "x": 0.054,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "atx-usb3_hdr": {
+    "targets": [
+     "usb3_hdr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.231,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-HDR",
+     "sata": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка USB 3.x."
+   },
+   "atx-pcie1": {
+    "targets": [
+     "pcie1_1"
+    ],
+    "focus": {
+     "x": 0.035,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCIE",
+     "pcie16_2": "E-MB-PCIE"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "atx-pcie16": {
+    "targets": [
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.19,
+     "y": 0.337,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "m2_1": "E-MB-PCIE-M2",
+     "m2_2": "E-MB-PCIE-M2",
+     "m2_34": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "a320m-dvs-dimm": {
+    "targets": [
+     "dimm2",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.06,
+     "w": 0.5,
+     "h": 0.64
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "a320m-dvs-audio_hdr": {
+    "targets": [
+     "audio_hdr"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_hdr": "E-MB-HDR",
+     "f_panel": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка HD Audio."
+   },
+   "a320m-dvs-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.012,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "a320m-dvs-f_panel": {
+    "targets": [
+     "f_panel"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_hdr": "E-MB-HDR",
+     "usb3_hdr": "E-MB-HDR",
+     "audio_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это F_PANEL."
+   },
+   "a320m-dvs-usb3_hdr": {
+    "targets": [
+     "usb3_hdr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.363,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_hdr": "E-MB-HDR",
+     "atx24": "E-MB-HDR",
+     "sata": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка USB 3.x."
+   },
+   "a320m-dvs-cpu_fan": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.465,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR",
+     "usb_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это CPU_FAN."
+   },
+   "a320m-dvs-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.079,
+     "y": 0.422,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "z490-i-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.047,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "a320m-dvs-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.025,
+     "w": 0.5,
+     "h": 0.67
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "a320m-dvs-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.402,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sio": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "a320m-dvs-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.064,
+     "y": 0.29,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "a320m-dvs-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "n68c-s-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.0,
+     "w": 0.545,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "p5n7a-vm-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.35,
+     "y": 0.0,
+     "w": 0.56,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "a320m-dvs-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.227,
+     "y": 0.49,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "ab350m-vrm": {
+    "targets": [
+     "vrm1",
+     "vrm2"
+    ],
+    "focus": {
+     "x": 0.005,
+     "y": 0.205,
+     "w": 0.5,
+     "h": 0.565
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "ga-ma790xt-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.05,
+     "y": 0.217,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "ab350m-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.463,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2_2": "E-CHIPSET",
+     "m2_1": "E-CHIPSET",
+     "sio": "E-CHIPSET",
+     "vrm1": "E-CHIPSET",
+     "vrm2": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "ab350m-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.74,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "ab350m-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.15,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "ab350m-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.455,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2_2": "E-MB-M2-SATA",
+     "m2_1": "E-MB-M2-SATA",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "ab350m-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.402,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "ab350m-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.142,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p5wd2-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.235,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "sniper-5-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.06,
+     "w": 0.5,
+     "h": 0.515
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "a320m-dvs-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.11,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "k7vt4a-dimm": {
+    "targets": [
+     "dimm2",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.443,
+     "y": 0.442,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "abit-kt7-agp": {
+    "targets": [
+     "agp"
+    ],
+    "focus": {
+     "x": 0.287,
+     "y": 0.18,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pci_1": "E-MB-AGP",
+     "pci_3": "E-MB-AGP",
+     "pci_4": "E-MB-AGP",
+     "pci_5": "E-MB-AGP",
+     "pci_2": "E-MB-AGP",
+     "pci_6": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-AGP",
+    "okText": "Верно. Это слот AGP."
+   },
+   "abit-kt7-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.438,
+     "y": 0.008,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE",
+     "bios": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "p5n7a-vm-dimm": {
+    "targets": [
+     "dimm3",
+     "dimm2",
+     "dimm4",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.29,
+     "y": 0.5,
+     "w": 0.575,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "b450-tuf-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "b450-tuf-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.039,
+     "y": 0.152,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_3": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "m2": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA",
+     "sata_l": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "b450-tuf-sata": {
+    "targets": [
+     "sata",
+     "sata_l"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2": "E-MB-M2-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "b450-tuf-vrm": {
+    "targets": [
+     "vrm2",
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.102,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "b450-tuf-pcie1": {
+    "targets": [
+     "pcie1_3",
+     "pcie1_2",
+     "pcie1_1"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.023,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCIE",
+     "pcie16_1": "E-MB-PCIE"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "p7p55d-e-sata": {
+    "targets": [
+     "sata_l",
+     "sata_12",
+     "sata_b"
+    ],
+    "focus": {
+     "x": 0.003,
+     "y": 0.5,
+     "w": 0.581,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "b450-tuf-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm2",
+     "dimm4",
+     "dimm3"
+    ],
+    "focus": {
+     "x": 0.405,
+     "y": 0.5,
+     "w": 0.54,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "b450-tuf-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.013,
+     "y": 0.213,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "b450-tuf-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.023,
+     "y": 0.48,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2": "E-CHIPSET",
+     "vrm2": "E-CHIPSET",
+     "vrm": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "p5n32-e-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "crosshair-iv-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.62,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "p4i65g-agp": {
+    "targets": [
+     "agp"
+    ],
+    "focus": {
+     "x": 0.095,
+     "y": 0.27,
+     "w": 0.5,
+     "h": 0.56
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pci_2": "E-MB-AGP",
+     "pci_3": "E-MB-AGP",
+     "pci_1": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-AGP",
+    "okText": "Верно. Это слот AGP."
+   },
+   "crosshair-iv-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.448,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "crosshair-iv-dimm": {
+    "targets": [
+     "dimm2",
+     "dimm1",
+     "dimm3",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.021,
+     "y": 0.0,
+     "w": 0.518,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "crosshair-iv-btn_pwr": {
+    "targets": [
+     "btn_start"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.309,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это кнопка включения."
+   },
+   "crosshair-iv-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.412,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "dsbv-d-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.52
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "dsbv-d-dimm": {
+    "targets": [
+     "dimm6",
+     "dimm3",
+     "dimm1",
+     "dimm4",
+     "dimm2",
+     "dimm5"
+    ],
+    "focus": {
+     "x": 0.06,
+     "y": 0.013,
+     "w": 0.59,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "k7vt4a-fdd": {
+    "targets": [
+     "fdd"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.488,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide2": "E-MB-IDE",
+     "ide1": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём FDD."
+   },
+   "dsbv-d-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.19,
+     "y": 0.36,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "dsbv-d-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.035,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps2": "E-MB-ATX",
+     "eps1": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "dsbv-d-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.475,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "dsbv-d-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "f1a75-m-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.332,
+     "y": 0.383,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "f1a75-m-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.74,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "f1a75-m-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.225,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p7p55d-e-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.006,
+     "y": 0.488,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vrm": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "f1a75-m-usb_hdr": {
+    "targets": [
+     "usb_hdr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.308,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка USB 2.0."
+   },
+   "f1a75-m-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sio": "E-CHIPSET",
+     "vrm": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "f1a75-m-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.05,
+     "y": 0.455,
+     "w": 0.515,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "b450-tuf-io": {
+    "targets": [
+     "io_cover"
+    ],
+    "focus": {
+     "x": 0.4,
+     "y": 0.0,
+     "w": 0.6,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "f1a75-m-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "crosshair-iv-pcie16": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_4"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.32,
+     "w": 0.5,
+     "h": 0.518
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "f1a75-m-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.491,
+     "y": 0.325,
+     "w": 0.5,
+     "h": 0.535
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "f1a75-m-pci": {
+    "targets": [
+     "pci"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.32,
+     "w": 0.5,
+     "h": 0.52
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "k9mm-v-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.07,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "g31mg-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.129,
+     "y": 0.185,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "g31mg-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.009,
+     "y": 0.479,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "g31mg-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "g31mg-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.226,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p4i65g-atx": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide1": "E-MB-ATX",
+     "ide2": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "g31mg-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.343,
+     "y": 0.5,
+     "w": 0.6,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "g31mg-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "g31mg-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.057,
+     "y": 0.041,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "g31mg-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.068,
+     "y": 0.154,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "g31mg-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.254,
+     "y": 0.285,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "m5ala-atx": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide2": "E-MB-ATX",
+     "ide1": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "g31mg-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "sniper-5-pcie16": {
+    "targets": [
+     "pcie16_4",
+     "pcie16_3",
+     "pcie16_1",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.132,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_3": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "k9mm-v-pci": {
+    "targets": [
+     "pci_2",
+     "pci_1",
+     "pci_3"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.287,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "g31mg-fdd": {
+    "targets": [
+     "fdd"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.25,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём FDD."
+   },
+   "ga-ma790xt-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.143,
+     "y": 0.47,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE",
+     "bios_b": "E-MB-BRIDGE",
+     "bios_m": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "ga-ma790xt-usb_hdr": {
+    "targets": [
+     "usb_hdr"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.379,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка USB 2.0."
+   },
+   "ga-ma790xt-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.496,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata_purple": "E-MB-IDE",
+     "sata_blue": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "ga-ma790xt-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm4",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.365,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "ab350m-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.406,
+     "y": 0.41,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCIE",
+     "pcie16_1": "E-MB-PCIE"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "ga-ma790xt-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.41,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "ga-ma790xt-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.148,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1_3": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "z490-i-m2": {
+    "targets": [
+     "m2_heatsink"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.5,
+     "w": 0.585,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-M2-SATA",
+     "pcie16": "E-MB-M2-PCIE"
+    },
+    "defaultError": "E-MB-M2",
+    "okText": "Верно. Это слот M.2."
+   },
+   "ga-ma790xt-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.494,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "m5a87-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.463,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "p5n32-e-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.364,
+     "y": 0.5,
+     "w": 0.522,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "ga-ma790xt-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.298,
+     "y": 0.095,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "k7vt4a-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.461,
+     "y": 0.0,
+     "w": 0.535,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "k7vt4a-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.316,
+     "y": 0.208,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "k7vt4a-agp": {
+    "targets": [
+     "agp"
+    ],
+    "focus": {
+     "x": 0.178,
+     "y": 0.306,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pci_2": "E-MB-AGP",
+     "pci_1": "E-MB-AGP",
+     "pci_3": "E-MB-AGP",
+     "pci_4": "E-MB-AGP",
+     "pci_5": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-AGP",
+    "okText": "Верно. Это слот AGP."
+   },
+   "p5n32-e-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.43,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "p5n7a-vm-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.143,
+     "y": 0.023,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "k7vt4a-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "m5a87-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.104,
+     "y": 0.202,
+     "w": 0.5,
+     "h": 0.515
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "k7vt4a-atx": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide2": "E-MB-ATX",
+     "ide1": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "k7vt4a-pci": {
+    "targets": [
+     "pci_2",
+     "pci_1",
+     "pci_3",
+     "pci_4",
+     "pci_5"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.197,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "k7vt4a-ide": {
+    "targets": [
+     "ide2",
+     "ide1"
+    ],
+    "focus": {
+     "x": 0.348,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "k9mm-v-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "k9mm-v-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.005,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE",
+     "bios": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "p5wd2-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata_l": "E-MB-IDE",
+     "sata_black": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "k9mm-v-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.454,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "dsbv-d-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "k9mm-v-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.09,
+     "y": 0.0,
+     "w": 0.565,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "k9mm-v-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.258,
+     "y": 0.373,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "k9mm-v-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.42,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "k9mm-v-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.655,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "k9mm-v-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.295,
+     "y": 0.22,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "m2n68-la-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.133,
+     "y": 0.415,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "m2n68-la-dimm": {
+    "targets": [
+     "dimm2",
+     "dimm3",
+     "dimm4",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.7
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "m2n68-la-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.03,
+     "y": 0.157,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "m2n68-la-pci": {
+    "targets": [
+     "pci"
+    ],
+    "focus": {
+     "x": 0.11,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "m2n68-la-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.73
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "m2n68-la-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.417,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sio": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "m2n68-la-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.49,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "f1a75-m-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.486,
+     "y": 0.488,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCIE",
+     "pcie16_1": "E-MB-PCIE",
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "m2n68-la-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "m2n68-la-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.28,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "m4a78t-e-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.479,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "m4a78t-e-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "m4a78t-e-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.027,
+     "y": 0.451,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "m4a78t-e-sio": {
+    "targets": [
+     "sio"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это Super I/O."
+   },
+   "ga-ma790xt-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.105,
+     "y": 0.155,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_3": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata_purple": "E-MB-PCIE-SATA",
+     "sata_blue": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "m4a78t-e-pcie16": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.456,
+     "y": 0.297,
+     "w": 0.5,
+     "h": 0.523
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_2": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "m4a78t-e-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.362,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCI",
+     "pcie16_2": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "ta990fxe-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "m4a78t-e-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "atx-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.421,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2_1": "E-MB-M2-SATA",
+     "m2_2": "E-MB-M2-SATA",
+     "m2_34": "E-MB-M2-SATA",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "ab350m-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.265,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "m2_2": "E-MB-PCIE-M2",
+     "m2_1": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "m4a78t-e-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.065,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "m4a78t-e-pcie1": {
+    "targets": [
+     "pcie1_2",
+     "pcie1_1"
+    ],
+    "focus": {
+     "x": 0.458,
+     "y": 0.464,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCIE",
+     "pcie16_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "m4a78t-e-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.261,
+     "y": 0.201,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "f1a75-m-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.018,
+     "y": 0.0,
+     "w": 0.607,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "m4a78t-e-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.015,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "m4a78t-e-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.004,
+     "y": 0.5,
+     "w": 0.603,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "sniper-m5-post_led": {
+    "targets": [
+     "post_led"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.205,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это индикатор POST-кодов."
+   },
+   "m5a87-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "m4a78t-e-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.182,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "m5a87-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.03,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "dsbv-d-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.333,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "m5a87-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "m5a87-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.44,
+     "y": 0.0,
+     "w": 0.53,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "m5a87-pci": {
+    "targets": [
+     "pci_1",
+     "pci_3",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.152,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "m5a87-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.02,
+     "y": 0.469,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "m5a87-pcie1": {
+    "targets": [
+     "pcie1_1",
+     "pcie1_2"
+    ],
+    "focus": {
+     "x": 0.104,
+     "y": 0.054,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "m5a99x-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.238,
+     "y": 0.464,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "m5a99x-usb3_hdr": {
+    "targets": [
+     "usb3_hdr"
+    ],
+    "focus": {
+     "x": 0.301,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb_hdr": "E-MB-HDR",
+     "atx24": "E-MB-HDR",
+     "sata": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка USB 3.x."
+   },
+   "n68c-s-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.256,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "m5a99x-pci": {
+    "targets": [
+     "pci_1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.328,
+     "w": 0.5,
+     "h": 0.507
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCI",
+     "pcie16_3": "E-MB-PCI",
+     "pcie16_2": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "m5a99x-pcie1": {
+    "targets": [
+     "pcie1_1",
+     "pcie1_2"
+    ],
+    "focus": {
+     "x": 0.447,
+     "y": 0.486,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCIE",
+     "pcie16_3": "E-MB-PCIE",
+     "pcie16_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "m5a99x-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.461,
+     "y": 0.004,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "m5a99x-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm4",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.014,
+     "y": 0.0,
+     "w": 0.525,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "m5a99x-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.479,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "m5ala-agp": {
+    "targets": [
+     "agp"
+    ],
+    "focus": {
+     "x": 0.284,
+     "y": 0.228,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pci_2": "E-MB-AGP",
+     "pci_4": "E-MB-AGP",
+     "pci_1": "E-MB-AGP",
+     "pci_3": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-AGP",
+    "okText": "Верно. Это слот AGP."
+   },
+   "m5a99x-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.484,
+     "y": 0.19,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "m5a99x-pcie16": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_3",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.32,
+     "w": 0.5,
+     "h": 0.535
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "m5a99x-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "m5a99x-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.129,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "ab350m-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm2",
+     "dimm3",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.13,
+     "y": 0.0,
+     "w": 0.52,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "m5ala-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.178,
+     "y": 0.272,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "m5ala-pci": {
+    "targets": [
+     "pci_2",
+     "pci_4",
+     "pci_1",
+     "pci_3"
+    ],
+    "focus": {
+     "x": 0.443,
+     "y": 0.319,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP",
+     "isa_2": "E-MB-PCI",
+     "isa_1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "m5a87-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.221,
+     "y": 0.267,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "m5ala-isa": {
+    "targets": [
+     "isa_2",
+     "isa_1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.153,
+     "w": 0.5,
+     "h": 0.738
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pci_2": "E-MB-PCI",
+     "pci_4": "E-MB-PCI",
+     "pci_1": "E-MB-PCI",
+     "pci_3": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот ISA."
+   },
+   "m5ala-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.007,
+     "y": 0.07,
+     "w": 0.554,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "m5ala-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "m5ala-ide": {
+    "targets": [
+     "ide2",
+     "ide1"
+    ],
+    "focus": {
+     "x": 0.141,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "m5ala-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.002,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE",
+     "bios": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "n68c-s-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.468,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p5wd2-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.119,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "n68c-s-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "n68c-s-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.101,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "n68c-s-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.125,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "n68c-s-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.068,
+     "y": 0.175,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "n68c-s-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.166,
+     "y": 0.245,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "n68c-s-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.138,
+     "y": 0.035,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "n68c-s-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.35,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "b450-tuf-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.395,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p4i65g-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.27,
+     "y": 0.318,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "abit-kt7-pci": {
+    "targets": [
+     "pci_1",
+     "pci_3",
+     "pci_4",
+     "pci_5",
+     "pci_2",
+     "pci_6"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP",
+     "isa": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "p4i65g-cpu_fan": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.4,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это CPU_FAN."
+   },
+   "p4i65g-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.31,
+     "y": 0.0,
+     "w": 0.69,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "p4i65g-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide1": "E-MB-IDE",
+     "ide2": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "p4i65g-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.31,
+     "y": 0.5,
+     "w": 0.69,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "p4i65g-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.486,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx20": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "p4i65g-bios": {
+    "targets": [
+     "bios"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BIOS",
+     "cmos": "E-MB-BIOS"
+    },
+    "defaultError": "E-MB-BIOS",
+    "okText": "Верно. Это микросхема BIOS."
+   },
+   "p4i65g-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "sniper-m5-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.166,
+     "y": 0.343,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "abit-kt7-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "p4i65g-ide": {
+    "targets": [
+     "ide1",
+     "ide2"
+    ],
+    "focus": {
+     "x": 0.245,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "p4i65g-pci": {
+    "targets": [
+     "pci_2",
+     "pci_3",
+     "pci_1"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.185,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "p4i65g-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.495,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE",
+     "bios": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "ga-ma790xt-sata": {
+    "targets": [
+     "sata_purple",
+     "sata_blue"
+    ],
+    "focus": {
+     "x": 0.021,
+     "y": 0.5,
+     "w": 0.569,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "atx-dimm": {
+    "targets": [
+     "dimm_a2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.057,
+     "w": 0.5,
+     "h": 0.512
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dimm_a1": "E-MB-DIMM",
+     "dimm_b1": "E-MB-DIMM",
+     "dimm_b2": "E-MB-DIMM"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. DIMM_A2: второй слот канала A."
+   },
+   "m4a78t-e-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.456,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "p5n32-e-pcie16": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.037,
+     "y": 0.127,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "p5n32-e-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.292,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "ta990fxe-dimm": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm3",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.446,
+     "y": 0.03,
+     "w": 0.5,
+     "h": 0.555
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "p5n32-e-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.288,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "p5n32-e-vrm": {
+    "targets": [
+     "vrm1",
+     "vrm2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.093,
+     "w": 0.5,
+     "h": 0.519
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "m2n68-la-pcie1": {
+    "targets": [
+     "pcie1_1",
+     "pcie1_2"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "p5n32-e-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.278,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "n68c-s-dimm": {
+    "targets": [
+     "dimm3",
+     "dimm1",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.38,
+     "y": 0.498,
+     "w": 0.585,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "g31mg-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.154,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "p5n32-e-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.254,
+     "y": 0.231,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vrm1": "E-MB-BRIDGE",
+     "vrm2": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "g31mg-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.35,
+     "y": 0.0,
+     "w": 0.625,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "p5n7a-vm-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.208,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p5n7a-vm-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.003,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "p5n7a-vm-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.091,
+     "y": 0.147,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "b450-tuf-m2": {
+    "targets": [
+     "m2"
+    ],
+    "focus": {
+     "x": 0.194,
+     "y": 0.371,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-M2-SATA",
+     "sata_l": "E-MB-M2-SATA",
+     "pcie16_2": "E-MB-M2-PCIE",
+     "pcie16_1": "E-MB-M2-PCIE",
+     "chipset": "E-MB-M2"
+    },
+    "defaultError": "E-MB-M2",
+    "okText": "Верно. Это слот M.2."
+   },
+   "p5n7a-vm-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.04,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "p5n7a-vm-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "p5n7a-vm-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.135,
+     "y": 0.17,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "p5n7a-vm-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "p5n7a-vm-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "m5ala-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "atx-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.409,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "p5wd2-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.146,
+     "y": 0.448,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "sata_l": "E-MB-PCIE-SATA",
+     "sata_black": "E-MB-PCIE-SATA",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "z490-i-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.116,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "p5wd2-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.299,
+     "y": 0.2,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "p5wd2-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "sniper-5-vrm": {
+    "targets": [
+     "vrm3",
+     "vrm2",
+     "vrm1"
+    ],
+    "focus": {
+     "x": 0.16,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "p5wd2-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.6
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "cuv4x-c-atx": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.093,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "m5a99x-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.389,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "p5wd2-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.017,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCIE",
+     "pcie16_1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "pci_3": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "p5wd2-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "p5wd2-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2",
+     "pci_3"
+    ],
+    "focus": {
+     "x": 0.112,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "p5wd2-dimm": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.548
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "p7p55d-e-dimm": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm1",
+     "dimm3"
+    ],
+    "focus": {
+     "x": 0.455,
+     "y": 0.496,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "f1a75-m-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.375,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "p5wd2-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "k7vt4a-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.473,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE",
+     "bios": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "p7p55d-e-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.083,
+     "y": 0.122,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "p7p55d-e-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.377,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps8": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "p7p55d-e-btn_pwr": {
+    "targets": [
+     "btn_pwr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это кнопка включения."
+   },
+   "p7p55d-e-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.043,
+     "y": 0.151,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_2": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "sata_l": "E-MB-PCIE-SATA",
+     "sata_12": "E-MB-PCIE-SATA",
+     "sata_b": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "p7p55d-e-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.43,
+     "y": 0.0,
+     "w": 0.53,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "ta990fxe-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.241,
+     "y": 0.285,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "p7p55d-e-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.425,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "p7p55d-e-ide": {
+    "targets": [
+     "ide"
+    ],
+    "focus": {
+     "x": 0.111,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata_l": "E-MB-IDE",
+     "sata_12": "E-MB-IDE",
+     "sata_b": "E-MB-IDE",
+     "atx24": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE",
+    "okText": "Верно. Это разъём IDE."
+   },
+   "sniper-5-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.167,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "crosshair-iv-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.155,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "sniper-5-btn_pwr": {
+    "targets": [
+     "btn_pwr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это кнопка включения."
+   },
+   "sniper-5-dimm": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm3",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.073,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "sniper-5-post_led": {
+    "targets": [
+     "post_led"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.055,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это индикатор POST-кодов."
+   },
+   "sniper-5-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.443,
+     "y": 0.435,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vrm3": "E-CHIPSET",
+     "vrm2": "E-CHIPSET",
+     "vrm1": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "cuv4x-c-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2",
+     "pci_3",
+     "pci_4",
+     "pci_5"
+    ],
+    "focus": {
+     "x": 0.22,
+     "y": 0.485,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "sniper-5-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.435,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "sniper-m5-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.208,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "sniper-m5-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.72
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "sniper-m5-btn_pwr": {
+    "targets": [
+     "btn_pwr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это кнопка включения."
+   },
+   "sniper-m5-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "sniper-m5-cpu_fan": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это CPU_FAN."
+   },
+   "sniper-m5-bios": {
+    "targets": [
+     "bios_b"
+    ],
+    "focus": {
+     "x": 0.208,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "cmos": "E-MB-BIOS",
+     "bios_m": "E-MB-BIOS"
+    },
+    "defaultError": "E-MB-BIOS",
+    "okText": "Верно. Это резервная микросхема BIOS (B_BIOS)."
+   },
+   "dsbv-d-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.255,
+     "y": 0.182,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "sniper-m5-vrm": {
+    "targets": [
+     "vrm2",
+     "vrm1"
+    ],
+    "focus": {
+     "x": 0.09,
+     "y": 0.005,
+     "w": 0.5,
+     "h": 0.635
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "sniper-m5-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.178,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "sniper-m5-dimm": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm3",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.04,
+     "w": 0.5,
+     "h": 0.65
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "sniper-m5-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "vrm2": "E-CHIPSET",
+     "vrm1": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "ta990fxe-cmos": {
+    "targets": [
+     "cmos"
+    ],
+    "focus": {
+     "x": 0.479,
+     "y": 0.344,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-CMOS",
+    "okText": "Верно. Это батарейка CMOS."
+   },
+   "ta990fxe-pcie16": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.191,
+     "y": 0.468,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "ta990fxe-vrm": {
+    "targets": [
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "ta990fxe-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.203,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX",
+    "okText": "Верно. Это основной разъём питания ATX."
+   },
+   "ta990fxe-sb": {
+    "targets": [
+     "sb"
+    ],
+    "focus": {
+     "x": 0.414,
+     "y": 0.444,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это южный мост."
+   },
+   "ta990fxe-io": {
+    "targets": [
+     "io"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.635
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "ta990fxe-pci": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.15,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_3": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "okText": "Верно. Это слот PCI."
+   },
+   "ta990fxe-eps": {
+    "targets": [
+     "eps"
+    ],
+    "focus": {
+     "x": 0.016,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS",
+    "okText": "Верно. Это разъём питания процессора."
+   },
+   "ta990fxe-pcie1": {
+    "targets": [
+     "pcie1"
+    ],
+    "focus": {
+     "x": 0.092,
+     "y": 0.438,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCIE",
+     "pcie16_3": "E-MB-PCIE",
+     "pcie16_1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x1."
+   },
+   "z490-i-vrm": {
+    "targets": [
+     "vrm_left",
+     "vrm_top"
+    ],
+    "focus": {
+     "x": 0.24,
+     "y": 0.09,
+     "w": 0.585,
+     "h": 0.63
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-VRM",
+    "okText": "Верно. Это VRM."
+   },
+   "z490-i-usb3_hdr": {
+    "targets": [
+     "usb3_hdr"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.29,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-HDR",
+     "sata": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это колодка USB 3.x."
+   },
+   "z490-i-cpu_fan": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.417,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR",
+    "okText": "Верно. Это CPU_FAN."
+   },
+   "z490-i-pcie16": {
+    "targets": [
+     "pcie16"
+    ],
+    "focus": {
+     "x": 0.27,
+     "y": 0.5,
+     "w": 0.532,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2_heatsink": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "okText": "Верно. Это слот PCIe x16."
+   },
+   "z490-i-dimm": {
+    "targets": [
+     "dimm2",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.79
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-DIMM",
+    "okText": "Верно. Это слот памяти DIMM."
+   },
+   "z490-i-sata": {
+    "targets": [
+     "sata"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2_heatsink": "E-MB-M2-SATA",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "okText": "Верно. Это разъёмы SATA."
+   },
+   "abit-kt7-nb": {
+    "targets": [
+     "nb"
+    ],
+    "focus": {
+     "x": 0.125,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sb": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE",
+    "okText": "Верно. Это северный мост."
+   },
+   "crosshair-iv-chipset": {
+    "targets": [
+     "chipset"
+    ],
+    "focus": {
+     "x": 0.486,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sio": "E-CHIPSET",
+     "vrm": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это чипсет."
+   },
+   "z490-i-io": {
+    "targets": [
+     "io_cover"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.005,
+     "w": 0.5,
+     "h": 0.945
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-IO",
+    "okText": "Верно. Это задняя панель."
+   },
+   "z490-i-sio": {
+    "targets": [
+     "sio"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-CHIPSET",
+    "okText": "Верно. Это Super I/O."
+   }
+  },
+  "t2": {
+   "m5ala-isa-all": {
+    "targets": [
+     "isa_2",
+     "isa_1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.153,
+     "w": 0.5,
+     "h": 0.738
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pci_2": "E-MB-PCI",
+     "pci_4": "E-MB-PCI",
+     "pci_1": "E-MB-PCI",
+     "pci_3": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "crosshair-iv-pcie16-all": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_4"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.32,
+     "w": 0.5,
+     "h": 0.518
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "atx-eps-all": {
+    "targets": [
+     "eps_1",
+     "eps_2"
+    ],
+    "focus": {
+     "x": 0.054,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "atx24": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m5a99x-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm4",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.014,
+     "y": 0.0,
+     "w": 0.525,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "atx-dimm-all": {
+    "targets": [
+     "dimm_a1",
+     "dimm_a2",
+     "dimm_b1",
+     "dimm_b2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.057,
+     "w": 0.5,
+     "h": 0.512
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "ab350m-vrm-all": {
+    "targets": [
+     "vrm1",
+     "vrm2"
+    ],
+    "focus": {
+     "x": 0.005,
+     "y": 0.205,
+     "w": 0.5,
+     "h": 0.565
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "b450-tuf-sata-all": {
+    "targets": [
+     "sata",
+     "sata_l"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "m2": "E-MB-M2-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "b450-tuf-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm2",
+     "dimm4",
+     "dimm3"
+    ],
+    "focus": {
+     "x": 0.405,
+     "y": 0.5,
+     "w": 0.54,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "sniper-m5-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.178,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "m4a78t-e-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.065,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "m4a78t-e-pcie16-all": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.456,
+     "y": 0.297,
+     "w": 0.5,
+     "h": 0.523
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_2": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "z490-i-m2-all": {
+    "targets": [
+     "m2_heatsink"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.5,
+     "w": 0.585,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-M2-SATA",
+     "pcie16": "E-MB-M2-PCIE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 1 шт."
+   },
+   "b450-tuf-m2-all": {
+    "targets": [
+     "m2"
+    ],
+    "focus": {
+     "x": 0.194,
+     "y": 0.371,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-M2-SATA",
+     "sata_l": "E-MB-M2-SATA",
+     "pcie16_2": "E-MB-M2-PCIE",
+     "pcie16_1": "E-MB-M2-PCIE",
+     "chipset": "E-MB-M2"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 1 шт."
+   },
+   "sniper-5-pcie16-all": {
+    "targets": [
+     "pcie16_4",
+     "pcie16_3",
+     "pcie16_1",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.132,
+     "y": 0.44,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_3": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "b450-tuf-vrm-all": {
+    "targets": [
+     "vrm2",
+     "vrm"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.102,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "b450-tuf-pcie1-all": {
+    "targets": [
+     "pcie1_3",
+     "pcie1_2",
+     "pcie1_1"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.023,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCIE",
+     "pcie16_1": "E-MB-PCIE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "crosshair-iv-dimm-all": {
+    "targets": [
+     "dimm2",
+     "dimm1",
+     "dimm3",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.021,
+     "y": 0.0,
+     "w": 0.518,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "ga-ma790xt-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm4",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.365,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "k7vt4a-pci-all": {
+    "targets": [
+     "pci_2",
+     "pci_1",
+     "pci_3",
+     "pci_4",
+     "pci_5"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.197,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 5 шт."
+   },
+   "p4i65g-ide-all": {
+    "targets": [
+     "ide1",
+     "ide2"
+    ],
+    "focus": {
+     "x": 0.245,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "ab350m-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.265,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "m2_2": "E-MB-PCIE-M2",
+     "m2_1": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m4a78t-e-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.362,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCI",
+     "pcie16_2": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "ab350m-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm2",
+     "dimm3",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.13,
+     "y": 0.0,
+     "w": 0.52,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "abit-kt7-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_3",
+     "pci_4",
+     "pci_5",
+     "pci_2",
+     "pci_6"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP",
+     "isa": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 6 шт."
+   },
+   "n68c-s-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.125,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m5a99x-pcie1-all": {
+    "targets": [
+     "pcie1_1",
+     "pcie1_2"
+    ],
+    "focus": {
+     "x": 0.447,
+     "y": 0.486,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCIE",
+     "pcie16_3": "E-MB-PCIE",
+     "pcie16_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m5a87-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.463,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "p5wd2-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.146,
+     "y": 0.448,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "sata_l": "E-MB-PCIE-SATA",
+     "sata_black": "E-MB-PCIE-SATA",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "sniper-m5-dimm-all": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm3",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.04,
+     "w": 0.5,
+     "h": 0.65
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "ga-ma790xt-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.148,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1_3": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p7p55d-e-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.043,
+     "y": 0.151,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_2": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "sata_l": "E-MB-PCIE-SATA",
+     "sata_12": "E-MB-PCIE-SATA",
+     "sata_b": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "n68c-s-dimm-all": {
+    "targets": [
+     "dimm3",
+     "dimm1",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.38,
+     "y": 0.498,
+     "w": 0.585,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "z490-i-dimm-all": {
+    "targets": [
+     "dimm2",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.79
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "sniper-5-dimm-all": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm3",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.073,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "k7vt4a-dimm-all": {
+    "targets": [
+     "dimm2",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.443,
+     "y": 0.442,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p5n7a-vm-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.003,
+     "y": 0.12,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "a320m-dvs-dimm-all": {
+    "targets": [
+     "dimm2",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.06,
+     "w": 0.5,
+     "h": 0.64
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m4a78t-e-pcie1-all": {
+    "targets": [
+     "pcie1_2",
+     "pcie1_1"
+    ],
+    "focus": {
+     "x": 0.458,
+     "y": 0.464,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_1": "E-MB-PCIE",
+     "pcie16_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p5n32-e-vrm-all": {
+    "targets": [
+     "vrm1",
+     "vrm2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.093,
+     "w": 0.5,
+     "h": 0.519
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m5ala-pci-all": {
+    "targets": [
+     "pci_2",
+     "pci_4",
+     "pci_1",
+     "pci_3"
+    ],
+    "focus": {
+     "x": 0.443,
+     "y": 0.319,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP",
+     "isa_2": "E-MB-PCI",
+     "isa_1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "m5a99x-pcie16-all": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_3",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.32,
+     "w": 0.5,
+     "h": 0.535
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "p5n32-e-pcie16-all": {
+    "targets": [
+     "pcie16_1",
+     "pcie16_2"
+    ],
+    "focus": {
+     "x": 0.037,
+     "y": 0.127,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m5a87-pcie1-all": {
+    "targets": [
+     "pcie1_1",
+     "pcie1_2"
+    ],
+    "focus": {
+     "x": 0.104,
+     "y": 0.054,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_3": "E-MB-PCI",
+     "pci_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p4i65g-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.31,
+     "y": 0.5,
+     "w": 0.69,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "k9mm-v-pci-all": {
+    "targets": [
+     "pci_2",
+     "pci_1",
+     "pci_3"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.287,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "p5wd2-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2",
+     "pci_3"
+    ],
+    "focus": {
+     "x": 0.112,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "p7p55d-e-dimm-all": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm1",
+     "dimm3"
+    ],
+    "focus": {
+     "x": 0.455,
+     "y": 0.496,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "f1a75-m-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.018,
+     "y": 0.0,
+     "w": 0.607,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "m5a87-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_3",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.152,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1_1": "E-MB-PCI",
+     "pcie1_2": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "m2n68-la-dimm-all": {
+    "targets": [
+     "dimm2",
+     "dimm3",
+     "dimm4",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.7
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "ta990fxe-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.15,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16_2": "E-MB-PCI",
+     "pcie16_3": "E-MB-PCI",
+     "pcie16_1": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p4i65g-pci-all": {
+    "targets": [
+     "pci_2",
+     "pci_3",
+     "pci_1"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.185,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "agp": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "p7p55d-e-sata-all": {
+    "targets": [
+     "sata_l",
+     "sata_12",
+     "sata_b"
+    ],
+    "focus": {
+     "x": 0.003,
+     "y": 0.5,
+     "w": 0.581,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "ga-ma790xt-sata-all": {
+    "targets": [
+     "sata_purple",
+     "sata_blue"
+    ],
+    "focus": {
+     "x": 0.021,
+     "y": 0.5,
+     "w": 0.569,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p5n7a-vm-dimm-all": {
+    "targets": [
+     "dimm3",
+     "dimm2",
+     "dimm4",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.29,
+     "y": 0.5,
+     "w": 0.575,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "k7vt4a-ide-all": {
+    "targets": [
+     "ide2",
+     "ide1"
+    ],
+    "focus": {
+     "x": 0.348,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "ga-ma790xt-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.105,
+     "y": 0.155,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_3": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata_purple": "E-MB-PCIE-SATA",
+     "sata_blue": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "p5wd2-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.548
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "g31mg-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.343,
+     "y": 0.5,
+     "w": 0.6,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "atx-m2-all": {
+    "targets": [
+     "m2_1",
+     "m2_2",
+     "m2_34"
+    ],
+    "focus": {
+     "x": 0.046,
+     "y": 0.428,
+     "w": 0.925,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sata": "E-MB-M2-SATA",
+     "pcie16_1": "E-MB-M2-PCIE",
+     "pcie16_2": "E-MB-M2-PCIE",
+     "chipset": "E-MB-M2"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "b450-tuf-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.039,
+     "y": 0.152,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1_3": "E-MB-PCIE",
+     "pcie1_2": "E-MB-PCIE",
+     "pcie1_1": "E-MB-PCIE",
+     "m2": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA",
+     "sata_l": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "sniper-m5-bios-all": {
+    "targets": [
+     "bios_m",
+     "bios_b"
+    ],
+    "focus": {
+     "x": 0.237,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "cmos": "E-MB-BIOS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "m2n68-la-pcie1-all": {
+    "targets": [
+     "pcie1_1",
+     "pcie1_2"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCIE",
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "sniper-5-vrm-all": {
+    "targets": [
+     "vrm3",
+     "vrm2",
+     "vrm1"
+    ],
+    "focus": {
+     "x": 0.16,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.505
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "p5n32-e-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2",
+     "dimm4"
+    ],
+    "focus": {
+     "x": 0.364,
+     "y": 0.5,
+     "w": 0.522,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "sniper-m5-vrm-all": {
+    "targets": [
+     "vrm2",
+     "vrm1"
+    ],
+    "focus": {
+     "x": 0.09,
+     "y": 0.005,
+     "w": 0.5,
+     "h": 0.635
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "g31mg-pci-all": {
+    "targets": [
+     "pci_1",
+     "pci_2"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.154,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "dsbv-d-dimm-all": {
+    "targets": [
+     "dimm6",
+     "dimm3",
+     "dimm1",
+     "dimm4",
+     "dimm2",
+     "dimm5"
+    ],
+    "focus": {
+     "x": 0.06,
+     "y": 0.013,
+     "w": 0.59,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 6 шт."
+   },
+   "m5ala-dimm-all": {
+    "targets": [
+     "dimm1",
+     "dimm3",
+     "dimm2"
+    ],
+    "focus": {
+     "x": 0.007,
+     "y": 0.07,
+     "w": 0.554,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "ta990fxe-dimm-all": {
+    "targets": [
+     "dimm4",
+     "dimm2",
+     "dimm3",
+     "dimm1"
+    ],
+    "focus": {
+     "x": 0.446,
+     "y": 0.03,
+     "w": 0.5,
+     "h": 0.555
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 4 шт."
+   },
+   "f1a75-m-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.491,
+     "y": 0.325,
+     "w": 0.5,
+     "h": 0.535
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "ta990fxe-pcie16-all": {
+    "targets": [
+     "pcie16_2",
+     "pcie16_3",
+     "pcie16_1"
+    ],
+    "focus": {
+     "x": 0.191,
+     "y": 0.468,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie1": "E-MB-PCIE",
+     "pci_1": "E-MB-PCI",
+     "pci_2": "E-MB-PCI",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 3 шт."
+   },
+   "m5ala-ide-all": {
+    "targets": [
+     "ide2",
+     "ide1"
+    ],
+    "focus": {
+     "x": 0.141,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fdd": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   },
+   "z490-i-vrm-all": {
+    "targets": [
+     "vrm_left",
+     "vrm_top"
+    ],
+    "focus": {
+     "x": 0.24,
+     "y": 0.09,
+     "w": 0.585,
+     "h": 0.63
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-ALL",
+    "okText": "Верно. Отмечено всё: 2 шт."
+   }
+  },
+  "t3": {
+   "ta990fxe-pci": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "p5wd2-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "ga-ma790xt-pci": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "p5n32-e-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "m4a78t-e-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m4a78t-e-pci": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "sniper-m5-pcie16": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "m5a87-pci": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "k7vt4a-dimm": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "p4i65g-pci": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "sniper-5-pcie16": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "f1a75-m-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "z490-i-dimm": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "crosshair-iv-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "ga-ma790xt-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "dsbv-d-dimm": {
+    "number": {
+     "value": 6,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 6."
+   },
+   "k9mm-v-dimm": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "p5n32-e-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m4a78t-e-pcie1": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "atx-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "m5a99x-pcie16": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "m5a87-pcie1": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "b450-tuf-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "b450-tuf-pcie1": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "p4i65g-dimm": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m5a99x-pcie1": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "g31mg-pci": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m5a99x-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "p5n7a-vm-pci": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m5a87-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "ga-ma790xt-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "b450-tuf-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m2n68-la-pcie1": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "crosshair-iv-pcie16": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "a320m-dvs-dimm": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "k7vt4a-pci": {
+    "number": {
+     "value": 5,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 5."
+   },
+   "ta990fxe-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "m4a78t-e-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "sniper-m5-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "p5wd2-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "f1a75-m-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "p7p55d-e-pcie16": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "sniper-5-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "ta990fxe-pcie16": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "m5ala-pci": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "m5ala-dimm": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "n68c-s-pci": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "m2n68-la-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "ab350m-pcie16": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "abit-kt7-pci": {
+    "number": {
+     "value": 6,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 6."
+   },
+   "g31mg-dimm": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 2."
+   },
+   "k9mm-v-pci": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "p7p55d-e-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "p5wd2-pci": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 3."
+   },
+   "p5n7a-vm-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "ab350m-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   },
+   "n68c-s-dimm": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-MB-COUNT",
+    "okText": "Верно. На этой плате 4."
+   }
+  },
+  "t4": {
+   "ab350m-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM4: AMD Ryzen 1000–5000."
+   },
+   "p5n32-e-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA775: Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad."
+   },
+   "am4-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM4: AMD Ryzen 1000–5000."
+   },
+   "m5ala-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Socket 7: Intel Pentium (P54C, MMX), AMD K5 и K6."
+   },
+   "sniper-5-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1150: сокет LGA."
+   },
+   "atx-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1700: сокет LGA."
+   },
+   "m4a78t-e-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM3: AMD Phenom II и Athlon II."
+   },
+   "am4-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM4: сокет PGA."
+   },
+   "am5-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM5: сокет LGA."
+   },
+   "am5-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM5: AMD Ryzen 7000, 8000 и 9000."
+   },
+   "am5-mem": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-MEM",
+     "o3": "E-SOCK-MEM",
+     "o4": "E-SOCK-MEM"
+    },
+    "okText": "Верно. AM5: только DDR5."
+   },
+   "lga1200-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1200: сокет LGA."
+   },
+   "sniper-m5-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1150: Intel Core 4-го и 5-го поколения (Haswell, Broadwell)."
+   },
+   "ga-ma790xt-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM3: сокет PGA."
+   },
+   "m5ala-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. Socket 7: сокет PGA."
+   },
+   "abit-kt7-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. Socket A: сокет PGA."
+   },
+   "lga1200-mem": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-MEM",
+     "o2": "E-SOCK-MEM",
+     "o4": "E-SOCK-MEM"
+    },
+    "okText": "Верно. LGA1200: DDR4."
+   },
+   "ga-ma790xt-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM3: AMD Phenom II и Athlon II."
+   },
+   "k9mm-v-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM2: AMD Athlon 64, Athlon 64 X2, Sempron."
+   },
+   "b450-tuf-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM4: AMD Ryzen 1000–5000."
+   },
+   "lga1700-mem": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-MEM",
+     "o2": "E-SOCK-MEM",
+     "o3": "E-SOCK-MEM"
+    },
+    "okText": "Верно. LGA1700: DDR4 или DDR5, в зависимости от модели платы."
+   },
+   "lga1700-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1700: сокет LGA."
+   },
+   "m5a87-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM3+: сокет PGA."
+   },
+   "p4i65g-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Socket 478: Intel Pentium 4 и Celeron (Northwood, Prescott)."
+   },
+   "p7p55d-e-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1156: сокет LGA."
+   },
+   "p5n7a-vm-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA775: Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad."
+   },
+   "m2n68-la-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM2: сокет PGA."
+   },
+   "a320m-dvs-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM4: сокет PGA."
+   },
+   "p7p55d-e-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1156: Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)."
+   },
+   "atx-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1700: Intel Core 12, 13 и 14 поколения."
+   },
+   "abit-kt7-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Socket A: AMD Athlon, Athlon XP, Duron."
+   },
+   "ta990fxe-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM3+: AMD FX."
+   },
+   "ta990fxe-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM3+: сокет PGA."
+   },
+   "crosshair-iv-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM3: сокет PGA."
+   },
+   "k7vt4a-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Socket A: AMD Athlon, Athlon XP, Duron."
+   },
+   "z490-i-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1200: Intel Core 10 и 11 поколения."
+   },
+   "g31mg-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA775: Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad."
+   },
+   "lga1700-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1700: Intel Core 12, 13 и 14 поколения."
+   },
+   "lga1851-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1851: сокет LGA."
+   },
+   "m2n68-la-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM2: AMD Athlon 64, Athlon 64 X2, Sempron."
+   },
+   "sniper-m5-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1150: сокет LGA."
+   },
+   "p5wd2-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA775: Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad."
+   },
+   "m5a87-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM3+: AMD FX."
+   },
+   "ab350m-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM4: сокет PGA."
+   },
+   "p5n32-e-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA775: сокет LGA."
+   },
+   "p4i65g-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. Socket 478: сокет PGA."
+   },
+   "lga1200-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1200: Intel Core 10 и 11 поколения."
+   },
+   "cuv4x-c-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Socket 370: Intel Pentium III и Celeron (Coppermine, Tualatin)."
+   },
+   "lga1851-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1851: Intel Core Ultra 200S."
+   },
+   "f1a75-m-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. FM1: сокет PGA."
+   },
+   "cuv4x-c-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. Socket 370: сокет PGA."
+   },
+   "lga1851-mem": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-MEM",
+     "o4": "E-SOCK-MEM",
+     "o3": "E-SOCK-MEM"
+    },
+    "okText": "Верно. LGA1851: только DDR5."
+   },
+   "crosshair-iv-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM3: AMD Phenom II и Athlon II."
+   },
+   "f1a75-m-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. FM1: AMD A4, A6, A8 первого поколения (Llano)."
+   },
+   "g31mg-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA775: сокет LGA."
+   },
+   "z490-i-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA1200: сокет LGA."
+   },
+   "am4-mem": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-MEM",
+     "o2": "E-SOCK-MEM",
+     "o3": "E-SOCK-MEM"
+    },
+    "okText": "Верно. AM4: DDR4."
+   },
+   "dsbv-d-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA771: сокет LGA."
+   },
+   "m5a99x-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM3+: сокет PGA."
+   },
+   "dsbv-d-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA771: Intel Xeon 5000, 5100, 5300 и 5400."
+   },
+   "b450-tuf-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM4: сокет PGA."
+   },
+   "a320m-dvs-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM4: AMD Ryzen 1000–5000."
+   },
+   "p5wd2-type": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. LGA775: сокет LGA."
+   },
+   "m5a99x-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AM3+: AMD FX."
+   },
+   "sniper-5-cpu": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. LGA1150: Intel Core 4-го и 5-го поколения (Haswell, Broadwell)."
+   }
+  },
+  "t5": {
+   "s01": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s02": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s03": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s04": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s05": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s06": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s07": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s08": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s09": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s10": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s11": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s12": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s13": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s14": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s15": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s16": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s17": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s18": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s19": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s20": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s21": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s22": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s23": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s24": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   },
+   "s25": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Сокет и процессоры совпадают."
+   }
+  },
+  "t6": {
+   "pch": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-CHIPSET"
+    },
+    "okText": "Верно. PCH: Platform Controller Hub."
+   },
+   "dmi": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-CHIPSET",
+     "o3": "E-CHIPSET",
+     "o2": "E-CHIPSET"
+    },
+    "okText": "Верно. DMI (Direct Media Interface)."
+   },
+   "am5link": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-CHIPSET"
+    },
+    "okText": "Верно. У AM5 чипсет висит на PCIe 4.0 x4."
+   },
+   "onpch": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CHIPSET",
+     "o4": "E-CHIPSET"
+    },
+    "okText": "Верно. SATA идёт от чипсета."
+   },
+   "bios": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. Флеш BIOS подключена к PCH по SPI."
+   },
+   "nb": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-CHIPSET",
+     "o3": "E-CHIPSET"
+    },
+    "okText": "Верно. Контроллер памяти теперь в процессоре."
+   },
+   "mc": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MC-NB",
+     "o4": "E-CHIPSET"
+    },
+    "okText": "Верно. Контроллер памяти встроен в процессор."
+   }
+  },
+  "t7": {
+   "g1x1": {
+    "number": {
+     "value": 0.25,
+     "tol": 0.011
+    },
+    "errors": {
+     "0.31": "E-PCIE-ENC",
+     "0,31": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 2.5 ГТ/с × 8/10 / 8 × 1 ≈ 0.25 ГБ/с."
+   },
+   "g1x2": {
+    "number": {
+     "value": 0.5,
+     "tol": 0.011
+    },
+    "errors": {
+     "0.62": "E-PCIE-ENC",
+     "0,62": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 2.5 ГТ/с × 8/10 / 8 × 2 ≈ 0.50 ГБ/с."
+   },
+   "g1x4": {
+    "number": {
+     "value": 1.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "1.25": "E-PCIE-ENC",
+     "1,25": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 2.5 ГТ/с × 8/10 / 8 × 4 ≈ 1.00 ГБ/с."
+   },
+   "g1x8": {
+    "number": {
+     "value": 2.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "2.50": "E-PCIE-ENC",
+     "2,50": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 2.5 ГТ/с × 8/10 / 8 × 8 ≈ 2.00 ГБ/с."
+   },
+   "g1x16": {
+    "number": {
+     "value": 4.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "5.00": "E-PCIE-ENC",
+     "5,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 2.5 ГТ/с × 8/10 / 8 × 16 ≈ 4.00 ГБ/с."
+   },
+   "g2x1": {
+    "number": {
+     "value": 0.5,
+     "tol": 0.011
+    },
+    "errors": {
+     "0.62": "E-PCIE-ENC",
+     "0,62": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 5 ГТ/с × 8/10 / 8 × 1 ≈ 0.50 ГБ/с."
+   },
+   "g2x2": {
+    "number": {
+     "value": 1.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "1.25": "E-PCIE-ENC",
+     "1,25": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 5 ГТ/с × 8/10 / 8 × 2 ≈ 1.00 ГБ/с."
+   },
+   "g2x4": {
+    "number": {
+     "value": 2.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "2.50": "E-PCIE-ENC",
+     "2,50": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 5 ГТ/с × 8/10 / 8 × 4 ≈ 2.00 ГБ/с."
+   },
+   "g2x8": {
+    "number": {
+     "value": 4.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "5.00": "E-PCIE-ENC",
+     "5,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 5 ГТ/с × 8/10 / 8 × 8 ≈ 4.00 ГБ/с."
+   },
+   "g2x16": {
+    "number": {
+     "value": 8.0,
+     "tol": 0.011
+    },
+    "errors": {
+     "10.00": "E-PCIE-ENC",
+     "10,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 5 ГТ/с × 8/10 / 8 × 16 ≈ 8.00 ГБ/с."
+   },
+   "g3x1": {
+    "number": {
+     "value": 0.98,
+     "tol": 0.011
+    },
+    "errors": {
+     "1.00": "E-PCIE-ENC",
+     "1,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 8 ГТ/с × 128/130 / 8 × 1 ≈ 0.98 ГБ/с."
+   },
+   "g3x2": {
+    "number": {
+     "value": 1.97,
+     "tol": 0.011
+    },
+    "errors": {
+     "2.00": "E-PCIE-ENC",
+     "2,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 8 ГТ/с × 128/130 / 8 × 2 ≈ 1.97 ГБ/с."
+   },
+   "g3x4": {
+    "number": {
+     "value": 3.94,
+     "tol": 0.011
+    },
+    "errors": {
+     "4.00": "E-PCIE-ENC",
+     "4,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 8 ГТ/с × 128/130 / 8 × 4 ≈ 3.94 ГБ/с."
+   },
+   "g3x8": {
+    "number": {
+     "value": 7.88,
+     "tol": 0.011
+    },
+    "errors": {
+     "8.00": "E-PCIE-ENC",
+     "8,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 8 ГТ/с × 128/130 / 8 × 8 ≈ 7.88 ГБ/с."
+   },
+   "g3x16": {
+    "number": {
+     "value": 15.75,
+     "tol": 0.011
+    },
+    "errors": {
+     "16.00": "E-PCIE-ENC",
+     "16,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 8 ГТ/с × 128/130 / 8 × 16 ≈ 15.75 ГБ/с."
+   },
+   "g4x1": {
+    "number": {
+     "value": 1.97,
+     "tol": 0.011
+    },
+    "errors": {
+     "2.00": "E-PCIE-ENC",
+     "2,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 16 ГТ/с × 128/130 / 8 × 1 ≈ 1.97 ГБ/с."
+   },
+   "g4x2": {
+    "number": {
+     "value": 3.94,
+     "tol": 0.011
+    },
+    "errors": {
+     "4.00": "E-PCIE-ENC",
+     "4,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 16 ГТ/с × 128/130 / 8 × 2 ≈ 3.94 ГБ/с."
+   },
+   "g4x4": {
+    "number": {
+     "value": 7.88,
+     "tol": 0.011
+    },
+    "errors": {
+     "8.00": "E-PCIE-ENC",
+     "8,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 16 ГТ/с × 128/130 / 8 × 4 ≈ 7.88 ГБ/с."
+   },
+   "g4x8": {
+    "number": {
+     "value": 15.75,
+     "tol": 0.011
+    },
+    "errors": {
+     "16.00": "E-PCIE-ENC",
+     "16,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 16 ГТ/с × 128/130 / 8 × 8 ≈ 15.75 ГБ/с."
+   },
+   "g4x16": {
+    "number": {
+     "value": 31.51,
+     "tol": 0.011
+    },
+    "errors": {
+     "32.00": "E-PCIE-ENC",
+     "32,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 16 ГТ/с × 128/130 / 8 × 16 ≈ 31.51 ГБ/с."
+   },
+   "g5x1": {
+    "number": {
+     "value": 3.94,
+     "tol": 0.011
+    },
+    "errors": {
+     "4.00": "E-PCIE-ENC",
+     "4,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 32 ГТ/с × 128/130 / 8 × 1 ≈ 3.94 ГБ/с."
+   },
+   "g5x2": {
+    "number": {
+     "value": 7.88,
+     "tol": 0.011
+    },
+    "errors": {
+     "8.00": "E-PCIE-ENC",
+     "8,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 32 ГТ/с × 128/130 / 8 × 2 ≈ 7.88 ГБ/с."
+   },
+   "g5x4": {
+    "number": {
+     "value": 15.75,
+     "tol": 0.011
+    },
+    "errors": {
+     "16.00": "E-PCIE-ENC",
+     "16,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 32 ГТ/с × 128/130 / 8 × 4 ≈ 15.75 ГБ/с."
+   },
+   "g5x8": {
+    "number": {
+     "value": 31.51,
+     "tol": 0.011
+    },
+    "errors": {
+     "32.00": "E-PCIE-ENC",
+     "32,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 32 ГТ/с × 128/130 / 8 × 8 ≈ 31.51 ГБ/с."
+   },
+   "g5x16": {
+    "number": {
+     "value": 63.02,
+     "tol": 0.011
+    },
+    "errors": {
+     "64.00": "E-PCIE-ENC",
+     "64,00": "E-PCIE-ENC"
+    },
+    "defaultError": "E-PCIE-CALC",
+    "okText": "Верно. 32 ГТ/с × 128/130 / 8 × 16 ≈ 63.02 ГБ/с."
+   }
+  },
+  "t8": {
+   "fp": {
+    "cause": "c_fp",
+    "action": "a_fp",
+    "mustInspect": [
+     "fpanel"
+    ],
+    "facts": {
+     "psu": {
+      "text": "Выключатель в положении I. На фиолетовом проводе +5VSB: 5,02 В.",
+      "norm": true
+     },
+     "atx24": {
+      "text": "Разъём вставлен до защёлки.",
+      "norm": true
+     },
+     "eps": {
+      "text": "Кабель EPS12V подключён, защёлка на месте.",
+      "norm": true
+     },
+     "fpanel": {
+      "text": "Провода кнопки PWR_SW надеты на контакты HDD_LED.",
+      "norm": false
+     },
+     "dimm": {
+      "text": "Два модуля в слотах A2 и B2, защёлки закрыты.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Ни один индикатор не загорается.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_eps": "E-BOOT-EPS",
+     "a_eps": "E-BOOT-EPS",
+     "c_atx": "E-BOOT-ATX",
+     "a_atx": "E-BOOT-ATX",
+     "c_dimm": "E-BOOT-DIMM",
+     "a_dimm": "E-BOOT-DIMM",
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "a_mb": "E-DIAG-REPLACE",
+     "a_cpu": "E-DIAG-REPLACE",
+     "c_cpu": "E-DIAG-REPLACE"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром и устранена без замены деталей."
+   },
+   "atx": {
+    "cause": "c_atx",
+    "action": "a_atx",
+    "mustInspect": [
+     "atx24"
+    ],
+    "facts": {
+     "psu": {
+      "text": "Выключатель в положении I. На фиолетовом проводе +5VSB: 5,02 В.",
+      "norm": true
+     },
+     "atx24": {
+      "text": "Разъём 24-pin вставлен наполовину, защёлка не зашла. Дежурное +5VSB на плате: 0 В.",
+      "norm": false
+     },
+     "eps": {
+      "text": "Кабель EPS12V подключён, защёлка на месте.",
+      "norm": true
+     },
+     "fpanel": {
+      "text": "Провода кнопки на контактах PWR_SW, индикатор питания на PLED.",
+      "norm": true
+     },
+     "dimm": {
+      "text": "Два модуля в слотах A2 и B2, защёлки закрыты.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Ни один индикатор не загорается.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_fp": "E-BOOT-FP",
+     "a_fp": "E-BOOT-FP",
+     "c_eps": "E-BOOT-EPS",
+     "a_eps": "E-BOOT-EPS",
+     "c_dimm": "E-BOOT-DIMM",
+     "a_dimm": "E-BOOT-DIMM",
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "a_mb": "E-DIAG-REPLACE",
+     "a_cpu": "E-DIAG-REPLACE",
+     "c_cpu": "E-DIAG-REPLACE"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром и устранена без замены деталей."
+   },
+   "psu": {
+    "cause": "c_psu",
+    "action": "a_psu",
+    "mustInspect": [
+     "psu"
+    ],
+    "facts": {
+     "psu": {
+      "text": "Выключатель на блоке питания в положении O. На фиолетовом проводе +5VSB: 0 В.",
+      "norm": false
+     },
+     "atx24": {
+      "text": "Разъём вставлен до защёлки.",
+      "norm": true
+     },
+     "eps": {
+      "text": "Кабель EPS12V подключён, защёлка на месте.",
+      "norm": true
+     },
+     "fpanel": {
+      "text": "Провода кнопки на контактах PWR_SW, индикатор питания на PLED.",
+      "norm": true
+     },
+     "dimm": {
+      "text": "Два модуля в слотах A2 и B2, защёлки закрыты.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Ни один индикатор не загорается.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_fp": "E-BOOT-FP",
+     "a_fp": "E-BOOT-FP",
+     "c_eps": "E-BOOT-EPS",
+     "a_eps": "E-BOOT-EPS",
+     "c_atx": "E-BOOT-ATX",
+     "a_atx": "E-BOOT-ATX",
+     "c_dimm": "E-BOOT-DIMM",
+     "a_dimm": "E-BOOT-DIMM",
+     "a_mb": "E-DIAG-REPLACE",
+     "a_cpu": "E-DIAG-REPLACE",
+     "c_cpu": "E-DIAG-REPLACE"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром и устранена без замены деталей."
+   },
+   "eps": {
+    "cause": "c_eps",
+    "action": "a_eps",
+    "mustInspect": [
+     "eps",
+     "leds"
+    ],
+    "facts": {
+     "psu": {
+      "text": "Выключатель в положении I. На фиолетовом проводе +5VSB: 5,02 В.",
+      "norm": true
+     },
+     "atx24": {
+      "text": "Разъём вставлен до защёлки.",
+      "norm": true
+     },
+     "eps": {
+      "text": "Разъём EPS12V на плате пустой: кабель процессора не подключён.",
+      "norm": false
+     },
+     "fpanel": {
+      "text": "Провода кнопки на контактах PWR_SW, индикатор питания на PLED.",
+      "norm": true
+     },
+     "dimm": {
+      "text": "Два модуля в слотах A2 и B2, защёлки закрыты.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Горит индикатор CPU.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_fp": "E-BOOT-FP",
+     "a_fp": "E-BOOT-FP",
+     "c_atx": "E-BOOT-ATX",
+     "a_atx": "E-BOOT-ATX",
+     "c_dimm": "E-BOOT-DIMM",
+     "a_dimm": "E-BOOT-DIMM",
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "a_mb": "E-DIAG-REPLACE",
+     "a_cpu": "E-DIAG-REPLACE",
+     "c_cpu": "E-DIAG-REPLACE"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром и устранена без замены деталей."
+   },
+   "dimm": {
+    "cause": "c_dimm",
+    "action": "a_dimm",
+    "mustInspect": [
+     "dimm",
+     "leds"
+    ],
+    "facts": {
+     "psu": {
+      "text": "Выключатель в положении I. На фиолетовом проводе +5VSB: 5,02 В.",
+      "norm": true
+     },
+     "atx24": {
+      "text": "Разъём вставлен до защёлки.",
+      "norm": true
+     },
+     "eps": {
+      "text": "Кабель EPS12V подключён, защёлка на месте.",
+      "norm": true
+     },
+     "fpanel": {
+      "text": "Провода кнопки на контактах PWR_SW, индикатор питания на PLED.",
+      "norm": true
+     },
+     "dimm": {
+      "text": "Модуль в слоте A2 стоит с перекосом, правая защёлка открыта.",
+      "norm": false
+     },
+     "leds": {
+      "text": "Горит индикатор DRAM.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_fp": "E-BOOT-FP",
+     "a_fp": "E-BOOT-FP",
+     "c_eps": "E-BOOT-EPS",
+     "a_eps": "E-BOOT-EPS",
+     "c_atx": "E-BOOT-ATX",
+     "a_atx": "E-BOOT-ATX",
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "a_mb": "E-DIAG-REPLACE",
+     "a_cpu": "E-DIAG-REPLACE",
+     "c_cpu": "E-DIAG-REPLACE"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром и устранена без замены деталей."
+   }
+  },
+  "t9": {
+   "p5wd2-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.208,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "sniper-5-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.272,
+     "y": 0.098,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "m4a78t-e-cooler": {
+    "targets": [
+     "cooler"
+    ],
+    "focus": {
+     "x": 0.011,
+     "y": 0.163,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Процессор и сокет под этим кулером."
+   },
+   "atx-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.304,
+     "y": 0.067,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "m5a87-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.472,
+     "y": 0.317,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "am5-contacts": {
+    "targets": [
+     "contacts"
+    ],
+    "focus": {
+     "x": 0.1,
+     "y": 0.26,
+     "w": 0.79,
+     "h": 0.6
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "lever": "E-SOCK-PART",
+     "load_plate": "E-SOCK-PART",
+     "frame": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это контактное поле LGA."
+   },
+   "g31mg-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.499,
+     "y": 0.213,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "k9mm-v-cooler": {
+    "targets": [
+     "cooler"
+    ],
+    "focus": {
+     "x": 0.01,
+     "y": 0.106,
+     "w": 0.5,
+     "h": 0.534
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Процессор и сокет под этим кулером."
+   },
+   "lga1851-cavity": {
+    "targets": [
+     "cavity"
+    ],
+    "focus": {
+     "x": 0.36,
+     "y": 0.255,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "caps": "E-SOCK-PART",
+     "frame": "E-SOCK-PART",
+     "contacts": "E-SOCK-PART",
+     "dimm": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это центральная ниша."
+   },
+   "am5-load_plate": {
+    "targets": [
+     "load_plate"
+    ],
+    "focus": {
+     "x": 0.15,
+     "y": 0.0,
+     "w": 0.75,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "lever": "E-SOCK-PART",
+     "frame": "E-SOCK-PART",
+     "contacts": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это прижимная пластина."
+   },
+   "p5n7a-vm-cooler": {
+    "targets": [
+     "cooler"
+    ],
+    "focus": {
+     "x": 0.478,
+     "y": 0.2,
+     "w": 0.5,
+     "h": 0.51
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Процессор и сокет под этим кулером."
+   },
+   "dsbv-d-socket": {
+    "targets": [
+     "socket2",
+     "socket1"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.035,
+     "w": 0.5,
+     "h": 0.515
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "p5n32-e-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.458,
+     "y": 0.191,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "m2n68-la-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.26,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "m5a99x-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.025,
+     "y": 0.19,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "p4i65g-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.272,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "am4-cavity": {
+    "targets": [
+     "cavity"
+    ],
+    "focus": {
+     "x": 0.225,
+     "y": 0.302,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "label": "E-SOCK-PART",
+     "lever": "E-SOCK-PART",
+     "housing": "E-SOCK-PART",
+     "holes": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это центральная ниша."
+   },
+   "lga1700-contacts": {
+    "targets": [
+     "contacts"
+    ],
+    "focus": {
+     "x": 0.275,
+     "y": 0.19,
+     "w": 0.5,
+     "h": 0.57
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "silk": "E-SOCK-PART",
+     "dimm_label": "E-SOCK-PART",
+     "cavity": "E-SOCK-PART",
+     "lever": "E-SOCK-PART",
+     "caps": "E-SOCK-PART",
+     "frame": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это контактное поле LGA."
+   },
+   "am4-lever": {
+    "targets": [
+     "lever"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.95
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "label": "E-SOCK-PART",
+     "cavity": "E-SOCK-PART",
+     "housing": "E-SOCK-PART",
+     "holes": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это рычаг."
+   },
+   "sniper-m5-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.257,
+     "y": 0.133,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "p7p55d-e-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.44,
+     "y": 0.243,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "z490-i-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.302,
+     "y": 0.205,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "lga1200-cavity": {
+    "targets": [
+     "cavity"
+    ],
+    "focus": {
+     "x": 0.245,
+     "y": 0.23,
+     "w": 0.5,
+     "h": 0.55
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "housing": "E-SOCK-PART",
+     "contacts": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это центральная ниша."
+   },
+   "m5ala-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.397,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "n68c-s-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.424,
+     "y": 0.157,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "am4-holes": {
+    "targets": [
+     "holes"
+    ],
+    "focus": {
+     "x": 0.07,
+     "y": 0.19,
+     "w": 0.81,
+     "h": 0.74
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "label": "E-SOCK-PART",
+     "cavity": "E-SOCK-PART",
+     "lever": "E-SOCK-PART",
+     "housing": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это поле гнёзд PGA: ножки у процессора."
+   },
+   "lga1700-silk": {
+    "targets": [
+     "silk"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dimm_label": "E-SOCK-PART",
+     "cavity": "E-SOCK-PART",
+     "lever": "E-SOCK-PART",
+     "caps": "E-SOCK-PART",
+     "contacts": "E-SOCK-PART",
+     "frame": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это надпись с названием сокета."
+   },
+   "lga1851-contacts": {
+    "targets": [
+     "contacts"
+    ],
+    "focus": {
+     "x": 0.357,
+     "y": 0.24,
+     "w": 0.5,
+     "h": 0.54
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "cavity": "E-SOCK-PART",
+     "caps": "E-SOCK-PART",
+     "frame": "E-SOCK-PART",
+     "dimm": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это контактное поле LGA."
+   },
+   "ab350m-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.128,
+     "y": 0.175,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "am4-label": {
+    "targets": [
+     "label"
+    ],
+    "focus": {
+     "x": 0.22,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "cavity": "E-SOCK-PART",
+     "lever": "E-SOCK-PART",
+     "housing": "E-SOCK-PART",
+     "holes": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это надпись с названием сокета."
+   },
+   "abit-kt7-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.29,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "f1a75-m-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.078,
+     "y": 0.188,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "crosshair-iv-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.03,
+     "y": 0.188,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "k7vt4a-cooler": {
+    "targets": [
+     "cooler"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.136,
+     "w": 0.5,
+     "h": 0.514
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Процессор и сокет под этим кулером."
+   },
+   "b450-tuf-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.425,
+     "y": 0.307,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "lga1200-contacts": {
+    "targets": [
+     "contacts"
+    ],
+    "focus": {
+     "x": 0.02,
+     "y": 0.05,
+     "w": 0.93,
+     "h": 0.95
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "cavity": "E-SOCK-PART",
+     "housing": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это контактное поле LGA."
+   },
+   "ga-ma790xt-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.139,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "lga1700-lever": {
+    "targets": [
+     "lever"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.09,
+     "w": 0.5,
+     "h": 0.88
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "silk": "E-SOCK-PART",
+     "dimm_label": "E-SOCK-PART",
+     "cavity": "E-SOCK-PART",
+     "caps": "E-SOCK-PART",
+     "contacts": "E-SOCK-PART",
+     "frame": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это рычаг."
+   },
+   "ta990fxe-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.271,
+     "y": 0.015,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "a320m-dvs-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.315,
+     "y": 0.137,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   },
+   "lga1700-cavity": {
+    "targets": [
+     "cavity"
+    ],
+    "focus": {
+     "x": 0.255,
+     "y": 0.2,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "silk": "E-SOCK-PART",
+     "dimm_label": "E-SOCK-PART",
+     "lever": "E-SOCK-PART",
+     "caps": "E-SOCK-PART",
+     "contacts": "E-SOCK-PART",
+     "frame": "E-SOCK-PART"
+    },
+    "defaultError": "E-SOCK-PART",
+    "okText": "Верно. Это центральная ниша."
+   },
+   "cuv4x-c-socket": {
+    "targets": [
+     "socket"
+    ],
+    "focus": {
+     "x": 0.21,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "nb": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET",
+    "okText": "Верно. Это процессорный сокет."
+   }
+  }
+ }
+}

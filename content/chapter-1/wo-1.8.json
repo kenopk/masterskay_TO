@@ -1,0 +1,130 @@
+{
+ "$schema": "../schema/work-order.schema.json",
+ "id": "wo-1.8",
+ "section": "1.8",
+ "no": "1.8",
+ "title": "Связь за 2 км",
+ "client": "Агроучасток колледжа",
+ "request": "Датчик влажности стоит в поле в 2 км от здания. Выберите связь и порядок подключения.",
+ "tasks": [
+  {
+   "id": "t1",
+   "no": 1,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Выбери технологию и диапазон связи.",
+   "lecture": {
+    "label": "Лекция 1.8, п. [?] «Wi-Fi и LoRa»",
+    "url": null
+   },
+   "verify": true,
+   "verifyNote": "RU864 864–870 МГц и границы планов EU868/US915/AS923: сверить с LoRaWAN Regional Parameters и решениями ГКРЧ",
+   "instances": [
+    {
+     "id": "esp32",
+     "title": "В каком диапазоне работает Wi-Fi у ESP32 (ESP32-WROOM-32)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "2,4 ГГц"
+       },
+       {
+        "id": "o2",
+        "text": "2,4 и 5 ГГц"
+       },
+       {
+        "id": "o3",
+        "text": "868 МГц"
+       },
+       {
+        "id": "o4",
+        "text": "5 ГГц"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c6",
+     "title": "Какой стандарт Wi-Fi поддерживает ESP32-C6?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "Wi-Fi 6 (802.11ax) в диапазоне 2,4 ГГц"
+       },
+       {
+        "id": "o2",
+        "text": "Wi-Fi 7 (802.11be)"
+       },
+       {
+        "id": "o3",
+        "text": "только 802.11b"
+       },
+       {
+        "id": "o4",
+        "text": "Wi-Fi 6E в диапазоне 6 ГГц"
+       }
+      ]
+     }
+    },
+    {
+     "id": "field",
+     "title": "Датчик влажности в поле в 2 км от здания, питание от батареи, данные раз в 10 минут. Какую связь выбрать?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "LoRa"
+       },
+       {
+        "id": "o2",
+        "text": "Wi-Fi"
+       },
+       {
+        "id": "o3",
+        "text": "Bluetooth Low Energy"
+       },
+       {
+        "id": "o4",
+        "text": "USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ru864",
+     "title": "Какой частотный план LoRaWAN используют в России?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "RU864 (864–870 МГц)"
+       },
+       {
+        "id": "o2",
+        "text": "AS923 (915–928 МГц)"
+       },
+       {
+        "id": "o3",
+        "text": "US915 (902–928 МГц)"
+       },
+       {
+        "id": "o4",
+        "text": "EU868 (863–870 МГц)"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

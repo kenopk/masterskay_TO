@@ -1,6 +1,9 @@
-# Публикация витрины дизайна (папка site/) на GitHub Pages при push в main. Сборки нет — статические файлы.
-# В настройках репозитория: Settings → Pages → Source: GitHub Actions.
-# Версии actions — по примеру docs.github.com «Using custom workflows with GitHub Pages».
+# GitHub Pages: витрина дизайна (site/) в корень + демо игры (dist/demo) в /play/.
+# https://kenopk.github.io/masterskay_TO/  и  https://kenopk.github.io/masterskay_TO/play/
+# Settings → Pages → Source: GitHub Actions (уже включено 22.12.2026).
+# Версии checkout/configure-pages/upload-pages-artifact/deploy-pages — как в прошлом deploy.yml
+# (по docs.github.com «Using custom workflows with GitHub Pages»); setup-node@v6 — сверить с docs.github.com
+# «Building and testing Node.js» (из среды разработки docs.github.com был недоступен).
 name: Deploy to GitHub Pages
 
 on:
@@ -23,11 +26,34 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Зависимости (только typescript и @types/node)
+        run: npm ci
+
+      - name: Тесты (типы, node --test, python unittest)
+        run: npm test
+
+      - name: Сборка демо
+        run: npm run build:demo
+
+      - name: Артефакт Pages — site/ в корень, демо в play/
+        run: |
+          rm -rf _site
+          mkdir -p _site/play
+          cp -R site/. _site/
+          cp -R dist/demo/. _site/play/
+          test -f _site/index.html && test -f _site/play/index.html
+          ! test -e _site/play/content/bank.answers.json
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: build

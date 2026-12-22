@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "photos.schema.json",
+ "title": "Реестр фото: атрибуция и зоны-полигоны",
+ "type": "object",
+ "required": ["photos"],
+ "properties": {
+  "$schema": {"type": "string"},
+  "photos": {"type": "object", "additionalProperties": {"$ref": "#/$defs/photo"}}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "point": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}], "items": false, "minItems": 2, "description": "[x, y] в долях исходного снимка"},
+  "photo": {
+   "type": "object",
+   "required": ["file", "width", "height", "caption", "credit", "zones"],
+   "properties": {
+    "file": {"type": "string", "pattern": "^[a-z0-9-]+\\.(jpg|jpeg|png|webp)$"},
+    "width": {"type": "integer", "minimum": 1},
+    "height": {"type": "integer", "minimum": 1},
+    "caption": {"type": "string", "minLength": 1},
+    "credit": {
+     "type": "object",
+     "required": ["title", "author", "license", "licenseUrl", "sourceUrl"],
+     "properties": {
+      "title": {"type": "string"}, "author": {"type": "string", "minLength": 1},
+      "license": {"enum": ["CC0", "PD", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "собственный снимок"]},
+      "licenseUrl": {"type": "string"}, "sourceUrl": {"type": "string"}
+     },
+     "additionalProperties": false
+    },
+    "zonesStatus": {"enum": ["none", "draft", "verified"], "description": "draft — координаты условные, в аттестацию не брать"},
+    "zonesNote": {"type": "string"},
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+       "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+       "name": {"type": "string", "minLength": 1, "description": "Что это (показывается студенту при ошибке: «Ты отметил …»)"},
+       "poly": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 3},
+       "background": {"const": true, "description": "Фон: всё, что вне других зон. Полигон не нужен"}
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

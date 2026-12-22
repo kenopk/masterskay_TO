@@ -1,0 +1,85 @@
+// Лестница подсказок ТАКТ (CONTRACT.md §4.2): 1 — что отмечено/выбрано, 2 — зона поиска / направление,
+// 3 — пункт лекции и возврат другим вариантом. Верный ответ не раскрывается. Чистые функции (без DOM).
+import type { LectureRef } from "../api/types.ts";
+
+type Obj = Record<string, any>;
+export type TaktIn = {
+  engine: string; level: 1 | 2 | 3; result: "wrong" | "partial";
+  errorCode: string | null; payload: Obj; answer: Obj; response: Obj;
+  marks?: { verdict: "hit" | "miss"; zoneName: string; zoneId: string }[];
+  lecture: LectureRef | null;
+};
+
+const optText = (opts: { id: string; text: string }[] | undefined, id: string | undefined) =>
+  opts?.find((o) => o.id === id)?.text ?? "—";
+
+function level1(t: TaktIn): string {
+  const { engine, payload, answer, response } = t;
+  switch (engine) {
+    case "find": {
+      const miss = (t.marks ?? []).filter((m) => m.verdict === "miss");
+      const hits = (t.marks ?? []).filter((m) => m.verdict === "hit");
+      if (!t.marks?.length) return "Отметок нет. Кликни по фото там, где нужная деталь.";
+      if (miss.length) {
+        const z = miss[0]!;
+        const special = answer.takt1?.[z.zoneId];
+        if (special) return special;
+        const names = [...new Set(miss.map((m) => m.zoneName))].join(", ");
+        return `Ты отметил: ${names}. Это не то, что просят в задании.`;
+      }
+      return hits.length ? "Отмеченное засчитано, но найдено не всё. Посмотри на снимок ещё раз." : "Это не то, что просят в задании.";
+    }
+    case "label": {
+      const zones: { id: string }[] = payload.zones ?? [];
+      const ok = zones.filter((z) => (answer.accept?.[z.id] ?? []).includes(response.assign?.[z.id])).length;
+      const empty = zones.filter((z) => !response.assign?.[z.id]).length;
+      return `Подписано верно: ${ok} из ${zones.length}.` + (empty ? ` Без подписи: ${empty}.` : "");
+    }
+    case "choice": {
+      const sel: string[] = response.selected ?? [];
+      if (!sel.length) return "Ничего не выбрано.";
+      const names = sel.map((id) => `«${optText(payload.options, id)}»`).join(", ");
+      return payload.multiple ? `Ты выбрал: ${names}. Набор неверный: есть лишнее или выбрано не всё.` : `Ты выбрал ${names}. Это не так.`;
+    }
+    case "match": {
+      const keys = Object.keys(answer.pairs ?? {});
+      const ok = keys.filter((k) => response.pairs?.[k] === answer.pairs[k]).length;
+      return `Верных пар: ${ok} из ${keys.length}.`;
+    }
+    case "input":
+      return `Ты ввёл «${String(response.value ?? "").trim() || "пусто"}». Это неверно.`;
+    case "uart":
+      if (t.errorCode === "E-UART-MSB") return "Похоже, ты читал биты старшим вперёд. В UART первым после старт-бита идёт младший бит (бит 0).";
+      return `Ты ввёл «${String(response.value ?? "").trim() || "пусто"}». Байт собран неверно.`;
+    case "diag": {
+      if (t.errorCode === "E-DIAG-NOINSPECT") return "Вывод без осмотра не засчитывается. Сначала осмотри места, где может быть причина.";
+      const c = response.cause === answer.cause, a = response.action === answer.action;
+      if (c && !a) return "Причина найдена верно, но действие её не устраняет.";
+      if (!c && a) return "Действие подходит, но причина названа неверно.";
+      return `Причина «${optText(payload.causes, response.cause)}» не подтверждается фактами.`;
+    }
+  }
+  return "Неверно. Попробуй ещё раз.";
+}
+
+function level2(t: TaktIn): string {
+  switch (t.engine) {
+    case "find": return "Ищи в выделенной зоне поиска: нужная деталь там.";
+    case "label": return "Сверь границы зон: кэш, ядра и интерфейсы различаются по рисунку на кристалле.";
+    case "choice": return t.payload.multiple ? "Проверь каждый вариант отдельно: верно или нет." : "Исключи варианты, которые точно не подходят, и сравни оставшиеся.";
+    case "match": return "Начни с пары, в которой уверен, потом исключай.";
+    case "input": return t.payload.kind === "hex" ? "Ответ — в шестнадцатеричном виде, например 0x41." : t.payload.kind === "number" ? "Проверь единицы измерения и округление." : "Проверь написание термина.";
+    case "uart": return "Выпиши 8 бит данных, разверни порядок (бит 0 — первый) и переведи в HEX.";
+    case "diag": return "Сравни факты с нормой: где написано «не норма»? Причина там.";
+  }
+  return "Посмотри на условие ещё раз.";
+}
+
+export function taktText(t: TaktIn): string {
+  const base = t.level === 1 ? level1(t) : t.level === 2 ? `${level1(t)} ${level2(t)}` : "";
+  if (t.level === 3) {
+    const lec = t.lecture ? ` Повтори: ${t.lecture.label}.` : "";
+    return `Третья ошибка в этом задании. Оно вернётся позже в другом варианте.${lec}`;
+  }
+  return base;
+}

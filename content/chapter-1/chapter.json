@@ -1,0 +1,88 @@
+{
+ "$schema": "../schema/chapter.schema.json",
+ "id": "ch1",
+ "no": 1,
+ "title": "Архитектура и устройство КС",
+ "room": "Лаборатория схемотехники",
+ "pk": [
+  "ПК 3.1"
+ ],
+ "sections": [
+  {
+   "id": "1.1",
+   "title": "Архитектура ПК и МК",
+   "lecture": {
+    "label": "Лекция 1.1",
+    "url": null
+   }
+  },
+  {
+   "id": "1.2",
+   "title": "Архитектура интерфейсов",
+   "lecture": {
+    "label": "Лекция 1.2",
+    "url": null
+   }
+  },
+  {
+   "id": "1.3",
+   "title": "Интерфейсы материнской платы",
+   "lecture": {
+    "label": "Лекция 1.3",
+    "url": null
+   }
+  },
+  {
+   "id": "1.4",
+   "title": "RS-485 и Modbus RTU",
+   "lecture": {
+    "label": "Лекция 1.4",
+    "url": null
+   }
+  },
+  {
+   "id": "1.5",
+   "title": "Шина CAN",
+   "lecture": {
+    "label": "Лекция 1.5",
+    "url": null
+   }
+  },
+  {
+   "id": "1.6",
+   "title": "Гальваническая развязка: оптопара",
+   "lecture": {
+    "label": "Лекция 1.6",
+    "url": null
+   }
+  },
+  {
+   "id": "1.7",
+   "title": "Сеть МК по Ethernet без интернета",
+   "lecture": {
+    "label": "Лекция 1.7",
+    "url": null
+   }
+  },
+  {
+   "id": "1.8",
+   "title": "Wi-Fi и LoRa",
+   "lecture": {
+    "label": "Лекция 1.8",
+    "url": null
+   }
+  }
+ ],
+ "workOrders": [
+  "wo-1.1.json",
+  "wo-1.2.json",
+  "wo-1.3.json",
+  "wo-1.4.json",
+  "wo-1.5.json",
+  "wo-1.6.json",
+  "wo-1.7.json",
+  "wo-1.8.json"
+ ],
+ "endless": "endless.json",
+ "attestation": "attestation.json"
+}

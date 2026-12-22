@@ -1,0 +1,287 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.4",
+ "answers": {
+  "t1": {
+   "n3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-RS485-TERM",
+     "o3": "E-RS485-TERM",
+     "o2": "E-RS485-TERM"
+    },
+    "okText": "Верно. Терминаторы только на двух концах линии."
+   },
+   "n4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-RS485-TERM",
+     "o2": "E-RS485-TERM"
+    },
+    "okText": "Верно. Терминаторы только на двух концах линии."
+   },
+   "n6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-RS485-TERM",
+     "o3": "E-RS485-TERM"
+    },
+    "okText": "Верно. Терминаторы ставят по концам кабеля, где бы ни стоял ведущий."
+   }
+  },
+  "t2": {
+   "a00": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x01 = 1."
+   },
+   "f01": {
+    "hex": 4,
+    "errors": {
+     "0x02": "E-MODBUS-FIELD",
+     "02": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x04."
+   },
+   "a02": {
+    "number": {
+     "value": 5,
+     "tol": 0
+    },
+    "errors": {
+     "15": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x05 = 5."
+   },
+   "f03": {
+    "hex": 2,
+    "errors": {
+     "0x0a": "E-MODBUS-FIELD",
+     "0a": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x02."
+   },
+   "a04": {
+    "number": {
+     "value": 17,
+     "tol": 0
+    },
+    "errors": {
+     "11": "E-MODBUS-DEC",
+     "5": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x11 = 17."
+   },
+   "f05": {
+    "hex": 16,
+    "errors": {
+     "0x17": "E-MODBUS-FIELD",
+     "17": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x10."
+   },
+   "a06": {
+    "number": {
+     "value": 31,
+     "tol": 0
+    },
+    "errors": {
+     "1f": "E-MODBUS-DEC",
+     "3": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x1F = 31."
+   },
+   "f07": {
+    "hex": 6,
+    "errors": {
+     "0x2f": "E-MODBUS-FIELD",
+     "2f": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x06."
+   },
+   "a08": {
+    "number": {
+     "value": 64,
+     "tol": 0
+    },
+    "errors": {
+     "40": "E-MODBUS-DEC",
+     "1": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x40 = 64."
+   },
+   "f09": {
+    "hex": 4,
+    "errors": {
+     "0x64": "E-MODBUS-FIELD",
+     "64": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x04."
+   },
+   "a10": {
+    "number": {
+     "value": 127,
+     "tol": 0
+    },
+    "errors": {
+     "7f": "E-MODBUS-DEC",
+     "15": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x7F = 127."
+   },
+   "f11": {
+    "hex": 2,
+    "errors": {
+     "0xc8": "E-MODBUS-FIELD",
+     "c8": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x02."
+   },
+   "a12": {
+    "number": {
+     "value": 247,
+     "tol": 0
+    },
+    "errors": {
+     "f7": "E-MODBUS-DEC",
+     "5": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0xF7 = 247."
+   },
+   "f13": {
+    "hex": 16,
+    "errors": {
+     "0x01": "E-MODBUS-FIELD",
+     "01": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x10."
+   },
+   "a14": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "errors": {
+     "3": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x02 = 2."
+   },
+   "f15": {
+    "hex": 6,
+    "errors": {
+     "0x05": "E-MODBUS-FIELD",
+     "05": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x06."
+   },
+   "a16": {
+    "number": {
+     "value": 10,
+     "tol": 0
+    },
+    "errors": {
+     "0a": "E-MODBUS-DEC",
+     "1": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x0A = 10."
+   },
+   "f17": {
+    "hex": 4,
+    "errors": {
+     "0x11": "E-MODBUS-FIELD",
+     "11": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x04."
+   },
+   "a18": {
+    "number": {
+     "value": 23,
+     "tol": 0
+    },
+    "errors": {
+     "17": "E-MODBUS-DEC",
+     "15": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x17 = 23."
+   },
+   "f19": {
+    "hex": 2,
+    "errors": {
+     "0x1f": "E-MODBUS-FIELD",
+     "1f": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x02."
+   },
+   "a20": {
+    "number": {
+     "value": 47,
+     "tol": 0
+    },
+    "errors": {
+     "2f": "E-MODBUS-DEC",
+     "5": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x2F = 47."
+   },
+   "f21": {
+    "hex": 16,
+    "errors": {
+     "0x40": "E-MODBUS-FIELD",
+     "40": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x10."
+   },
+   "a22": {
+    "number": {
+     "value": 100,
+     "tol": 0
+    },
+    "errors": {
+     "64": "E-MODBUS-DEC",
+     "3": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Первый байт кадра 0x64 = 100."
+   },
+   "f23": {
+    "hex": 6,
+    "errors": {
+     "0x7f": "E-MODBUS-FIELD",
+     "7f": "E-MODBUS-FIELD"
+    },
+    "defaultError": "E-MODBUS-FIELD",
+    "okText": "Верно. Второй байт кадра: код функции 0x06."
+   }
+  }
+ }
+}

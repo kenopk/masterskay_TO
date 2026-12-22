@@ -1,0 +1,2483 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "endless",
+ "answers": {
+  "q1": {
+   "a": {
+    "correct": [
+     "lga1700"
+    ],
+    "errors": {
+     "lga1851": "E-SOCK-GEN",
+     "lga1200": "E-SOCK-GEN",
+     "am5": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Core 12–14 поколения: сокет LGA1700."
+   }
+  },
+  "q2": {
+   "a": {
+    "correct": [
+     "lga1851"
+    ],
+    "errors": {
+     "lga1700": "E-SOCK-ARL",
+     "am4": "E-SOCK-GEN",
+     "am5": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Core Ultra 200S: LGA1851."
+   }
+  },
+  "q3": {
+   "a": {
+    "number": {
+     "value": 1718,
+     "tol": 0
+    },
+    "errors": {
+     "1331": "E-SOCK-PINS"
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. AM5: сокет LGA на 1718 контактов."
+   }
+  },
+  "q4": {
+   "a": {
+    "correct": [
+     "cpu"
+    ],
+    "errors": {
+     "nb": "E-MC-NB",
+     "pch": "E-CHIPSET"
+    },
+    "okText": "Верно. Контроллер памяти встроен в процессор."
+   }
+  },
+  "q5": {
+   "a": {
+    "correct": [
+     "l3"
+    ],
+    "errors": {
+     "l1": "E-CACHE-LEVEL",
+     "l2": "E-CACHE-LEVEL",
+     "none": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. L3 общий для всех ядер."
+   }
+  },
+  "q6": {
+   "a": {
+    "text": [
+     "pch",
+     "platform controller hub"
+    ],
+    "errors": {
+     "mch": "E-CHIPSET",
+     "ich": "E-CHIPSET"
+    },
+    "okText": "Верно. PCH: Platform Controller Hub."
+   }
+  },
+  "q7": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-IFACE-ID",
+    "okText": "Верно."
+   },
+   "b": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-IFACE-ID",
+    "okText": "Верно."
+   },
+   "c": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-IFACE-ID",
+    "okText": "Верно."
+   }
+  },
+  "q8": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-ARCH-VN-H",
+     "o3": "E-ARCH-VN-H",
+     "o4": "E-ARCH-VN-H"
+    },
+    "okText": "Верно. Фон-неймановская: общая память и общая шина."
+   }
+  },
+  "q9": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-ARCH-VN-H",
+     "o3": "E-ARCH-VN-H",
+     "o4": "E-ARCH-VN-H"
+    },
+    "okText": "Верно. AVR: гарвардская архитектура."
+   }
+  },
+  "q10": {
+   "w8": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "errors": {
+     "255": "E-BUS-MIX",
+     "16": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^8 = 256."
+   },
+   "w10": {
+    "number": {
+     "value": 1024,
+     "tol": 0
+    },
+    "errors": {
+     "1023": "E-BUS-MIX",
+     "20": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^10 = 1024."
+   },
+   "w12": {
+    "number": {
+     "value": 4096,
+     "tol": 0
+    },
+    "errors": {
+     "4095": "E-BUS-MIX",
+     "24": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^12 = 4096."
+   },
+   "w14": {
+    "number": {
+     "value": 16384,
+     "tol": 0
+    },
+    "errors": {
+     "16383": "E-BUS-MIX",
+     "28": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^14 = 16384."
+   },
+   "w16": {
+    "number": {
+     "value": 65536,
+     "tol": 0
+    },
+    "errors": {
+     "65535": "E-BUS-MIX",
+     "32": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^16 = 65536."
+   },
+   "w20": {
+    "number": {
+     "value": 1048576,
+     "tol": 0
+    },
+    "errors": {
+     "1048575": "E-BUS-MIX",
+     "40": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^20 = 1048576."
+   },
+   "w24": {
+    "number": {
+     "value": 16777216,
+     "tol": 0
+    },
+    "errors": {
+     "16777215": "E-BUS-MIX",
+     "48": "E-BUS-MIX"
+    },
+    "defaultError": "E-BUS-MIX",
+    "okText": "Верно. 2^24 = 16777216."
+   }
+  },
+  "q11": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CPU-BLOCK",
+     "o3": "E-CPU-BLOCK",
+     "o4": "E-CPU-BLOCK"
+    },
+    "okText": "Верно. АЛУ: арифметико-логическое устройство."
+   }
+  },
+  "q12": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CPU-BLOCK",
+     "o3": "E-CPU-BLOCK",
+     "o4": "E-CPU-BLOCK"
+    },
+    "okText": "Верно. Декодер превращает команду в действия блоков ядра."
+   }
+  },
+  "q13": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CPU-BLOCK",
+     "o3": "E-CPU-BLOCK",
+     "o4": "E-CPU-BLOCK"
+    },
+    "okText": "Верно. Регистры внутри ядра быстрее любого кэша."
+   }
+  },
+  "q14": {
+   "cores": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-CACHE-SIZE",
+    "okText": "Верно. 4 ядра."
+   },
+   "thr": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-CACHE-SIZE",
+    "okText": "Верно. 4 ядра × 2 потока (Hyper-Threading) = 8."
+   },
+   "l3": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-CACHE-SIZE",
+    "okText": "Верно. 8 МБ общего L3."
+   },
+   "l2": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "defaultError": "E-CACHE-SIZE",
+    "okText": "Верно. 256 КБ L2 на ядро."
+   }
+  },
+  "q15": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CPU-BLOCK",
+     "o3": "E-CPU-BLOCK",
+     "o4": "E-CPU-BLOCK"
+    },
+    "okText": "Верно. 8 P-ядер и 8 E-ядер."
+   }
+  },
+  "q16": {
+   "thr": {
+    "number": {
+     "value": 24,
+     "tol": 0
+    },
+    "errors": {
+     "32": "E-CPU-BLOCK",
+     "16": "E-CPU-BLOCK"
+    },
+    "defaultError": "E-CPU-BLOCK",
+    "okText": "Верно. 8 P-ядер × 2 потока + 8 E-ядер × 1 поток = 24."
+   },
+   "p": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-CPU-BLOCK",
+    "okText": "Верно. 8 P-ядер."
+   },
+   "e": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-CPU-BLOCK",
+    "okText": "Верно. 8 E-ядер."
+   }
+  },
+  "q17": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CPU-BLOCK",
+     "o3": "E-CPU-BLOCK",
+     "o4": "E-CPU-BLOCK"
+    },
+    "okText": "Верно. Intel называет SMT технологией Hyper-Threading."
+   }
+  },
+  "q18": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CACHE-LEVEL",
+     "o3": "E-CACHE-LEVEL",
+     "o4": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. При промахе данные идут с медленного уровня."
+   }
+  },
+  "q19": {
+   "uno": {
+    "number": {
+     "value": 16,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. Arduino Uno: кварц 16 МГц."
+   },
+   "esp32": {
+    "number": {
+     "value": 240,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ESP32: до 240 МГц."
+   },
+   "f446": {
+    "number": {
+     "value": 180,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32F446RE: до 180 МГц."
+   },
+   "f103": {
+    "number": {
+     "value": 72,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. STM32F103C8: до 72 МГц."
+   },
+   "rp2040": {
+    "number": {
+     "value": 133,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. RP2040: 133 МГц по даташиту."
+   },
+   "c6": {
+    "number": {
+     "value": 160,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-SIZE",
+    "okText": "Верно. ESP32-C6: основное ядро RISC-V до 160 МГц."
+   }
+  },
+  "q20": {
+   "esp32": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-CORE",
+    "okText": "Верно. ESP32: два ядра Xtensa LX6."
+   },
+   "rp2040": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-CORE",
+    "okText": "Верно. RP2040: два ядра Cortex-M0+."
+   },
+   "f446": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-CORE",
+    "okText": "Верно. Одно ядро Cortex-M4."
+   },
+   "m328": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-CORE",
+    "okText": "Верно. Одно ядро AVR."
+   },
+   "s3": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-MCU-CORE",
+    "okText": "Верно. ESP32-S3: два ядра Xtensa LX7."
+   }
+  },
+  "q21": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. AVR: 8-битное ядро."
+   }
+  },
+  "q22": {
+   "a": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4",
+     "o5"
+    ],
+    "errors": {
+     "o6": "E-DIE-MCU",
+     "o7": "E-DIE-MCU"
+    },
+    "okText": "Верно. Всё это на одном кристалле микроконтроллера."
+   }
+  },
+  "q23": {
+   "a": {
+    "correct": [
+     "o1",
+     "o2"
+    ],
+    "errors": {
+     "o3": "E-RADIO",
+     "o4": "E-RADIO",
+     "o5": "E-RADIO"
+    },
+    "okText": "Верно. Wi-Fi 802.11 b/g/n на 2,4 ГГц и Bluetooth (Classic и LE)."
+   }
+  },
+  "q24": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2"
+    },
+    "defaultError": "E-MATCH-WRONG",
+    "okText": "Верно. SM у NVIDIA, CU у AMD."
+   }
+  },
+  "q25": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM",
+     "o3": "E-MCU-MEM",
+     "o4": "E-MCU-MEM"
+    },
+    "okText": "Верно. Флеш хранит программу без питания."
+   }
+  },
+  "q26": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM",
+     "o3": "E-MCU-MEM",
+     "o4": "E-MCU-MEM"
+    },
+    "okText": "Верно. SRAM энергозависимая."
+   }
+  },
+  "q27": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. Медиаблок кодирует и декодирует видео."
+   }
+  },
+  "q28": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. У flip-chip контакты по всей площади. Площадки по периметру с разваркой проволокой бывают у МК."
+   }
+  },
+  "q29": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM",
+     "o3": "E-MCU-MEM",
+     "o4": "E-MCU-MEM"
+    },
+    "okText": "Верно. У ATmega328P 1 КБ EEPROM."
+   }
+  },
+  "q30": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-ARCH-VN-H",
+     "o3": "E-ARCH-VN-H",
+     "o4": "E-ARCH-VN-H"
+    },
+    "okText": "Верно. Раздельные шины команд и данных работают одновременно."
+   }
+  },
+  "q31": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-WRONG",
+     "o3": "E-UART-WRONG",
+     "o4": "E-UART-WRONG"
+    },
+    "okText": "Верно. В покое линия UART в 1."
+   }
+  },
+  "q32": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-WRONG",
+     "o3": "E-UART-WRONG",
+     "o4": "E-UART-WRONG"
+    },
+    "okText": "Верно. Переход из 1 в 0 означает начало кадра."
+   }
+  },
+  "q33": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-WRONG",
+     "o3": "E-UART-WRONG",
+     "o4": "E-UART-WRONG"
+    },
+    "okText": "Верно. Стоп-бит всегда 1."
+   }
+  },
+  "q34": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-MSB",
+     "o3": "E-UART-MSB",
+     "o4": "E-UART-MSB"
+    },
+    "okText": "Верно. UART передаёт младшим битом вперёд."
+   }
+  },
+  "q35": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-UART-WRONG",
+     "o3": "E-UART-WRONG",
+     "o4": "E-UART-WRONG"
+    },
+    "okText": "Верно. 8N1: 8 data, None parity, 1 stop."
+   }
+  },
+  "q36": {
+   "8n1": {
+    "number": {
+     "value": 10,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 8N1: старт 1 + данные 8 + стоп 1 = 10."
+   },
+   "8e1": {
+    "number": {
+     "value": 11,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 8E1: старт 1 + данные 8 + чётность 1 + стоп 1 = 11."
+   },
+   "8o1": {
+    "number": {
+     "value": 11,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 8O1: старт 1 + данные 8 + чётность 1 + стоп 1 = 11."
+   },
+   "8n2": {
+    "number": {
+     "value": 11,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 8N2: старт 1 + данные 8 + стоп 2 = 11."
+   },
+   "7e1": {
+    "number": {
+     "value": 10,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 7E1: старт 1 + данные 7 + чётность 1 + стоп 1 = 10."
+   },
+   "7n1": {
+    "number": {
+     "value": 9,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 7N1: старт 1 + данные 7 + стоп 1 = 9."
+   },
+   "8e2": {
+    "number": {
+     "value": 12,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 8E2: старт 1 + данные 8 + чётность 1 + стоп 2 = 12."
+   },
+   "7o2": {
+    "number": {
+     "value": 11,
+     "tol": 0
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 7O2: старт 1 + данные 7 + чётность 1 + стоп 2 = 11."
+   }
+  },
+  "q37": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-WIRE-UART",
+     "o3": "E-WIRE-UART",
+     "o4": "E-WIRE-UART"
+    },
+    "okText": "Верно. TX одной стороны идёт на RX другой."
+   }
+  },
+  "q38": {
+   "s1": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 1 линии CS = 4."
+   },
+   "s2": {
+    "number": {
+     "value": 5,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 2 линии CS = 5."
+   },
+   "s3": {
+    "number": {
+     "value": 6,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 3 линии CS = 6."
+   },
+   "s4": {
+    "number": {
+     "value": 7,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 4 линии CS = 7."
+   },
+   "s5": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 5 линии CS = 8."
+   },
+   "s6": {
+    "number": {
+     "value": 9,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 6 линии CS = 9."
+   },
+   "s7": {
+    "number": {
+     "value": 10,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 7 линии CS = 10."
+   },
+   "s8": {
+    "number": {
+     "value": 11,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. SCLK, MOSI, MISO общие + 8 линии CS = 11."
+   }
+  },
+  "q39": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. SPI полнодуплексный."
+   }
+  },
+  "q40": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-BUS-FIX",
+     "o3": "E-BUS-FIX",
+     "o4": "E-BUS-FIX"
+    },
+    "okText": "Верно. Единицу на линии создаёт подтяжка к питанию."
+   }
+  },
+  "q41": {
+   "a": {
+    "number": {
+     "value": 128,
+     "tol": 0
+    },
+    "errors": {
+     "127": "E-I2C-ADDR",
+     "256": "E-I2C-ADDR"
+    },
+    "defaultError": "E-I2C-ADDR",
+    "okText": "Верно. 2^7 = 128 (часть адресов зарезервирована)."
+   }
+  },
+  "q42": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-MATCH-WRONG",
+    "okText": "Верно. По спецификации NXP UM10204."
+   }
+  },
+  "q43": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. ACK: ведомый прижимает SDA к 0."
+   }
+  },
+  "q44": {
+   "a": {
+    "number": {
+     "value": 64,
+     "tol": 0
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 64 бита: код семейства, серийный номер, CRC."
+   }
+  },
+  "q45": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. В RS-232 логика инверсная."
+   }
+  },
+  "q46": {
+   "a": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 32 единичные нагрузки (с приёмниками 1/8 нагрузки устройств больше)."
+   }
+  },
+  "q47": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. До 1200 м на скорости около 100 кбит/с."
+   }
+  },
+  "q48": {
+   "a": {
+    "number": {
+     "value": 60,
+     "tol": 0
+    },
+    "errors": {
+     "240": "E-CAN-OHM",
+     "120": "E-CAN-120"
+    },
+    "defaultError": "E-CAN-OHM",
+    "okText": "Верно. 120 ∥ 120 = 60 Ом."
+   }
+  },
+  "q49": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CAN-ARB",
+     "o3": "E-CAN-ARB",
+     "o4": "E-CAN-ARB"
+    },
+    "okText": "Верно. Доминантный 0, поэтому меньший идентификатор выигрывает."
+   }
+  },
+  "q50": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. Классический CAN до 1 Мбит/с; у CAN FD быстрее фаза данных."
+   }
+  },
+  "q51": {
+   "a": {
+    "number": {
+     "value": 480,
+     "tol": 0
+    },
+    "errors": {
+     "12": "E-USB-SPEED",
+     "5000": "E-USB-SPEED"
+    },
+    "defaultError": "E-USB-SPEED",
+    "okText": "Верно. USB 2.0 High-Speed: 480 Мбит/с."
+   }
+  },
+  "q52": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. I²S передаёт звук."
+   }
+  },
+  "q53": {
+   "b10": {
+    "number": {
+     "value": 1024,
+     "tol": 0
+    },
+    "errors": {
+     "1023": "E-INPUT-WRONG"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 2^10 = 1024."
+   },
+   "b12": {
+    "number": {
+     "value": 4096,
+     "tol": 0
+    },
+    "errors": {
+     "4095": "E-INPUT-WRONG"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 2^12 = 4096."
+   },
+   "b8": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "errors": {
+     "255": "E-INPUT-WRONG"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 2^8 = 256."
+   },
+   "b16": {
+    "number": {
+     "value": 65536,
+     "tol": 0
+    },
+    "errors": {
+     "65535": "E-INPUT-WRONG"
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. 2^16 = 65536."
+   }
+  },
+  "q54": {
+   "sda": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. SDA у Uno на A4."
+   },
+   "scl": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o2": "E-PIN-MAP"
+    },
+    "okText": "Верно. SCL у Uno на A5."
+   },
+   "mosi": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-PIN-MAP",
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP"
+    },
+    "okText": "Верно. MOSI у Uno на D11."
+   },
+   "miso": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-PIN-MAP",
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP"
+    },
+    "okText": "Верно. MISO у Uno на D12."
+   },
+   "sck": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o4": "E-PIN-MAP",
+     "o3": "E-PIN-MAP"
+    },
+    "okText": "Верно. SCK у Uno на D13."
+   },
+   "rx": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP",
+     "o2": "E-PIN-MAP"
+    },
+    "okText": "Верно. RX у Uno на D0."
+   },
+   "tx": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-PIN-MAP",
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP"
+    },
+    "okText": "Верно. TX у Uno на D1."
+   }
+  },
+  "q55": {
+   "sda_wire": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o2": "E-PIN-MAP"
+    },
+    "okText": "Верно. SDA (Wire): GPIO21."
+   },
+   "scl_wire": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP",
+     "o2": "E-PIN-MAP"
+    },
+    "okText": "Верно. SCL (Wire): GPIO22."
+   },
+   "rx_serial2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PIN-MAP",
+     "o2": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. RX Serial2: GPIO16."
+   },
+   "tx_serial2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PIN-MAP",
+     "o2": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. TX Serial2: GPIO17."
+   },
+   "mosi_vspi": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o4": "E-PIN-MAP",
+     "o3": "E-PIN-MAP"
+    },
+    "okText": "Верно. MOSI (VSPI): GPIO23."
+   },
+   "sck_vspi": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o4": "E-PIN-MAP",
+     "o3": "E-PIN-MAP"
+    },
+    "okText": "Верно. SCK (VSPI): GPIO18."
+   }
+  },
+  "q56": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. На Nucleo-64 к ST-LINK подключён USART2."
+   }
+  },
+  "q57": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-WIRE-POWER",
+     "o3": "E-WIRE-POWER",
+     "o4": "E-WIRE-POWER"
+    },
+    "okText": "Верно. ESP32 работает с уровнями 3,3 В, на 5 В входы не рассчитаны."
+   }
+  },
+  "q58": {
+   "a": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "errors": {
+     "o7": "E-PIN-MAP",
+     "o8": "E-PIN-MAP",
+     "o9": "E-PIN-MAP",
+     "o10": "E-PIN-MAP"
+    },
+    "okText": "Верно. ШИМ у Uno на D3, D5, D6, D9, D10, D11."
+   }
+  },
+  "q59": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. LED_BUILTIN у Uno = 13."
+   }
+  },
+  "q60": {
+   "41e": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x41 единиц: 2, бит чётности 0."
+   },
+   "41o": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x41 единиц: 2, бит чётности 1."
+   },
+   "4be": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x4B единиц: 4, бит чётности 0."
+   },
+   "4bo": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x4B единиц: 4, бит чётности 1."
+   },
+   "5ae": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x5A единиц: 4, бит чётности 0."
+   },
+   "5ao": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x5A единиц: 4, бит чётности 1."
+   },
+   "30e": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x30 единиц: 2, бит чётности 0."
+   },
+   "30o": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x30 единиц: 2, бит чётности 1."
+   },
+   "77e": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x77 единиц: 6, бит чётности 0."
+   },
+   "77o": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x77 единиц: 6, бит чётности 1."
+   },
+   "35e": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x35 единиц: 4, бит чётности 0."
+   },
+   "35o": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x35 единиц: 4, бит чётности 1."
+   },
+   "51e": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x51 единиц: 3, бит чётности 1."
+   },
+   "51o": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x51 единиц: 3, бит чётности 0."
+   },
+   "7ee": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "1": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x7E единиц: 6, бит чётности 0."
+   },
+   "7eo": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "0": "E-PARITY"
+    },
+    "defaultError": "E-PARITY",
+    "okText": "Верно. В 0x7E единиц: 6, бит чётности 1."
+   }
+  },
+  "q61": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-BUS-FIX",
+     "o3": "E-BUS-FIX",
+     "o4": "E-BUS-FIX"
+    },
+    "okText": "Верно. В покое подтяжка держит обе линии в 1."
+   }
+  },
+  "q62": {
+   "a": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-INPUT-WRONG",
+    "okText": "Верно. CPOL и CPHA по 2 значения: 4 режима (0–3)."
+   }
+  },
+  "q63": {
+   "c1": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 5 5600X: сокет AM4."
+   },
+   "c2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 7 5800X3D: сокет AM4."
+   },
+   "c3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 5 3600: сокет AM4."
+   },
+   "c4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 7 1700: сокет AM4."
+   }
+  },
+  "q64": {
+   "c1": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 7 9700X: сокет AM5."
+   },
+   "c2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 9 7950X: сокет AM5."
+   },
+   "c3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 5 8600G: сокет AM5."
+   },
+   "c4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen 7 9800X3D: сокет AM5."
+   }
+  },
+  "q65": {
+   "c1": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Intel Core i5-10400: сокет LGA1200."
+   },
+   "c2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Intel Core i7-11700K: сокет LGA1200."
+   },
+   "c3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Intel Core i9-10900K: сокет LGA1200."
+   }
+  },
+  "q66": {
+   "c1": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen Threadripper 7980X: сокет sTR5."
+   },
+   "c2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen Threadripper PRO 7995WX: сокет sTR5."
+   },
+   "c3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD Ryzen Threadripper 9970X: сокет sTR5."
+   }
+  },
+  "q67": {
+   "c1": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD EPYC 9654: сокет SP5."
+   },
+   "c2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD EPYC 9754: сокет SP5."
+   },
+   "c3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. AMD EPYC 9965: сокет SP5."
+   }
+  },
+  "q68": {
+   "c1": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Intel Xeon Platinum 8480+: сокет LGA4677."
+   },
+   "c2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Intel Xeon Gold 6430: сокет LGA4677."
+   },
+   "c3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-SOCK-GEN",
+     "o2": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Intel Xeon Platinum 8592+: сокет LGA4677."
+   }
+  },
+  "q69": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-TYPE",
+     "o3": "E-SOCK-TYPE",
+     "o4": "E-SOCK-TYPE"
+    },
+    "okText": "Верно. AM4: PGA 1331."
+   }
+  },
+  "q70": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-MEM",
+     "o3": "E-SOCK-MEM",
+     "o4": "E-SOCK-MEM"
+    },
+    "okText": "Верно. Core Ultra 200S работают только с DDR5."
+   }
+  },
+  "q71": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-MEM",
+     "o3": "E-SOCK-MEM",
+     "o4": "E-SOCK-MEM"
+    },
+    "okText": "Верно. AM4: DDR4."
+   }
+  },
+  "q72": {
+   "c0": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r1"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c1": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c2": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r1",
+     "l3": "r2",
+     "l4": "r3"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c3": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r2",
+     "l4": "r3"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c4": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r1",
+     "l4": "r3"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c5": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r3"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c6": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r1",
+     "l4": "r3"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   },
+   "c7": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r1"
+    },
+    "defaultError": "E-SOCK-GEN",
+    "okText": "Верно. Чипсет и сокет совпадают."
+   }
+  },
+  "q73": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-ATX-WIRE",
+     "o3": "E-ATX-WIRE",
+     "o4": "E-ATX-WIRE"
+    },
+    "okText": "Верно. PS_ON# (контакт 16) замыкают на землю, и БП стартует."
+   }
+  },
+  "q74": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-ATX-WIRE",
+    "okText": "Верно. Цвета по спецификации ATX."
+   },
+   "b": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-ATX-WIRE",
+    "okText": "Верно. Цвета по спецификации ATX."
+   }
+  },
+  "q75": {
+   "k01": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. EPS12V (питание процессора): 8."
+   },
+   "k02": {
+    "number": {
+     "value": 7,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. разъём данных SATA: 7."
+   },
+   "k03": {
+    "number": {
+     "value": 15,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. разъём питания SATA: 15."
+   },
+   "k04": {
+    "number": {
+     "value": 24,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. ATX основной: 24."
+   },
+   "k05": {
+    "number": {
+     "value": 288,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. модуль DDR4 DIMM: 288."
+   },
+   "k06": {
+    "number": {
+     "value": 288,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. модуль DDR5 DIMM: 288."
+   },
+   "k07": {
+    "number": {
+     "value": 262,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. модуль DDR5 SO-DIMM: 262."
+   },
+   "k08": {
+    "number": {
+     "value": 260,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. модуль DDR4 SO-DIMM: 260."
+   },
+   "k09": {
+    "number": {
+     "value": 164,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. слот PCIe x16: 164."
+   },
+   "k10": {
+    "number": {
+     "value": 36,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. слот PCIe x1: 36."
+   },
+   "k11": {
+    "number": {
+     "value": 9,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. колодка USB 2.0 на плате: 9."
+   },
+   "k12": {
+    "number": {
+     "value": 19,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. колодка USB 3.2 Gen 1 на плате: 19."
+   },
+   "k13": {
+    "number": {
+     "value": 16,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. разъём питания видеокарты 12V-2x6: 16."
+   },
+   "k14": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-CONN-PINS",
+    "okText": "Верно. разъём вентилятора с ШИМ: 4."
+   }
+  },
+  "q76": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-DIMM",
+     "o3": "E-DIMM",
+     "o4": "E-DIMM"
+    },
+    "okText": "Верно. DDR5: 1,1 В, DDR4: 1,2 В."
+   }
+  },
+  "q77": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-DIMM",
+     "o3": "E-DIMM",
+     "o4": "E-DIMM"
+    },
+    "okText": "Верно. Ключ не даст вставить модуль."
+   }
+  },
+  "q78": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-M2-KEY",
+     "o3": "E-M2-KEY",
+     "o4": "E-M2-KEY"
+    },
+    "okText": "Верно. 2280: 22 × 80 мм."
+   }
+  },
+  "q79": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-M2-KEY",
+     "o3": "E-M2-KEY",
+     "o4": "E-M2-KEY"
+    },
+    "okText": "Верно. Ключ M: до PCIe x4."
+   }
+  },
+  "q80": {
+   "pcie_3_0": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PCIE-CALC",
+     "o3": "E-PCIE-CALC",
+     "o4": "E-PCIE-CALC"
+    },
+    "okText": "Верно. PCIe 3.0: 8 ГТ/с на линию."
+   },
+   "pcie_4_0": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PCIE-CALC",
+     "o2": "E-PCIE-CALC",
+     "o4": "E-PCIE-CALC"
+    },
+    "okText": "Верно. PCIe 4.0: 16 ГТ/с на линию."
+   },
+   "pcie_5_0": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PCIE-CALC",
+     "o4": "E-PCIE-CALC",
+     "o2": "E-PCIE-CALC"
+    },
+    "okText": "Верно. PCIe 5.0: 32 ГТ/с на линию."
+   },
+   "pcie_6_0": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-PCIE-CALC",
+     "o2": "E-PCIE-CALC",
+     "o4": "E-PCIE-CALC"
+    },
+    "okText": "Верно. PCIe 6.0: 64 ГТ/с на линию."
+   }
+  },
+  "q81": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. 4-pin: GND, +12 В, тахометр, ШИМ."
+   }
+  },
+  "q82": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. CR2032 на 3 В."
+   }
+  },
+  "q83": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-USB-SPEED",
+    "okText": "Верно. Названия по USB-IF."
+   },
+   "b": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-USB-SPEED",
+    "okText": "Верно. Названия по USB-IF."
+   }
+  },
+  "q84": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. SATA III: 6 Гбит/с."
+   }
+  },
+  "q85": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-BOOT-FP",
+    "okText": "Верно. Подписи на колодке F_PANEL."
+   }
+  },
+  "q86": {
+   "lga1700": {
+    "number": {
+     "value": 1700,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. LGA1700: 1700 контактов."
+   },
+   "lga1851": {
+    "number": {
+     "value": 1851,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. LGA1851: 1851 контактов."
+   },
+   "lga1200": {
+    "number": {
+     "value": 1200,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. LGA1200: 1200 контактов."
+   },
+   "am4": {
+    "number": {
+     "value": 1331,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. AM4: 1331 контактов."
+   },
+   "str5": {
+    "number": {
+     "value": 4844,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. sTR5: 4844 контактов."
+   },
+   "sp5": {
+    "number": {
+     "value": 6096,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. SP5: 6096 контактов."
+   },
+   "lga4677": {
+    "number": {
+     "value": 4677,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. LGA4677: 4677 контактов."
+   },
+   "lga1151": {
+    "number": {
+     "value": 1151,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. LGA1151: 1151 контактов."
+   },
+   "lga7529": {
+    "number": {
+     "value": 7529,
+     "tol": 0
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. LGA7529: 7529 контактов."
+   }
+  },
+  "q87": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-M2-KEY",
+     "o3": "E-M2-KEY",
+     "o4": "E-M2-KEY"
+    },
+    "okText": "Верно. Поддержку SATA в слоте M.2 смотри в руководстве платы."
+   }
+  },
+  "q88": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. CLR_CMOS сбрасывает настройки."
+   }
+  },
+  "q89": {
+   "p01": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p02": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p03": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p04": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p05": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p06": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p07": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p08": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p09": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p10": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p11": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p12": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p13": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p14": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p15": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p16": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p17": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p18": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p19": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p20": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p21": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p22": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p23": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p24": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p25": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p26": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p27": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p28": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p29": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   },
+   "p30": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4"
+    },
+    "defaultError": "E-IO-DSUB",
+    "okText": "Верно. Порты узнаны по форме и цвету."
+   }
+  }
+ }
+}

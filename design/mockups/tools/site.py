@@ -160,7 +160,7 @@ a{color:var(--link)}a:focus-visible,button:focus-visible{outline:2px solid var(-
 .cover .wrap{position:relative;z-index:2;padding-top:48px;padding-bottom:48px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
 .cover .txt{grid-column:1/span 6}
 .cover .logo{height:52px;width:auto;margin:0 0 40px}
-.cover h1{font:900 clamp(40px,5.6vw,80px)/.92 "Golos";letter-spacing:-.035em;text-transform:uppercase;margin:0 0 18px}
+.cover h1{font:900 clamp(40px,5.6vw,80px)/.92 "Golos";letter-spacing:-.035em;margin:0 0 18px}
 .cover .lead{font:800 clamp(20px,2vw,26px)/1.2 "Golos";margin:0 0 14px}
 .cover p{max-width:34em;font-weight:500}
 .digits{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -241,7 +241,7 @@ def page():
 <header class="top"><div class="wrap">
   <img src="img/logo-color.svg" alt="Петровский колледж" width="88" height="28">
   <div class="cap"><b>Отделение информационных технологий</b><br><span class="mono">09.02.01 · Мастерская КСиК</span></div>
-  <nav aria-label="Разделы"><a href="#idea">Идея</a><a href="#world">Мир</a><a href="#screens">Экраны</a><a href="#ds">Дизайн-система</a><a href="#plan">План</a><a href="#arch">Архитектура</a><a href="#q">Вопросы</a></nav>
+  <nav aria-label="Разделы"><a href="#idea">Идея</a><a href="#world">Мир</a><a href="#screens">Экраны</a><a href="#ds">Дизайн-система</a><a href="#plan">План</a><a href="#arch">Архитектура</a><a href="#q">Вопросы</a><a href="play/"><b>Играть (демо)</b></a></nav>
 </div></header>
 
 <main>
@@ -252,7 +252,7 @@ def page():
   <div class="wrap"><div class="txt">
     <img class="logo" src="img/logo-white.svg" alt="Петровский колледж" width="164" height="52">
     <p class="eb">Отделение информационных технологий · 09.02.01</p>
-    <h1 id="h1">Мастерская КСиК</h1>
+    <h1 id="h1">МАСТЕРСКАЯ КСиК</h1>
     <p class="lead">Техпаспорт, который играет</p>
     <p>Сайт-игра для студентов специальности 09.02.01 «Компьютерные системы и комплексы», ПМ.03: техническое обслуживание и ремонт. Наряды на реальных платах, допуск от 80 %%, кабинет преподавателя на сервере колледжа.</p>
     <div class="flag eb">Этап 3 · полный дизайн · 22.12.2026<br>Макеты, не готовый сайт</div>

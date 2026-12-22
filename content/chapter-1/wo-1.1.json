@@ -1,0 +1,4787 @@
+{
+ "$schema": "../schema/work-order.schema.json",
+ "id": "wo-1.1",
+ "section": "1.1",
+ "no": "1.1",
+ "title": "Что на кристалле",
+ "client": "Музей вычислительной техники колледжа",
+ "request": "Готовим стенд со снимками кристаллов и плат. Подпишите зоны кристалла, разберите блоки процессора и микроконтроллеров.",
+ "tasks": [
+  {
+   "id": "t1",
+   "no": 1,
+   "type": "T03",
+   "engine": "label",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Разметь весь кристалл. Выбери зону и подпиши её названием из списка.",
+   "sub": "Неподписанных зон быть не должно. В списке есть лишние названия.",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Кристалл процессора: зоны»",
+    "url": null
+   },
+   "draft": "зоны кристаллов по миниатюрам (zonesStatus draft); в задании только кристаллы, где почти все зоны уверенные",
+   "verify": true,
+   "verifyNote": "Skylake: назначение полосы PHY и деление L3 на 3 полосы; Zen 2 CCD и ESP32: границы блоков по ИК-снимкам ИСКАТЕЛЯ",
+   "instances": [
+    {
+     "id": "zen2-ccd-14",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-16",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l2",
+        "text": "Кэш L2"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-16",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-2",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "l2",
+        "text": "Кэш L2"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-6",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-15",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-6",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-10",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-8",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-7",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-12",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "ddr",
+        "text": "Контроллер памяти DDR4"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-12",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-3",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-9",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-11",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "ddr",
+        "text": "Контроллер памяти DDR4"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-13",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-4",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-2",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-9",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-5",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "ddr",
+        "text": "Контроллер памяти DDR4"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-15",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l2",
+        "text": "Кэш L2"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-16",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-13",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-11",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-15",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-1",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-14",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-6",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-7",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-10",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-14",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l2",
+        "text": "Кэш L2"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-1",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-13",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-3",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "ddr",
+        "text": "Контроллер памяти DDR4"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-4",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-7",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-10",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l2",
+        "text": "Кэш L2"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-8",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-12",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-8",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "ddr",
+        "text": "Контроллер памяти DDR4"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-9",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-11",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "pcie",
+        "text": "Контроллер PCIe"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-5",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-5",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       },
+       {
+        "id": "sata",
+        "text": "Контроллер SATA"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-4",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen2-ccd-2",
+     "photo": "die-zen2-ccd",
+     "payload": {
+      "zones": [
+       "core1a",
+       "core1b",
+       "core1c",
+       "core1d",
+       "core2a",
+       "core2b",
+       "core2c",
+       "core2d",
+       "l3_1",
+       "l3_2",
+       "fabric"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро Zen 2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий для четырёх ядер)"
+       },
+       {
+        "id": "fabric",
+        "text": "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+       },
+       {
+        "id": "sb",
+        "text": "Южный мост"
+       },
+       {
+        "id": "flash",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "usb",
+        "text": "Контроллер USB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "skylake-1",
+     "photo": "die-skylake",
+     "payload": {
+      "zones": [
+       "gpu",
+       "l3a",
+       "core1",
+       "core2",
+       "l3b",
+       "core3",
+       "core4",
+       "l3c",
+       "sa",
+       "phy"
+      ],
+      "labels": [
+       {
+        "id": "core",
+        "text": "Ядро"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "gpu",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "sa",
+        "text": "Системный агент"
+       },
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "adc",
+        "text": "АЦП"
+       },
+       {
+        "id": "nb",
+        "text": "Северный мост"
+       },
+       {
+        "id": "eeprom",
+        "text": "EEPROM"
+       }
+      ]
+     }
+    },
+    {
+     "id": "esp32-3",
+     "photo": "die-esp32",
+     "payload": {
+      "zones": [
+       "pads_left",
+       "pads_top",
+       "pads_right",
+       "pads_bottom",
+       "rf",
+       "digital"
+      ],
+      "labels": [
+       {
+        "id": "pads",
+        "text": "Контактные площадки"
+       },
+       {
+        "id": "rf",
+        "text": "Радиочасть Wi-Fi/Bluetooth"
+       },
+       {
+        "id": "digital",
+        "text": "Цифровая часть: ядра, ОЗУ, периферия"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3 (общий)"
+       },
+       {
+        "id": "phy",
+        "text": "Интерфейс памяти DDR (PHY)"
+       },
+       {
+        "id": "hdmi",
+        "text": "Контроллер HDMI"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "no": 2,
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на кристалле блок, названный в задании.",
+   "sub": "Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Кристалл процессора: зоны»",
+    "url": null
+   },
+   "draft": "зоны кристаллов по миниатюрам (zonesStatus draft)",
+   "verify": true,
+   "verifyNote": "Назначение блоков МК (логика, OTP) и I/O-кристалла: по виду структур, без аннотации производителя",
+   "instances": [
+    {
+     "id": "zen2-iod-ddr",
+     "photo": "die-zen2-iod",
+     "title": "I/O-кристалл AMD Ryzen 5 3600. Найди физический интерфейс памяти DDR4 (PHY).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-ccd-core",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Найди одно ядро Zen 2 (любое).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "1986ve91t-logic",
+     "photo": "die-1986ve91t",
+     "title": "Кристалл МК Миландр 1986ВЕ91Т. Найди цифровую логику (ядро Cortex-M3, шины, периферия).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "skylake-sa",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Найди системный агент.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "skylake-l3",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Найди одну полосу общего кэша L3 (любую).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "skylake-gpu",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Найди встроенное графическое ядро.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-pads",
+     "photo": "die-esp32",
+     "title": "Кристалл ESP32. Найди контактные площадки (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-iod-soc",
+     "photo": "die-zen2-iod",
+     "title": "I/O-кристалл AMD Ryzen 5 3600. Найди центральную логику: Data Fabric и контроллеры.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "skylake-core",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Найди одно ядро процессора (любое).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ps5-ccx-l3",
+     "photo": "die-ps5-ccx",
+     "title": "Фрагмент кристалла PS5: комплекс из 4 ядер. Найди общий кэш L3 четырёх ядер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "skylake-phy",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Найди полосу интерфейса памяти DDR (PHY).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "sh79f1616-pads",
+     "photo": "die-sh79f1616",
+     "title": "Кристалл 8-битного МК SH79F1616. Найди контактные площадки (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-rf",
+     "photo": "die-esp32",
+     "title": "Кристалл ESP32. Найди радиочасть Wi-Fi/Bluetooth.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-ccd-core1",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Найди одно ядро верхнего комплекса CCX (любое).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ny8a051-pads",
+     "photo": "die-ny8a051",
+     "title": "Кристалл 8-битного МК Nyquest NY8A051H. Найди контактные площадки разварки (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ny8a051-logic",
+     "photo": "die-ny8a051",
+     "title": "Кристалл 8-битного МК Nyquest NY8A051H. Найди цифровую логику (ядро МК, таймер).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-iod-pcie",
+     "photo": "die-zen2-iod",
+     "title": "I/O-кристалл AMD Ryzen 5 3600. Найди физический интерфейс PCIe 4.0 (PHY).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-digital",
+     "photo": "die-esp32",
+     "title": "Кристалл ESP32. Найди цифровую часть (ядра, ОЗУ, периферия).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "1986ve91t-pads",
+     "photo": "die-1986ve91t",
+     "title": "Кристалл МК Миландр 1986ВЕ91Т. Найди контактные площадки (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen5-ccd-fabric",
+     "photo": "die-zen5-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 9600X. Найди полосу Infinity Fabric и служебной логики.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen5-ccd-l3",
+     "photo": "die-zen5-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 9600X. Найди общий кэш L3 (32 МБ).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-ccd-core2",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Найди одно ядро нижнего комплекса CCX (любое).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-ccd-l3",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Найди кэш L3 одного комплекса ядер CCX (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "mldr32f2-pads",
+     "photo": "die-mldr32f2",
+     "title": "Кристалл Миландр MLDR32F2Q. Найди контактные площадки (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "ny8a051-otp",
+     "photo": "die-ny8a051",
+     "title": "Кристалл 8-битного МК Nyquest NY8A051H. Найди память программ OTP (ровный массив).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "zen2-ccd-fabric",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Найди полосу Infinity Fabric (связь с I/O-кристаллом).",
+     "payload": {
+      "mode": "single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "no": 3,
+   "type": "T02",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Отметь все одинаковые блоки или детали, названные в задании.",
+   "sub": "Их несколько. Отметь каждый, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Кристалл процессора: зоны»",
+    "url": null
+   },
+   "draft": "зоны по миниатюрам (zonesStatus draft)",
+   "instances": [
+    {
+     "id": "nano-gravitech-hdr-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-gravitech-leds-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все группы светодиодов.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-ccx1-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра верхнего комплекса CCX.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-cores-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "leonardo-hdr-all",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-c6-btn-all",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Отметь все кнопки.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-gravitech-mcu-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все микроконтроллеры (их больше одного).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f401-mcu-all",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Отметь все микроконтроллеры (их больше одного).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "mldr32f2-pads-all",
+     "photo": "die-mldr32f2",
+     "title": "Кристалл Миландр MLDR32F2Q. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f411-btn-all",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Отметь все кнопки.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-c3-hdr-all",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f411-arduino-all",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Отметь все гнёзда, совместимые с Arduino Uno.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "ny8a051-pads-all",
+     "photo": "die-ny8a051",
+     "title": "Кристалл 8-битного МК Nyquest NY8A051H. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-gravitech-usb-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все разъёмы USB.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f401-hdr-all",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "1986ve91t-pads-all",
+     "photo": "die-1986ve91t",
+     "title": "Кристалл МК Миландр 1986ВЕ91Т. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "olimexino-32u4-hdr-all",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-devkit-hdr-all",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f401-morpho-all",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Отметь все разъёмы ST morpho.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sh79f1616-pads-all",
+     "photo": "die-sh79f1616",
+     "title": "Кристалл 8-битного МК SH79F1616. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f401-btn-all",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Отметь все кнопки.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-devkit-btn-all",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Отметь все кнопки.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-gravitech-btn-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все кнопки.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "iskra-nano-hdr-all",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f411-hdr-all",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f411-mcu-all",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Отметь все микроконтроллеры (их больше одного).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-ccx2-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра нижнего комплекса CCX.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-iod-phy-all",
+     "photo": "die-zen2-iod",
+     "title": "I/O-кристалл AMD Ryzen 5 3600. Отметь все физические интерфейсы (PHY) памяти DDR4 и PCIe.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-gravitech-icsp-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все разъёмы ICSP.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f411-morpho-all",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Отметь все разъёмы ST morpho.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-pads-all",
+     "photo": "die-esp32",
+     "title": "Кристалл ESP32. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-l3-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все блоки кэша L3.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "skylake-cores-all",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Отметь все ядра.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-make-hdr-all",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-c6-hdr-all",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nucleo-f401-arduino-all",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Отметь все гнёзда, совместимые с Arduino Uno.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "skylake-l3-all",
+     "photo": "die-skylake",
+     "title": "Кристалл Intel Core i7-6700. Отметь все полосы общего кэша L3.",
+     "payload": {
+      "mode": "all"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "no": 4,
+   "type": "T04",
+   "engine": "match",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Собери схему: соедини блок и его назначение.",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Шины адреса, данных и управления»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "bus",
+     "title": "Собери схему ЭВМ: соедини шину и то, что по ней передаётся.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Шина адреса"
+       },
+       {
+        "id": "l2",
+        "text": "Шина данных"
+       },
+       {
+        "id": "l3",
+        "text": "Шина управления"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "передаёт номер ячейки памяти или порта, к которому обращается процессор"
+       },
+       {
+        "id": "r2",
+        "text": "передаёт сами данные между процессором, памятью и устройствами"
+       },
+       {
+        "id": "r3",
+        "text": "передаёт сигналы чтения, записи, прерываний и тактирования"
+       },
+       {
+        "id": "r4",
+        "text": "подаёт питание на процессор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "arch",
+     "title": "Соедини архитектуру и её признак.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Фон-неймановская архитектура"
+       },
+       {
+        "id": "l2",
+        "text": "Гарвардская архитектура"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "команды и данные лежат в одной памяти и идут по одной шине"
+       },
+       {
+        "id": "r2",
+        "text": "команды и данные лежат в разных видах памяти и идут по разным шинам"
+       },
+       {
+        "id": "r3",
+        "text": "команды хранятся только в кэше L3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "core",
+     "title": "Собери схему ядра процессора: соедини блок и его работу.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "АЛУ"
+       },
+       {
+        "id": "l2",
+        "text": "Декодер команд"
+       },
+       {
+        "id": "l3",
+        "text": "Регистры"
+       },
+       {
+        "id": "l4",
+        "text": "Кэш L1"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "выполняет арифметические и логические операции"
+       },
+       {
+        "id": "r2",
+        "text": "расшифровывает команду и запускает нужные блоки"
+       },
+       {
+        "id": "r3",
+        "text": "самая быстрая память внутри ядра для текущих операндов"
+       },
+       {
+        "id": "r4",
+        "text": "ближайшая к ядру память для команд и данных"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mcu",
+     "title": "Собери схему микроконтроллера ATmega328P: соедини блок и его работу.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Флеш-память"
+       },
+       {
+        "id": "l2",
+        "text": "SRAM"
+       },
+       {
+        "id": "l3",
+        "text": "EEPROM"
+       },
+       {
+        "id": "l4",
+        "text": "АЦП"
+       },
+       {
+        "id": "l5",
+        "text": "Таймер"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "хранит программу и не стирается при отключении питания"
+       },
+       {
+        "id": "r2",
+        "text": "хранит переменные во время работы и стирается без питания"
+       },
+       {
+        "id": "r3",
+        "text": "хранит настройки, байты перезаписываются по одному"
+       },
+       {
+        "id": "r4",
+        "text": "переводит напряжение на входе в число"
+       },
+       {
+        "id": "r5",
+        "text": "считает такты, формирует ШИМ и интервалы"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cache",
+     "title": "Соедини уровень кэша процессора Intel Core i7-6700 и его описание.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Кэш L1"
+       },
+       {
+        "id": "l2",
+        "text": "Кэш L2"
+       },
+       {
+        "id": "l3",
+        "text": "Кэш L3"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "свой у каждого ядра, самый быстрый и самый маленький"
+       },
+       {
+        "id": "r2",
+        "text": "свой у каждого ядра, больше и медленнее L1"
+       },
+       {
+        "id": "r3",
+        "text": "общий для всех ядер, самый большой"
+       },
+       {
+        "id": "r4",
+        "text": "находится на модуле памяти DDR4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "no": 5,
+   "type": "T04",
+   "engine": "match",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Разложи блоки по местам: где каждый находится.",
+   "lecture": {
+    "label": "Лекция 1.3, п. [?] «Чипсет и южный мост»",
+    "url": null
+   },
+   "verify": true,
+   "verifyNote": "Uno R3: кварц 16 МГц у ATmega328P (на оригинале резонатор), преобразователь USB-UART ATmega16U2 (на клонах CH340)",
+   "instances": [
+    {
+     "id": "pc",
+     "title": "Где находится блок на платформе Intel LGA1700? Разложи по местам.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Контроллер памяти DDR5 (Intel Core 14-го поколения)"
+       },
+       {
+        "id": "l2",
+        "text": "Линии PCIe 5.0 x16 для видеокарты"
+       },
+       {
+        "id": "l3",
+        "text": "Контроллер SATA"
+       },
+       {
+        "id": "l4",
+        "text": "Встроенное графическое ядро"
+       },
+       {
+        "id": "l5",
+        "text": "Звуковой кодек"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "в процессоре"
+       },
+       {
+        "id": "r2",
+        "text": "в чипсете (PCH) на плате"
+       },
+       {
+        "id": "r3",
+        "text": "отдельная микросхема на плате"
+       }
+      ]
+     }
+    },
+    {
+     "id": "am5",
+     "title": "Где находится блок на платформе AMD AM5? Разложи по местам.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Контроллер памяти DDR5 (AMD Ryzen 7000)"
+       },
+       {
+        "id": "l2",
+        "text": "Линии PCIe для слота M.2 у процессора"
+       },
+       {
+        "id": "l3",
+        "text": "Часть портов USB и SATA"
+       },
+       {
+        "id": "l4",
+        "text": "Микросхема флеш-памяти BIOS"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "в процессоре"
+       },
+       {
+        "id": "r2",
+        "text": "в чипсете на плате"
+       },
+       {
+        "id": "r3",
+        "text": "отдельная микросхема на плате"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mcu",
+     "title": "Где находится блок на Arduino Uno? Разложи по местам.",
+     "payload": {
+      "left": [
+       {
+        "id": "l1",
+        "text": "Флеш-память программы ATmega328P"
+       },
+       {
+        "id": "l2",
+        "text": "АЦП ATmega328P"
+       },
+       {
+        "id": "l3",
+        "text": "Преобразователь USB-UART на Arduino Uno"
+       },
+       {
+        "id": "l4",
+        "text": "Кварцевый резонатор 16 МГц на Arduino Uno"
+       }
+      ],
+      "right": [
+       {
+        "id": "r1",
+        "text": "на кристалле микроконтроллера"
+       },
+       {
+        "id": "r2",
+        "text": "отдельная микросхема на плате"
+       },
+       {
+        "id": "r3",
+        "text": "отдельная деталь на плате"
+       },
+       {
+        "id": "r4",
+        "text": "в процессоре компьютера"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "no": 6,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Какое ядро у микроконтроллера?",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «ATmega328P, ESP32, STM32: сравнение»",
+    "url": null
+   },
+   "verify": true,
+   "verifyNote": "1986ВЕ92У: Cortex-M3, 128 КБ флеш, 32 КБ ОЗУ — сверить с даташитом Миландр; RP2350: формулировка про выбор ядер",
+   "instances": [
+    {
+     "id": "k01",
+     "title": "Какое ядро у микроконтроллера ATmega328P (Arduino Uno)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "8-битное ядро AVR"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o3",
+        "text": "два ядра Arm Cortex-M33 или два ядра RISC-V Hazard3 (выбор при запуске)"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Arm Cortex-M3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k02",
+     "title": "Какое ядро у микроконтроллера ATmega2560 (Arduino Mega 2560)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "8-битное ядро AVR"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Tensilica L106"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро Arm Cortex-M0+"
+       },
+       {
+        "id": "o4",
+        "text": "два 32-битных ядра Arm Cortex-M0+"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k03",
+     "title": "Какое ядро у микроконтроллера ESP32 (ESP32-WROOM-32)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "два 32-битных ядра Xtensa LX6"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M7"
+       },
+       {
+        "id": "o3",
+        "text": "два ядра Arm Cortex-M33 или два ядра RISC-V Hazard3 (выбор при запуске)"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k04",
+     "title": "Какое ядро у микроконтроллера ESP32-S3?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "два 32-битных ядра Xtensa LX7"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M3"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро RISC-V"
+       },
+       {
+        "id": "o4",
+        "text": "два ядра Arm Cortex-M33 или два ядра RISC-V Hazard3 (выбор при запуске)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k05",
+     "title": "Какое ядро у микроконтроллера ESP32-C6?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро RISC-V"
+       },
+       {
+        "id": "o2",
+        "text": "два 32-битных ядра Xtensa LX6"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро Arm Cortex-M7"
+       },
+       {
+        "id": "o4",
+        "text": "два 32-битных ядра Xtensa LX7"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k06",
+     "title": "Какое ядро у микроконтроллера STM32F446RE (Nucleo-F446RE)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M0+"
+       },
+       {
+        "id": "o3",
+        "text": "два 32-битных ядра Arm Cortex-M0+"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро RISC-V"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k07",
+     "title": "Какое ядро у микроконтроллера STM32F103C8 (Blue Pill)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M3"
+       },
+       {
+        "id": "o2",
+        "text": "два 32-битных ядра Arm Cortex-M0+"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро Arm Cortex-M7"
+       },
+       {
+        "id": "o4",
+        "text": "два 32-битных ядра Xtensa LX6"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k08",
+     "title": "Какое ядро у микроконтроллера RP2040 (Raspberry Pi Pico)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "два 32-битных ядра Arm Cortex-M0+"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M0+"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро RISC-V"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Arm Cortex-M3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k09",
+     "title": "Какое ядро у микроконтроллера RP2350 (Raspberry Pi Pico 2)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "два ядра Arm Cortex-M33 или два ядра RISC-V Hazard3 (выбор при запуске)"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро RISC-V"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро Arm Cortex-M3"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Arm Cortex-M0+"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k10",
+     "title": "Какое ядро у микроконтроллера ATtiny85?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "8-битное ядро AVR"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M0+"
+       },
+       {
+        "id": "o3",
+        "text": "два 32-битных ядра Xtensa LX6"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Arm Cortex-M3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k11",
+     "title": "Какое ядро у микроконтроллера nRF52840?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Tensilica L106"
+       },
+       {
+        "id": "o3",
+        "text": "два 32-битных ядра Xtensa LX6"
+       },
+       {
+        "id": "o4",
+        "text": "8-битное ядро AVR"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k12",
+     "title": "Какое ядро у микроконтроллера ATSAMD21G18 (Arduino Zero)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M0+"
+       },
+       {
+        "id": "o2",
+        "text": "два 32-битных ядра Arm Cortex-M0+"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро RISC-V"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k13",
+     "title": "Какое ядро у микроконтроллера STM32G431KB?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o2",
+        "text": "8-битное ядро AVR"
+       },
+       {
+        "id": "o3",
+        "text": "два 32-битных ядра Xtensa LX7"
+       },
+       {
+        "id": "o4",
+        "text": "два 32-битных ядра Xtensa LX6"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k14",
+     "title": "Какое ядро у микроконтроллера STM32H743?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M7"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o3",
+        "text": "два 32-битных ядра Xtensa LX7"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Arm Cortex-M3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k15",
+     "title": "Какое ядро у микроконтроллера ESP8266EX?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Tensilica L106"
+       },
+       {
+        "id": "o2",
+        "text": "32-битное ядро Arm Cortex-M4 с блоком FPU"
+       },
+       {
+        "id": "o3",
+        "text": "8-битное ядро AVR"
+       },
+       {
+        "id": "o4",
+        "text": "два ядра Arm Cortex-M33 или два ядра RISC-V Hazard3 (выбор при запуске)"
+       }
+      ]
+     }
+    },
+    {
+     "id": "k16",
+     "title": "Какое ядро у микроконтроллера 1986ВЕ92У (Миландр)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "32-битное ядро Arm Cortex-M3"
+       },
+       {
+        "id": "o2",
+        "text": "два 32-битных ядра Xtensa LX6"
+       },
+       {
+        "id": "o3",
+        "text": "32-битное ядро RISC-V"
+       },
+       {
+        "id": "o4",
+        "text": "32-битное ядро Tensilica L106"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "no": 7,
+   "type": "Q",
+   "engine": "input",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сколько килобайт памяти у микроконтроллера? Введи число.",
+   "sub": "Данные берутся из даташита производителя.",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «ATmega328P, ESP32, STM32: сравнение»",
+    "url": null
+   },
+   "verify": true,
+   "verifyNote": "Сверить с даташитами: 1986ВЕ92У (128/32 КБ), STM32G431KB (128/32 КБ), ATSAMD21G18 (256/32 КБ), nRF52840 (1024/256 КБ)",
+   "instances": [
+    {
+     "id": "m01",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера ATmega328P? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m02",
+     "title": "Сколько килобайт SRAM у микроконтроллера ATmega328P? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m03",
+     "title": "Сколько килобайт EEPROM у микроконтроллера ATmega328P? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m04",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера ATmega2560? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m05",
+     "title": "Сколько килобайт SRAM у микроконтроллера ATmega2560? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m06",
+     "title": "Сколько килобайт EEPROM у микроконтроллера ATmega2560? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m07",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера STM32F446RE? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m08",
+     "title": "Сколько килобайт SRAM у микроконтроллера STM32F446RE? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m09",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера STM32F103C8? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m10",
+     "title": "Сколько килобайт SRAM у микроконтроллера STM32F103C8? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m11",
+     "title": "Сколько килобайт встроенной SRAM у микроконтроллера ESP32 (кристалл ESP32-D0WD)? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m12",
+     "title": "Сколько килобайт SRAM у микроконтроллера RP2040? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m13",
+     "title": "Сколько килобайт SRAM основного ядра (HP SRAM) у микроконтроллера ESP32-C6? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m14",
+     "title": "Сколько килобайт встроенной SRAM у микроконтроллера ESP32-S3? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m15",
+     "title": "Сколько килобайт SRAM у микроконтроллера RP2350? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m16",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера ATtiny85? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m17",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера ATSAMD21G18? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m18",
+     "title": "Сколько килобайт SRAM у микроконтроллера ATSAMD21G18? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m19",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера nRF52840? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m20",
+     "title": "Сколько килобайт SRAM у микроконтроллера nRF52840? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m21",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера STM32G431KB? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m22",
+     "title": "Сколько килобайт SRAM у микроконтроллера STM32G431KB? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m23",
+     "title": "Сколько килобайт флеш-памяти у микроконтроллера 1986ВЕ92У (Миландр)? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    },
+    {
+     "id": "m24",
+     "title": "Сколько килобайт ОЗУ у микроконтроллера 1986ВЕ92У (Миландр)? Введи число.",
+     "payload": {
+      "kind": "number",
+      "unit": "КБ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "no": 8,
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Кэш процессора: выбери верный ответ.",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Кэш-память L1, L2, L3»",
+    "url": null
+   },
+   "instances": [
+    {
+     "id": "shared",
+     "title": "Какой уровень кэша у процессора Intel Core i9-14900K общий для всех ядер?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "L1"
+       },
+       {
+        "id": "o2",
+        "text": "L2"
+       },
+       {
+        "id": "o3",
+        "text": "L3"
+       },
+       {
+        "id": "o4",
+        "text": "у каждого ядра свой кэш всех уровней"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fast",
+     "title": "Какой уровень кэша самый быстрый и ближе всех к ядру?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "L1"
+       },
+       {
+        "id": "o2",
+        "text": "кэш на чипсете"
+       },
+       {
+        "id": "o3",
+        "text": "L3"
+       },
+       {
+        "id": "o4",
+        "text": "L2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "big",
+     "title": "Какой уровень кэша самый большой по объёму?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "L3"
+       },
+       {
+        "id": "o2",
+        "text": "регистры ядра"
+       },
+       {
+        "id": "o3",
+        "text": "L2"
+       },
+       {
+        "id": "o4",
+        "text": "L1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "l1split",
+     "title": "На какие две части разделён кэш L1 у ядра Intel или AMD?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "кэш команд и кэш данных"
+       },
+       {
+        "id": "o2",
+        "text": "кэш чтения и кэш записи"
+       },
+       {
+        "id": "o3",
+        "text": "чётные и нечётные адреса"
+       },
+       {
+        "id": "o4",
+        "text": "кэш ядра и кэш графики"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sky_l2",
+     "title": "Сколько кэша L2 у каждого ядра Intel Core i7-6700 (Skylake)?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "256 КБ"
+       },
+       {
+        "id": "o2",
+        "text": "32 КБ"
+       },
+       {
+        "id": "o3",
+        "text": "8 МБ"
+       },
+       {
+        "id": "o4",
+        "text": "1 МБ"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen4_l2",
+     "title": "У AMD Ryzen 7 7700X (Zen 4) у какого уровня кэша объём 1 МБ на каждое ядро?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "L2"
+       },
+       {
+        "id": "o2",
+        "text": "L3"
+       },
+       {
+        "id": "o3",
+        "text": "L1"
+       },
+       {
+        "id": "o4",
+        "text": "кэш чипсета"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zen_l3",
+     "title": "У AMD Ryzen 9 7950X два кристалла с ядрами (CCD). Как делится кэш L3?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "у каждого CCD свой L3, его делят 8 ядер этого CCD"
+       },
+       {
+        "id": "o2",
+        "text": "L3 находится в чипсете"
+       },
+       {
+        "id": "o3",
+        "text": "один общий L3 для всех 16 ядер"
+       },
+       {
+        "id": "o4",
+        "text": "у каждого ядра свой L3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "x3d",
+     "title": "Сколько кэша L3 у AMD Ryzen 7 7800X3D?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "96 МБ"
+       },
+       {
+        "id": "o2",
+        "text": "64 МБ"
+       },
+       {
+        "id": "o3",
+        "text": "32 МБ"
+       },
+       {
+        "id": "o4",
+        "text": "8 МБ"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "no": 9,
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера деталь, названную в задании.",
+   "sub": "Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.1, п. [?] «Микроконтроллер: ядро, флеш, SRAM, периферия»",
+    "url": null
+   },
+   "draft": "зоны плат МК по миниатюрам (zonesStatus draft)",
+   "instances": [
+    {
+     "id": "bluepill-ldo",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-morpho",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди штыревые разъёмы ST morpho (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-mcu",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-btn_reset",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-jp_stlink",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди перемычки ST-LINK/NUCLEO (CN2).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-mcu",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-btn_reset",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-leds",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди светодиоды индикации (RX, TX, L, питание).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-pins",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-leds",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди светодиоды индикации (RX, TX, L, питание).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-hdr_digital",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъёмы цифровых выводов DIGITAL (D0–D13).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-pins",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-usb",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-module",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди модуль с микроконтроллером под металлическим экраном.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-leds",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди светодиоды индикации (RX, TX, L, питание).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-btn_reset",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-pins",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-btn_reset",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-pins",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-usb",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-icsp",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди разъём внутрисхемного программирования ICSP.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-usb",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-jp_stlink",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди перемычки ST-LINK/NUCLEO (CN2).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-mcu",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди целевой микроконтроллер платы (не программатор ST-LINK).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-btn_reset",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-mcu",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-usb",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-module",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди модуль с микроконтроллером под металлическим экраном.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-icsp",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди разъём внутрисхемного программирования ICSP.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-antenna",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди антенну Wi-Fi/Bluetooth.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-leds",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди светодиоды индикации (RX, TX, L, питание).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-crystal",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди резонатор, который задаёт тактовую частоту МК.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-swd",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди разъём программирования и отладки SWD.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-hdr_digital",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди разъёмы цифровых выводов DIGITAL (D0–D13).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-btn_reset",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-hdr_analog",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди разъёмы аналоговых входов ANALOG IN (A0–A5).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-crystal",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди резонатор, который задаёт тактовую частоту МК.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-hdr_analog",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъёмы аналоговых входов ANALOG IN (A0–A5).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-hdr_power",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди разъёмы питания POWER (3,3 В, 5 В, GND, Vin).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-btn_boot",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди кнопку BOOT (вход в режим прошивки).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-btn_user",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди пользовательскую кнопку USER (B1).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-arduino",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди гнёзда, совместимые с Arduino Uno (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-mcu",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-btn_boot",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди кнопку BOOT (вход в режим прошивки).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-antenna",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди антенну Wi-Fi/Bluetooth.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-usb",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-swd",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди разъём программирования и отладки SWD.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-morpho",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди штыревые разъёмы ST morpho (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-uart",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди мост USB-UART (микросхему преобразователя USB в UART).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-usb",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-pins",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-uext",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъём UEXT (10 выводов).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-stlink_mcu",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди микроконтроллер встроенного программатора ST-LINK.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-btn_user",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди пользовательскую кнопку USER (B1).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-arduino",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди гнёзда, совместимые с Arduino Uno (любые).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-mcu",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди целевой микроконтроллер платы (не программатор ST-LINK).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-module",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди модуль с микроконтроллером под металлическим экраном.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-icsp",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди разъём внутрисхемного программирования ICSP.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-stlink_mcu",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди микроконтроллер встроенного программатора ST-LINK.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-dc_jack",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди гнездо внешнего питания (DC-jack).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-pins",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-dc_jack",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди гнездо внешнего питания (DC-jack).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-swd",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди разъём программирования и отладки SWD.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-ldo",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-mcu",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-mcu",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-ldo",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-crystal",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди резонатор, который задаёт тактовую частоту МК.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-icsp",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди разъём внутрисхемного программирования ICSP.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-usb",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-btn_reset",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-boot_jp",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди перемычки BOOT0/BOOT1.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-usb",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-rgb_led",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди адресуемый RGB-светодиод.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-antenna",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди антенну Wi-Fi/Bluetooth.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-usb",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-battery",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъём для Li-Po аккумулятора.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-crystal",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди резонатор, который задаёт тактовую частоту МК.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-ldo",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-usb",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-ldo",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-hdr_power",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъёмы питания POWER (3,3 В, 5 В, GND, Vin).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-ldo",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-icsp",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъём внутрисхемного программирования ICSP.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-btn_reset",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-btn_reset",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди кнопку сброса (RESET, EN или RST).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-uart",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди мост USB-UART (микросхему преобразователя USB в UART).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-pins",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди ряд выводов платы (любой).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-usb",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    }
+   ]
+  }
+ ]
+}

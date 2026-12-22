@@ -1,0 +1,384 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "attestation",
+ "answers": {
+  "a1": {
+   "a": {
+    "number": {
+     "value": 104,
+     "tol": 0.5
+    },
+    "errors": {
+     "0,1": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 9600 с ≈ 104 мкс."
+   }
+  },
+  "a2": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-I2C-ADDR",
+     "o3": "E-I2C-ADDR",
+     "o4": "E-I2C-ADDR"
+    },
+    "okText": "Верно. Адреса на шине должны различаться: поменяй адрес перемычкой или поставь мультиплексор."
+   }
+  },
+  "a3": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. Загрузка идёт через тот же UART, что и D0/D1. Отключи модуль на время прошивки."
+   }
+  },
+  "a4": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-WIRE-POWER",
+     "o3": "E-WIRE-POWER",
+     "o4": "E-WIRE-POWER"
+    },
+    "okText": "Верно. Входы ESP32 рассчитаны на 3,3 В."
+   }
+  },
+  "a5": {
+   "a": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "errors": {
+     "6": "E-BUS-FIX",
+     "3": "E-BUS-FIX"
+    },
+    "defaultError": "E-BUS-FIX",
+    "okText": "Верно. По одному на SDA и на SCL, общие для всех устройств."
+   }
+  },
+  "a6": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. У SPI отдельные линии MOSI и MISO."
+   }
+  },
+  "a7": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-BUS-FIX",
+     "o3": "E-BUS-FIX",
+     "o4": "E-BUS-FIX"
+    },
+    "okText": "Верно. Линию в 1 тянет подтяжка."
+   }
+  },
+  "a8": {
+   "a": {
+    "number": {
+     "value": 80,
+     "tol": 0
+    },
+    "errors": {
+     "100": "E-UART-BITTIME",
+     "88,9": "E-UART-BITTIME"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 8 бит данных из 10 = 80 %."
+   }
+  },
+  "a9": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CACHE-LEVEL",
+     "o3": "E-CACHE-LEVEL",
+     "o4": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. Чем больше и дальше кэш, тем дольше доступ."
+   }
+  },
+  "a10": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CACHE-SIZE",
+     "o3": "E-CACHE-SIZE",
+     "o4": "E-CACHE-SIZE"
+    },
+    "okText": "Верно. L1: 32 КБ данных и 32 КБ команд."
+   }
+  },
+  "a11": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-DIE-MCU",
+     "o3": "E-DIE-MCU",
+     "o4": "E-DIE-MCU"
+    },
+    "okText": "Верно. У ATmega328P нет кэша."
+   }
+  },
+  "a12": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-DIE-MCU",
+     "o3": "E-DIE-MCU",
+     "o4": "E-DIE-MCU"
+    },
+    "okText": "Верно. EEPROM для настроек есть у микроконтроллера."
+   }
+  },
+  "a13": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CPU-BLOCK",
+     "o3": "E-CPU-BLOCK",
+     "o4": "E-CPU-BLOCK"
+    },
+    "okText": "Верно. У E-ядер нет Hyper-Threading."
+   }
+  },
+  "a14": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-ARL",
+     "o3": "E-SOCK-ARL",
+     "o4": "E-SOCK-ARL"
+    },
+    "okText": "Верно. Z790 под LGA1700."
+   }
+  },
+  "a15": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-SOCK-GEN",
+     "o3": "E-SOCK-GEN",
+     "o4": "E-SOCK-GEN"
+    },
+    "okText": "Верно. B650 под AM5, Ryzen 9000 тоже AM5."
+   }
+  },
+  "a16": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-DIMM",
+     "o3": "E-DIMM",
+     "o4": "E-DIMM"
+    },
+    "okText": "Верно. Для двух модулей рекомендуют A2 и B2 (двухканальный режим)."
+   }
+  },
+  "a17": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CHIPSET",
+     "o3": "E-CHIPSET",
+     "o4": "E-CHIPSET"
+    },
+    "okText": "Верно. Линии PCIe 5.0 x16 у Core 12–14 идут от процессора."
+   }
+  },
+  "a18": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-CONN-PINS",
+     "o3": "E-CONN-PINS",
+     "o4": "E-CONN-PINS"
+    },
+    "okText": "Верно. 12V-2x6 (16 контактов) до 600 Вт."
+   }
+  },
+  "a19": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. Короткая карта работает в длинном слоте."
+   }
+  },
+  "a20": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. Подпись @ x4: в слот разведены 4 линии."
+   }
+  },
+  "a21": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-ATX-WIRE",
+     "o3": "E-ATX-WIRE",
+     "o4": "E-ATX-WIRE"
+    },
+    "okText": "Верно. +5VSB есть, пока БП включён в сеть."
+   }
+  },
+  "a22": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PCIE-CALC",
+     "o3": "E-PCIE-CALC",
+     "o4": "E-PCIE-CALC"
+    },
+    "okText": "Верно. 16 × PCIe 5.0 для видеокарты и 4 × PCIe 4.0 для M.2."
+   }
+  },
+  "a23": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-ATX-WIRE",
+     "o3": "E-ATX-WIRE",
+     "o4": "E-ATX-WIRE"
+    },
+    "okText": "Верно. Так проверяют запуск БП без платы."
+   }
+  },
+  "a24": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Помеха действует на обе линии пары одинаково."
+   }
+  },
+  "a25": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "okText": "Верно. NACK: ведомый отпускает SDA, подтяжка держит 1."
+   }
+  },
+  "a26": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Ведущий обращается к датчику по номеру."
+   }
+  },
+  "a27": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-IFACE-ID",
+     "o3": "E-IFACE-ID",
+     "o4": "E-IFACE-ID"
+    },
+    "okText": "Верно. Ведомый слушает шину, только когда его CS = 0."
+   }
+  },
+  "a28": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-PIN-MAP",
+     "o3": "E-PIN-MAP",
+     "o4": "E-PIN-MAP"
+    },
+    "okText": "Верно. У Mega четыре UART; Serial1 на 18 и 19 и не связан с USB."
+   }
+  },
+  "a29": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM",
+     "o3": "E-MCU-MEM",
+     "o4": "E-MCU-MEM"
+    },
+    "okText": "Верно. У ESP32 программа во флеш-памяти SPI, на кристалле SRAM и ПЗУ загрузчика."
+   }
+  },
+  "a30": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CORE",
+     "o3": "E-MCU-CORE",
+     "o4": "E-MCU-CORE"
+    },
+    "okText": "Верно. Cortex-M4F: команды DSP и FPU одинарной точности."
+   }
+  }
+ }
+}

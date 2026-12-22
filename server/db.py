@@ -1,0 +1,203 @@
+"""SQLite: схема и подключение (CONTRACT.md §5, architecture.md §5.3).
+
+Правила (docs.python.org/3/library/sqlite3.html, sqlite.org/wal.html):
+- одно соединение на запрос/поток; только плейсхолдеры `?`/`:name` — никакой подстановки строк;
+- journal_mode=WAL (читатели не ждут писателя), foreign_keys=ON, busy_timeout 5 с;
+- attempt и action не изменяются и не удаляются; сброс = run.archived = 1.
+Версия схемы — PRAGMA user_version; миграции добавляются строками в MIGRATIONS.
+v1 правилась на месте до первого развёртывания (22.12.2026, §11 заказчика); дальше — только новые миграции.
+"""
+from __future__ import annotations
+
+import os
+import sqlite3
+from pathlib import Path
+
+DB_PATH = Path(os.environ.get("KSIK_DB", Path(__file__).resolve().parent.parent / "var" / "ksik.db"))
+
+SCHEMA_V1 = r"""
+-- ---------- контент (загружается из dist/bank, версия неизменяема) ----------
+CREATE TABLE bank_version (
+  id INTEGER PRIMARY KEY, label TEXT NOT NULL UNIQUE, loaded_at TEXT NOT NULL, sha256 TEXT NOT NULL,
+  is_current INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE photo (
+  bank_version_id INTEGER NOT NULL REFERENCES bank_version(id), id TEXT NOT NULL,
+  public_json TEXT NOT NULL,            -- PhotoView без зон
+  zones_json TEXT NOT NULL,             -- зоны с именами — только сервер/преподаватель
+  PRIMARY KEY (bank_version_id, id)
+);
+CREATE TABLE task (
+  bank_version_id INTEGER NOT NULL REFERENCES bank_version(id), key TEXT NOT NULL,  -- ch1/wo-1.3/t2
+  chapter_id TEXT NOT NULL, work_order_id TEXT, type TEXT NOT NULL, engine TEXT NOT NULL,
+  meta_json TEXT NOT NULL,              -- no, level, pk, title, sub, lecture
+  PRIMARY KEY (bank_version_id, key)
+);
+CREATE TABLE item (                     -- экземпляр задания
+  bank_version_id INTEGER NOT NULL, task_key TEXT NOT NULL, instance_no INTEGER NOT NULL,
+  photo_id TEXT, public_json TEXT NOT NULL, answer_json TEXT NOT NULL,   -- answer_json НИКОГДА не уходит студенту
+  PRIMARY KEY (bank_version_id, task_key, instance_no),
+  FOREIGN KEY (bank_version_id, task_key) REFERENCES task(bank_version_id, key)
+);
+CREATE TABLE variant_map (
+  bank_version_id INTEGER NOT NULL, task_key TEXT NOT NULL,
+  variant INTEGER NOT NULL CHECK (variant BETWEEN 1 AND 100), instance_no INTEGER NOT NULL,
+  PRIMARY KEY (bank_version_id, task_key, variant)
+);
+CREATE TABLE structure (                -- главы, участки, наряды, пулы из bank.public.json
+  bank_version_id INTEGER PRIMARY KEY REFERENCES bank_version(id), chapters_json TEXT NOT NULL
+);
+
+-- ---------- люди и доступ ----------
+CREATE TABLE study_group (               -- имя NN-NN (CONTRACT §11.1)
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, specialty TEXT NOT NULL DEFAULT '09.02.01', start_year INTEGER,
+  created_at TEXT
+);
+CREATE TABLE user (
+  id INTEGER PRIMARY KEY, login TEXT NOT NULL COLLATE NOCASE,
+  role TEXT NOT NULL CHECK (role IN ('student','teacher','admin')),
+  group_id INTEGER REFERENCES study_group(id),   -- текущая группа студента; NULL у преподавателя/админа
+  last_name TEXT NOT NULL, first_name TEXT NOT NULL, middle_name TEXT,
+  pw_hash TEXT NOT NULL,                -- scrypt$n$r$p$salt_b64$hash_b64
+  must_change_pw INTEGER NOT NULL DEFAULT 1,
+  failed_logins INTEGER NOT NULL DEFAULT 0, locked_until TEXT,
+  created_at TEXT NOT NULL, archived_at TEXT, last_login_at TEXT,
+  blocked_at TEXT, blocked_by INTEGER,  -- §11.5: заблокирован (вход запрещён, данные целы)
+  CHECK ((role = 'student') = (group_id IS NOT NULL))
+);
+-- логин уникален внутри группы (у сотрудников — среди сотрудников), без учёта регистра (COLLATE NOCASE столбца)
+CREATE UNIQUE INDEX user_login_scope ON user(ifnull(group_id, 0), login);
+CREATE INDEX user_group ON user(group_id);
+CREATE TABLE setting (key TEXT PRIMARY KEY, value TEXT NOT NULL);   -- соль курса, ключ актов
+CREATE TABLE purge_user (user_id INTEGER PRIMARY KEY);              -- живёт только внутри транзакции удаления
+CREATE TABLE enrollment (
+  user_id INTEGER NOT NULL REFERENCES user(id), group_id INTEGER NOT NULL REFERENCES study_group(id),
+  from_date TEXT NOT NULL, to_date TEXT, PRIMARY KEY (user_id, group_id, from_date)
+);
+CREATE TABLE teacher_group (
+  teacher_id INTEGER NOT NULL REFERENCES user(id), group_id INTEGER NOT NULL REFERENCES study_group(id),
+  chapters TEXT NOT NULL DEFAULT '*',   -- '*' или 'ch1,ch2'
+  PRIMARY KEY (teacher_id, group_id)
+);
+CREATE TABLE session (
+  token_sha256 TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id),
+  created_at TEXT NOT NULL, last_seen TEXT NOT NULL, expires_at TEXT NOT NULL, device_hint TEXT
+);
+CREATE TABLE variant_assignment (
+  user_id INTEGER NOT NULL REFERENCES user(id), chapter_id TEXT NOT NULL,
+  variant INTEGER NOT NULL CHECK (variant BETWEEN 1 AND 100), assigned_by INTEGER REFERENCES user(id), at TEXT NOT NULL,
+  PRIMARY KEY (user_id, chapter_id)
+);
+
+-- ---------- прохождение и ответы ----------
+CREATE TABLE run (
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id),
+  bank_version_id INTEGER NOT NULL REFERENCES bank_version(id),
+  mode TEXT NOT NULL CHECK (mode IN ('train','endless','exam')),
+  chapter_id TEXT NOT NULL, work_order_id TEXT, round_no INTEGER NOT NULL DEFAULT 1,
+  variant INTEGER NOT NULL, started_at TEXT NOT NULL, closed_at TEXT,
+  status TEXT NOT NULL DEFAULT 'in_progress' CHECK (status IN ('in_progress','closed')),
+  first_try_pct REAL, archived INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE queue (                    -- очередь заданий run: порядок, возвраты другим вариантом
+  run_id INTEGER NOT NULL REFERENCES run(id), pos INTEGER NOT NULL,
+  task_key TEXT NOT NULL, variant INTEGER NOT NULL, is_return INTEGER NOT NULL DEFAULT 0,
+  done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (run_id, pos)
+);
+CREATE TABLE attempt (
+  id INTEGER PRIMARY KEY, run_id INTEGER NOT NULL REFERENCES run(id), user_id INTEGER NOT NULL REFERENCES user(id),
+  queue_pos INTEGER NOT NULL, task_key TEXT NOT NULL, instance_no INTEGER NOT NULL, variant INTEGER NOT NULL,
+  attempt_no INTEGER NOT NULL, is_return INTEGER NOT NULL DEFAULT 0, hint_level INTEGER NOT NULL DEFAULT 0,
+  shown_at TEXT NOT NULL, first_action_ms INTEGER, answered_at TEXT,
+  response_json TEXT, result TEXT CHECK (result IN ('correct','wrong','partial')), score REAL,
+  error_code TEXT, feedback_json TEXT,  -- feedback_json: сохранённый AnswerResult (без run) для идемпотентного повтора
+  inspected_json TEXT,                  -- diag: осмотренные точки (по POST inspect)
+  marks_json TEXT                       -- find: зона каждой отметки ответа [{index, x, y, zoneId}]
+);
+CREATE TABLE action (
+  attempt_id INTEGER NOT NULL REFERENCES attempt(id), seq INTEGER NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('click','unmark','assign','select','input','zoom','inspect')),
+  t_ms INTEGER NOT NULL, x REAL, y REAL, zoom REAL, zone_id TEXT, data_json TEXT,
+  PRIMARY KEY (attempt_id, seq)
+);
+CREATE TABLE flag (
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id), run_id INTEGER REFERENCES run(id),
+  attempt_id INTEGER REFERENCES attempt(id),
+  kind TEXT NOT NULL CHECK (kind IN ('tab_hidden','copy','paste','too_fast','spray','same_errors','two_devices')),
+  at TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1, details_json TEXT
+);
+CREATE TABLE exam (
+  id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL REFERENCES study_group(id), chapter_id TEXT NOT NULL,
+  teacher_id INTEGER NOT NULL REFERENCES user(id), code_sha256 TEXT NOT NULL UNIQUE,
+  opens_at TEXT NOT NULL, closes_at TEXT NOT NULL, max_attempts INTEGER NOT NULL DEFAULT 1,
+  time_factor REAL NOT NULL DEFAULT 1.0
+);
+CREATE TABLE exam_attempt (
+  id INTEGER PRIMARY KEY, exam_id INTEGER NOT NULL REFERENCES exam(id), user_id INTEGER NOT NULL REFERENCES user(id),
+  run_id INTEGER NOT NULL REFERENCES run(id), started_at TEXT NOT NULL, finished_at TEXT,
+  score_pct REAL, passed INTEGER, act_code TEXT UNIQUE, oral_ok INTEGER, oral_by INTEGER REFERENCES user(id),
+  oral_comment TEXT
+);
+CREATE TABLE progress (                 -- сводка для таблицы группы (К2), пересчитывается при ответе
+  user_id INTEGER NOT NULL REFERENCES user(id), work_order_id TEXT NOT NULL,
+  status TEXT NOT NULL, correct INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0,
+  first_try_pct REAL, closed_at TEXT, returns INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL, PRIMARY KEY (user_id, work_order_id)
+);
+CREATE TABLE audit_log (
+  id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor_id INTEGER, action TEXT NOT NULL, target TEXT, details_json TEXT
+);
+
+CREATE INDEX attempt_user_time ON attempt(user_id, answered_at);
+CREATE INDEX attempt_task ON attempt(task_key);
+CREATE INDEX attempt_run ON attempt(run_id, queue_pos);
+CREATE INDEX run_user ON run(user_id, mode, archived);
+CREATE INDEX progress_wo ON progress(work_order_id);
+CREATE INDEX flag_user ON flag(user_id, at);
+CREATE INDEX session_user ON session(user_id);
+CREATE INDEX exam_attempt_user ON exam_attempt(user_id, exam_id);
+CREATE INDEX queue_run ON queue(run_id, done, pos);
+
+-- запрет правки/удаления ответов (журнал неизменяем). Единственное исключение — удаление профиля
+-- преподавателем (§11.4): id студента кладётся в purge_user внутри той же транзакции.
+CREATE TRIGGER attempt_no_delete BEFORE DELETE ON attempt
+  WHEN OLD.user_id NOT IN (SELECT user_id FROM purge_user)
+  BEGIN SELECT RAISE(ABORT, 'attempt is append-only'); END;
+CREATE TRIGGER attempt_answered_frozen BEFORE UPDATE ON attempt WHEN OLD.answered_at IS NOT NULL
+  BEGIN SELECT RAISE(ABORT, 'answered attempt is immutable'); END;
+CREATE TRIGGER action_no_update BEFORE UPDATE ON action BEGIN SELECT RAISE(ABORT, 'action is append-only'); END;
+CREATE TRIGGER action_no_delete BEFORE DELETE ON action
+  WHEN NOT EXISTS (SELECT 1 FROM attempt a JOIN purge_user p ON p.user_id = a.user_id WHERE a.id = OLD.attempt_id)
+  BEGIN SELECT RAISE(ABORT, 'action is append-only'); END;
+CREATE TRIGGER audit_no_change BEFORE UPDATE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
+"""
+
+MIGRATIONS = [SCHEMA_V1]  # индекс + 1 = user_version после применения
+
+
+def connect(path: str | Path | None = None) -> sqlite3.Connection:
+    p = Path(path) if path else DB_PATH
+    if str(p) != ":memory:":
+        p.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(p, timeout=5.0, isolation_level="DEFERRED")
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON")
+    con.execute("PRAGMA busy_timeout = 5000")
+    if str(p) != ":memory:":
+        con.execute("PRAGMA journal_mode = WAL")
+    return con
+
+
+def migrate(con: sqlite3.Connection) -> int:
+    """Применяет недостающие миграции, возвращает версию схемы."""
+    ver = con.execute("PRAGMA user_version").fetchone()[0]
+    for i in range(ver, len(MIGRATIONS)):
+        con.executescript(MIGRATIONS[i])
+        con.execute(f"PRAGMA user_version = {i + 1}")  # целое из счётчика, не ввод пользователя
+        con.commit()
+    return con.execute("PRAGMA user_version").fetchone()[0]
+
+
+def current_bank(con: sqlite3.Connection) -> str | None:
+    row = con.execute("SELECT label FROM bank_version WHERE is_current = 1").fetchone()
+    return row["label"] if row else None

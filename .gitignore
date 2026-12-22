@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+# Результаты генератора макетов — пересобираются (python3 design/mockups/build.py); готовые PNG лежат в site/img/
+design/mockups/png/
+design/mockups/svg/
+# Черновики и служебное
+design/photos/tmp/
+tmp/
+.DS_Store
+Thumbs.db
+node_modules/
+.env

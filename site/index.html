@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастерская КСиК — дизайн сайта-игры · ОИТ Петровского колледжа</title>
+<meta name="description" content="Дизайн сайта-игры «Мастерская КСиК» для специальности 09.02.01: макеты экранов, дизайн-система, план обучения, архитектура.">
+<link rel="icon" href="img/logo-color.svg">
+<style>
+@font-face{font-family:"Golos";src:url("fonts/Golos-Variable.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Evolventa";src:url("fonts/Evolventa-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Evolventa";src:url("fonts/Evolventa-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JB Mono";src:url("fonts/JetBrainsMono-Variable.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{--sky:#00B2EF;--ink:#0D0D1E;--paper:#fff;--muted:#545565;--line:#D2D3D9;--sub:#FAFAFC;--link:#005C83;--focus:#343D77;
+--m:clamp(16px,2.9vw,40px);--g:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.5 "Golos",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--link)}a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mono,code{font-family:"JB Mono",ui-monospace,monospace;font-size:.82em;letter-spacing:.02em}
+.eb{font:700 12px/1 "Evolventa",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.wrap{padding:0 var(--m);max-width:1440px;margin:0 auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+/* шапка */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-top:4px solid var(--sky);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.top img{height:28px;width:auto;margin-right:12px}.top .cap{border-left:1px solid var(--line);padding-left:14px;font-size:12px;line-height:1.25}
+.top nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+@media (max-width:900px){.top nav{display:none}}
+/* обложка — мотив «320» */
+.cover{background:var(--sky);position:relative;overflow:hidden;min-height:min(86vh,760px)}
+.cover .wrap{position:relative;z-index:2;padding-top:48px;padding-bottom:48px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.cover .txt{grid-column:1/span 6}
+.cover .logo{height:52px;width:auto;margin:0 0 40px}
+.cover h1{font:900 clamp(40px,5.6vw,80px)/.92 "Golos";letter-spacing:-.035em;text-transform:uppercase;margin:0 0 18px}
+.cover .lead{font:800 clamp(20px,2vw,26px)/1.2 "Golos";margin:0 0 14px}
+.cover p{max-width:34em;font-weight:500}
+.digits{position:absolute;inset:0;z-index:1;pointer-events:none}
+.digits span{position:absolute;font:900 clamp(220px,30vw,420px)/.8 "Golos";letter-spacing:-.05em;color:var(--ink)}
+.d1{left:47%;top:-4%}.d2{left:62%;top:30%}.d3{left:77%;top:64%}
+.cut{position:absolute;z-index:2;left:41%;bottom:0;height:61%;width:auto;max-width:34vw;object-fit:contain;object-position:bottom}
+.digits.front{z-index:3;clip-path:inset(47% 0 0 0)}  /* переплетение: низ «02» проходит перед процессором */
+.cover .wrap{z-index:4}
+.flag{border-left:4px solid var(--ink);padding-left:12px;margin-top:40px}
+.credit{font:400 10px/1.3 "JB Mono",monospace;margin-top:24px}
+@media (max-width:900px){.cover .txt{grid-column:1/-1}.digits,.cut{opacity:.18}}
+@media (prefers-reduced-motion:no-preference){.digits span{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.d2{animation-delay:.12s!important}.d3{animation-delay:.24s!important}
+@keyframes up{from{transform:translateY(12%);opacity:0}to{transform:none;opacity:1}}}
+/* секции */
+section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+.sh{display:grid;grid-template-columns:80px 1fr;gap:var(--g);border-top:2px solid var(--ink);padding-top:14px;margin-bottom:32px}
+.sh .n{font:700 14px "JB Mono",monospace}.sh h2{font:900 clamp(30px,4vw,52px)/1 "Golos";letter-spacing:-.03em;margin:0}
+.sh p{grid-column:2;margin:8px 0 0;color:var(--muted);max-width:52em}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.cols3>div{border-top:2px solid var(--ink);padding-top:12px}.cols3 h3{font:800 20px/1.2 "Golos";margin:6px 0}
+@media (max-width:800px){.cols3{grid-template-columns:1fr}}
+/* экраны */
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:32px var(--g)}
+.shot{margin:0}.shot img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.shot.phone img{max-height:520px;width:auto;margin:0 auto}
+.shot figcaption{display:grid;grid-template-columns:44px 1fr;gap:0 8px;margin-top:10px;font-size:14px}
+.shot .num{font:700 12px "JB Mono",monospace;padding-top:3px}.shot figcaption p{grid-column:2;margin:2px 0;color:var(--muted)}
+.shot .hd{grid-column:2;font:500 12px "JB Mono",monospace}
+/* палитра */
+.pal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--g)}
+.pal li{display:grid;gap:2px;font-size:13px}.sw{display:block;height:64px;border:1px solid var(--line)}
+.pal small{color:var(--muted)}
+.type{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin:32px 0}
+.type div{border-top:2px solid var(--ink);padding-top:10px}
+.t1{font:900 56px/1 "Golos";letter-spacing:-.03em}.t2{font:700 22px "Evolventa";letter-spacing:.06em;text-transform:uppercase}.t3{font:500 22px "JB Mono",monospace}
+@media (max-width:800px){.type{grid-template-columns:1fr}}
+.wide img{width:100%;height:auto;border:1px solid var(--line)}
+/* план */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.ch{border-top:4px solid var(--ink);padding-top:12px}.chn{font:900 96px/.85 "Golos";letter-spacing:-.05em}
+.ch h3{font:800 22px/1.15 "Golos";margin:10px 0 4px}.ch ul{padding-left:18px;margin:12px 0 0}.ch li{margin:4px 0}
+.later{margin-top:24px;border:1px dotted var(--muted);padding:12px 16px;color:var(--muted)}
+@media (max-width:900px){.plan{grid-template-columns:1fr}}
+/* архитектура */
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.arch figure{margin:0}.arch img{width:100%;height:auto;border:1px solid var(--line)}
+.arch figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.arch{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);margin:0 0 32px}
+.facts div{border-top:2px solid var(--ink);padding-top:10px;font-size:14px}.facts b{display:block;font:800 18px "Golos"}
+@media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+ol.q{padding-left:22px;max-width:60em}ol.q li{margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11px "Evolventa";letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+.tbl{overflow-x:auto}
+footer{background:var(--ink);color:#fff;padding:32px 0;font-size:13px}footer a{color:#4DC2F8}
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font:700 15px "Evolventa";letter-spacing:.1em;padding:12px 0;display:flex;align-items:center}
+.ticker .run{display:inline-block;padding-left:100%}
+@media (prefers-reduced-motion:no-preference){.ticker .run{animation:run 40s linear infinite}.ticker.paused .run{animation-play-state:paused}}
+@keyframes run{to{transform:translateX(-100%)}}
+.ticker button{flex:none;margin:0 var(--m) 0 16px;background:var(--ink);color:#fff;border:1px solid #fff;font:700 11px "Evolventa";letter-spacing:.08em;padding:5px 10px;cursor:pointer}
+.ticker .clipx{overflow:hidden;flex:1}
+</style>
+</head>
+<body>
+<a class="skip" href="#idea">К содержанию</a>
+<header class="top"><div class="wrap">
+  <img src="img/logo-color.svg" alt="Петровский колледж" width="88" height="28">
+  <div class="cap"><b>Отделение информационных технологий</b><br><span class="mono">09.02.01 · Мастерская КСиК</span></div>
+  <nav aria-label="Разделы"><a href="#idea">Идея</a><a href="#world">Мир</a><a href="#screens">Экраны</a><a href="#ds">Дизайн-система</a><a href="#plan">План</a><a href="#arch">Архитектура</a><a href="#q">Вопросы</a></nav>
+</div></header>
+
+<main>
+<section class="cover" aria-labelledby="h1" style="border-top:0;padding:0">
+  <div class="digits" aria-hidden="true"><span class="d1">09</span><span class="d2">02</span><span class="d3">01</span></div>
+  <img class="cut" src="img/cutout.png" alt="" aria-hidden="true">
+  <div class="digits front" aria-hidden="true"><span class="d2">02</span></div>
+  <div class="wrap"><div class="txt">
+    <img class="logo" src="img/logo-white.svg" alt="Петровский колледж" width="164" height="52">
+    <p class="eb">Отделение информационных технологий · 09.02.01</p>
+    <h1 id="h1">Мастерская КСиК</h1>
+    <p class="lead">Техпаспорт, который играет</p>
+    <p>Сайт-игра для студентов специальности 09.02.01 «Компьютерные системы и комплексы», ПМ.03: техническое обслуживание и ремонт. Наряды на реальных платах, допуск от 80 %, кабинет преподавателя на сервере колледжа.</p>
+    <div class="flag eb">Этап 3 · полный дизайн · 22.12.2026<br>Макеты, не готовый сайт</div>
+    <p class="credit">Фото: Процессор Intel Core i7-12700K — Eric Gaba (Sting), CC BY-SA 4.0, Wikimedia Commons</p>
+  </div></div>
+</section>
+<div class="ticker" id="tk"><div class="clipx"><span class="run">МАСТЕРСКАЯ КСиК · СЕРВИСНЫЙ ЦЕНТР ОИТ · НАРЯДЫ ДО 100 % · РЕАЛЬНЫЕ ПЛАТЫ · ДОПУСК ОТ 80 % · КАБИНЕТ ПРЕПОДАВАТЕЛЯ</span></div><button type="button" aria-pressed="false" onclick="var t=document.getElementById('tk');t.classList.toggle('paused');this.setAttribute('aria-pressed',t.classList.contains('paused'));this.textContent=t.classList.contains('paused')?'ПУСК':'ПАУЗА'">ПАУЗА</button></div>
+
+<section id="idea"><div class="wrap">
+  <div class="sh"><span class="n">01</span><h2>Идея</h2><p>Строгий швейцарский лист соединяется с языком самой профессии: координатная сетка платы A–L / 01–08 как шелкография, позиционные обозначения, основная надпись ЕСКД и моноширинный «терминал». Яркие плакатные приёмы — только в моментах.</p></div>
+  <div class="cols3">
+    <div><span class="mono">A</span><h3>Чертёж</h3><p>Светлая система для навигации, кабинета и акта. Белый, чернила, один акцент — голубой ОИТ. Линейки вместо теней, углы 0.</p></div>
+    <div><span class="mono">B</span><h3>Ночная смена</h3><p>Тёмная сцена для фото-заданий: нейтральная подложка вплотную к снимку, разметка «сэндвичем», фото без фильтров.</p></div>
+    <div><span class="mono">C</span><h3>Плакат</h3><p>Моменты: вход, обложка главы, итог аттестации. Мотив постеров 320-летия Петербурга — огромные цифры внахлёст и за край, ч/б деталь от нижнего края переплетена с цифрами.</p></div>
+  </div>
+</div></section>
+
+<section id="world"><div class="wrap">
+  <div class="sh"><span class="n">02</span><h2>Мир «Сервисный центр ОИТ»</h2><p>Студент — стажёр сервисного центра при Отделении ИТ. Клиенты (лаборатории, кафедры, стартапы) присылают заявки-наряды. Здание центра — карта игры: каждая глава курса — помещение, новые главы — новые помещения.</p></div>
+  <div class="facts">
+    <div><b>Глава → Участок → Наряд → Задание</b>глава = тема курса, наряд = заявка из 5–8 заданий</div>
+    <div><b>Наряд закрыт = 100 %</b>ошибка возвращается в другом варианте</div>
+    <div><b>Допуск от 80 %</b>аттестация на паре по коду преподавателя, потом акт и устная защита</div>
+    <div><b>ТАКТ</b>маскот-меандр: называет, что отмечено → показывает зону → даёт пункт лекции</div>
+  </div>
+  <div class="cols3">
+    <div><h3>Только реальные фото</h3><p>Снимки плат, кристаллов и сокетов с автором и лицензией. Сгенерированных картинок в заданиях нет.</p></div>
+    <div><h3>Ответ — действием</h3><p>Кликни на фото, обведи зону, соедини выводы, прочитай кадр на осциллографе — а не выбери букву.</p></div>
+    <div><h3>Честно про ИИ</h3><p>Трение + варианты + оценка в контролируемых точках: аттестация в мастерской и устная защита по своему варианту.</p></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <div class="sh"><span class="n">03</span><h2>Экраны</h2><p>20 макетов: 1366 × 768 (ПК колледжа) и 390 × 844 (телефон). Нажмите на картинку, чтобы открыть @2x. Все люди, клиенты и результаты вымышлены.</p></div>
+  <div class="shots">
+<figure class="shot">
+  <a href="img/2x/01-login.png" title="Открыть @2x"><img src="img/01-login.png" alt="Вход" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">01</span><b>Вход</b><p>Плакат ОИТ + форма как на портале колледжа: логин и пароль выдаёт преподаватель, первый вход со сменой пароля, «Крупный текст / Анимация / Тема».</p><a class="hd" href="img/2x/01-login.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/18-onboarding.png" title="Открыть @2x"><img src="img/18-onboarding.png" alt="Первый вход: знакомство" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">18</span><b>Первый вход: знакомство</b><p>За минуту: что за игра, как устроены наряды, допуск, маскот ТАКТ. Иерархия Глава → Участок → Наряд → Задание.</p><a class="hd" href="img/2x/18-onboarding.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/02-map.png" title="Открыть @2x"><img src="img/02-map.png" alt="План «Сервисного центра ОИТ»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">02</span><b>План «Сервисного центра ОИТ»</b><p>Главы — помещения на швейцарском архитектурном плане A–L / 01–06. Глава 1 в работе, 2–3 закрыты до допуска, 4–11 «скоро» (ведёт другой преподаватель).</p><a class="hd" href="img/2x/02-map.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/03a-chapter-cover.png" title="Открыть @2x"><img src="img/03a-chapter-cover.png" alt="Обложка главы — мотив «320»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">03a</span><b>Обложка главы — мотив «320»</b><p>Огромные «01» внахлёст и за край; ч/б модуль памяти DDR4 стоймя встаёт от нижнего края между цифрами: перед «0», за перекладиной «1». Два цвета: голубой ОИТ и чернила.</p><a class="hd" href="img/2x/03a-chapter-cover.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/03-chapter-1.png" title="Открыть @2x"><img src="img/03-chapter-1.png" alt="Глава 1: наряды-заявки" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">03</span><b>Глава 1: наряды-заявки</b><p>8 нарядов 1.1–1.8 с текстами методиста; статус = цвет + форма + текст; аттестация откроется после 8 из 8.</p><a class="hd" href="img/2x/03-chapter-1.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/04-task-photo.png" title="Открыть @2x"><img src="img/04-task-photo.png" alt="Т02 «Отметь все» на реальной плате" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">04</span><b>Т02 «Отметь все» на реальной плате</b><p>Asus ROG STRIX Z690-A: слоты M.2 под радиаторами — верные зоны это крышки «GEN4 M.2» и «DUAL M.2». Ошибка: отмечены разъёмы SATA у правого края. ТАКТ затемняет всё, кроме зоны поиска.</p><a class="hd" href="img/2x/04-task-photo.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/05-task-die.png" title="Открыть @2x"><img src="img/05-task-die.png" alt="Т03 «Разметь кристалл»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">05</span><b>Т03 «Разметь кристалл»</b><p>Снимок Core i7-6700 (Skylake 4+2): GPU слева, 4 ядра 2×2, полосы кэша L3 между ними, системный агент справа, PHY вдоль края. 10 зон, все подписываются.</p><a class="hd" href="img/2x/05-task-die.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/06-task-diagnostics.png" title="Открыть @2x"><img src="img/06-task-diagnostics.png" alt="Т08 «Нет связи»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">06</span><b>Т08 «Нет связи»</b><p>Arduino Uno, аппаратный UART D0/D1, 5 В, 9600 бод: осмотр → измерение → вывод. Причина — RX на RX; действие — перекрестить TX модуля → D0, RX модуля → D1.</p><a class="hd" href="img/2x/06-task-diagnostics.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/07-endless-test.png" title="Открыть @2x"><img src="img/07-endless-test.png" alt="Бесконечный тест до 100 %" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">07</span><b>Бесконечный тест до 100 %</b><p>Ошибка возвращается в другом варианте. Вопрос по реальному фото сокета, ответ — действием.</p><a class="hd" href="img/2x/07-endless-test.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/19-soft-pause.png" title="Открыть @2x"><img src="img/19-soft-pause.png" alt="Мягкая пауза" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">19</span><b>Мягкая пауза</b><p>При подозрительно быстрых ответах — 10 секунд паузы без блокировки; отметка уходит преподавателю.</p><a class="hd" href="img/2x/19-soft-pause.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/17-attestation-code.png" title="Открыть @2x"><img src="img/17-attestation-code.png" alt="Вход в аттестацию по коду" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">17</span><b>Вход в аттестацию по коду</b><p>Код с доски на паре, 6 знаков, 15 минут. В аттестации выключены ТАКТ, справочник и отклик.</p><a class="hd" href="img/2x/17-attestation-code.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/08a-attestation-pass.png" title="Открыть @2x"><img src="img/08a-attestation-pass.png" alt="«Допуск получен» — мотив «320»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">08a</span><b>«Допуск получен» — мотив «320»</b><p>«85 %» цифрами-плакатом; ч/б SSD M.2 стоймя проходит перед «8» и за верхом «5». Разбор ошибок со ссылками на лекции, «Оформить акт».</p><a class="hd" href="img/2x/08a-attestation-pass.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/08b-attestation-fail.png" title="Открыть @2x"><img src="img/08b-attestation-fail.png" alt="«Допуска пока нет»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">08b</span><b>«Допуска пока нет»</b><p>Спокойный белый, план доработки: какие наряды откроются снова. Пересдача другим вариантом.</p><a class="hd" href="img/2x/08b-attestation-fail.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/09-act.png" title="Открыть @2x"><img src="img/09-act.png" alt="Акт выполненных работ" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">09</span><b>Акт выполненных работ</b><p>Печатная форма A4 с логотипом, кодом проверки, устными вопросами по варианту и основной надписью.</p><a class="hd" href="img/2x/09-act.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/10-teacher-group.png" title="Открыть @2x"><img src="img/10-teacher-group.png" alt="Кабинет: таблица группы" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">10</span><b>Кабинет: таблица группы</b><p>Студенты × наряды: статус и % с первой попытки, аттестация, акт, флаги, «Код аттестации на пару», выгрузка в журнал.</p><a class="hd" href="img/2x/10-teacher-group.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/11-teacher-student.png" title="Открыть @2x"><img src="img/11-teacher-student.png" alt="Кабинет: разбор попытки" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">11</span><b>Кабинет: разбор попытки</b><p>Где именно ошибся студент: клик на фото с координатой, верные зоны, код ошибки, лента времени.</p><a class="hd" href="img/2x/11-teacher-student.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/12-profile-atlas.png" title="Открыть @2x"><img src="img/12-profile-atlas.png" alt="Профиль и «Атлас»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">12</span><b>Профиль и «Атлас»</b><p>Паспорт стажёра, разряд, коллекция реальных объектов с авторами фото.</p><a class="hd" href="img/2x/12-profile-atlas.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot phone">
+  <a href="img/2x/13-phone-task.png" title="Открыть @2x"><img src="img/13-phone-task.png" alt="Телефон: задание" loading="lazy" width="390" height="844"></a>
+  <figcaption><span class="num">13</span><b>Телефон: задание</b><p>390 × 844: фото сверху, инструменты под ним, ТАКТ, нижняя панель «Справочник / Проверить».</p><a class="hd" href="img/2x/13-phone-task.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot phone">
+  <a href="img/2x/14-phone-map.png" title="Открыть @2x"><img src="img/14-phone-map.png" alt="Телефон: план" loading="lazy" width="390" height="844"></a>
+  <figcaption><span class="num">14</span><b>Телефон: план</b><p>Мини-план, карточки глав, «Продолжить наряд», таб-бар.</p><a class="hd" href="img/2x/14-phone-map.png">@2x PNG</a></figcaption>
+</figure>
+<figure class="shot">
+  <a href="img/2x/16-cover.png" title="Открыть @2x"><img src="img/16-cover.png" alt="Обложка проекта — мотив «320»" loading="lazy" width="1366" height="768"></a>
+  <figcaption><span class="num">16</span><b>Обложка проекта — мотив «320»</b><p>Код специальности 09 · 02 · 01 лесенкой за край; ч/б процессор под углом встаёт от бегущей строки: верх «02» за ним, низ — перед ним. Логотип белым на голубом.</p><a class="hd" href="img/2x/16-cover.png">@2x PNG</a></figcaption>
+</figure>
+  </div>
+  <p style="margin-top:32px"><a href="img/2x/00-overview.png">Все экраны одним листом (PNG)</a></p>
+</div></section>
+
+<section id="ds"><div class="wrap">
+  <div class="sh"><span class="n">04</span><h2>Дизайн-система</h2><p>Сетка 12 колонок (поля 40, межколонник 16), база 8 px. Кнопки всегда с подписью. Состояние = цвет + форма + текст. Логотип — по брендбуку: охранное поле, на цвете — белый.</p></div>
+  <div class="type">
+    <div><div class="t1">Golos Text</div><p>Текст и заголовки · SIL OFL 1.1</p></div>
+    <div><div class="t2">Evolventa Bold</div><p>Метки, кнопки, навигация · GPLv2 / LPPL</p></div>
+    <div><div class="t3">JetBrains Mono</div><p>Коды, координаты, ТАКТ · SIL OFL 1.1</p></div>
+  </div>
+  <figure class="wide" style="margin:0"><a href="img/2x/15-design-system.png"><img src="img/15-design-system.png" alt="Лист дизайн-системы: сетка, шрифты, цвета, компоненты, иконки, маскот, разметка фото, логотип, мотив 320" loading="lazy" width="1366" height="3940"></a></figure>
+</div></section>
+
+<section id="palette"><div class="wrap">
+  <div class="sh"><span class="n">05</span><h2>Палитра</h2><p>Цвета брендбука колледжа и ОИТ. Текст на голубом — только чернилами (7,9:1); белый на голубом не используем. Контраст текста ≥ 4,5:1, элементов ≥ 3:1. Цвета разметки фото — только поверх снимков.</p></div>
+  <ul class="pal">
+<li><span class="sw" style="background:#00B2EF"></span><b>Голубой ОИТ</b><code>#00B2EF</code><small>поле, акцент</small></li>
+<li><span class="sw" style="background:#0D0D1E"></span><b>Чернила</b><code>#0D0D1E</code><small>текст, кнопки</small></li>
+<li><span class="sw" style="background:#005C83"></span><b>Синий ОИТ глубокий</b><code>#005C83</code><small>ссылки</small></li>
+<li><span class="sw" style="background:#4E5AA2"></span><b>Индиго колледжа</b><code>#4E5AA2</code><small>фокус, допуск</small></li>
+<li><span class="sw" style="background:#242538"></span><b>Ночь колледжа</b><code>#242538</code><small>тёмная сцена</small></li>
+<li><span class="sw" style="background:#59B3B2"></span><b>Бирюзовый колледжа</b><code>#59B3B2</code><small>только декор</small></li>
+<li><span class="sw" style="background:#00704F"></span><b>Успех</b><code>#00704F</code><small>наряд закрыт</small></li>
+<li><span class="sw" style="background:#B83A0E"></span><b>Ошибка</b><code>#B83A0E</code><small>неверно</small></li>
+<li><span class="sw" style="background:#E69F00"></span><b>Возврат</b><code>#E69F00</code><small>+ значок ↺</small></li>
+<li><span class="sw" style="background:#FF3EDB"></span><b>Подсказка ТАКТ</b><code>#FF3EDB</code><small>только на фото</small></li>
+  </ul>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <div class="sh"><span class="n">06</span><h2>План обучения</h2><p>Главы 1–3 — темы курса «ТО и ремонт КС и К» (ведёт заказчик). Подробный план с нормативной базой — у методиста.</p></div>
+  <div class="plan">
+<article class="ch"><div class="chn">1</div><h3>Архитектура и устройство КС</h3><p class="mono">ПК 3.1 · 8 нарядов · аттестация 20 заданий</p><ul><li>1.1 Архитектура ПК и МК — кристалл «конструктором»</li><li>1.2 Интерфейсы: UART, SPI, I²C, CAN… — «Нет связи»</li><li>1.3 Интерфейсы материнской платы — поиск на фото</li><li>1.4 RS-485 и Modbus RTU</li><li>1.5 CAN</li><li>1.6 Оптопара и развязка</li><li>1.7 Сеть МК по Ethernet без интернета</li><li>1.8 Wi-Fi и LoRa</li></ul></article>
+<article class="ch"><div class="chn">2</div><h3>Подбор, сборка и первичное обслуживание</h3><p class="mono">ПК 3.1, ч. ПК 3.2 · 15 участков</p><ul><li>2.1–2.2 СКС: теория и практика (wiremap)</li><li>2.3 Рабочее место, ЭСР</li><li>2.4–2.5 Мониторы, клавиатура и мышь</li><li>2.6–2.9 Процессор, ОЗУ, плата, накопители</li><li>2.10–2.13 Видеокарта, БП, охлаждение, корпус</li><li>2.14 Платы расширения и звук</li><li>2.15 Итог: сборка по заявке клиента</li></ul></article>
+<article class="ch"><div class="chn">3</div><h3>Серверы, сети, ЦОД</h3><p class="mono">ПК 3.1 · 9 участков</p><ul><li>3.1 Сервер · 3.2 Стойка</li><li>3.3 Электропитание серверной</li><li>3.4 Инженерная инфраструктура ЦОД</li><li>3.5 Сетевое оборудование</li><li>3.6 Межсетевые экраны и криптозащита</li><li>3.7 Среды передачи</li><li>3.8 История сетей · 3.9 IP-телефония</li></ul></article>
+  </div>
+  <p class="later">Главы 4–11 ведёт другой преподаватель: в игре — помещения «скоро» без содержания.</p>
+</div></section>
+
+<section id="arch"><div class="wrap">
+  <div class="sh"><span class="n">07</span><h2>Архитектура с сервером</h2><p>Сервер обязателен: база студентов и их ответов, преподаватель видит, где именно ошибся студент. Проверка ответов — только на сервере, верный ответ не уходит в браузер.</p></div>
+  <div class="facts">
+    <div><b>Фронтенд</b>TypeScript + Web Components, без CDN</div>
+    <div><b>Сервер</b>Python, WSGI, стандартная библиотека</div>
+    <div><b>База</b>SQLite (WAL); PostgreSQL — по желанию колледжа</div>
+    <div><b>Moodle</b>ссылка из курса, свои логины; LTI — позже</div>
+  </div>
+  <div class="arch">
+    <figure><a href="img/db-schema.png"><img src="img/db-schema.png" alt="Схема базы данных" loading="lazy"></a><figcaption>Схема БД: студенты, группы, попытки, клики с координатами, коды аттестации, акты.</figcaption></figure>
+    <figure><a href="img/flow.png"><img src="img/flow.png" alt="Потоки данных" loading="lazy"></a><figcaption>Потоки: вход → задание → проверка на сервере → кабинет преподавателя → выгрузка в журнал.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="q"><div class="wrap">
+  <div class="sh"><span class="n">08</span><h2>Открытые вопросы</h2><p>Нужны решения или файлы от заказчика и колледжа.</p></div>
+  <ol class="q"><li>Точные цвета ОИТ и бирюзового — сверить с колледжем (сейчас сняты из брендбука, ОИТ — по CMYK).</li><li>Маскот: «ТАКТ» (меандр-тактовый сигнал) — подтвердить; альтернативы «Щуп», «Байтик».</li><li>Фото: сейчас миниатюры 640–1200 px (снимок вкладки). Для вёрстки взять оригиналы по ссылкам Commons. Зоны на плате Z690-A и кристалле Skylake расставлены по снимку; деление кэша L3 по ядрам и назначение полосы PHY на кристалле — «вероятно».</li><li>Задание «Нет связи» переписано под Arduino Uno (D0/D1, 5 В, 9600). На фото Commons модуль DHT11 подключён к D7, а D0/D1 свободны — для вёрстки нужен свой снимок стенда в мастерской с UART-модулем на D0/D1.</li><li>Номера пунктов лекций в подсказках ТАКТ и коды ошибок (E-MB-12) — заглушки, сверить с СДО.</li><li>Сервер: согласование с колледжем — где разместить, персональные данные (ФИО + оценки).</li><li>Мотив «320»: достаточно ли «чуть-чуть» (3 экрана) или добавить на вход и обложки глав 2–3.</li></ol>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <div class="sh"><span class="n">09</span><h2>Источники фото</h2><p>Фото в макетах — с Wikimedia Commons, под свободными лицензиями. На обложках деталь вырезана и переведена в ч/б (декор); в заданиях фото без изменений, только кадрирование.</p></div>
+  <div class="tbl"><table><thead><tr><th>Слот</th><th>Файл</th><th>Автор</th><th>Лицензия</th><th>Источник</th></tr></thead><tbody>
+<tr><td><code>atlas-arduino</code></td><td>Плата Arduino Uno · Arduino Uno board.jpg</td><td>JrawX</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_board.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>atlas-backpanel</code></td><td>Задняя панель разъёмов Asus ROG STRIX Z690-A · 2023 Złącza wejścia-wyjścia płyty głównej PC.jpg</td><td>Jacek Halicki</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>atlas-dimm</code></td><td>Модули памяти DDR4 Crucial Ballistix Sport · Crucial Ballistix Sport 8GB DDR4-2400 UDIMM BLS4G4D240FSA.jpg</td><td>ITEagle Europe - Sebastiaan Broekhoven</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>atlas-m2</code></td><td>SSD M.2 Samsung 970 EVO Plus 250 ГБ · 2023 Napęd Samsung 970 EVO Plus 250GB (1).jpg</td><td>Jacek Halicki</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:2023_Nap%C4%99d_Samsung_970_EVO_Plus_250GB_(1).jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>atlas-multimeter</code></td><td>Цифровой мультиметр UNI-T UT33B · 2017 Cyfrowy miernik uniwersalny.jpg</td><td>Jacek Halicki</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>atlas-rj45</code></td><td>Вилка RJ45 (8P8C) на кабеле · Ethernet RJ45 connector p1160054.jpg</td><td>David Monniaux</td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ethernet_RJ45_connector_p1160054.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>board-atx</code></td><td>Материнская плата Asus ROG STRIX Z690-A GAMING WIFI · 2023 Płyta główna Asus ROG STRIX Z690-A GAMING WIFI.jpg</td><td>Jacek Halicki</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>cutout</code></td><td>Процессор Intel Core i7-12700K · Intel CPU Core i7 12700K Alder Lake top.jpg</td><td>Eric Gaba (Sting - fr:Sting)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>die-skylake</code></td><td>Кристалл Intel Core i7-6700 (Skylake) · Intel@14nm@Skylake@Skylake-S@Core i7-6700@SR2BT Stack-DSC02930-DSC02972 - ZS-retouched-- (29775795330).jpg</td><td>Fritzchens Fritz from Berlin</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Intel@14nm@Skylake@Skylake-S@Core_i7-6700@SR2BT_Stack-DSC02930-DSC02972_-_ZS-retouched--_(29775795330).jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>socket-am5</code></td><td>Сокет AMD AM5 · AMD AM5 Socket.png</td><td>CristoCalis</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:AMD_AM5_Socket.png">Wikimedia Commons</a></td></tr>
+<tr><td><code>socket-lga1700</code></td><td>Сокет LGA1700 (Asus ROG STRIX Z690-A) · 2023 Podstawka LGA 1700.jpg</td><td>Jacek Halicki</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:2023_Podstawka_LGA_1700.jpg">Wikimedia Commons</a></td></tr>
+<tr><td><code>stand-uart</code></td><td>Arduino Uno и датчик DHT11 · Arduino uno dht11.jpg</td><td>Edwiyanto</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Arduino_uno_dht11.jpg">Wikimedia Commons</a></td></tr>
+  </tbody></table></div>
+  <p class="mono" style="margin-top:16px">Логотип — СПб ГБПОУ «Петровский колледж», по брендбуку. Шрифты: Golos Text и JetBrains Mono — SIL OFL 1.1, Evolventa — GPLv2 / LPPL 1.3c (тексты лицензий в папке fonts/).</p>
+</div></section>
+</main>
+<footer><div class="wrap">© СПб ГБПОУ «Петровский колледж» · Отделение информационных технологий · Мастерская КСиК · дизайн, этап 3, 22.12.2026</div></footer>
+</body>
+</html>

@@ -1,14 +1,14 @@
 // Кабинет преподавателя: 10 таблица группы (§11: фильтр по группе, поиск, сортировки, «Пройдено», массовые действия),
 // 11 разбор студента (клики на фото, даты), аттестация (код на пару, проверка акта, защита), частые ошибки, выгрузка.
-import type { Act, Api, AttemptDetail, AttemptRow, Cell, Grade, GroupTable, StudentPatch } from "../api/types.ts";
+import type { Act, Api, AttemptDetail, AttemptRow, Cell, Grade, GroupTable, Outline, StudentPatch } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, btn, css, field, h, icon, link, modal, nn, pad3, rowMenu, s, toast } from "../ui/dom.ts";
 import type { Kid } from "../ui/dom.ts";
 import { PhotoStage } from "../ui/photo.ts";
 import { groupField } from "../ui/group-field.ts";
-import { worksTable } from "../ui/works.ts";
+import { timeCell, worksTable } from "../ui/works.ts";
 import type { WorksTarget } from "../ui/works.ts";
-import { fmtDate, fullName, matchStudent, plural, ruCollator, shortName } from "../core/text.ts";
+import { fmtDate, fmtOver, fullName, matchStudent, plural, ruCollator, shortName, workTimeText } from "../core/text.ts";
 import { caps, errorBox } from "./ctx.ts";
 import { apiScope, cabinetFrame, normalizeScope, readScope, scopeHref, taskOf, woOf } from "./teacher-scope.ts";
 import type { TScope } from "./teacher-scope.ts";
@@ -72,12 +72,82 @@ async function codeDialog(c: Ctx, groups: Group[], g: number | "all", ch: string
   } catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось создать код", "error"); }
 }
 
+/** §13.2: «Время на выполнение» — лимиты группы (или «для всех моих групп») на наряды главы и аттестацию, в минутах.
+ *  Пусто — без ограничения. Отсчёт идёт с первого открытия студентом; наряд после срока не блокируется. */
+async function timeLimitsDialog(c: Ctx, groups: Group[], outline: Outline, g: number | "all", chId: string) {
+  let scope: number | "all" = g;
+  let chapter = chId;
+  const groupSel = h("select", { id: "tl-g" }, h("option", { value: "all", selected: g === "all" }, "Все мои группы (по умолчанию)"),
+    groups.map((x) => h("option", { value: String(x.id), selected: x.id === g }, `Группа ${x.name}`))) as HTMLSelectElement;
+  const chSel = h("select", { id: "tl-ch" }, outline.chapters.map((x) => h("option", { value: x.id, selected: x.id === chId }, `Глава ${x.no}`))) as HTMLSelectElement;
+  const box = h("div", { class: "tl-box" }, h("p", { class: "muted" }, "Загрузка…"));
+  const err = h("p", { class: "field-err", role: "alert", hidden: true });
+  let inputs: { kind: "wo" | "exam"; target: string; inp: HTMLInputElement; was: number | null }[] = [];
+  const load = async () => {
+    err.hidden = true;
+    try {
+      const { limits } = await c.api.tTimeLimits(scope, chapter);
+      inputs = [];
+      const rows = limits.rows.map((r) => {
+        const inp = h("input", { type: "text", inputmode: "numeric", class: "tl-min mono", value: r.minutes ?? "", placeholder: r.defaultMinutes != null ? String(r.defaultMinutes) : "—",
+          "aria-label": `${r.kind === "exam" ? r.title : `Наряд ${r.no} «${r.title}»`}, минут`, maxlength: 3, autocomplete: "off" }) as HTMLInputElement;
+        inputs.push({ kind: r.kind, target: r.target, inp, was: r.minutes });
+        const note = scope !== "all" && r.minutes == null && r.defaultMinutes != null ? `по умолчанию ${r.defaultMinutes} мин` : r.minutes == null ? "без ограничения" : "";
+        return h("tr", { class: r.kind === "exam" ? "tl-exam" : "" },
+          h("th", { scope: "row" }, h("span", { class: "mono tl-no" }, r.kind === "exam" ? "А" : r.no), r.kind === "exam" ? r.title : r.title),
+          h("td", {}, h("span", { class: "tl-cell" }, inp, h("span", { class: "muted small" }, "мин"))),
+          h("td", { class: "muted small" }, note));
+      });
+      box.replaceChildren(h("table", { class: "tbl tl-tbl" },
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Работа"), h("th", { scope: "col" }, "Минут"), h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Сейчас")))),
+        h("tbody", {}, rows)));
+    } catch (e) { box.replaceChildren(errorBox(e)); }
+  };
+  groupSel.addEventListener("change", () => { scope = groupSel.value === "all" ? "all" : Number(groupSel.value); void load(); });
+  chSel.addEventListener("change", () => { chapter = chSel.value; void load(); });
+  void load();
+  const save = async (): Promise<boolean> => {
+    const items: { kind: "wo" | "exam"; target: string; minutes: number | null }[] = [];
+    for (const x of inputs) {
+      const raw = x.inp.value.trim();
+      const v = raw === "" ? null : /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
+      if (v !== null && (!Number.isInteger(v) || v < 1 || v > 600)) { err.textContent = "Минуты — целое число от 1 до 600 или пусто (без ограничения)."; err.hidden = false; x.inp.focus(); return false; }
+      if (v !== x.was) items.push({ kind: x.kind, target: x.target, minutes: v });
+    }
+    if (!items.length) return true;
+    try {
+      const r = await c.api.tSetTimeLimits(scope, chapter, items);
+      toast(r.changed ? "Время сохранено" : "Без изменений");
+      return true;
+    } catch (e) { err.textContent = e instanceof ApiError ? e.message : "Не удалось сохранить"; err.hidden = false; return false; }
+  };
+  await modal({ title: "Время на выполнение", cls: "tl-modal",
+    body: h("div", { class: "form-stack" },
+      h("div", { class: "row tl-scope" }, field("Для кого", groupSel), field("Глава", chSel)),
+      box, err,
+      h("p", { class: "muted small" }, "Пусто — без ограничения. Отсчёт — с первого открытия студентом. Время вышло: аттестация сдаётся с теми ответами, что есть; наряд можно закончить, в таблице будет «превышено на N мин». Значение группы главнее «по умолчанию».")),
+    actions: [{ label: "Отмена", value: "cancel" }, { label: "Сохранить", value: "ok", kind: "primary" }],
+    onOpen: (d) => {
+      // «Сохранить» закрывает окно только после успешного сохранения (ошибка остаётся видна в окне)
+      d.addEventListener("click", (e) => {
+        const b = (e.target as Element | null)?.closest('[data-value="ok"]');
+        if (!b) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        void save().then((ok) => { if (ok) d.close("ok"); });
+      }, true);
+    } });
+}
+
 function cellView(cell: Cell | undefined): HTMLElement {
   if (!cell || cell.status === "not_started") return h("span", { class: "cell none", title: "не начат" }, "—");
-  if (cell.status === "closed") return h("span", { class: "cell ok", title: `закрыт ${fmtDate(cell.closedAt, true)}` }, icon("check"), h("span", { class: "mono" }, String(cell.firstTryPct ?? "")), h("span", { class: "sr-only" }, " закрыт"));
+  // §13.2: время выполнения — в подсказке; превышение — пометкой «+N мин» (словами для диктора)
+  const tt = workTimeText(cell.time);
+  const om = cell.time?.overMin ?? 0;
+  const over = om > 0 ? h("span", { class: "cell-over", title: tt?.title ?? "" }, icon("clock"), om < 60 ? `+${om}` : `+${fmtOver(om)}`, h("span", { class: "sr-only" }, `${om < 60 ? " мин" : ""}: превышено время на ${fmtOver(om)}`)) : null;
+  if (cell.status === "closed") return h("span", { class: "cell ok", title: [`закрыт ${fmtDate(cell.closedAt, true)}`, tt?.title].filter(Boolean).join(" · ") }, icon("check"), h("span", { class: "mono" }, String(cell.firstTryPct ?? "")), h("span", { class: "sr-only" }, " закрыт"), over);
   const fill = h("i", { class: "mini-fill" });
   css(fill, { width: `${cell.total ? Math.round((100 * cell.correct) / cell.total) : 0}%` });
-  return h("span", { class: "cell prog", title: "в работе" }, h("span", { class: "mono" }, `${cell.correct}/${cell.total}`), h("span", { class: "mini" }, fill), h("span", { class: "sr-only" }, " в работе"));
+  return h("span", { class: "cell prog", title: ["в работе", tt?.title].filter(Boolean).join(" · ") }, h("span", { class: "mono" }, `${cell.correct}/${cell.total}`), h("span", { class: "mini" }, fill), h("span", { class: "sr-only" }, " в работе"), over);
 }
 /** Ячейка задания (уровень «наряд»): решено / пробовал / не начинал + число попыток. */
 function taskCellView(cell: Cell | undefined): HTMLElement {
@@ -198,6 +268,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
       btn("Код аттестации", { kind: "primary", icon: "key", onclick: () => void codeDialog(c, groups, sc.g, sc.ch) }),
       h("details", { class: "more" }, h("summary", { class: "btn secondary" }, h("span", { class: "btn-label" }, "Ещё"), h("span", { "aria-hidden": "true" }, "▾")),
         h("div", { class: "menu" },
+          h("button", { type: "button", class: "menu-item", onclick: () => void timeLimitsDialog(c, groups, outline, sc.g, sc.ch) }, icon("clock"), "Время на выполнение…"),
           h("button", { type: "button", class: "menu-item", onclick: () => void newGroup() }, icon("plus"), "Новая группа"),
           h("button", { type: "button", class: "menu-item", onclick: () => void download(c.api, sc, "grades") }, icon("download"), "Выгрузить в журнал (CSV)")))));
 
@@ -479,7 +550,7 @@ async function errorsTab(c: Ctx, uid: number, data: Awaited<ReturnType<Api["tStu
       const last = list[list.length - 1]!, firstBad = list.find((a) => a.result !== "correct")!;
       return h("li", {}, h("a", { href: scopeHref(`t/student/${uid}/a/${firstBad.id}`, sc), class: `err-card ${list.some((a) => a.id === selId) ? "on" : ""}`, "aria-current": list.some((a) => a.id === selId) ? "true" : false },
         h("p", { class: "small" }, caps(firstBad.label)),
-        h("p", { class: "muted small" }, `подсказка ${firstBad.hintLevel} из 3${firstBad.isReturn ? " · возврат" : ""} · попытка ${last.attemptNo}: ${last.result === "correct" ? "верно" : "неверно"} · ${fmtDate(last.answeredAt, true)}`)));
+        h("p", { class: "muted small" }, `подсказка ${firstBad.hintLevel} из 3${firstBad.isReturn ? " · возврат" : ""} · попытка ${last.attemptNo}: ${last.result === "correct" ? "верно" : "неверно"} · ${fmtDate(last.answeredAt, true)}${last.late ? " · после срока" : ""}`)));
     })) : h("p", { class: "muted" }, "Ошибок нет."),
     exam ? h("div", { class: "err-card static" }, h("p", { class: "small" }, "Аттестация"), h("p", {}, `${exam.correct} из ${exam.total} · ${exam.scorePct} %${exam.wrong.length ? `. Ошибки: ${exam.wrong.map((w) => `№${w.no}`).join(", ")}` : ""}`),
       h("p", { class: "muted small" }, `${exam.passed ? "зачёт" : "не зачёт"} · ${fmtDate(exam.finishedAt ?? exam.at, true)}`)) : null,
@@ -523,7 +594,8 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
     h("div", {}, h("dt", {}, "Нужно"), h("dd", { class: "ok-t" }, need)),
     h("div", {}, h("dt", {}, "Код ошибки"), h("dd", { class: "mono" }, d.errorCode ?? "—")),
     h("div", {}, h("dt", {}, "Подсказки ТАКТ"), h("dd", {}, `ступень ${d.hintLevel} из 3`)),
-    h("div", {}, h("dt", {}, "Время"), h("dd", {}, `показ ${fmtDate(d.shownAt, true)}`, h("br"), `${firstAct != null ? `первое действие ${Math.round(firstAct / 1000)} с · ` : ""}ответ ${Math.round(d.durationMs / 1000)} с`)),
+    h("div", {}, h("dt", {}, "Время"), h("dd", {}, `показ ${fmtDate(d.shownAt, true)}`, h("br"), `${firstAct != null ? `первое действие ${Math.round(firstAct / 1000)} с · ` : ""}ответ ${Math.round(d.durationMs / 1000)} с`,
+      d.late ? [h("br"), h("span", { class: "over-pill" }, icon("clock"), "ответ после срока")] : null)),
     h("div", {}, h("dt", {}, "Масштаб"), h("dd", {}, `${Math.round((Math.max(1, ...d.actions.map((a) => a.zoom ?? 1))) * 100)} % (макс.)`)),
     h("div", {}, h("dt", {}, "Вариант"), h("dd", { class: "mono" }, `${pad3(d.variant)}${d.isReturn ? " · возврат" : ""}`)));
   const nav = h("div", { class: "row between" }, h("span", {}),
@@ -591,11 +663,12 @@ export async function teacherAttestScreen(c: Ctx): Promise<void> {
     const rows = t.rows.filter((r) => r.cells.attestation && r.cells.attestation.status !== "not_started" && (!sc.from && !sc.to || inP(r.cells.attestation.closedAt)))
       .sort((a, z) => ruCollator.compare(a.student.name.last, z.student.name.last));
     resBox.replaceChildren(rows.length ? h("table", { class: "tbl gtable" },
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "ФИО"), sc.g === "all" ? h("th", { scope: "col" }, "Группа") : null, h("th", { scope: "col" }, "Результат"), h("th", { scope: "col" }, "Дата"), h("th", { scope: "col" }, "Акт / защита"), h("th", { scope: "col" }, "Разбор"))),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "ФИО"), sc.g === "all" ? h("th", { scope: "col" }, "Группа") : null, h("th", { scope: "col" }, "Результат"), h("th", { scope: "col" }, "Дата"), h("th", { scope: "col" }, "Время"), h("th", { scope: "col" }, "Акт / защита"), h("th", { scope: "col" }, "Разбор"))),
       h("tbody", {}, rows.map((r) => { const a = r.cells.attestation!; return h("tr", {},
         h("th", { scope: "row", class: "name" }, shortName(r.student.name)), sc.g === "all" ? h("td", { class: "mono" }, rGroup(r)?.name ?? "—") : null,
         h("td", { class: "mono" }, a.status === "passed" ? h("span", { class: "att ok" }, `${a.scorePct} %`, h("small", {}, " зачёт")) : a.status === "failed" ? h("span", { class: "att bad" }, `${a.scorePct} %`, h("small", {}, " не зачёт")) : "идёт"),
         h("td", { class: "mono" }, fmtDate(a.closedAt, true)),
+        h("td", {}, timeCell(a.time)),
         h("td", {}, r.actState === "defended" ? h("span", { class: "ok-t" }, "защищён") : r.actState === "ready" ? "готов к защите" : r.actState === "failed" ? h("span", { class: "bad-t" }, "не защищён") : "—"),
         h("td", {}, link("разбор", scopeHref(`t/student/${r.student.id}`, chScope), { kind: "link", iconEnd: "arrow" }))); }))) : h("p", { class: "empty" }, "В этой области аттестацию ещё никто не сдавал."));
   } catch (e) { resBox.replaceChildren(errorBox(e)); }

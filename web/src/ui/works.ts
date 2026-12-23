@@ -1,8 +1,8 @@
 // «Мои работы» (spec п. 11.2, CONTRACT.md §12.3): одна таблица для профиля студента и карточки студента в кабинете.
 // Строки: глава (итог справа) → наряды (раскрываются в задания) → аттестация главы. Статусы — словами и значком, не только цветом.
-import type { ChapterProfile, StudentProfile, TaskProfile, WorkOrderProfile } from "../api/types.ts";
+import type { ChapterProfile, StudentProfile, TaskProfile, WorkOrderProfile, WorkTime } from "../api/types.ts";
 import { badge, h, icon } from "./dom.ts";
-import { fmtDate } from "../core/text.ts";
+import { fmtDate, workTimeText } from "../core/text.ts";
 
 export type WorksTarget = { kind: "chapter"; ch: ChapterProfile } | { kind: "wo"; ch: ChapterProfile; wo: WorkOrderProfile } | { kind: "att"; ch: ChapterProfile };
 export type WorksOpts = { menu?: (t: WorksTarget) => HTMLElement | null; drafts?: Set<string>; caption: string };
@@ -25,6 +25,16 @@ function woResult(w: WorkOrderProfile): HTMLElement {
   if (w.passed) return verdict("ok", "Зачёт");
   if (w.status === "in_progress") return verdict("half", `Идёт · ${w.solved} из ${w.total}`);
   return verdict("none", "Не начат");
+}
+
+/** §13.2: сколько ушло, начал → закончил, «превышено на N мин» (словами и значком, не только цветом). */
+export function timeCell(t: WorkTime | null | undefined): HTMLElement | string {
+  const x = workTimeText(t);
+  if (!x) return "—";
+  return h("span", { class: "wt", title: x.title },
+    h("span", { class: "wt-spent" }, x.spent),
+    h("small", { class: "wt-range muted mono" }, x.range),
+    x.over ? h("span", { class: "over-pill" }, icon("clock"), x.over) : x.limit ? h("small", { class: "wt-lim muted" }, x.limit) : null);
 }
 
 export function chapterTotal(ch: ChapterProfile): HTMLElement {
@@ -65,7 +75,7 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
         h("th", { scope: "row" }, h("span", { class: "tw-name" }, wBtn, `Наряд ${w.no} «${w.title}»`)),
         h("td", {}, w.passed ? grade(w.grade, w.firstTryPct) : "—"),
         h("td", {}, woResult(w)),
-        h("td", { class: "r mono" }, w.closedAt ? fmtDate(w.closedAt) : "—"),
+        h("td", { class: "tw-time" }, timeCell(w.time)),
         withMenu ? h("td", { class: "tw-m" }, o.menu!({ kind: "wo", ch, wo: w })) : null);
       wBtn.addEventListener("click", () => {
         const open = wBtn.getAttribute("aria-expanded") !== "true";
@@ -78,7 +88,7 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
           h("th", { scope: "row" }, `Задание ${t.no} · ${t.title}`),
           h("td", {}, t.passed ? grade(t.grade, null) : ""),
           h("td", {}, taskResult(t)),
-          h("td", { class: "r mono" }, t.closedAt ? fmtDate(t.closedAt) : ""),
+          h("td", { class: "tw-time mono small" }, t.closedAt ? fmtDate(t.closedAt, true) : ""),
           withMenu ? h("td", {}) : null);
         tasks.push(tr); chRows.push(tr); tbody.append(tr);
       }
@@ -91,13 +101,13 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
       h("td", {}, !a.attempts ? verdict("none", "Не начата") : a.admitted ? verdict("ok", "Зачёт") : verdict("bad", "Не зачёт"),
         a.actId ? h("a", { class: "tw-act", href: `#/act/${a.actId}` }, "акт") : null,
         a.oral ? h("small", { class: "muted tw-oral" }, a.oral.ok ? " · защита: зачтено" : " · защита: не зачтено") : null),
-      h("td", { class: "r mono" }, a.finishedAt ? fmtDate(a.finishedAt) : "—"),
+      h("td", { class: "tw-time" }, a.time ? timeCell(a.time) : h("span", { class: "mono" }, a.finishedAt ? fmtDate(a.finishedAt) : "—")),
       withMenu ? h("td", { class: "tw-m" }, o.menu!({ kind: "att", ch })) : null);
     chRows.push(att); tbody.append(att);
   }
   return h("div", { class: "tw-wrap", tabindex: "0", role: "region", "aria-label": `${o.caption} (прокрутка)` },
     h("table", { class: "tw" }, h("caption", { class: "sr-only" }, o.caption),
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Работа"), h("th", { scope: "col" }, "Оценка"), h("th", { scope: "col" }, "Итог"), h("th", { scope: "col", class: "r" }, "Дата"),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Работа"), h("th", { scope: "col" }, "Оценка"), h("th", { scope: "col" }, "Итог"), h("th", { scope: "col" }, "Время и дата"),
         withMenu ? h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Действия")) : null)),
       tbody));
 }

@@ -16,7 +16,7 @@ import traceback
 from http import HTTPStatus
 from typing import Callable, Iterable
 
-from . import auth, db, lectures, play, profile, static, teacher
+from . import auth, db, lectures, limits, play, profile, static, teacher
 from .core import ApiError, Raw, Request
 
 VERSION = "1.0.0"
@@ -60,6 +60,8 @@ ROUTES: list[tuple[str, str, Callable]] = [
     ("POST", "/api/chapters/{chapterId}/endless", play.start_endless),
     ("GET", "/api/runs/{runId}", play.get_run),
     ("POST", "/api/runs/{runId}/next", play.next_task),
+    ("POST", "/api/runs/{runId}/open", play.open_task),             # §13.1 Назад/Вперёд
+    ("PUT", "/api/attempts/{attemptId}/draft", play.save_draft),    # §13.1 черновик ответа
     ("POST", "/api/attempts/{attemptId}/answer", play.answer),
     ("POST", "/api/attempts/{attemptId}/inspect", play.inspect),
     ("POST", "/api/runs/{runId}/events", play.events),
@@ -96,6 +98,9 @@ ROUTES: list[tuple[str, str, Callable]] = [
     ("POST", "/api/t/students/{userId}/password", teacher.set_password),
     ("GET", "/api/t/students/{userId}/profile", profile.t_profile),
     ("PATCH", "/api/t/students/{userId}/grades", profile.t_set_grade),
+    # 13.2 время на выполнение
+    ("GET", "/api/t/time-limits", limits.get_limits),
+    ("PUT", "/api/t/time-limits", limits.put_limits),
 ]
 # пути, доступные при mustChangePassword (CONTRACT §4)
 ALLOW_MUST_CHANGE = {"/api/auth/me", "/api/auth/logout", "/api/auth/change-password", "/api/auth/login",

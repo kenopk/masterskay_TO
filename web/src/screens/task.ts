@@ -1,6 +1,8 @@
 // TaskView — одно задание: поле движка + панель (условие, ТАКТ, кнопки) + проверка через Api.
 // Общая часть для наряда (train), бесконечного теста (endless) и аттестации (exam: без ТАКТ, справочника и отклика).
-import type { Action, ActionKind, AnswerResult, Api, AttemptView, ExamAccepted, LectureRef } from "../api/types.ts";
+// §13.1: выбранный ответ сохраняется черновиком на сервере (Назад/Вперёд, перезагрузка, другое устройство);
+// в аттестации черновик и есть ответ до «Сдать аттестацию».
+import type { Action, ActionKind, AnswerResult, Api, AttemptView, LectureRef, Response, RunState, TaskBundle } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, badge, btn, h, icon, modal, nn, toast } from "../ui/dom.ts";
 import { createEngine, layoutFor } from "./engines.ts";
@@ -8,16 +10,22 @@ import type { Engine } from "./engines.ts";
 import { lectureHref } from "../ui/lecture.ts";
 
 export type TaskViewOpts = {
-  api: Api; attempt: AttemptView; container: HTMLElement;
+  api: Api; bundle: TaskBundle; container: HTMLElement;
   /** пункт лекции к заданию (участок наряда) — «Справочник» */
   lecture: LectureRef | null;
-  onAnswered?: (res: AnswerResult | ExamAccepted) => void;
+  onAnswered?: (res: AnswerResult) => void;
+  /** наряд: «Дальше» после проверки; аттестация: «Дальше» к следующему номеру */
   onNext: () => void;
-  nextAttempt: () => Promise<AttemptView | null>;
+  /** черновик сохранён — обновить полоску номеров */
+  onRun?: (run: RunState) => void;
+  /** аттестация: это последний номер — главная кнопка «Сдать аттестацию» */
+  examLast?: boolean;
+  onSubmit?: () => void;
 };
 
 // мягкая пауза (макет 19): 6 ответов подряд быстрее 3 с — пауза 10 с, без санкций (флаг видит преподаватель)
 const recent: number[] = [];
+const SAVE_MS = 400;
 
 export class TaskView {
   private o: TaskViewOpts;
@@ -30,14 +38,18 @@ export class TaskView {
   private state: "answer" | "busy" | "next" = "answer";
   private exam: boolean;
   private keyHandler: (e: KeyboardEvent) => void;
+  private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private saved: string;
+  private saving: Promise<void> = Promise.resolve();
+  private savedNote = h("span", { class: "draft-note muted small", "aria-live": "polite" });
 
   private verdictEl = h("p", { class: "task-ok", role: "status", hidden: true }, icon("check"), "Верно");
   private instr = h("p", { class: "task-instr muted" });
 
   constructor(o: TaskViewOpts) {
     this.o = o;
-    this.a = o.attempt;
-    this.exam = o.attempt.mode === "exam";
+    this.a = o.bundle.attempt;
+    this.exam = this.a.mode === "exam";
     const layout = layoutFor(this.a);
     const t = this.a.task;
     // spec п. 5: без «ЗАДАНИЕ 1 · Т01», уровня, ПК и варианта — только вопрос и строка инструкции
@@ -50,12 +62,14 @@ export class TaskView {
     const work = h("div", { class: `task-work lay-${layout}` });
     const controls = h("div", { class: "task-controls" });
     this.takt = h("div", { class: "takt idle", role: "status", "aria-live": "polite" });
-    this.checkBtn = btn(this.exam ? "Ответить" : "Проверить", { kind: "primary", iconEnd: "arrow", cls: "wide check", disabled: true, onclick: () => void this.primary() });
+    this.checkBtn = btn(this.examLabel(), { kind: "primary", iconEnd: this.exam && o.examLast ? "check" : "arrow", cls: "wide check", disabled: !this.exam, onclick: () => void this.primary() });
     const links = h("p", { class: "task-links" },
       !this.exam ? btn("Справочник", { kind: "link", onclick: () => void this.reference() }) : null,
       !this.exam ? h("span", { "aria-hidden": "true" }, "·") : null,
-      btn(layout === "photo" && t.engine === "find" ? "Сбросить отметки" : "Сбросить", { kind: "link", onclick: () => { this.eng.reset(); this.log("unmark", { data: { reset: true } }); announce("Ответ сброшен"); } }));
-    const foot = h("div", { class: "task-foot" }, links, this.checkBtn);
+      btn(layout === "photo" && t.engine === "find" ? "Сбросить отметки" : "Сбросить", { kind: "link", onclick: () => { this.eng.reset(); this.log("unmark", { data: { reset: true } }); announce("Ответ сброшен"); } }),
+      this.savedNote);
+    // правка 23.12 (13:15): кнопка сверху — вровень с верхом ТАКТ, «Справочник · Сбросить» под ней
+    const foot = h("div", { class: "task-foot" }, this.checkBtn, links);
     const side = h("aside", { class: "task-side", "aria-labelledby": `tt-${this.a.id}` }, head, controls, this.exam ? null : this.takt, foot);
     o.container.replaceChildren();
     o.container.className = `task lay-${layout}`;
@@ -68,10 +82,15 @@ export class TaskView {
       inspect: async (pid) => (await o.api.inspect(this.a.id, pid)).fact,
       submit: () => void this.primary(),
     });
+    // §13.1: восстановить осмотр (diag) и черновик
+    const b = o.bundle;
+    if (b.inspected?.length && "restoreFacts" in this.eng) (this.eng as Engine & { restoreFacts(f: TaskBundle["inspected"]): void }).restoreFacts(b.inspected);
+    if (b.draft) this.eng.restore(b.draft);
+    this.saved = JSON.stringify(b.draft ?? null);
     const ins = t.sub ? null : this.eng.instruction?.() ?? null;
     this.instr.textContent = ins ?? "";
     this.instr.hidden = !ins;
-    this.renderTakt(null);
+    this.renderTakt(null, b.prev);
     this.setPrimary();
     this.keyHandler = (e: KeyboardEvent) => {
       if (e.key === "Enter" && this.state === "next" && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); this.o.onNext(); }
@@ -79,21 +98,51 @@ export class TaskView {
     document.addEventListener("keydown", this.keyHandler);
   }
 
-  destroy(): void { this.eng.destroy(); document.removeEventListener("keydown", this.keyHandler); }
+  get attemptId(): number { return this.a.id; }
+  destroy(): void { void this.flush(); this.eng.destroy(); document.removeEventListener("keydown", this.keyHandler); }
 
+  private examLabel(): string { return this.o.examLast ? "Сдать аттестацию" : "Дальше"; }
   private log(kind: ActionKind, data: { x?: number; y?: number; zoom?: number; data?: object } = {}) {
     this.actions.push({ seq: this.actions.length + 1, kind, tMs: Math.round(performance.now() - this.t0), ...data });
   }
   private refresh() {
     if (this.state === "next") { this.state = "answer"; this.verdictEl.hidden = true; }
-    if (this.state === "answer") this.setPrimary();
+    if (this.state === "answer") { this.setPrimary(); this.scheduleSave(); }
+  }
+  private draftNow(): Response | null { return this.eng.draft ? this.eng.draft() : this.eng.response(); }
+  private scheduleSave() {
+    if (this.saveTimer) clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => void this.flush(), SAVE_MS);
+  }
+  /** Сохранить черновик сейчас (перед переходом к другому заданию, сдачей, уходом со страницы). */
+  flush(): Promise<void> {
+    if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveTimer = null; }
+    if (this.state !== "answer") return this.saving;
+    const d = this.draftNow();
+    const key = JSON.stringify(d);
+    if (key === this.saved) return this.saving;
+    this.saved = key;
+    const id = this.a.id;
+    this.saving = this.saving.then(async () => {
+      try {
+        const r = await this.o.api.saveDraft(id, d);
+        this.savedNote.textContent = d ? (this.exam ? "Ответ сохранён" : "Черновик сохранён") : "";
+        this.o.onRun?.(r.run);
+      } catch (e) {
+        this.saved = "";  // повторим при следующем изменении
+        if (e instanceof ApiError && e.code === "conflict") toast(e.message, "error");
+      }
+    });
+    return this.saving;
   }
   private setPrimary() {
     const lbl = this.checkBtn.querySelector(".btn-label")!;
     if (this.state === "next") { lbl.textContent = "Дальше"; this.checkBtn.disabled = false; this.checkBtn.title = "Клавиша Enter"; return; }
     const step = this.eng?.primary?.() ?? null;
     if (step) { lbl.textContent = step.label; this.checkBtn.disabled = !step.enabled; this.checkBtn.title = ""; return; }
-    lbl.textContent = this.exam ? "Ответить" : "Проверить"; this.checkBtn.title = ""; this.checkBtn.disabled = !this.eng?.response();
+    this.checkBtn.title = "";
+    if (this.exam) { lbl.textContent = this.examLabel(); this.checkBtn.disabled = false; return; }
+    lbl.textContent = "Проверить"; this.checkBtn.disabled = !this.eng?.response();
   }
 
   private async primary() {
@@ -101,29 +150,38 @@ export class TaskView {
     if (this.state !== "answer") return;
     const step = this.eng.primary?.() ?? null;
     if (step) { if (step.enabled) step.run(); return; }
+    if (this.exam) {
+      await this.flush();
+      if (this.o.examLast) this.o.onSubmit?.(); else this.o.onNext();
+      return;
+    }
     const resp = this.eng.response();
     if (!resp) return;
+    if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveTimer = null; }
     this.state = "busy";
     this.checkBtn.disabled = true;
     const dur = performance.now() - this.t0;
     try {
+      await this.saving;
       const res = await this.o.api.answer(this.a.id, resp, this.actions);
-      this.o.onAnswered?.(res);
       if ("accepted" in res) { this.o.onNext(); return; }
+      this.o.onAnswered?.(res);
       recent.push(dur); if (recent.length > 6) recent.shift();
       this.eng.feedback(res);
       this.renderTakt(res);
       if (res.retry) {
-        const na = await this.o.nextAttempt();
-        if (na) { this.a = na; this.eng.newAttempt(na); this.actions = []; this.t0 = performance.now(); }
+        // ошибка: тот же экземпляр, новая попытка; прежний ответ сервер оставил черновиком
+        const nb = await this.o.api.openTask(this.a.runId, this.a.task.no);
+        if ("attempt" in nb) { this.a = nb.attempt; this.eng.newAttempt(nb.attempt); this.actions = []; this.t0 = performance.now(); this.saved = JSON.stringify(nb.draft ?? null); }
         this.state = "answer";
         this.setPrimary();
       } else {
         this.state = "next";
-        this.verdictEl.hidden = this.exam || res.result !== "correct";
+        this.verdictEl.hidden = res.result !== "correct";
         this.setPrimary();
         this.checkBtn.focus();
       }
+      this.savedNote.textContent = "";
       if (recent.length >= 6 && recent.every((d) => d < 3000)) { recent.length = 0; await softPause(); }
     } catch (e) {
       this.state = "answer";
@@ -132,14 +190,17 @@ export class TaskView {
     }
   }
 
-  private renderTakt(res: AnswerResult | null) {
+  private renderTakt(res: AnswerResult | null, prev?: TaskBundle["prev"]) {
     if (this.exam) return;
     if (!res) {
-      // до первой проверки ТАКТ молчит; после неверной попытки подсказка остаётся видна
-      this.takt.hidden = !this.a.hintLevel;
-      this.takt.className = "takt idle";
-      this.takt.replaceChildren(h("div", { class: "takt-h" }, icon("takt"), h("strong", {}, "ТАКТ")),
-        h("p", { class: "mono" }, "Попробуй ещё раз: подсказка выше остаётся в силе."));
+      // до первой проверки ТАКТ молчит; после неверной попытки подсказка остаётся видна (и после Назад/Вперёд)
+      const fb = prev && prev.result !== "correct" ? prev.feedback : null;
+      this.takt.hidden = !this.a.hintLevel && !fb;
+      this.takt.className = `takt ${fb ? "hint" : "idle"}`;
+      this.takt.replaceChildren(...nn(h("div", { class: "takt-h" }, icon("takt"), h("strong", {}, "ТАКТ"),
+        fb ? h("span", { class: "mono" }, prev!.requeued ? "другой вариант" : `подсказка ${fb.level} из 3`) : null),
+        h("p", { class: "mono" }, fb ? fb.text : "Попробуй ещё раз: подсказка выше остаётся в силе."),
+        fb?.lecture ? lectureLink(fb.lecture) : null));
       return;
     }
     const ok = res.result === "correct";

@@ -24,6 +24,10 @@ export interface Engine {
   /** главная кнопка вместо «Проверить», пока шаг не последний (диагностика: «Дальше») */
   primary?(): { label: string; enabled: boolean; run: () => void } | null;
   reset(): void;
+  /** §13.1: черновик (может быть неполным — diag без действия, match не все пары); null — ответа нет */
+  draft?(): Response | null;
+  /** §13.1: восстановить сохранённый черновик (после Назад/Вперёд, перезагрузки) */
+  restore(resp: Response): void;
   feedback(res: AnswerResult): void;
   newAttempt(a: AttemptView): void;
   destroy(): void;
@@ -95,6 +99,10 @@ class FindEngine implements Engine {
   instruction(): string { return this.single ? "Кликни по фото, потом нажми «Проверить»." : "Отметь все кликами по фото, потом нажми «Проверить»."; }
   response(): Response | null { return this.stage.marks.length ? { marks: this.stage.marks.map(({ x, y }) => ({ x, y })) } : null; }
   reset() { this.stage.marks = []; this.stage.focus = null; this.render(); this.host.changed(); }
+  restore(resp: Response) {
+    const m = (resp as { marks?: Mark[] }).marks;
+    if (Array.isArray(m)) { this.stage.marks = m.map(({ x, y }) => ({ x, y })); this.render(); }
+  }
   feedback(res: AnswerResult) {
     for (const fm of res.feedback.marks ?? []) {
       const m = this.stage.marks[fm.index - 1];
@@ -178,6 +186,10 @@ class LabelEngine implements Engine {
   instruction(): string { return "Кликни зону на фото и выбери название. В списке есть лишние."; }
   response(): Response | null { return Object.keys(this.assign).length ? { assign: { ...this.assign } } : null; }
   reset() { this.assign = {}; this.verdict = null; this.sel = this.p.zones[0]?.id ?? null; this.render(); this.host.changed(); }
+  restore(resp: Response) {
+    const a = (resp as { assign?: Record<string, string> }).assign;
+    if (a && typeof a === "object") { this.assign = { ...a }; this.sel = this.p.zones.find((z) => !this.assign[z.id])?.id ?? this.sel; this.render(); }
+  }
   feedback(res: AnswerResult) { this.verdict = res.result === "correct" ? "correct" : "wrong"; this.render(); }
   newAttempt(a: AttemptView) { this.host.attempt = a; }
   destroy() { this.stage?.destroy(); }
@@ -269,6 +281,15 @@ class DiagEngine implements Engine {
   }
   instruction(): string | null { return null; }
   response(): Response | null { return this.step === 2 && this.cause && this.action ? { cause: this.cause, action: this.action } : null; }
+  draft(): Response | null { return this.cause || this.action ? { cause: this.cause ?? "", action: this.action ?? "" } : null; }
+  /** осмотренные раньше точки (сервер помнит осмотр попытки) */
+  restoreFacts(facts: Fact[]) { for (const f of facts) this.facts.set(f.pointId, f); this.render(); }
+  restore(resp: Response) {
+    const r = resp as { cause?: string; action?: string };
+    this.cause = r.cause || null; this.action = r.action || null;
+    this.step = this.action ? 2 : this.cause ? 1 : this.step;
+    this.render();
+  }
   reset() { this.cause = this.action = null; this.step = 0; this.render(); this.host.changed(); }
   feedback(_res: AnswerResult) { /* причина/действие не раскрываются; факты остаются */ }
   newAttempt(a: AttemptView) { this.host.attempt = a; }
@@ -312,6 +333,12 @@ class ChoiceEngine implements Engine {
   instruction(): string { return this.p.multiple ? "Верных ответов может быть несколько." : "Выбери один ответ."; }
   response(): Response | null { return this.sel.size ? { selected: [...this.sel] } : null; }
   reset() { this.sel.clear(); this.labels.forEach((l) => { l.classList.remove("on", "ok", "bad"); (l.querySelector("input") as HTMLInputElement).checked = false; l.querySelector(".opt-verdict")!.replaceChildren(); }); this.host.changed(); }
+  restore(resp: Response) {
+    const sel = (resp as { selected?: string[] }).selected;
+    if (!Array.isArray(sel)) return;
+    this.sel = new Set(this.p.multiple ? sel : sel.slice(0, 1));
+    for (const l of this.labels) { const on = this.sel.has(l.dataset.id!); l.classList.toggle("on", on); (l.querySelector("input") as HTMLInputElement).checked = on; }
+  }
   feedback(res: AnswerResult) {
     for (const l of this.labels) {
       l.classList.remove("ok", "bad");
@@ -346,6 +373,13 @@ class MatchEngine implements Engine {
     host.work.append(h("div", { class: "q-body" }, h("div", { class: "match" }, rows)));
   }
   response(): Response | null { return Object.keys(this.pairs).length === this.p.left.length ? { pairs: { ...this.pairs } } : null; }
+  draft(): Response | null { return Object.keys(this.pairs).length ? { pairs: { ...this.pairs } } : null; }
+  restore(resp: Response) {
+    const p = (resp as { pairs?: Record<string, string> }).pairs;
+    if (!p || typeof p !== "object") return;
+    this.pairs = {};
+    this.p.left.forEach((l, i) => { const v = p[l.id]; const sel = this.selects[i]!; sel.value = v && this.p.right.some((r) => r.id === v) ? v : ""; if (sel.value) this.pairs[l.id] = sel.value; });
+  }
   reset() { this.pairs = {}; this.selects.forEach((s) => (s.value = "")); this.host.changed(); }
   feedback(res: AnswerResult) { this.selects.forEach((s) => s.classList.toggle("ok", res.result === "correct")); }
   newAttempt(a: AttemptView) { this.host.attempt = a; }
@@ -373,6 +407,7 @@ class InputEngine implements Engine {
   }
   response(): Response | null { return this.inp.value.trim() ? { value: this.inp.value.trim() } : null; }
   reset() { this.inp.value = ""; this.inp.classList.remove("ok", "bad"); this.host.changed(); }
+  restore(resp: Response) { const v = (resp as { value?: string }).value; if (typeof v === "string") this.inp.value = v; }
   feedback(res: AnswerResult) { this.inp.classList.toggle("ok", res.result === "correct"); this.inp.classList.toggle("bad", res.result !== "correct"); }
   newAttempt(a: AttemptView) { this.host.attempt = a; this.inp.select(); }
   destroy() {}

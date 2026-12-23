@@ -66,6 +66,8 @@ export class HttpApi implements Api {
   startEndless(chapterId: string) { return this.req<Awaited<ReturnType<Api["startEndless"]>>>("POST", `/chapters/${encodeURIComponent(chapterId)}/endless`); }
   run(runId: number) { return this.req<Awaited<ReturnType<Api["run"]>>>("GET", `/runs/${runId}`); }
   next(runId: number) { return this.req<Awaited<ReturnType<Api["next"]>>>("POST", `/runs/${runId}/next`); }
+  openTask(runId: number, no: number) { return this.req<Awaited<ReturnType<Api["openTask"]>>>("POST", `/runs/${runId}/open`, { no }); }
+  saveDraft(attemptId: number, response: Parameters<Api["saveDraft"]>[1]) { return this.req<Awaited<ReturnType<Api["saveDraft"]>>>("PUT", `/attempts/${attemptId}/draft`, { response }); }
   answer(attemptId: number, response: Parameters<Api["answer"]>[1], actions: Parameters<Api["answer"]>[2]) {
     return this.req<Awaited<ReturnType<Api["answer"]>>>("POST", `/attempts/${attemptId}/answer`, { response, actions });
   }
@@ -95,6 +97,8 @@ export class HttpApi implements Api {
   tOral(id: number, ok: boolean, comment?: string) { return this.req<{ ok: true }>("POST", `/t/exam-attempts/${id}/oral`, { ok, comment }); }
   tResetRun(runId: number) { return this.req<{ ok: true }>("POST", `/t/runs/${runId}/reset`); }
   tSetVariant(u: number, chapterId: string, variant: number) { return this.req<{ ok: true }>("PUT", `/t/students/${u}/variant`, { chapterId, variant }); }
+  tTimeLimits(group: number | "all", chapterId: string) { return this.req<Awaited<ReturnType<Api["tTimeLimits"]>>>("GET", "/t/time-limits" + this.q({ group: String(group), chapter: chapterId })); }
+  tSetTimeLimits(group: number | "all", chapterId: string, limits: Parameters<Api["tSetTimeLimits"]>[2]) { return this.req<Awaited<ReturnType<Api["tSetTimeLimits"]>>>("PUT", "/t/time-limits", { group, chapter: chapterId, limits }); }
   tUpdateStudent(u: number, patch: StudentPatch) { return this.req<Awaited<ReturnType<Api["tUpdateStudent"]>>>("PATCH", `/t/students/${u}`, patch); }
   tSetPassword(u: number, password?: string) { return this.req<Awaited<ReturnType<Api["tSetPassword"]>>>("POST", `/t/students/${u}/password`, password ? { password } : {}); }
   tStudentProfile(u: number) { return this.req<Awaited<ReturnType<Api["tStudentProfile"]>>>("GET", `/t/students/${u}/profile`); }

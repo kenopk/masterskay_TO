@@ -9,10 +9,10 @@ from __future__ import annotations
 from collections import defaultdict
 
 from . import bank as bankmod
-from . import config
+from . import config, timing
 from .auth import audit, require_staff, require_student_of_mine, require_user
 from .core import Request, bad, now, opt_str
-from .play import exam_result, exam_summary, run_stats
+from .play import exam_result, exam_summary, run_stats, settle_exams
 
 
 def _fio(u) -> str:
@@ -60,7 +60,8 @@ def _wo_profile(con, b, user_id: int, wo: dict) -> dict:
             "solved": sum(1 for x in tasks if x["passed"]), "total": len(tasks),
             "returns": st["returns"] if st else 0, "firstTryPct": ftp,
             "passed": passed, "grade": config.grade_for(ftp) if passed else None,
-            "closedAt": run["closed_at"] if closed else None, "lectureId": wo.get("lectureId"), "tasks": tasks}
+            "closedAt": run["closed_at"] if closed else None, "lectureId": wo.get("lectureId"), "tasks": tasks,
+            "time": timing.work_time(con, run)}   # §13.2: начал, закончил, сколько ушло, превышение
 
 
 def _attestation(con, b, user_id: int, ch: dict) -> dict:
@@ -69,7 +70,7 @@ def _attestation(con, b, user_id: int, ch: dict) -> dict:
     pass_pct = config.admit_pct((ch.get("attestation") or {}).get("passPct"))
     if not rows:
         return {"attempts": 0, "scorePct": None, "grade": None, "admitted": None, "passPct": pass_pct,
-                "finishedAt": None, "examAttemptId": None, "actId": None, "oral": None}
+                "finishedAt": None, "examAttemptId": None, "actId": None, "oral": None, "time": None}
     best = max(rows, key=lambda r: (r["score_pct"] or 0, -r["id"]))
     pct = round(best["score_pct"] or 0)
     res = exam_result(con, best)
@@ -78,7 +79,9 @@ def _attestation(con, b, user_id: int, ch: dict) -> dict:
         oral = {"ok": bool(best["oral_ok"]), "comment": best["oral_comment"]}
     return {"attempts": len(rows), "scorePct": pct, "grade": config.grade_for(pct), "admitted": pct >= pass_pct,
             "passPct": pass_pct, "finishedAt": best["finished_at"], "examAttemptId": best["id"],
-            "actId": res["actId"] if res else None, "oral": oral}
+            "actId": res["actId"] if res else None, "oral": oral,
+            "time": timing.work_time(con, con.execute("SELECT * FROM run WHERE id = ?", (best["run_id"],)).fetchone(),
+                                     best["finished_at"])}
 
 
 def _endless(con, user_id: int, chapter_id: str) -> dict:
@@ -122,12 +125,14 @@ def profile_json(con, s) -> dict:
 # ---------- обработчики ----------
 def me_profile(req: Request):
     u = require_user(req)
+    settle_exams(req.con, [u["id"]])
     return 200, {"profile": profile_json(req.con, u)}
 
 
 def t_profile(req: Request):
     require_staff(req)
     s = require_student_of_mine(req, req.int_param("userId"))
+    settle_exams(req.con, [s["id"]])
     return 200, {"profile": profile_json(req.con, s)}
 
 

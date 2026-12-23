@@ -21,8 +21,9 @@ from .auth import (audit, create_student, end_sessions, login_conflict, login_ta
                    require_staff, require_student_of_mine, teacher_group_ids, ONLINE_MIN)
 from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, check_login, forbidden, id_list, iso,
                    local_str, ms_between, not_found, now, now_dt, opt_str, req_str, search_norm)
+from . import timing
 from .play import (CROCKFORD, act_code, act_json, code_hash, exam_result, exam_summary, norm_code,
-                   recompute_progress, wo_card)
+                   recompute_progress, settle_exams, wo_card)
 
 SORTS = {"name", "group", "progress", "date", "lastLogin"}
 FILTERS = {"all", "blocked", "active"}
@@ -224,7 +225,9 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
         params += ids_filter
     students = con.execute(sql, params).fetchall()
     uids = [s["id"] for s in students]
+    settle_exams(con, uids)  # §13.2: истёкшие аттестации сдаются при любом запросе
     wo_ids = [w["id"] for w in ch["workOrders"]]
+    times = work_times(con, uids, ch)
     prog: dict = defaultdict(dict)
     for p in con.execute(f"SELECT * FROM progress WHERE user_id IN {_in(uids)} AND work_order_id IN {_in(wo_ids)}",
                          uids + wo_ids):
@@ -249,7 +252,8 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
             cells[w["id"]] = {"status": p["status"] if p else "not_started",
                               "firstTryPct": round(p["first_try_pct"]) if p and p["first_try_pct"] is not None else None,
                               "correct": p["correct"] if p else 0, "total": len(w["tasks"]),
-                              "flags": flags[s["id"]][w["id"]], "closedAt": p["closed_at"] if p else None}
+                              "flags": flags[s["id"]][w["id"]], "closedAt": p["closed_at"] if p else None,
+                              "time": times.get((s["id"], w["id"]))}
         ex = exam_summary(con, s["id"], ch["id"])
         last = ex["last"]
         lr = exam_result(con, last) if last else None
@@ -257,7 +261,7 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
                                 "firstTryPct": None, "correct": lr["correct"] if lr else 0,
                                 "total": lr["total"] if lr else 0, "flags": flags[s["id"]]["attestation"],
                                 "closedAt": ex["completedAt"] or (last["finished_at"] if last else None),
-                                "scorePct": ex["scorePct"]}
+                                "scorePct": ex["scorePct"], "time": times.get((s["id"], "attestation"))}
         rows.append({"student": {"id": s["id"], "login": s["login"], "name": _name(s),
                                  "variant": bankmod.student_variant(con, s, ch["id"])},
                      "group": {"id": s["group_id"], "name": s["gname"]}, "blocked": s["blocked_at"] is not None,
@@ -299,6 +303,29 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
                 r["task"] = _task_stat(con, lst)
                 r["progressPct"] = 100 if r["cells"][sc["task"]]["status"] == "closed" else 0
     return {"columns": columns, "rows": rows, "bank": b}
+
+
+def work_times(con, uids: list[int], ch: dict) -> dict:
+    """§13.2: время выполнения (начал, закончил, сколько ушло, превышение) по нарядам и последней аттестации главы.
+    Наряд — то же прохождение, что в сводке (первое закрывшее, иначе последнее неархивное)."""
+    out: dict = {}
+    if not uids:
+        return out
+    ph = _in(uids)
+    runs: dict = defaultdict(list)
+    for r in con.execute(f"SELECT * FROM run WHERE user_id IN {ph} AND chapter_id = ? AND archived = 0 "
+                         f"AND mode IN ('train', 'exam') ORDER BY id", uids + [ch["id"]]):
+        runs[(r["user_id"], r["work_order_id"] if r["mode"] == "train" else "attestation")].append(r)
+    fin = {r["run_id"]: r["finished_at"] for r in con.execute(
+        f"SELECT run_id, finished_at FROM exam_attempt WHERE user_id IN {ph}", uids)}
+    for key, lst in runs.items():
+        if key[1] == "attestation":
+            base = lst[-1]
+            out[key] = timing.work_time(con, base, fin.get(base["id"]))
+        else:
+            closed = [r for r in lst if r["status"] == "closed"]
+            out[key] = timing.work_time(con, closed[0] if closed else lst[-1])
+    return out
 
 
 def _sort_filter(rows: list[dict], q: str, sort: str, direction: str, flt: str) -> list[dict]:
@@ -371,13 +398,14 @@ def _attempt_row(b, a, mode: str) -> dict:
             "attemptNo": a["attempt_no"], "isReturn": bool(a["is_return"]), "result": a["result"],
             "errorCode": a["error_code"], "hintLevel": a["hint_level"], "shownAt": a["shown_at"],
             "answeredAt": a["answered_at"], "durationMs": ms_between(a["shown_at"], a["answered_at"]),
-            "variant": a["variant"]}
+            "variant": a["variant"], "late": bool(a["after_deadline"])}   # §13.2: ответ после срока
 
 
 def student(req: Request):
     require_staff(req)
     con = req.con
     s = require_student_of_mine(req, req.int_param("userId"))
+    settle_exams(con, [s["id"]])
     b = bankmod.current(con)
     ch = _chapter(req, b)
     g = con.execute("SELECT id, name FROM study_group WHERE id = ?", (s["group_id"],)).fetchone()
@@ -398,6 +426,7 @@ def student(req: Request):
                  "lastLoginAt": s["last_login_at"], "completedAt": ex["completedAt"],
                  "workOrders": [wo_card(con, b, s["id"], w) for w in ch["workOrders"]],
                  "attempts": attempts, "flags": flags, "exams": [exam_result(con, r) for r in ex["rows"]],
+                 "times": {k[1]: v for k, v in work_times(con, [s["id"]], ch).items()},   # §13.2
                  "scope": _public_scope(sc)}
 
 
@@ -805,6 +834,7 @@ def delete_students(req: Request):
     atts = f"(SELECT id FROM attempt WHERE user_id IN {ph})"
     con.execute(f"DELETE FROM flag WHERE user_id IN {ph} OR run_id IN {runs} OR attempt_id IN {atts}", ids * 3)
     con.execute(f"DELETE FROM action WHERE attempt_id IN {atts}", ids)
+    con.execute(f"DELETE FROM answer_draft WHERE attempt_id IN {atts}", ids)
     con.execute(f"DELETE FROM attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM exam_attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM queue WHERE run_id IN {runs}", ids)

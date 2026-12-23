@@ -6,7 +6,8 @@
 - attempt и action не изменяются и не удаляются; сброс = run.archived = 1.
 Версия схемы — PRAGMA user_version; миграции добавляются в MIGRATIONS (SQL-строка или функция).
 v1 правилась на месте до первого развёртывания (22.12.2026, §11 заказчика); v2 — первая настоящая миграция
-(23.12.2026, §12: логин уникален глобально, пароль от преподавателя, ручная оценка главы).
+(23.12.2026, §12: логин уникален глобально, пароль от преподавателя, ручная оценка главы);
+v3 — черновики ответов и время на выполнение (23.12.2026, §13).
 """
 from __future__ import annotations
 
@@ -221,7 +222,50 @@ def migrate_v2(con: sqlite3.Connection) -> None:
             con.execute(body)
 
 
-MIGRATIONS = [SCHEMA_V1, migrate_v2]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+# ---------- v3 (23.12.2026, CONTRACT §13): черновики ответов, навигация Назад/Вперёд, время на выполнение ----------
+SCHEMA_V3 = r"""
+-- черновик ответа: выбран, но ещё не проверен (наряд) / не сдан (аттестация). Один на попытку, после ответа удаляется.
+CREATE TABLE answer_draft (
+  attempt_id INTEGER PRIMARY KEY REFERENCES attempt(id),
+  response_json TEXT NOT NULL, saved_at TEXT NOT NULL
+);
+-- лимит времени: на наряд (kind 'wo', target = id наряда) или на аттестацию главы (kind 'exam', target = id главы).
+-- group_id — для группы, group_id NULL + teacher_id — «для всех моих групп» (по умолчанию, групповое значение главнее).
+CREATE TABLE time_limit (
+  id INTEGER PRIMARY KEY,
+  group_id INTEGER REFERENCES study_group(id),
+  teacher_id INTEGER REFERENCES user(id),
+  kind TEXT NOT NULL CHECK (kind IN ('wo','exam')),
+  target TEXT NOT NULL,
+  minutes INTEGER NOT NULL CHECK (minutes BETWEEN 1 AND 600),
+  set_by INTEGER, set_at TEXT NOT NULL,
+  CHECK ((group_id IS NULL) = (teacher_id IS NOT NULL))
+);
+CREATE UNIQUE INDEX time_limit_key ON time_limit(ifnull(group_id, 0), ifnull(teacher_id, 0), kind, target);
+-- отсчёт времени прохождения: начат при первом открытии под лимитом, limit_min обновляется, пока run открыт,
+-- и замораживается при закрытии, time_up_at — когда сервер впервые увидел, что время вышло
+ALTER TABLE run ADD COLUMN timer_started_at TEXT;
+ALTER TABLE run ADD COLUMN limit_min INTEGER;
+ALTER TABLE run ADD COLUMN time_up_at TEXT;
+-- ответ дан после срока (наряд не блокируется, ответ помечается)
+ALTER TABLE attempt ADD COLUMN after_deadline INTEGER NOT NULL DEFAULT 0;
+-- аттестация сдана сервером автоматически по истечении времени
+ALTER TABLE exam_attempt ADD COLUMN auto_finished INTEGER NOT NULL DEFAULT 0;
+"""
+
+
+def migrate_v3(con: sqlite3.Connection) -> None:
+    _exec_script(con, SCHEMA_V3)
+
+
+def _exec_script(con: sqlite3.Connection, script: str) -> None:
+    for stmt in [x.strip() for x in script.split(";")]:
+        body = "\n".join(ln for ln in stmt.splitlines() if not ln.strip().startswith("--")).strip()
+        if body:
+            con.execute(body)
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
 
 
 def connect(path: str | Path | None = None) -> sqlite3.Connection:

@@ -552,7 +552,6 @@
     .stage-body { min-height: 300px; height: 52vh; }
     .task-work.lay-photo, .task-work.lay-diag { padding: 8px 8px 4px; }
     .task-side { padding: 16px; }
-    .task-foot .check { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -8px 16px var(--surface-default); }
   }
   @media (min-width: 1101px) and (min-height: 600px) {
     body:has(main.run) { height: 100dvh; overflow: hidden; }
@@ -1141,4 +1140,202 @@
 
   /* ===== кабинет преподавателя: декор только в заголовке (плакатный вес), таблица плотная ===== */
   .teacher h1.display-s, .teacher-student .sc-name { font-weight: 900; letter-spacing: -0.045em; }
+
+  /* ===== §13: Назад/Вперёд по заданиям и таймер в полосе задания ===== */
+  .run-bar.has-chip.has-nav { grid-template-columns: auto minmax(0, 1fr) minmax(300px, 720px) auto auto; gap: 18px; }
+  .exam .run-bar.has-chip.has-nav { grid-template-columns: auto minmax(300px, 1fr) auto auto; }
+  .end-bar.has-chip.has-nav { grid-template-columns: auto minmax(0, 1fr) minmax(300px, 560px); }
+  .run-prog.nav { display: grid; grid-template-columns: auto minmax(90px, 1fr); gap: 14px; align-items: center; min-width: 0; }
+  .nav-row { display: flex; align-items: center; gap: 6px; }
+  .nav-row .task-no { min-width: 8.6em; text-align: center; }
+  .nav-step { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; min-width: 36px; padding: 0 10px;
+    border: 1.5px solid var(--border-strong); background: var(--surface-default); color: var(--text-primary); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
+  .nav-step .ic { width: 18px; height: 18px; }
+  .nav-step:hover:not(:disabled) { border-color: var(--brand-oit-deep); color: var(--brand-oit-deep); }
+  .nav-step:disabled { opacity: .38; cursor: default; }
+  .nav-step:focus-visible, .nseg:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  .nav-segs { display: flex; gap: 4px; width: 100%; min-width: 0; }
+  .nav-segs.many { gap: 2px; }
+  .nseg { flex: 1 1 0; min-width: 6px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
+  .nseg::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); border: 1.5px solid var(--border-strong); background: var(--surface-default); box-sizing: border-box; }
+  .nseg-todo::before { opacity: .55; }
+  .nseg-solved::before, .nseg-answered::before { background: var(--border-strong); }
+  .nseg-draft::before { background: repeating-linear-gradient(135deg, var(--border-strong) 0 2px, transparent 2px 5px); }
+  .nseg-retry::before { background: var(--warning-fill); border-color: var(--warning-fill); }
+  .nseg .ic { position: relative; width: 9px; height: 9px; color: var(--warning-on-fill); }
+  .nseg-cur::before { height: 16px; border-width: 3px; opacity: 1; }
+  .nseg:hover::before { border-color: var(--brand-oit-deep); }
+  .tmr { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; min-height: 40px; border: 1.5px solid var(--border-strong); background: var(--surface-default); white-space: nowrap; }
+  .tmr[hidden] { display: none; }
+  .tmr > .ic { width: 20px; height: 20px; flex: none; }
+  .tmr-body { display: grid; line-height: 1.05; }
+  .tmr-val { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tmr-sub { font-size: .75rem; color: var(--text-secondary); }
+  .tmr-low { background: var(--warning-fill); border-color: var(--warning-fill); color: var(--warning-on-fill); }
+  .tmr-low .tmr-sub { color: var(--warning-on-fill); }
+  .tmr-over { border-color: var(--error-fg); color: var(--error-fg); }
+  .tmr-over .tmr-val { font-size: 1rem; }
+  .tmr-over .tmr-sub { color: var(--error-fg); font-weight: 700; }
+  .exam-submit { white-space: nowrap; }
+  .draft-note { margin-left: 6px; }
+  .solved-card { max-width: 720px; margin: 40px auto; padding: 28px var(--pad); border: 1.5px solid var(--border-default); background: var(--surface-default); display: grid; gap: 12px; justify-items: start; }
+  .solved-card h2 { font-size: 1.6rem; line-height: 1.15; }
+  .takt-ok-text { color: var(--text-secondary); }
+  /* время выполнения: кабинет и «Мои работы» */
+  .over-pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border: 1.5px solid var(--error-fg); color: var(--error-fg); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .over-pill .ic { width: 12px; height: 12px; }
+  .wt { display: grid; gap: 2px; justify-items: start; }
+  .wt-spent { font-weight: 700; white-space: nowrap; }
+  .wt-range, .wt-lim { font-size: .75rem; white-space: nowrap; }
+  .cell-over { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; padding: 0 4px; border: 1.5px solid var(--error-fg); color: var(--error-fg); font-size: .72rem; font-weight: 800; }
+  .cell-over .ic { width: 11px; height: 11px; }
+  dialog.modal.tl-modal { max-width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 22px 24px; }
+  dialog.modal.tl-modal[open] { display: flex; flex-direction: column; }
+  .tl-modal .modal-title { margin-bottom: 10px; }
+  .tl-modal .modal-body { overflow: auto; min-height: 0; flex: 1 1 auto; }
+  .tl-modal .modal-actions { margin-top: 14px; }
+  .tl-tbl th, .tl-tbl td { padding: 4px 8px; }
+  .tl-scope { gap: 12px; flex-wrap: wrap; }
+  .tl-scope .field { flex: 1 1 200px; }
+  .tl-tbl { width: 100%; }
+  .tl-tbl th[scope=row] { font-weight: 500; }
+  .tl-no { display: inline-block; min-width: 2.4em; color: var(--text-secondary); }
+  .tl-cell { display: inline-flex; align-items: center; gap: 6px; }
+  .tl-min { width: 4.5em; min-height: 34px; padding: 4px 8px; border: 1.5px solid var(--border-strong); text-align: right; font-size: 1rem; }
+  .tl-exam th, .tl-exam td { border-top: 2px solid var(--border-strong); }
+  @media (max-width: 1240px) { .nav-step-l { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nav-step { padding: 0; } }
+  @media (max-width: 720px) {
+    .run-bar.has-chip.has-nav { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px 10px; }
+    .run-bar.has-chip.has-nav .run-prog { grid-column: 2 / -1; grid-row: 2; }
+    .exam .run-bar.has-chip.has-nav { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .exam .run-bar.has-chip.has-nav .run-prog { grid-column: 1 / -1; grid-row: 2; }
+    .exam .run-bar.has-chip.has-nav .num-chip { grid-row: 1; }
+    .end-bar.has-chip.has-nav { grid-template-columns: auto minmax(0, 1fr); }
+    .end-bar.has-chip.has-nav .run-prog { grid-column: 1 / -1; grid-row: auto; }
+    .run-bar.has-chip .run-prog.nav { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .nav-row { justify-content: space-between; }
+    .nseg { height: 24px; }
+    .nav-row .task-no { min-width: 0; font-size: .95rem; }
+    .tmr { padding: 2px 8px; min-height: 36px; gap: 6px; }
+    .tmr-val { font-size: 1.1rem; }
+    .tmr-sub { display: none; }
+    .tmr-over .tmr-sub { display: block; }
+    .nseg { min-width: 4px; }
+    .run-lec span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .solved-card { margin: 20px var(--pad); padding: 20px 16px; }
+    .exam .run-bar.has-chip.has-nav { grid-template-columns: auto auto minmax(0, 1fr); }
+    .exam .run-bar.has-chip.has-nav .exam-submit { justify-self: end; padding: 0 12px; min-height: 40px; font-size: .8rem; }
+    dialog.modal.tl-modal { padding: 18px 16px; }
+    .tl-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tl-scope .field, .tl-scope select { min-width: 0; width: 100%; }
+    .tl-tbl td:nth-child(3), .tl-tbl thead th:nth-child(3) { display: none; }
+    .tl-tbl th[scope=row] { font-size: .9rem; }
+  }
+}
+
+/* ======================================================================================================
+   ПРАВКИ 23.12 (13:15): кнопка задания вровень с ТАКТ; итоги на весь экран; номер лекции целиком.
+   ====================================================================================================== */
+@layer screens {
+  /* --- задание: кнопка «Проверить/Дальше» сверху, её верх — вровень с верхом ТАКТ; ссылки под кнопкой.
+         ТАКТ растягивается на высоту колонки кнопки — низ тоже совпадает, если подсказка короче. --- */
+  .task-q-foot { align-items: stretch; }
+  .task-q-foot > .takt { align-self: stretch; }
+  .task-q-foot > .task-foot { align-self: start; margin-top: 0; }
+  .task-foot { gap: 6px; }
+  .task-foot > .check { order: 0; }
+  .task-foot > .task-links { order: 1; min-height: 32px; }
+
+  /* --- номер лекции: цифры целиком в поле, без отрицательных отступов; запас справа под трекинг последней цифры,
+         сверху — под верх цифр (line-height .78 у плакатных цифр меньше высоты знака) --- */
+  .lec-head.poster-head { overflow: visible; }
+  .lec-head .ph-digits { margin: 0; padding: .16em .1em 0 0; line-height: .82; align-self: start; font-size: clamp(5rem, 3rem + 3vw, 7.5rem); }
+  @media (max-width: 720px) { .lec-head .ph-digits { font-size: clamp(3.2rem, 15vw, 4.6rem); } }
+  /* длинные имена файлов в строке статуса («Занятие_2.8_…docx») раздували колонку на телефоне — текст и номер уходили за край */
+  .lec-status, .lec p, .lec li { overflow-wrap: anywhere; }
+  @media (max-width: 1000px) { .lecture { grid-template-columns: minmax(0, 1fr); } }
+
+  /* --- итог на весь экран: от полосы под шапкой до подвала --- */
+  main.fin-page { padding: 0; max-width: none; display: flex; flex-direction: column; }
+  .fin-area { overflow-y: auto; }
+  .finale { flex: 1 0 auto; min-height: 100%; position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(28px, 5vh, 64px) var(--pad) clamp(40px, 7vh, 80px); }
+  .fin-ok { background: var(--poster-field); color: var(--poster-ink); }
+  .fin-bad { background: transparent; color: var(--text-primary); }
+  .fin-body { position: relative; z-index: 2; display: grid; gap: 18px; justify-items: start; width: 100%; max-width: min(calc(100% - 44vw), 860px); }
+  .fin-kicker { padding-left: 12px; border-left: 4px solid currentColor; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+  .fin-ok .fin-kicker { border-left-color: var(--poster-ink); }
+  .fin-bad .fin-kicker { border-left-color: var(--brand-oit-sky); }
+  .fin-stamp { display: inline-flex; gap: 14px; align-items: center; border: 4px solid currentColor; padding: 10px 24px 10px 18px; margin: 4px 0 2px 4px;
+    font-family: var(--font-brand); font-weight: 700; letter-spacing: .1em; line-height: 1; font-size: clamp(1.6rem, 1.1rem + 1.3vw, 2.6rem); transform: rotate(-2.5deg); transform-origin: left center; }
+  .fin-stamp .ic { width: 1em; height: 1em; flex: none; }
+  .fin-bad .fin-stamp { color: var(--error-fg); }
+  .fin-title { font-size: clamp(2.2rem, 1.3rem + 2.6vw, 4.2rem); font-weight: 900; letter-spacing: -0.045em; line-height: .98; outline: none; text-wrap: balance; }
+  .fin-title:focus, .fin-title:focus-visible { outline: none; box-shadow: none; }
+  .fin-lead { font-size: clamp(1.05rem, .95rem + .3vw, 1.25rem); font-weight: 500; max-width: 54ch; }
+  .fin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 22px 28px; width: 100%; margin: 10px 0 4px; }
+  .fin-stat { border-top: 3px solid currentColor; padding-top: 10px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .fin-stat dt { font-weight: 700; font-size: .9rem; }
+  .fin-stat dd { display: grid; gap: 6px; }
+  .fs-v { font-weight: 900; font-size: clamp(2rem, 1.3rem + 1.7vw, 3.3rem); letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .fs-n { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; font-weight: 500; line-height: 1.3; }
+  .fs-n .ic { width: 16px; height: 16px; flex: none; }
+  .fin-stat.warn .fs-n { font-weight: 800; }
+  .fin-ok .fin-stat.warn .fs-n { border: 2px solid var(--poster-ink); padding: 2px 8px; width: fit-content; }
+  .fin-bad .fin-stat.warn .fs-n { color: var(--error-fg); }
+  .fin-act { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 8px; width: 100%; }
+  .fin-act .btn { min-height: 56px; }
+  .fin-act .btn.primary { min-width: min(100%, 340px); min-height: 60px; font-size: 1.05rem; justify-content: space-between; }
+  .fin-ok .btn.primary { background: var(--poster-ink); border-color: var(--poster-ink); color: #FFFFFF; }
+  .fin-ok .btn.primary:hover { background: #26263A; border-color: #26263A; color: #FFFFFF; }
+  .fin-ok .btn:not(.primary) { background: transparent; border-color: var(--poster-ink); color: var(--poster-ink); }
+  .fin-ok .btn:not(.primary):hover { background: color-mix(in srgb, #FFFFFF 22%, transparent); }
+  .fin-ok a:not(.btn), .fin-ok .review .lecture { color: var(--poster-ink); }
+  .fin-ok .btn:focus-visible, .fin-ok a:focus-visible { outline-color: var(--poster-ink); box-shadow: 0 0 0 4px #FFFFFF; }
+  .fin-review { display: grid; gap: 8px; margin-top: 6px; }
+  .fin-review h2 { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.02em; }
+  .fin-review .lecture { font-size: 1rem; }
+
+  /* огромный номер: справа, обрезан правым и нижним краем; ширина подогнана (--fin-w, em) под ~40 % экрана — под текст не заходит */
+  .fin-digits { position: absolute; z-index: 0; right: -.05em; bottom: -.06em; display: flex; font-family: var(--font-text); font-weight: 900; line-height: .78;
+    letter-spacing: -0.065em; white-space: nowrap; font-size: min(calc(44vw / var(--fin-w, 1.4)), 92vh); }
+  .fin-digits > span { display: block; }
+  .fin-ok .fin-digits { color: var(--poster-ink); }
+  .fin-bad .fin-digits { color: transparent; -webkit-text-stroke: 3px var(--border-strong); opacity: .9; }
+  /* «Зачёт»: ч/б вырезка M.2 между слоями цифр, как на «Главах» и входе */
+  .fin-digits.has-img .fd-back { position: relative; z-index: 0; }
+  .fin-digits .fd-img { position: absolute; z-index: 1; height: 92%; width: auto; left: 34%; top: 4%; transform: rotate(-10deg); filter: grayscale(1) contrast(1.12); }
+  .fin-digits .fd-front { position: absolute; inset: 0; z-index: 2; clip-path: inset(0 0 62% 0); }
+  .fin-credit { position: absolute; z-index: 2; left: var(--pad); bottom: 8px; max-width: min(56%, 720px); }
+  .fin-credit .credit { margin: 0; font-size: .62rem; color: var(--poster-ink); }
+  .fin-credit .credit a { color: var(--poster-ink); }
+
+  /* невысокое окно (1366×768): всё главное — на первом экране */
+  @media (min-width: 901px) and (max-height: 860px) {
+    .finale { padding-top: 22px; padding-bottom: 30px; }
+    .fin-body { gap: 12px; }
+    .fin-stamp { font-size: clamp(1.4rem, 1rem + 1vw, 2rem); padding: 8px 18px 8px 14px; border-width: 3px; }
+    .fin-title { font-size: clamp(2rem, 1.2rem + 2vw, 3.2rem); }
+    .fin-stats { margin: 4px 0 0; gap: 16px 22px; }
+    .fs-v { font-size: clamp(1.8rem, 1.2rem + 1.3vw, 2.6rem); }
+    .fin-act { margin-top: 4px; }
+  }
+  @media (max-width: 900px) {
+    .fin-digits .fd-img, .fin-digits .fd-front, .fin-credit { display: none; }
+    .finale { justify-content: flex-start; padding: 24px var(--pad) 0; }
+    .fin-body { max-width: none; gap: 14px; }
+    .fin-digits { position: relative; right: auto; bottom: auto; align-self: flex-end; margin: 22px -.05em -.1em 0; font-size: min(calc(86vw / var(--fin-w, 1.4)), 40vh); }
+    .fin-body { order: 0; }
+    .fin-credit { position: static; max-width: none; margin: 16px 0 0; order: 1; }
+    .fin-digits { order: 2; }
+  }
+  @media (max-width: 720px) {
+    .fin-title { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .fin-stamp { font-size: 1.5rem; padding: 8px 16px 8px 12px; border-width: 3px; }
+    .fin-stats { grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+    .fs-v { font-size: 1.9rem; }
+    .fin-act { display: grid; width: 100%; }
+    .fin-act .btn { width: 100%; justify-content: space-between; }
+    .fin-act .btn:not(.primary) { justify-content: center; }
+  }
 }

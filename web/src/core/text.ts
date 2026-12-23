@@ -72,3 +72,36 @@ export function plural(n: number, one: string, few: string, many: string): strin
   if (b === 1) return one;
   return many;
 }
+
+/** Превышение коротко: «7 мин», «3 ч», «9 дн». */
+export function fmtOver(min: number): string {
+  if (min < 60) return `${min} мин`;
+  if (min < 48 * 60) return `${Math.floor(min / 60)} ч`;
+  return `${Math.floor(min / 1440)} дн`;
+}
+
+/** «22 мин», «1 ч 05 мин» — сколько ушло. */
+export function fmtSpent(min: number | null | undefined): string {
+  if (min == null) return "—";
+  if (min < 1) return "меньше минуты";
+  if (min < 60) return `${min} мин`;
+  const hh = Math.floor(min / 60), mm = min % 60;
+  if (hh >= 48) return `${Math.round(hh / 24)} ${plural(Math.round(hh / 24), "день", "дня", "дней")}`;
+  return mm ? `${hh} ч ${pad(mm)} мин` : `${hh} ч`;
+}
+
+const hm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+/** §13.2: время выполнения словами: сколько ушло, начал → закончил, превышение. */
+export function workTimeText(t: { startedAt: string | null; finishedAt: string | null; spentMin: number | null; limitMin: number | null; overMin: number } | null | undefined):
+  { spent: string; range: string; over: string | null; limit: string | null; title: string } | null {
+  if (!t || !t.startedAt) return null;
+  const a = new Date(t.startedAt), b = t.finishedAt ? new Date(t.finishedAt) : null;
+  const sameDay = b && a.toDateString() === b.toDateString();
+  const range = b ? (sameDay ? `${fmtDay(t.startedAt)} ${hm(a)} → ${hm(b)}` : `${fmtDay(t.startedAt)} ${hm(a)} → ${fmtDay(t.finishedAt)} ${hm(b)}`) : `с ${fmtDay(t.startedAt)} ${hm(a)}`;
+  const spent = b ? fmtSpent(t.spentMin) : `идёт ${fmtSpent(t.spentMin)}`;
+  const over = t.overMin > 0 ? `превышено на ${fmtOver(t.overMin)}` : null;
+  const limit = t.limitMin ? `лимит ${t.limitMin} мин` : null;
+  const title = [`Начал ${fmtDate(t.startedAt, true)}`, b ? `закончил ${fmtDate(t.finishedAt, true)}` : "ещё не закончил",
+    `ушло ${fmtSpent(t.spentMin)}`, limit, over].filter(Boolean).join(" · ");
+  return { spent, range, over, limit, title };
+}

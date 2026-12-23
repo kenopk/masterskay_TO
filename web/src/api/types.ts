@@ -48,7 +48,23 @@ export type ChapterDetail = ChapterCard & {
 export type RunState = {
   id: number; mode: Mode; workOrderId: string | null; chapterId: string; status: "in_progress" | "closed";
   position: number; total: number; correct: number; returns: number; firstTryPct: number | null; variant: number;
+  /** §13.1: состояние каждого номера задания (навигация Назад/Вперёд) */
+  slots?: Slot[];
+  /** §13.2: таймер (остаток по времени сервера) или null — без ограничения */
+  timer?: Timer | null;
 };
+/** §13.1: solved — решено верно (закрыто); retry — была ошибка, ответить заново; draft — ответ выбран, не проверен;
+ *  answered — (аттестация) ответ есть; todo — без ответа. В аттестации верно/неверно до сдачи не раскрывается. */
+export type SlotStatus = "todo" | "draft" | "retry" | "solved" | "answered";
+export type Slot = { no: number; status: SlotStatus };
+/** §13.2: leftSec — остаток на момент ответа сервера (клиент досчитывает по performance.now(), часы браузера не важны). */
+export type Timer = { limitMin: number | null; startedAt: string; deadline: string; serverNow: string; leftSec: number | null;
+  over: boolean; overMin: number; finishedAt: string | null };
+/** §13.2: время выполнения для преподавателя и профиля. */
+export type WorkTime = { startedAt: string | null; finishedAt: string | null; spentMin: number | null; limitMin: number | null; overMin: number; timeUp: boolean };
+export type TimeLimitRow = { kind: "wo" | "exam"; target: string; no: string; title: string; minutes: number | null;
+  defaultMinutes: number | null; effective: number | null; source: "group" | "default" | null };
+export type TimeLimits = { group: { id: number; name: string } | null; chapter: { id: string; no: number; title: string }; rows: TimeLimitRow[]; maxMinutes: number };
 export type Credit = { title: string; author: string; license: string; licenseUrl: string; sourceUrl: string };
 export type PhotoView = { id: string; src: string; width: number; height: number; caption: string; credit: Credit };
 export type Pt = { x: number; y: number };
@@ -90,12 +106,20 @@ export type AnswerResult = {
   };
   retry: { attemptId: number; hintLevel: 1 | 2 } | null;
   requeued: boolean; run: RunState; replayed?: true;
+  /** §13.2: ответ дан после срока */
+  late?: boolean;
 };
 export type ExamAccepted = { accepted: true; run: RunState };
+/** §13.1: задание + сохранённый черновик + последняя подсказка ТАКТ + осмотренные точки (diag). */
+export type TaskBundle = { attempt: AttemptView; draft: Response | null; run: RunState;
+  prev: { result: AnswerResult["result"]; feedback: AnswerResult["feedback"] | null; requeued: boolean } | null; inspected: Fact[] };
+export type SolvedSlot = { solved: { no: number; of: number; key: string; title: string; text: string; answeredAt: string | null; attempts: number }; run: RunState };
+export type RunDone = { done: true; run: RunState };
 export type Fact = { pointId: string; label: string; text: string; norm: boolean; extra: string | null };
 export type EventKind = "tab_hidden" | "tab_visible" | "copy" | "paste";
 
-export type ExamAttemptState = { id: number; runId: number; chapterId: string; total: number; answered: number; startedAt: string; closesAt: string; timePerTaskSec: number | null };
+export type ExamAttemptState = { id: number; runId: number; chapterId: string; total: number; answered: number; startedAt: string; closesAt: string; timePerTaskSec: number | null;
+  /** §13.2 */ timer?: Timer | null; /** §13.1 */ slots?: Slot[] };
 export type ExamResult = { scorePct: number; correct: number; total: number; passPct: number; passed: boolean; wrong: { no: number; lecture: LectureRef | null }[]; actId: number | null;
   /** §11.6: дата аттестации и id попытки (для устной защиты) */
   finishedAt?: string | null; examAttemptId?: number;
@@ -115,7 +139,9 @@ export type Cell = { status: WoStatus | "passed" | "failed"; firstTryPct: number
   /** §11.3: дата закрытия наряда / сдачи аттестации */
   closedAt?: string | null; scorePct?: number | null;
   /** §11.7: ячейка задания — число попыток и последняя дата */
-  attempts?: number; lastAt?: string | null };
+  attempts?: number; lastAt?: string | null;
+  /** §13.2: время выполнения наряда / аттестации */
+  time?: WorkTime | null };
 /** §11.7: область проверки единого кабинета (глава → наряд → задание, период по Москве ГГГГ-ММ-ДД). */
 export type Scope = { chapter: string; wo?: string | null; task?: string | null; from?: string | null; to?: string | null };
 export type ScopeLevel = "chapter" | "wo" | "task";
@@ -143,6 +169,8 @@ export type AttemptRow = {
   id: number; taskKey: string; label: string; mode: Mode; attemptNo: number; isReturn: boolean;
   result: AnswerResult["result"]; errorCode: string | null; hintLevel: number;
   shownAt: string; answeredAt: string; durationMs: number; variant: number;
+  /** §13.2: ответ после срока */
+  late?: boolean;
 };
 export type FlagRow = { kind: "tab_hidden" | "copy" | "paste" | "too_fast" | "spray" | "same_errors" | "two_devices"; at: string; count: number; attemptId: number | null };
 export type AttemptDetail = AttemptRow & {
@@ -167,12 +195,14 @@ export type GradeRules = { thresholds: { minPct: number; grade: Grade }[]; minGr
 export type TaskProfile = { key: string; no: number; title: string; type: TaskType; status: WoStatus; attempts: number;
   firstTry: boolean | null; firstTryPct: number | null; passed: boolean; grade: Grade | null; closedAt: string | null };
 export type WorkOrderProfile = { id: string; no: string; title: string; status: WoStatus; solved: number; total: number; returns: number;
-  firstTryPct: number | null; /** зачёт */ passed: boolean; grade: Grade | null; closedAt: string | null; lectureId: string | null; tasks: TaskProfile[] };
+  firstTryPct: number | null; /** зачёт */ passed: boolean; grade: Grade | null; closedAt: string | null; lectureId: string | null; tasks: TaskProfile[];
+  /** §13.2 */ time?: WorkTime | null };
 export type ChapterProfile = {
   id: string; no: number; title: string; workOrders: WorkOrderProfile[];
   endless: { rounds: number; closedRounds: number; lastClosedAt: string | null };
   attestation: { attempts: number; scorePct: number | null; grade: Grade | null; /** допуск */ admitted: boolean | null; passPct: number;
-    finishedAt: string | null; examAttemptId: number | null; actId: number | null; oral: { ok: boolean; comment: string | null } | null };
+    finishedAt: string | null; examAttemptId: number | null; actId: number | null; oral: { ok: boolean; comment: string | null } | null;
+    /** §13.2 */ time?: WorkTime | null };
   total: { workOrdersPassed: number; workOrdersTotal: number; /** глава зачтена: все наряды + допуск */ passed: boolean; completedAt: string | null;
     autoGrade: Grade | null; manual: { grade: Grade; comment: string | null; at: string; by: string | null; label: string } | null;
     /** итог: ручная оценка, иначе автоматическая */ grade: Grade | null; source: "teacher" | "auto" | null };
@@ -248,7 +278,11 @@ export interface Api {
   startWorkOrder(woId: string): Promise<{ run: RunState }>;
   startEndless(chapterId: string): Promise<{ run: RunState }>;
   run(runId: number): Promise<{ run: RunState }>;
-  next(runId: number): Promise<{ attempt: AttemptView } | { done: true; run: RunState }>;
+  next(runId: number): Promise<TaskBundle | RunDone>;
+  /** §13.1: открыть задание по номеру (Назад/Вперёд, клик по сегменту) */
+  openTask(runId: number, no: number): Promise<TaskBundle | SolvedSlot | RunDone>;
+  /** §13.1: черновик ответа (null — стереть); в аттестации — это и есть ответ до «Сдать» */
+  saveDraft(attemptId: number, response: Response | null): Promise<{ ok: true; savedAt: string | null; run: RunState }>;
   answer(attemptId: number, response: Response, actions: Action[]): Promise<AnswerResult | ExamAccepted>;
   inspect(attemptId: number, pointId: string): Promise<{ fact: Fact }>;
   events(runId: number, events: { kind: EventKind; at: string; data?: object }[]): Promise<{ ok: true }>;
@@ -268,7 +302,12 @@ export interface Api {
   tStudent(userId: number, scope: Scope | string): Promise<{ student: StudentRef; workOrders: WorkOrderCard[]; attempts: AttemptRow[]; flags: FlagRow[]; exams: ExamResult[];
     group?: { id: number; name: string }; blocked?: boolean; lastLoginAt?: string | null; completedAt?: string | null; scope?: Scope;
     /** §12.2: карточка (ФИО, группа, логин, пароль от преподавателя, история) */
-    account?: StudentAccount }>;
+    account?: StudentAccount;
+    /** §13.2: время по нарядам главы и аттестации (ключ — id наряда или "attestation") */
+    times?: Record<string, WorkTime | null> }>;
+  /** §13.2: лимиты времени (group "all" — по умолчанию для всех моих групп) */
+  tTimeLimits(group: number | "all", chapterId: string): Promise<{ limits: TimeLimits }>;
+  tSetTimeLimits(group: number | "all", chapterId: string, limits: { kind: "wo" | "exam"; target: string; minutes: number | null }[]): Promise<{ limits: TimeLimits; changed: number }>;
   /** §12.2: PATCH /t/students/{u} — ФИО, группа (из моих), логин (уникальный), блокировка */
   tUpdateStudent(userId: number, patch: StudentPatch): Promise<{ account: StudentAccount; changed: string[] }>;
   /** §12.2: свой пароль (8–1024) или сгенерированный (без аргумента, 8 символов); виден в карточке до смены студентом */

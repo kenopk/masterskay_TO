@@ -36,6 +36,10 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
 
   const ch = bank.chapters[0];
   if (!ch) { st.seeded = true; return; }
+  // §13.2: пример лимитов — группе 53-55 на наряд 1.3 — 15 минут, на аттестацию главы 1 — 20 минут
+  const g5355 = groups[1]!;
+  if (ch.workOrders.some((w) => w.id === "wo-1.3")) st.limits.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: "wo-1.3", minutes: 15, by: teacher.id, at: new Date(clock).toISOString() });
+  if (ch.attestation?.tasks.length) st.limits.push({ groupId: g5355.id, teacherId: null, kind: "exam", target: ch.id, minutes: 20, by: teacher.id, at: new Date(clock).toISOString() });
   const wos = ch.workOrders.filter((w) => w.tasks.length);
   const people: { last: string; first: string; mid: string }[] = [];
   MEN.forEach(([l, f], i) => people.push({ last: l!, first: f!, mid: MID_M[i % MID_M.length]! }));
@@ -54,9 +58,10 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     students.push(u);
   }
 
-  const play = async (u: User, runId: number, skill: number) => {
+  const play = async (u: User, runId: number, skill: number, pauseAfter = -1) => {
     for (let guard = 0; guard < 80; guard++) {
-      const nx = srv.next(runId);
+      if (guard === pauseAfter) clock += (18 + Math.floor(rnd() * 10)) * 60_000;  // отвлёкся — наряд сдан позже срока
+      const nx = await srv.next(runId);
       if ("done" in nx) return;
       const a = nx.attempt;
       clock += 4000 + Math.floor(rnd() * 25000);
@@ -70,7 +75,7 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       let t = 2000 + Math.floor(rnd() * 4000);
       for (const m of (response.marks ?? []) as { x: number; y: number }[]) { actions.push({ seq: actions.length + 1, kind: "click", tMs: t, x: m.x, y: m.y, zoom: 1 }); t += 3000 + Math.floor(rnd() * 5000); }
       if (!actions.length) actions.push({ seq: 1, kind: "select", tMs: t });
-      srv.answer(a.id, response, actions);
+      await srv.answer(a.id, response, actions);
     }
   };
 
@@ -86,16 +91,17 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       const { run } = await srv.startWorkOrder(wos[w]!.id);
       const partial = w === nWo - 1 && level < 5 && rnd() < 0.5;
       if (partial) {
-        const nx = srv.next(run.id);
+        const nx = await srv.next(run.id);
         if (!("done" in nx)) {
           clock += 8000;
           const key = bank.answers[nx.attempt.task.key]?.[instanceOf(srv, nx.attempt)] ?? {};
           const inst = bank.tasks[nx.attempt.task.key]!.instances[instanceOf(srv, nx.attempt)]!;
           const { response } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, true, inst.photo ? bank.zones[inst.photo] ?? [] : []);
-          srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 5000, ...((response.marks?.[0]) ?? {}) }]);
+          await srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 5000, ...((response.marks?.[0]) ?? {}) }]);
         }
       } else {
-        await play(u, run.id, skill);
+        // §13.2: двое из 53-55 закрыли наряд 1.3 позже срока (лимит 15 мин) — в кабинете видно «превышено на N мин»
+        await play(u, run.id, skill, wos[w]!.id === "wo-1.3" && (i === 4 || i === 13) ? 4 : -1);
       }
       clock += 86400_000 * (0.3 + rnd());
       u.lastLoginAt = new Date(Math.min(clock, realNow.getTime() - 3600_000)).toISOString();
@@ -115,14 +121,14 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   // демо-студент: два наряда закрыты, наряд 1.3 — в работе, в черновой главе 2 начат первый наряд (профиль и кабинет не пустые)
   const partial = async (runId: number, n: number, okRate = 1) => {
     for (let k = 0; k < n; k++) {
-      const nx = srv.next(runId);
+      const nx = await srv.next(runId);
       if ("done" in nx) return;
       clock += 9000 + Math.floor(rnd() * 20000);
       const inst = bank.tasks[nx.attempt.task.key]!.instances[instanceOf(srv, nx.attempt)]!;
       const key = bank.answers[nx.attempt.task.key]?.[instanceOf(srv, nx.attempt)] ?? {};
       const { response, inspect } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, rnd() < okRate, inst.photo ? bank.zones[inst.photo] ?? [] : []);
       for (const pid of inspect) srv.inspect(nx.attempt.id, pid);
-      srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 6000, ...((response.marks?.[0]) ?? {}) }]);
+      await srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 6000, ...((response.marks?.[0]) ?? {}) }]);
     }
   };
   st.session = demoStudent.id;
@@ -134,7 +140,13 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     clock += 86400_000 * 1.2;
   }
   const wo13 = wos.find((w) => w.id === "wo-1.3") ?? wos[2];
-  if (wo13) { const { run } = await srv.startWorkOrder(wo13.id); await partial(run.id, 5, 0.8); }
+  if (wo13) {
+    const { run } = await srv.startWorkOrder(wo13.id);
+    await partial(run.id, 5, 0.8);
+    // §13.2: отсчёт 15 минут у демо-студента начнётся, когда он сам откроет наряд 1.3 (таймер виден сразу)
+    const r = st.runs.find((x) => x.id === run.id);
+    if (r) { r.timerStartedAt = null; r.limitMin = null; r.timeUpAt = null; }
+  }
   const ch2wo = bank.chapters.find((x) => x.id === "ch2")?.workOrders.find((w) => w.tasks.length);
   if (ch2wo) { clock += 86400_000; const { run } = await srv.startWorkOrder(ch2wo.id); await partial(run.id, 2); }
   demoStudent.lastLoginAt = new Date(Math.min(clock, realNow.getTime() - 3600_000)).toISOString();

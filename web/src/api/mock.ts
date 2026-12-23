@@ -12,8 +12,8 @@ import { toCsv } from "../core/csv.ts";
 export { DEMO_CODE, DEMO_SALT } from "./mock-server.ts";
 export { DEMO_TEACHER, DEMO_STUDENT, SEED_PASSWORD } from "./mock-seed.ts";
 export const STORE_KEY = "ksik-demo-v1";
-/** версия формата Store: другая — демо-данные пересоздаются (v3 — §12: логин без группы, пароль от преподавателя, оценки) */
-export const STORE_VERSION = 3;
+/** версия формата Store: другая — демо-данные пересоздаются (v3 — §12: логин без группы, пароль от преподавателя, оценки; v4 — §13: черновики, лимиты времени) */
+export const STORE_VERSION = 4;
 
 /** Хранилище: в браузере localStorage, в тестах Node — память. */
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem?(k: string): void }
@@ -121,6 +121,8 @@ export class MockApi implements Api {
   startEndless(chapterId: string) { return this.exec((s) => s.startEndless(chapterId)); }
   run(runId: number) { return this.exec((s) => s.run(runId)); }
   next(runId: number) { return this.exec((s) => s.next(runId)); }
+  openTask(runId: number, no: number) { return this.exec((s) => s.openTask(runId, no)); }
+  saveDraft(attemptId: number, response: Response | null) { return this.exec((s) => s.saveDraft(attemptId, response as Record<string, any> | null)); }
   answer(attemptId: number, response: Response, actions: Action[]) { return this.exec((s) => s.answer(attemptId, response as Record<string, any>, actions)); }
   inspect(attemptId: number, pointId: string) { return this.exec((s) => s.inspect(attemptId, pointId)); }
   events(runId: number, events: { kind: EventKind; at: string; data?: object }[]) { return this.exec((s) => s.events(runId, events)); }
@@ -151,6 +153,8 @@ export class MockApi implements Api {
   tUpdateStudent(u: number, patch: StudentPatch) { return this.exec((s) => s.tUpdateStudent(u, patch)); }
   tSetPassword(u: number, password?: string) { return this.exec((s) => s.tSetPassword(u, password)); }
   tStudentProfile(u: number) { return this.exec((s) => s.tStudentProfile(u)); }
+  tTimeLimits(group: number | "all", chapterId: string) { return this.exec((s) => s.tTimeLimits(group, chapterId)); }
+  tSetTimeLimits(group: number | "all", chapterId: string, limits: { kind: "wo" | "exam"; target: string; minutes: number | null }[]) { return this.exec((s) => s.tSetTimeLimits(group, chapterId, limits)); }
   tSetGrade(u: number, chapterId: string, grade: Grade | null, comment?: string) { return this.exec((s) => s.tSetGrade(u, chapterId, grade, comment)); }
   tDeleteStudents(ids: number[]) { return this.exec((s) => s.tDeleteStudents(ids)); }
   tBlockStudents(ids: number[], blocked: boolean) { return this.exec((s) => s.tBlockStudents(ids, blocked)); }

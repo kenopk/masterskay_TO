@@ -6,7 +6,8 @@ tests/fixtures/check-cases.json. Функции чистые: без БД, бе�
 check(engine, payload, answer, response, ctx) -> dict:
   result: "correct" | "wrong" | "partial", score: 1 | 0.5 | 0, errorCode: str | None,
   marks: [{index, zoneId}]   (только find: куда попала каждая отметка; "background" — мимо всех зон)
-ctx: {"zones": [...], "width": int, "height": int, "inspected": [pointId, ...]}
+ctx: {"zones": [...], "width": int, "height": int, "inspected": [pointId | "@зона неисправности", ...],
+      "photos": {photoId: {"zones", "width", "height"}}  (series — несколько фото)}
 """
 from __future__ import annotations
 
@@ -158,7 +159,11 @@ def check_input(payload, answer, response, ctx):
         return _res("wrong", _err(answer, "input", norm_text(raw)))
     if kind == "hex":
         v = parse_hex(raw)
-        return _res("correct" if v == answer["hex"] else "wrong", _err(answer, "input", norm_text(raw)))
+        if v == answer["hex"]:
+            return _res("correct", None)
+        if binary_instead_of_hex(raw, answer["hex"]) and norm_text(raw) not in (answer.get("errors") or {}):
+            return _res("wrong", "E-HEX-BIN")
+        return _res("wrong", _err(answer, "input", norm_text(raw)))
     ok = norm_text(raw) in {norm_text(t) for t in answer["text"]}
     return _res("correct" if ok else "wrong", _err(answer, "input", norm_text(raw)))
 
@@ -167,14 +172,105 @@ def bit_reverse8(b: int) -> int:
     return int(f"{b:08b}"[::-1], 2)
 
 
+def parse_bin(s: str):
+    """Двоичная запись: 8 цифр 0/1 (пробелы, 0b, суффикс b допускаются) → целое; иначе None."""
+    t = (s or "").strip().lower().replace(" ", "").replace("_", "")
+    if t.startswith("0b"):
+        t = t[2:]
+    elif t.endswith("b") and len(t) == 9:
+        t = t[:-1]
+    if not re.fullmatch(r"[01]{8}", t):
+        return None
+    return int(t, 2)
+
+
+def binary_instead_of_hex(raw: str, want: int) -> bool:
+    """Студент ввёл верную ДВОИЧНУЮ запись там, где нужен HEX (8 цифр 0/1, без 0x)."""
+    t = (raw or "").strip().lower()
+    return not t.startswith("0x") and parse_bin(raw) == want
+
+
 def check_uart(payload, answer, response, ctx):
-    v = parse_hex(response.get("value", ""))
+    raw = response.get("value", "")
     b = answer["byte"]
+    if payload.get("ask") == "bin":
+        v = parse_bin(raw)
+        if v == b:
+            return _res("correct", None)
+        if v is not None and v == bit_reverse8(b):
+            return _res("wrong", "E-UART-LINE")       # записал биты в порядке линии (младший слева)
+        if parse_hex(raw) == b and not re.fullmatch(r"\s*[01]{8}\s*", raw or ""):
+            return _res("wrong", "E-UART-NEEDBIN")    # ответил в HEX, а просили двоичный
+        return _res("wrong", _err(answer, "uart"))
+    v = parse_hex(raw)
     if v == b:
         return _res("correct", None)
+    if binary_instead_of_hex(raw, b):
+        return _res("wrong", "E-HEX-BIN")
     if v is not None and v == bit_reverse8(b):
         return _res("wrong", "E-UART-MSB")
+    if parse_bin(raw) is not None and parse_bin(raw) == bit_reverse8(b):
+        return _res("wrong", "E-UART-LINE")
     return _res("wrong", _err(answer, "uart"))
+
+
+def check_uartbuild(payload, answer, response, ctx):
+    """Построй кадр 8N1: bits = [старт, d0..d7 (как на линии, младший первым), стоп]."""
+    bits = response.get("bits") or []
+    if len(bits) != 10:
+        return _res("wrong", _err(answer, "uartbuild"))
+    b = answer["byte"]
+    data = bits[1:9]
+    want = [(b >> i) & 1 for i in range(8)]
+    frame_ok = bits[0] == 0 and bits[9] == 1
+    if frame_ok and data == want:
+        return _res("correct", None)
+    if data == want:
+        return _res("partial", "E-UART-START" if bits[0] != 0 else "E-UART-STOP")
+    if data == want[::-1]:
+        return _res("wrong", "E-UART-MSB")
+    if not frame_ok:
+        return _res("wrong", "E-UART-START" if bits[0] != 0 else "E-UART-STOP")
+    return _res("wrong", _err(answer, "uartbuild"))
+
+
+def check_series(payload, answer, response, ctx):
+    """Серия «найди узел»: по одной отметке на вопрос; вопрос засчитан, если отметка в любой зоне из targets шага."""
+    marks = response.get("marks") or []
+    steps = answer["steps"]
+    photos = payload.get("photos") or []
+    out, ok, first_bad = [], 0, None
+    for i, st in enumerate(steps):
+        m = marks[i] if i < len(marks) else None
+        pid = photos[payload["steps"][i]["photo"]]
+        pc = (ctx.get("photos") or {}).get(pid) or {"zones": [], "width": 1, "height": 1}
+        if not isinstance(m, dict):
+            out.append({"index": i + 1, "zoneId": None})
+            if first_bad is None:
+                first_bad = (st, None)
+            continue
+        z = zone_at(m["x"], m["y"], pc["zones"], pc["width"], pc["height"], answer.get("tol", DEFAULT_TOL), st["targets"])
+        out.append({"index": i + 1, "zoneId": z})
+        if z in st["targets"]:
+            ok += 1
+        elif first_bad is None:
+            first_bad = (st, z)
+    if ok == len(steps):
+        return _res("correct", None, marks=out)
+    code = answer.get("defaultError") or "E-SERIES-MISS"
+    if first_bad:
+        st, z = first_bad
+        code = (st.get("errors") or {}).get(z or "", st.get("defaultError") or code)
+    return _res("partial" if ok else "wrong", code, marks=out)
+
+
+def check_order(payload, answer, response, ctx):
+    got = list(response.get("order") or [])
+    want = answer["order"]
+    if got == want:
+        return _res("correct", None)
+    same = sum(1 for a, b in zip(got, want) if a == b)
+    return _res("partial" if same * 2 >= len(want) and len(got) == len(want) else "wrong", _err(answer, "order"))
 
 
 def check_diag(payload, answer, response, ctx):
@@ -183,14 +279,25 @@ def check_diag(payload, answer, response, ctx):
     action_ok = response.get("action") == answer["action"]
     if not set(answer["mustInspect"]) <= inspected:
         return _res("wrong", "E-DIAG-NOINSPECT")
+    faults = [f"@{z['id']}" for z in answer.get("faultZones") or []]
+    if faults and not inspected.intersection(faults):
+        return _res("wrong", "E-DIAG-NOLOCATE")      # место неисправности на фото не найдено
     if cause_ok and action_ok:
         return _res("correct", None)
     key = response.get("action") if not action_ok else response.get("cause")
     return _res("partial" if (cause_ok or action_ok) else "wrong", _err(answer, "diag", key))
 
 
+def locate(answer: dict, x: float, y: float, w: int, h: int) -> dict | None:
+    """Стенд: зона неисправности под кликом (ключ faultZones) или None — «Здесь ошибки нет»."""
+    zones = [z for z in answer.get("faultZones") or [] if z.get("poly")]
+    zid = zone_at(x, y, zones, w, h, answer.get("tol", DEFAULT_TOL))
+    return next((z for z in zones if z["id"] == zid), None)
+
+
 ENGINES = {"find": check_find, "label": check_label, "choice": check_choice, "match": check_match,
-           "input": check_input, "uart": check_uart, "diag": check_diag}
+           "input": check_input, "uart": check_uart, "diag": check_diag, "uartbuild": check_uartbuild,
+           "series": check_series, "order": check_order}
 
 
 def check(engine: str, payload: dict, answer: dict, response: dict, ctx: dict | None = None) -> dict:

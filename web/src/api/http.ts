@@ -73,6 +73,7 @@ export class HttpApi implements Api {
     return this.req<Awaited<ReturnType<Api["answer"]>>>("POST", `/attempts/${attemptId}/answer`, { response, actions });
   }
   inspect(attemptId: number, pointId: string) { return this.req<Awaited<ReturnType<Api["inspect"]>>>("POST", `/attempts/${attemptId}/inspect`, { pointId }); }
+  locate(attemptId: number, x: number, y: number) { return this.req<Awaited<ReturnType<Api["locate"]>>>("POST", `/attempts/${attemptId}/locate`, { x, y }); }
   events(runId: number, events: Parameters<Api["events"]>[1]) { return this.req<{ ok: true }>("POST", `/runs/${runId}/events`, { events }); }
   // 4.3
   attestationJoin(code: string) { return this.req<Awaited<ReturnType<Api["attestationJoin"]>>>("POST", "/attestation/join", { code }); }

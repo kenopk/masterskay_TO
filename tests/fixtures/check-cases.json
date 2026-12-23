@@ -1,80 +1,1464 @@
 {
  "about": "Общие случаи проверки ответов (CONTRACT.md §7). Гоняются tests/server/test_checks.py и tests/web/check.test.ts. Новый движок или правило — сначала случай сюда.",
  "ctxPhoto": {
-  "width": 1000, "height": 500,
+  "width": 1000,
+  "height": 500,
   "zones": [
-   {"id": "a", "name": "зона A", "poly": [[0.1, 0.1], [0.3, 0.1], [0.3, 0.3], [0.1, 0.3]]},
-   {"id": "b", "name": "зона B", "poly": [[0.5, 0.5], [0.7, 0.5], [0.7, 0.9], [0.5, 0.9]]},
-   {"id": "c", "name": "зона C (лишняя)", "poly": [[0.8, 0.1], [0.9, 0.1], [0.9, 0.2], [0.8, 0.2]]},
-   {"id": "background", "name": "фон", "background": true}
+   {
+    "id": "a",
+    "name": "зона A",
+    "poly": [
+     [
+      0.1,
+      0.1
+     ],
+     [
+      0.3,
+      0.1
+     ],
+     [
+      0.3,
+      0.3
+     ],
+     [
+      0.1,
+      0.3
+     ]
+    ]
+   },
+   {
+    "id": "b",
+    "name": "зона B",
+    "poly": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.7,
+      0.5
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.5,
+      0.9
+     ]
+    ]
+   },
+   {
+    "id": "c",
+    "name": "зона C (лишняя)",
+    "poly": [
+     [
+      0.8,
+      0.1
+     ],
+     [
+      0.9,
+      0.1
+     ],
+     [
+      0.9,
+      0.2
+     ],
+     [
+      0.8,
+      0.2
+     ]
+    ]
+   },
+   {
+    "id": "background",
+    "name": "фон",
+    "background": true
+   }
   ]
  },
  "cases": [
-  {"name": "find single: попал", "engine": "find", "payload": {"mode": "single"}, "answer": {"targets": ["a"], "focus": {"x":0,"y":0,"w":1,"h":1}},
-   "response": {"marks": [{"x": 0.2, "y": 0.2}]}, "photo": true, "expect": {"result": "correct", "errorCode": null, "score": 1, "marks": ["a"]}},
-  {"name": "find single: у границы в допуске (5 px при tol 0.006·1000=6 px)", "engine": "find", "payload": {"mode": "single"}, "answer": {"targets": ["a"], "focus": {"x":0,"y":0,"w":1,"h":1}},
-   "response": {"marks": [{"x": 0.305, "y": 0.2}]}, "photo": true, "expect": {"result": "correct", "errorCode": null, "score": 1, "marks": ["a"]}},
-  {"name": "find single: вне допуска → фон, код по умолчанию", "engine": "find", "payload": {"mode": "single"}, "answer": {"targets": ["a"], "focus": {"x":0,"y":0,"w":1,"h":1}, "defaultError": "E-T-MISS"},
-   "response": {"marks": [{"x": 0.32, "y": 0.2}]}, "photo": true, "expect": {"result": "wrong", "errorCode": "E-T-MISS", "score": 0, "marks": ["background"]}},
-  {"name": "find single: попал в другую зону → её код", "engine": "find", "payload": {"mode": "single"}, "answer": {"targets": ["a"], "focus": {"x":0,"y":0,"w":1,"h":1}, "errors": {"b": "E-T-B"}},
-   "response": {"marks": [{"x": 0.6, "y": 0.7}]}, "photo": true, "expect": {"result": "wrong", "errorCode": "E-T-B", "score": 0, "marks": ["b"]}},
-  {"name": "find all: все цели, без лишних", "engine": "find", "payload": {"mode": "all"}, "answer": {"targets": ["a", "b"], "focus": {"x":0,"y":0,"w":1,"h":1}},
-   "response": {"marks": [{"x": 0.6, "y": 0.6}, {"x": 0.15, "y": 0.25}]}, "photo": true, "expect": {"result": "correct", "errorCode": null, "score": 1, "marks": ["b", "a"]}},
-  {"name": "find all: одна цель + лишняя → partial, код лишней", "engine": "find", "payload": {"mode": "all"}, "answer": {"targets": ["a", "b"], "focus": {"x":0,"y":0,"w":1,"h":1}, "errors": {"c": "E-T-C"}},
-   "response": {"marks": [{"x": 0.2, "y": 0.2}, {"x": 0.85, "y": 0.15}]}, "photo": true, "expect": {"result": "partial", "errorCode": "E-T-C", "score": 0.5, "marks": ["a", "c"]}},
-  {"name": "find all: пропущена цель, лишних нет → partial, код по умолчанию", "engine": "find", "payload": {"mode": "all"}, "answer": {"targets": ["a", "b"], "focus": {"x":0,"y":0,"w":1,"h":1}},
-   "response": {"marks": [{"x": 0.2, "y": 0.2}]}, "photo": true, "expect": {"result": "partial", "errorCode": "E-FIND-WRONG", "score": 0.5, "marks": ["a"]}},
-  {"name": "find all: нет отметок", "engine": "find", "payload": {"mode": "all"}, "answer": {"targets": ["a"], "focus": {"x":0,"y":0,"w":1,"h":1}},
-   "response": {"marks": []}, "photo": true, "expect": {"result": "wrong", "errorCode": "E-FIND-WRONG", "score": 0, "marks": []}},
-
-  {"name": "label: всё верно (две зоны принимают одну подпись)", "engine": "label",
-   "payload": {"zones": [{"id": "z1", "poly": []}, {"id": "z2", "poly": []}, {"id": "z3", "poly": []}], "labels": []},
-   "answer": {"accept": {"z1": ["core"], "z2": ["core"], "z3": ["l3"]}},
-   "response": {"assign": {"z1": "core", "z2": "core", "z3": "l3"}}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "label: одна неверная → partial, код по подписи", "engine": "label",
-   "payload": {"zones": [{"id": "z1", "poly": []}, {"id": "z2", "poly": []}], "labels": []},
-   "answer": {"accept": {"z1": ["core"], "z2": ["l3"]}, "errors": {"l2": "E-DIE-L2L3"}},
-   "response": {"assign": {"z1": "core", "z2": "l2"}}, "expect": {"result": "partial", "errorCode": "E-DIE-L2L3", "score": 0.5}},
-  {"name": "label: неподписанная зона пропускается при поиске кода", "engine": "label",
-   "payload": {"zones": [{"id": "z1", "poly": []}, {"id": "z2", "poly": []}], "labels": []},
-   "answer": {"accept": {"z1": ["core"], "z2": ["l3"]}, "errors": {"sb": "E-DIE-SB"}},
-   "response": {"assign": {"z2": "sb"}}, "expect": {"result": "wrong", "errorCode": "E-DIE-SB", "score": 0}},
-
-  {"name": "choice: верно", "engine": "choice", "payload": {"multiple": false, "options": []}, "answer": {"correct": ["o1"]},
-   "response": {"selected": ["o1"]}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "choice: неверно с кодом", "engine": "choice", "payload": {"multiple": false, "options": []}, "answer": {"correct": ["o1"], "errors": {"o2": "E-X"}},
-   "response": {"selected": ["o2"]}, "expect": {"result": "wrong", "errorCode": "E-X", "score": 0}},
-  {"name": "choice multiple: часть верных → partial", "engine": "choice", "payload": {"multiple": true, "options": []}, "answer": {"correct": ["o1", "o2"]},
-   "response": {"selected": ["o1"]}, "expect": {"result": "partial", "errorCode": "E-CHOICE-WRONG", "score": 0.5}},
-
-  {"name": "match: верно", "engine": "match", "payload": {"left": [], "right": []}, "answer": {"pairs": {"l1": "r2", "l2": "r1"}},
-   "response": {"pairs": {"l1": "r2", "l2": "r1"}}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "match: одна пара верна", "engine": "match", "payload": {"left": [], "right": []}, "answer": {"pairs": {"l1": "r2", "l2": "r1"}},
-   "response": {"pairs": {"l1": "r2", "l2": "r2"}}, "expect": {"result": "partial", "errorCode": "E-MATCH-WRONG", "score": 0.5}},
-
-  {"name": "input number: запятая и единица", "engine": "input", "payload": {"kind": "number", "unit": "мкс"}, "answer": {"number": {"value": 104, "tol": 0.5}},
-   "response": {"value": " 104,2 мкс"}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "input number: мусор не число", "engine": "input", "payload": {"kind": "number", "unit": null}, "answer": {"number": {"value": 1718, "tol": 0}},
-   "response": {"value": "1_718"}, "expect": {"result": "wrong", "errorCode": "E-INPUT-WRONG", "score": 0}},
-  {"name": "input number: пусто", "engine": "input", "payload": {"kind": "number", "unit": null}, "answer": {"number": {"value": 0, "tol": 0}},
-   "response": {"value": ""}, "expect": {"result": "wrong", "errorCode": "E-INPUT-WRONG", "score": 0}},
-  {"name": "input text: регистр и пробелы", "engine": "input", "payload": {"kind": "text", "unit": null}, "answer": {"text": ["pch", "platform controller hub"]},
-   "response": {"value": "  Platform   Controller Hub "}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "input text: код по нормализованному ответу", "engine": "input", "payload": {"kind": "text", "unit": null}, "answer": {"text": ["pch"], "errors": {"южный мост": "E-PCH-SB"}},
-   "response": {"value": "Южный мост"}, "expect": {"result": "wrong", "errorCode": "E-PCH-SB", "score": 0}},
-  {"name": "input hex: 41h", "engine": "input", "payload": {"kind": "hex", "unit": null}, "answer": {"hex": 65},
-   "response": {"value": "41h"}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-
-  {"name": "uart: 0x41", "engine": "uart", "payload": {"format": "8N1", "bits": [1,0,0,0,0,0,1,0], "ask": "hex"}, "answer": {"byte": 65},
-   "response": {"value": "0x41"}, "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "uart: старшим вперёд 0x82 → E-UART-MSB", "engine": "uart", "payload": {"format": "8N1", "bits": [1,0,0,0,0,0,1,0], "ask": "hex"}, "answer": {"byte": 65},
-   "response": {"value": "82"}, "expect": {"result": "wrong", "errorCode": "E-UART-MSB", "score": 0}},
-
-  {"name": "diag: верно после осмотра", "engine": "diag", "payload": {}, "answer": {"cause": "c1", "action": "a1", "mustInspect": ["rx", "tx"], "facts": {}},
-   "response": {"cause": "c1", "action": "a1"}, "inspected": ["gnd", "rx", "tx"], "expect": {"result": "correct", "errorCode": null, "score": 1}},
-  {"name": "diag: вывод без осмотра нужного места", "engine": "diag", "payload": {}, "answer": {"cause": "c1", "action": "a1", "mustInspect": ["rx", "tx"], "facts": {}},
-   "response": {"cause": "c1", "action": "a1"}, "inspected": ["rx"], "expect": {"result": "wrong", "errorCode": "E-DIAG-NOINSPECT", "score": 0}},
-  {"name": "diag: причина верна, действие нет → код действия", "engine": "diag", "payload": {}, "answer": {"cause": "c1", "action": "a1", "mustInspect": [], "facts": {}, "errors": {"a2": "E-DIAG-REPLACE"}},
-   "response": {"cause": "c1", "action": "a2"}, "inspected": [], "expect": {"result": "partial", "errorCode": "E-DIAG-REPLACE", "score": 0.5}}
+  {
+   "name": "find single: попал",
+   "engine": "find",
+   "payload": {
+    "mode": "single"
+   },
+   "answer": {
+    "targets": [
+     "a"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.2,
+      "y": 0.2
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1,
+    "marks": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "find single: у границы в допуске (5 px при tol 0.006·1000=6 px)",
+   "engine": "find",
+   "payload": {
+    "mode": "single"
+   },
+   "answer": {
+    "targets": [
+     "a"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.305,
+      "y": 0.2
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1,
+    "marks": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "find single: вне допуска → фон, код по умолчанию",
+   "engine": "find",
+   "payload": {
+    "mode": "single"
+   },
+   "answer": {
+    "targets": [
+     "a"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    },
+    "defaultError": "E-T-MISS"
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.32,
+      "y": 0.2
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-T-MISS",
+    "score": 0,
+    "marks": [
+     "background"
+    ]
+   }
+  },
+  {
+   "name": "find single: попал в другую зону → её код",
+   "engine": "find",
+   "payload": {
+    "mode": "single"
+   },
+   "answer": {
+    "targets": [
+     "a"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    },
+    "errors": {
+     "b": "E-T-B"
+    }
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.6,
+      "y": 0.7
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-T-B",
+    "score": 0,
+    "marks": [
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "find all: все цели, без лишних",
+   "engine": "find",
+   "payload": {
+    "mode": "all"
+   },
+   "answer": {
+    "targets": [
+     "a",
+     "b"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.6,
+      "y": 0.6
+     },
+     {
+      "x": 0.15,
+      "y": 0.25
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1,
+    "marks": [
+     "b",
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "find all: одна цель + лишняя → partial, код лишней",
+   "engine": "find",
+   "payload": {
+    "mode": "all"
+   },
+   "answer": {
+    "targets": [
+     "a",
+     "b"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    },
+    "errors": {
+     "c": "E-T-C"
+    }
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.2,
+      "y": 0.2
+     },
+     {
+      "x": 0.85,
+      "y": 0.15
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-T-C",
+    "score": 0.5,
+    "marks": [
+     "a",
+     "c"
+    ]
+   }
+  },
+  {
+   "name": "find all: пропущена цель, лишних нет → partial, код по умолчанию",
+   "engine": "find",
+   "payload": {
+    "mode": "all"
+   },
+   "answer": {
+    "targets": [
+     "a",
+     "b"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.2,
+      "y": 0.2
+     }
+    ]
+   },
+   "photo": true,
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-FIND-WRONG",
+    "score": 0.5,
+    "marks": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "find all: нет отметок",
+   "engine": "find",
+   "payload": {
+    "mode": "all"
+   },
+   "answer": {
+    "targets": [
+     "a"
+    ],
+    "focus": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "response": {
+    "marks": []
+   },
+   "photo": true,
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-FIND-WRONG",
+    "score": 0,
+    "marks": []
+   }
+  },
+  {
+   "name": "label: всё верно (две зоны принимают одну подпись)",
+   "engine": "label",
+   "payload": {
+    "zones": [
+     {
+      "id": "z1",
+      "poly": []
+     },
+     {
+      "id": "z2",
+      "poly": []
+     },
+     {
+      "id": "z3",
+      "poly": []
+     }
+    ],
+    "labels": []
+   },
+   "answer": {
+    "accept": {
+     "z1": [
+      "core"
+     ],
+     "z2": [
+      "core"
+     ],
+     "z3": [
+      "l3"
+     ]
+    }
+   },
+   "response": {
+    "assign": {
+     "z1": "core",
+     "z2": "core",
+     "z3": "l3"
+    }
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "label: одна неверная → partial, код по подписи",
+   "engine": "label",
+   "payload": {
+    "zones": [
+     {
+      "id": "z1",
+      "poly": []
+     },
+     {
+      "id": "z2",
+      "poly": []
+     }
+    ],
+    "labels": []
+   },
+   "answer": {
+    "accept": {
+     "z1": [
+      "core"
+     ],
+     "z2": [
+      "l3"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3"
+    }
+   },
+   "response": {
+    "assign": {
+     "z1": "core",
+     "z2": "l2"
+    }
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-DIE-L2L3",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "label: неподписанная зона пропускается при поиске кода",
+   "engine": "label",
+   "payload": {
+    "zones": [
+     {
+      "id": "z1",
+      "poly": []
+     },
+     {
+      "id": "z2",
+      "poly": []
+     }
+    ],
+    "labels": []
+   },
+   "answer": {
+    "accept": {
+     "z1": [
+      "core"
+     ],
+     "z2": [
+      "l3"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB"
+    }
+   },
+   "response": {
+    "assign": {
+     "z2": "sb"
+    }
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-DIE-SB",
+    "score": 0
+   }
+  },
+  {
+   "name": "choice: верно",
+   "engine": "choice",
+   "payload": {
+    "multiple": false,
+    "options": []
+   },
+   "answer": {
+    "correct": [
+     "o1"
+    ]
+   },
+   "response": {
+    "selected": [
+     "o1"
+    ]
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "choice: неверно с кодом",
+   "engine": "choice",
+   "payload": {
+    "multiple": false,
+    "options": []
+   },
+   "answer": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-X"
+    }
+   },
+   "response": {
+    "selected": [
+     "o2"
+    ]
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-X",
+    "score": 0
+   }
+  },
+  {
+   "name": "choice multiple: часть верных → partial",
+   "engine": "choice",
+   "payload": {
+    "multiple": true,
+    "options": []
+   },
+   "answer": {
+    "correct": [
+     "o1",
+     "o2"
+    ]
+   },
+   "response": {
+    "selected": [
+     "o1"
+    ]
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-CHOICE-WRONG",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "match: верно",
+   "engine": "match",
+   "payload": {
+    "left": [],
+    "right": []
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r2",
+     "l2": "r1"
+    }
+   },
+   "response": {
+    "pairs": {
+     "l1": "r2",
+     "l2": "r1"
+    }
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "match: одна пара верна",
+   "engine": "match",
+   "payload": {
+    "left": [],
+    "right": []
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r2",
+     "l2": "r1"
+    }
+   },
+   "response": {
+    "pairs": {
+     "l1": "r2",
+     "l2": "r2"
+    }
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-MATCH-WRONG",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "input number: запятая и единица",
+   "engine": "input",
+   "payload": {
+    "kind": "number",
+    "unit": "мкс"
+   },
+   "answer": {
+    "number": {
+     "value": 104,
+     "tol": 0.5
+    }
+   },
+   "response": {
+    "value": " 104,2 мкс"
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "input number: мусор не число",
+   "engine": "input",
+   "payload": {
+    "kind": "number",
+    "unit": null
+   },
+   "answer": {
+    "number": {
+     "value": 1718,
+     "tol": 0
+    }
+   },
+   "response": {
+    "value": "1_718"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-INPUT-WRONG",
+    "score": 0
+   }
+  },
+  {
+   "name": "input number: пусто",
+   "engine": "input",
+   "payload": {
+    "kind": "number",
+    "unit": null
+   },
+   "answer": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    }
+   },
+   "response": {
+    "value": ""
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-INPUT-WRONG",
+    "score": 0
+   }
+  },
+  {
+   "name": "input text: регистр и пробелы",
+   "engine": "input",
+   "payload": {
+    "kind": "text",
+    "unit": null
+   },
+   "answer": {
+    "text": [
+     "pch",
+     "platform controller hub"
+    ]
+   },
+   "response": {
+    "value": "  Platform   Controller Hub "
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "input text: код по нормализованному ответу",
+   "engine": "input",
+   "payload": {
+    "kind": "text",
+    "unit": null
+   },
+   "answer": {
+    "text": [
+     "pch"
+    ],
+    "errors": {
+     "южный мост": "E-PCH-SB"
+    }
+   },
+   "response": {
+    "value": "Южный мост"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-PCH-SB",
+    "score": 0
+   }
+  },
+  {
+   "name": "input hex: 41h",
+   "engine": "input",
+   "payload": {
+    "kind": "hex",
+    "unit": null
+   },
+   "answer": {
+    "hex": 65
+   },
+   "response": {
+    "value": "41h"
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "uart: 0x41",
+   "engine": "uart",
+   "payload": {
+    "format": "8N1",
+    "bits": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "ask": "hex"
+   },
+   "answer": {
+    "byte": 65
+   },
+   "response": {
+    "value": "0x41"
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "uart: старшим вперёд 0x82 → E-UART-MSB",
+   "engine": "uart",
+   "payload": {
+    "format": "8N1",
+    "bits": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "ask": "hex"
+   },
+   "answer": {
+    "byte": 65
+   },
+   "response": {
+    "value": "82"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-UART-MSB",
+    "score": 0
+   }
+  },
+  {
+   "name": "diag: верно после осмотра",
+   "engine": "diag",
+   "payload": {},
+   "answer": {
+    "cause": "c1",
+    "action": "a1",
+    "mustInspect": [
+     "rx",
+     "tx"
+    ],
+    "facts": {}
+   },
+   "response": {
+    "cause": "c1",
+    "action": "a1"
+   },
+   "inspected": [
+    "gnd",
+    "rx",
+    "tx"
+   ],
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "diag: вывод без осмотра нужного места",
+   "engine": "diag",
+   "payload": {},
+   "answer": {
+    "cause": "c1",
+    "action": "a1",
+    "mustInspect": [
+     "rx",
+     "tx"
+    ],
+    "facts": {}
+   },
+   "response": {
+    "cause": "c1",
+    "action": "a1"
+   },
+   "inspected": [
+    "rx"
+   ],
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-DIAG-NOINSPECT",
+    "score": 0
+   }
+  },
+  {
+   "name": "diag: причина верна, действие нет → код действия",
+   "engine": "diag",
+   "payload": {},
+   "answer": {
+    "cause": "c1",
+    "action": "a1",
+    "mustInspect": [],
+    "facts": {},
+    "errors": {
+     "a2": "E-DIAG-REPLACE"
+    }
+   },
+   "response": {
+    "cause": "c1",
+    "action": "a2"
+   },
+   "inspected": [],
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-DIAG-REPLACE",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "uart hex: верная двоичная запись вместо HEX",
+   "engine": "uart",
+   "payload": {
+    "ask": "hex"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "value": "00101101"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-HEX-BIN",
+    "score": 0
+   }
+  },
+  {
+   "name": "uart hex: двоичная в порядке линии",
+   "engine": "uart",
+   "payload": {
+    "ask": "hex"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "value": "10110100"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-UART-LINE",
+    "score": 0
+   }
+  },
+  {
+   "name": "uart hex: 0x2D верно",
+   "engine": "uart",
+   "payload": {
+    "ask": "hex"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "value": "0x2D"
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "uart bin: верно (старший слева)",
+   "engine": "uart",
+   "payload": {
+    "ask": "bin"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "value": "0010 1101"
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "uart bin: записал как на линии",
+   "engine": "uart",
+   "payload": {
+    "ask": "bin"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "value": "10110100"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-UART-LINE",
+    "score": 0
+   }
+  },
+  {
+   "name": "uart bin: ответил HEX",
+   "engine": "uart",
+   "payload": {
+    "ask": "bin"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "value": "0x2D"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-UART-NEEDBIN",
+    "score": 0
+   }
+  },
+  {
+   "name": "input hex: двоичная вместо HEX",
+   "engine": "input",
+   "payload": {
+    "kind": "hex",
+    "unit": null
+   },
+   "answer": {
+    "hex": 65
+   },
+   "response": {
+    "value": "01000001"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-HEX-BIN",
+    "score": 0
+   }
+  },
+  {
+   "name": "uartbuild: верный кадр",
+   "engine": "uartbuild",
+   "payload": {
+    "format": "8N1"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "bits": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "uartbuild: данные старшим вперёд",
+   "engine": "uartbuild",
+   "payload": {
+    "format": "8N1"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-UART-MSB",
+    "score": 0
+   }
+  },
+  {
+   "name": "uartbuild: нет старт-бита",
+   "engine": "uartbuild",
+   "payload": {
+    "format": "8N1"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "bits": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-UART-START",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "uartbuild: стоп-бит 0",
+   "engine": "uartbuild",
+   "payload": {
+    "format": "8N1"
+   },
+   "answer": {
+    "byte": 45
+   },
+   "response": {
+    "bits": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-UART-STOP",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "series: все вопросы верно (любая зона из списка)",
+   "engine": "series",
+   "payload": {
+    "photos": [
+     "p1",
+     "p2"
+    ],
+    "steps": [
+     {
+      "photo": 0,
+      "title": "a"
+     },
+     {
+      "photo": 1,
+      "title": "b"
+     },
+     {
+      "photo": 0,
+      "title": "c"
+     }
+    ]
+   },
+   "answer": {
+    "steps": [
+     {
+      "targets": [
+       "a"
+      ]
+     },
+     {
+      "targets": [
+       "b",
+       "c"
+      ]
+     },
+     {
+      "targets": [
+       "c"
+      ]
+     }
+    ]
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.2,
+      "y": 0.2
+     },
+     {
+      "x": 0.85,
+      "y": 0.15
+     },
+     {
+      "x": 0.85,
+      "y": 0.15
+     }
+    ]
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   },
+   "photos": true
+  },
+  {
+   "name": "series: один промах — частично, код шага",
+   "engine": "series",
+   "payload": {
+    "photos": [
+     "p1",
+     "p2"
+    ],
+    "steps": [
+     {
+      "photo": 0,
+      "title": "a"
+     },
+     {
+      "photo": 1,
+      "title": "b"
+     }
+    ]
+   },
+   "answer": {
+    "steps": [
+     {
+      "targets": [
+       "a"
+      ]
+     },
+     {
+      "targets": [
+       "b"
+      ],
+      "errors": {
+       "a": "E-PC-X"
+      }
+     }
+    ]
+   },
+   "response": {
+    "marks": [
+     {
+      "x": 0.2,
+      "y": 0.2
+     },
+     {
+      "x": 0.2,
+      "y": 0.2
+     }
+    ]
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-PC-X",
+    "score": 0.5
+   },
+   "photos": true
+  },
+  {
+   "name": "series: без ответа на шаг",
+   "engine": "series",
+   "payload": {
+    "photos": [
+     "p1"
+    ],
+    "steps": [
+     {
+      "photo": 0,
+      "title": "a"
+     }
+    ]
+   },
+   "answer": {
+    "steps": [
+     {
+      "targets": [
+       "a"
+      ]
+     }
+    ]
+   },
+   "response": {
+    "marks": [
+     null
+    ]
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-SERIES-MISS",
+    "score": 0
+   },
+   "photos": true
+  },
+  {
+   "name": "order: верно",
+   "engine": "order",
+   "payload": {
+    "items": []
+   },
+   "answer": {
+    "order": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   },
+   "response": {
+    "order": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   }
+  },
+  {
+   "name": "order: половина на местах — частично",
+   "engine": "order",
+   "payload": {
+    "items": []
+   },
+   "answer": {
+    "order": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   },
+   "response": {
+    "order": [
+     "s1",
+     "s2",
+     "s4",
+     "s3"
+    ]
+   },
+   "expect": {
+    "result": "partial",
+    "errorCode": "E-ORDER-WRONG",
+    "score": 0.5
+   }
+  },
+  {
+   "name": "order: всё не так",
+   "engine": "order",
+   "payload": {
+    "items": []
+   },
+   "answer": {
+    "order": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   },
+   "response": {
+    "order": [
+     "s4",
+     "s3",
+     "s2",
+     "s1"
+    ]
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-ORDER-WRONG",
+    "score": 0
+   }
+  },
+  {
+   "name": "diag: место неисправности не найдено",
+   "engine": "diag",
+   "payload": {},
+   "answer": {
+    "cause": "c1",
+    "action": "a1",
+    "mustInspect": [
+     "p1"
+    ],
+    "facts": {},
+    "faultZones": [
+     {
+      "id": "f1",
+      "poly": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "response": {
+    "cause": "c1",
+    "action": "a1"
+   },
+   "expect": {
+    "result": "wrong",
+    "errorCode": "E-DIAG-NOLOCATE",
+    "score": 0
+   },
+   "inspected": [
+    "p1"
+   ]
+  },
+  {
+   "name": "diag: место найдено",
+   "engine": "diag",
+   "payload": {},
+   "answer": {
+    "cause": "c1",
+    "action": "a1",
+    "mustInspect": [
+     "p1"
+    ],
+    "facts": {},
+    "faultZones": [
+     {
+      "id": "f1",
+      "poly": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "response": {
+    "cause": "c1",
+    "action": "a1"
+   },
+   "expect": {
+    "result": "correct",
+    "errorCode": null,
+    "score": 1
+   },
+   "inspected": [
+    "p1",
+    "@f1"
+   ]
+  }
  ]
 }

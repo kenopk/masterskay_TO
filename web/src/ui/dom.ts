@@ -1,3 +1,4 @@
+import { parseRich } from "../core/text.ts";
 // DOM-помощники. Текст — только через textContent/узлы (без innerHTML с данными).
 // Стили — только классы и CSSOM (el.style.setProperty): CSP style-src 'self' запрещает атрибут style.
 
@@ -28,6 +29,16 @@ export function h(tag: string, attrs: Attrs = {}, ...kids: Kid[]): HTMLElement {
   setAttrs(el, attrs);
   addKids(el, kids);
   return el;
+}
+
+/** Текст задания с безопасной разметкой **жирный** / _курсив_ → узлы strong/em (core/text.ts parseRich). */
+export function rich(text: string | null | undefined): Node[] {
+  return parseRich(text ?? "").map((seg) => {
+    let n: Node = document.createTextNode(seg.text);
+    if (seg.italic) { const e = document.createElement("em"); e.append(n); n = e; }
+    if (seg.bold) { const b = document.createElement("strong"); b.append(n); n = b; }
+    return n;
+  });
 }
 
 const SVGNS = "http://www.w3.org/2000/svg";

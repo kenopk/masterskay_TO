@@ -2,7 +2,7 @@
 // Типы описывают только то, что читает клиент; лишние поля банка игнорируются (банк наполняют методист и искатель).
 import type { Credit, Engine, Lecture, LectureChapter, LectureRef, TaskType } from "./types.ts";
 
-export type BankInstance = { id: string; photo: string | null; payload: Record<string, any>; title?: string; sub?: string };
+export type BankInstance = { id: string; photo: string | null; payload: Record<string, any>; title?: string; sub?: string; photos?: string[] };
 export type BankTask = {
   key: string; no: number; type: TaskType; engine: Engine; level: string; pk: string[];
   title: string; sub: string | null; lecture: LectureRef | null; draft?: boolean;

@@ -1,7 +1,7 @@
 // Прохождение (spec п. 5–10): наряд (train), тренировка (endless), вход в аттестацию по коду, аттестация, итог, акт.
 import type { ChapterDetail, ExamAttemptState, ExamResult, LectureRef, RunState, Slot, SolvedSlot, WorkOrderProfile } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
-import { announce, btn, h, icon, link, modal, pad3, toast } from "../ui/dom.ts";
+import { announce, btn, h, icon, link, modal, pad3, rich, toast } from "../ui/dom.ts";
 import { TaskNav, TimerView } from "../ui/tasknav.ts";
 import { isStaff, logo } from "../ui/shell.ts";
 import { creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
@@ -10,7 +10,7 @@ import type { FinStat } from "../ui/finale.ts";
 import { nextAfterWo } from "../core/next.ts";
 import { lectureHref } from "../ui/lecture.ts";
 import { bigDigits, numChip } from "../ui/sheet.ts";
-import { fmtDate, fmtDay, fmtOver, fmtSpent, plural } from "../core/text.ts";
+import { fmtDate, fmtDay, fmtOver, fmtSpent, plural, woName } from "../core/text.ts";
 import { fmtMskAt } from "../core/msk.ts";
 import { errorBox } from "./ctx.ts";
 import type { Ctx } from "./ctx.ts";
@@ -103,7 +103,7 @@ export async function runScreen(c: Ctx): Promise<void> {
     const lecId = found?.w.lectureId ?? null;
     c.root.className = "page run";
     c.root.append(h("div", { class: "run-bar has-chip has-nav" }, numChip(found?.w.no ?? nn2(ch.no)),
-      h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), h("span", {}, `Наряд ${found?.w.no ?? ""} «${found?.w.title ?? ""}»${(run.pass ?? 1) > 1 ? ` · прохождение ${run.pass}` : ""}`)),
+      h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), h("span", {}, `${woName(found?.w.no ?? "")} «${found?.w.title ?? ""}»${(run.pass ?? 1) > 1 ? ` · прохождение ${run.pass}` : ""}`)),
       nav.el, timer.el,
       lecId ? h("a", { class: "run-lec", href: lectureHref(lecId), target: "_blank", rel: "noopener" }, icon("book"), h("span", {}, "Лекция")) : h("span")), area);
   } else {
@@ -165,7 +165,7 @@ function solvedCard(r: SolvedSlot, onNext: () => void): HTMLElement {
   const s = r.solved;
   return h("section", { class: "solved-card" },
     h("p", { class: "task-ok" }, icon("check"), "Решено верно"),
-    h("h2", { tabindex: "-1" }, s.title),
+    h("h2", { tabindex: "-1" }, rich(s.title)),
     h("p", { class: "mono takt-ok-text" }, s.text),
     h("p", { class: "muted small" }, s.attempts <= 1 ? "С первой попытки. Ответ проверен — изменить его нельзя." : `Верно с ${s.attempts}-й попытки. Ответ проверен — изменить его нельзя.`),
     btn("Дальше", { kind: "primary", iconEnd: "arrow", onclick: onNext }));
@@ -217,18 +217,18 @@ async function woDone(c: Ctx, chapterId: string, r: RunState): Promise<HTMLEleme
     catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось начать заново", "error"); }
   } }) : null;
   const toChapter = (kind: string) => link("К главе", `#/chapter/${ch.id}`, { kind, iconEnd: kind === "primary" ? "arrow" : undefined });
-  const primary = step.kind === "wo" ? link(`Дальше: наряд ${step.wo.no}`, `#/work-order/${step.wo.id}`, { kind: "primary", iconEnd: "arrow" })
+  const primary = step.kind === "wo" ? link(`Дальше: ${woName(step.wo.no, true)}`, `#/work-order/${step.wo.id}`, { kind: "primary", iconEnd: "arrow" })
     : step.kind === "exam" ? link(`Дальше: аттестация главы ${ch.no}`, `#/attestation?chapter=${ch.id}`, { kind: "primary", iconEnd: "arrow" })
     : toChapter("primary");
   const no = cur?.no ?? wp?.no ?? nn2(ch.no);
   const waitLead = step.kind === "wait" ? (step.wo.access?.state === "locked" && step.wo.access.opensAt
-    ? `Следующий наряд ${step.wo.no} «${step.wo.title}» откроется ${fmtMskAt(step.wo.access.opensAt)} (МСК).`
-    : `Следующий наряд ${step.wo.no} «${step.wo.title}» пока закрыт преподавателем.`) : null;
+    ? `Следующий ${woName(step.wo.no, true)} «${step.wo.title}» откроется ${fmtMskAt(step.wo.access.opensAt)} (МСК).`
+    : `Следующий ${woName(step.wo.no, true)} «${step.wo.title}» пока закрыт преподавателем.`) : null;
   const retakeNote = rt && !staff ? (rt.available ? ` Наряд можно пройти заново ещё ${rt.left} ${plural(rt.left, "раз", "раза", "раз")} — с другими фото; в журнале останется первая сдача.`
     : rt.used >= rt.limit && rt.limit > 0 ? " Пройти заново больше нельзя — попытки закончились." : "") : "";
   return finale({
     tone: "ok", digits: no, stamp: pass > 1 ? `ПРОХОЖДЕНИЕ ${pass} ЗАКРЫТО` : "НАРЯД ЗАКРЫТ",
-    kicker: `Глава ${ch.no} · Наряд ${no}${cur ? ` «${cur.title}»` : ""}${pass > 1 ? ` · прохождение ${pass}` : ""}`,
+    kicker: `Глава ${ch.no} · ${woName(no)}${cur ? ` «${cur.title}»` : ""}${pass > 1 ? ` · прохождение ${pass}` : ""}`,
     title: "Все задания решены верно.",
     lead: ((step.kind === "wo" ? `Следующий незакрытый наряд главы — ${step.wo.no} «${step.wo.title}».`
       : step.kind === "exam" ? "Все наряды главы закрыты. Аттестация — на паре, по коду преподавателя."

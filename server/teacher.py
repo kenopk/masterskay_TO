@@ -285,7 +285,7 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
         if sc["level"] == "wo":
             w = b.wo[sc["wo"]]
             keys = w["tasks"]
-            columns = [{"id": k, "no": str(b.task(k)["no"]), "title": b.task(k)["title"], "kind": "task",
+            columns = [{"id": k, "no": str(b.task(k)["no"]), "title": bankmod.plain_rich(b.task(k)["title"]), "kind": "task",
                         "type": b.task(k)["type"]} for k in keys]
             for r in rows:
                 woc = r["cells"][sc["wo"]]
@@ -295,7 +295,7 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
                 r["progressPct"] = round(100 * solved / len(keys)) if keys else 0
         elif sc["level"] == "task":
             t = b.task(sc["task"])
-            columns = [{"id": sc["task"], "no": str(t["no"]), "title": t["title"], "kind": "task", "type": t["type"]}]
+            columns = [{"id": sc["task"], "no": str(t["no"]), "title": bankmod.plain_rich(t["title"]), "kind": "task", "type": t["type"]}]
             for r in rows:
                 lst = by[r["student"]["id"]].get(sc["task"], [])
                 woc = r["cells"][sc["wo"]]
@@ -383,7 +383,7 @@ def outline(req: Request):
     b = bankmod.current(req.con)
     chapters = [{"id": c["id"], "no": c["no"], "title": c["title"], "available": True,
                  "workOrders": [{"id": w["id"], "no": w["no"], "title": w["title"],
-                                 "tasks": [{"key": k, "no": b.task(k)["no"], "title": b.task(k)["title"],
+                                 "tasks": [{"key": k, "no": b.task(k)["no"], "title": bankmod.plain_rich(b.task(k)["title"]),
                                             "type": b.task(k)["type"], "engine": b.task(k)["engine"]}
                                            for k in w["tasks"] if k in b.tasks]}
                                 for w in c["workOrders"]]} for c in b.chapters]

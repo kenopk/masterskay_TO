@@ -12,8 +12,27 @@ export function centroid(poly: [number, number][]): { x: number; y: number } {
 }
 
 /** Ответ студента: верный (ok=true) или типичная ошибка. */
-export function solve(engine: string, payload: Obj, answer: Obj, ok: boolean, zones: Zone[] = []): { response: Obj; inspect: string[] } {
+export function solve(engine: string, payload: Obj, answer: Obj, ok: boolean, zones: Zone[] = [], photoZones: Record<string, Zone[]> = {}):
+  { response: Obj; inspect: string[]; locate?: { x: number; y: number }[] } {
   switch (engine) {
+    case "series": {
+      const marks = (answer.steps as { targets: string[] }[]).map((st, i) => {
+        const pid = payload.photos[payload.steps[i].photo];
+        const z = (photoZones[pid] ?? []).find((q) => q.id === st.targets[0] && q.poly);
+        return z ? centroid(z.poly!) : { x: 0.01, y: 0.01 };
+      });
+      if (!ok && marks.length) marks[marks.length - 1] = { x: 0.01, y: 0.01 };
+      return { response: { marks }, inspect: [] };
+    }
+    case "order": {
+      const order = [...answer.order];
+      if (!ok && order.length > 1) [order[0], order[1]] = [order[1], order[0]];
+      return { response: { order }, inspect: [] };
+    }
+    case "uartbuild": {
+      const data = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => (answer.byte >> k) & 1);
+      return { response: { bits: [0, ...(ok ? data : [...data].reverse()), 1] }, inspect: [] };
+    }
     case "find": {
       const byId = (id: string) => zones.find((z) => z.id === id && z.poly);
       if (ok) {
@@ -55,10 +74,13 @@ export function solve(engine: string, payload: Obj, answer: Obj, ok: boolean, zo
     case "uart": {
       const rev = bitReverse8(answer.byte);
       const b = ok ? answer.byte : rev !== answer.byte ? rev : answer.byte ^ 1;
+      if (payload.ask === "bin") return { response: { value: b.toString(2).padStart(8, "0") }, inspect: [] };
       return { response: { value: "0x" + b.toString(16).toUpperCase().padStart(2, "0") }, inspect: [] };
     }
     case "diag": {
-      if (ok) return { response: { cause: answer.cause, action: answer.action }, inspect: [...answer.mustInspect] };
+      const fz = (answer.faultZones ?? []) as Zone[];
+      if (ok) return { response: { cause: answer.cause, action: answer.action }, inspect: [...answer.mustInspect],
+        locate: fz[0]?.poly ? [centroid(fz[0].poly)] : [] };
       const badAction = (payload.actions as { id: string }[]).find((a) => a.id !== answer.action);
       const pts = (payload.points as { id: string }[]).map((p) => p.id).filter((p) => !answer.mustInspect.includes(p));
       return { response: { cause: answer.cause, action: badAction?.id ?? answer.action }, inspect: pts.slice(0, 2) };

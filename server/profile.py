@@ -44,7 +44,7 @@ def _wo_profile(con, b, user_id: int, wo: dict) -> dict:
         first = (lst[0]["result"] == "correct") if lst else None
         pct = None if first is None else (100 if first else 0)
         solved = bool(ok)
-        tasks.append({"key": key, "no": t["no"], "title": t["title"], "type": t["type"],
+        tasks.append({"key": key, "no": t["no"], "title": bankmod.plain_rich(t["title"]), "type": t["type"],
                       "status": "closed" if solved else ("in_progress" if lst else "not_started"),
                       "attempts": len(lst), "firstTry": first, "firstTryPct": pct,
                       "passed": solved, "grade": config.grade_for(pct) if solved else None,

@@ -105,3 +105,43 @@ export function workTimeText(t: { startedAt: string | null; finishedAt: string |
     `ушло ${fmtSpent(t.spentMin)}`, limit, over].filter(Boolean).join(" · ");
   return { spent, range, over, limit, title };
 }
+
+/** Безопасная разметка в текстах заданий (без HTML): `**жирный**`, `_курсив_` (подчёркнутое слово).
+ * `_` внутри слова (CPU_FAN, SYS_FAN) — не разметка: курсив только от границы слова до границы слова. */
+export type RichSeg = { text: string; bold?: boolean; italic?: boolean };
+const ITALIC = /(^|[\s(«"'—–-])_([^_\n]+?)_(?=$|[\s.,:;!?)»"'—–-])/g;
+function italics(text: string, bold: boolean): RichSeg[] {
+  const out: RichSeg[] = [];
+  let last = 0;
+  for (const m of text.matchAll(ITALIC)) {
+    const start = m.index! + m[1]!.length;
+    if (start > last) out.push({ text: text.slice(last, start), ...(bold ? { bold } : {}) });
+    out.push({ text: m[2]!, italic: true, ...(bold ? { bold } : {}) });
+    last = m.index! + m[0]!.length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last), ...(bold ? { bold } : {}) });
+  return out;
+}
+export function parseRich(text: string): RichSeg[] {
+  const out: RichSeg[] = [];
+  const src = text ?? "";
+  let last = 0;
+  for (const m of src.matchAll(/\*\*(.+?)\*\*/g)) {
+    if (m.index! > last) out.push(...italics(src.slice(last, m.index), false));
+    out.push(...italics(m[1]!, true));
+    last = m.index! + m[0]!.length;
+  }
+  if (last < src.length) out.push(...italics(src.slice(last), false));
+  return out.filter((s) => s.text);
+}
+/** Тот же текст без разметки (таблицы преподавателя, CSV, диктор). */
+export function plainRich(text: string): string {
+  return parseRich(text).map((s) => s.text).join("");
+}
+
+/** Подпись наряда: номер «1.3» → «Наряд 1.3», строка «Лаба 1» / «Работа 3» — как есть (order-v3 МЕТОДИСТА). lower — «наряд 1.3». */
+export function woName(no: string | number | null | undefined, lower = false): string {
+  const s = String(no ?? "");
+  if (lower) return `наряд ${s}`;          // «Начать наряд Лаба 1», «Сбросить наряд 1.3?»
+  return /^\d/.test(s) ? `Наряд ${s}` : s;
+}

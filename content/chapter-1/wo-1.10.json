@@ -1,0 +1,294 @@
+{
+ "$schema": "../schema/work-order.schema.json",
+ "id": "wo-1.10",
+ "section": "1.10",
+ "no": "Лаба 2",
+ "title": "Плата МК до винтика",
+ "client": "Кружок робототехники",
+ "request": "Получили разные платы микроконтроллеров. Найдите на каждой МК, USB, кнопки, стабилизатор, преобразователь интерфейсов, разъёмы отладки и выводы.",
+ "tasks": [
+  {
+   "id": "lab2",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Лаба 2. Плата МК до винтика: найди узлы на четырёх разных платах.",
+   "sub": "Вопросы идут вперемешку по разным платам. «Type-C» — только разъём Type-C, «micro-USB» — только micro-USB.",
+   "series": {
+    "base": "mcu",
+    "photos": 4,
+    "steps": 12,
+    "instances": 60,
+    "minStatus": "checked",
+    "asks": [
+     {
+      "id": "mcu",
+      "title": "Найди микроконтроллер (или модуль с ним).",
+      "accept": [
+       "mcu",
+       "module"
+      ]
+     },
+     {
+      "id": "usb",
+      "title": "Найди разъём USB.",
+      "accept": [
+       "usb",
+       "usbc",
+       "usb_micro",
+       "usb_mini",
+       "usb_b"
+      ]
+     },
+     {
+      "id": "usbc",
+      "title": "Найди разъём USB **Type-C**.",
+      "accept": [
+       "usbc"
+      ]
+     },
+     {
+      "id": "usbmicro",
+      "title": "Найди разъём **micro-USB**.",
+      "accept": [
+       "usb_micro"
+      ]
+     },
+     {
+      "id": "reset",
+      "title": "Найди кнопку сброса (RESET / EN).",
+      "accept": [
+       "btn_reset"
+      ]
+     },
+     {
+      "id": "boot",
+      "title": "Найди кнопку BOOT.",
+      "accept": [
+       "btn_boot"
+      ]
+     },
+     {
+      "id": "user",
+      "title": "Найди пользовательскую кнопку.",
+      "accept": [
+       "btn_user"
+      ]
+     },
+     {
+      "id": "uart",
+      "title": "Найди преобразователь интерфейсов USB-UART.",
+      "accept": [
+       "uart"
+      ]
+     },
+     {
+      "id": "ldo",
+      "title": "Найди стабилизатор напряжения (например, 5 → 3,3 В).",
+      "accept": [
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ]
+     },
+     {
+      "id": "crystal",
+      "title": "Найди кварцевый резонатор микроконтроллера.",
+      "accept": [
+       "crystal"
+      ]
+     },
+     {
+      "id": "icsp",
+      "title": "Найди разъём ICSP.",
+      "accept": [
+       "icsp"
+      ]
+     },
+     {
+      "id": "swd",
+      "title": "Найди разъём отладки SWD / JTAG.",
+      "accept": [
+       "swd",
+       "jtag"
+      ]
+     },
+     {
+      "id": "led",
+      "title": "Найди светодиоды индикации.",
+      "accept": [
+       "leds",
+       "led_user",
+       "led_misc",
+       "led_power",
+       "rgb_led"
+      ]
+     },
+     {
+      "id": "antenna",
+      "title": "Найди антенну.",
+      "accept": [
+       "antenna"
+      ]
+     },
+     {
+      "id": "dc",
+      "title": "Найди гнездо внешнего питания.",
+      "accept": [
+       "dc_jack"
+      ]
+     },
+     {
+      "id": "gpio",
+      "title": "Найди выводы GPIO (гребёнку или гнёзда).",
+      "accept": [
+       "pins",
+       "hdr_digital",
+       "hdr_analog",
+       "gpio",
+       "arduino",
+       "morpho"
+      ]
+     },
+     {
+      "id": "power",
+      "title": "Найди разъём POWER (5V, 3.3V, GND).",
+      "accept": [
+       "hdr_power"
+      ]
+     }
+    ]
+   },
+   "no": 1
+  },
+  {
+   "id": "whatis",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что это за узел на плате? Он подсвечен на фото.",
+   "pool": {
+    "base": "mcu",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 3,
+    "title": "Что это за узел на плате? Он подсвечен на фото.",
+    "labels": {
+     "mcu": "микроконтроллер",
+     "uart": "преобразователь USB-UART",
+     "ldo": "стабилизатор напряжения",
+     "crystal": "кварцевый резонатор",
+     "btn_reset": "кнопка сброса",
+     "icsp": "разъём ICSP",
+     "dc_jack": "гнездо внешнего питания",
+     "antenna": "антенна",
+     "usb": "разъём USB",
+     "btn_boot": "кнопка BOOT",
+     "module": "модуль ESP32 под экраном",
+     "hdr_power": "разъём POWER"
+    }
+   },
+   "no": 2
+  },
+  {
+   "id": "tagmcu",
+   "type": "T22",
+   "engine": "label",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Подпиши узлы платы: перетащи названия на номера.",
+   "sub": "На телефоне: нажми на номер, потом на название. В списке есть лишние.",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "pins": true,
+    "perPhoto": 2,
+    "labels": {
+     "mcu": [
+      "mcu",
+      "микроконтроллер"
+     ],
+     "uart": [
+      "uart",
+      "преобразователь USB-UART"
+     ],
+     "ldo": [
+      "ldo",
+      "стабилизатор напряжения"
+     ],
+     "crystal": [
+      "crystal",
+      "кварцевый резонатор"
+     ],
+     "btn_reset": [
+      "reset",
+      "кнопка сброса"
+     ],
+     "usb": [
+      "usb",
+      "разъём USB"
+     ]
+    },
+    "ignore": [
+     "pins",
+     "marking",
+     "hdr_digital",
+     "hdr_analog",
+     "hdr_power",
+     "leds",
+     "led_misc",
+     "icsp",
+     "dc_jack",
+     "antenna",
+     "module",
+     "btn_boot",
+     "btn_other",
+     "rgb_led",
+     "arduino",
+     "loose_header",
+     "battery",
+     "uext",
+     "swd",
+     "morpho",
+     "stlink_mcu",
+     "jp_stlink",
+     "crystal_stlink",
+     "boot_jp",
+     "btn_user"
+    ],
+    "extra": [
+     [
+      "eth",
+      "микросхема Ethernet PHY",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "flash",
+      "внешняя flash-память",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "jtag",
+      "разъём JTAG",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "eeprom",
+      "EEPROM",
+      "E-LABEL-WRONG"
+     ]
+    ]
+   },
+   "no": 3
+  }
+ ]
+}

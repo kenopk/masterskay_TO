@@ -10,8 +10,10 @@ import { pointInPoly } from "../core/check.ts";
 import { btn, h, icon, s, css, announce } from "./dom.ts";
 import { creditLine } from "./poster.ts";
 
-export type Mark = { x: number; y: number; verdict?: "hit" | "miss"; zoneName?: string };
-export type Poly = { id: string; poly: [number, number][]; state: "idle" | "selected" | "assigned" | "target" | "wrong" | "correct"; label?: string; dashed?: boolean };
+/** verdict info — нейтральная отметка (стенд: «Здесь ошибки нет»); tag — свой ярлык вместо «N · верно»; noNum — без номера */
+export type Mark = { x: number; y: number; verdict?: "hit" | "miss" | "info"; zoneName?: string; tag?: string; noNum?: boolean };
+/** pin — «подпиши»: булавка с номером в центре зоны вместо обводки */
+export type Poly = { id: string; poly: [number, number][]; state: "idle" | "selected" | "assigned" | "target" | "wrong" | "correct"; label?: string; dashed?: boolean; pin?: number };
 export type Pt = { id: string; x: number; y: number; label: string; state: "idle" | "done" | "bad" };
 export type StageOpts = {
   photo: PhotoView; caption?: string; title?: string;
@@ -19,6 +21,12 @@ export type StageOpts = {
   onZoom?: (z: number) => void;
   maxZoom?: number; keyboardHelp?: string; showCredit?: boolean;
 };
+
+/** Центр зоны: середина рамки (как ярлык подписи). */
+export function centroid(poly: [number, number][]): [number, number] {
+  const xs = poly.map((q) => q[0]), ys = poly.map((q) => q[1]);
+  return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+}
 
 /** Место на фото словами (для экранного диктора), без координатных клеток. */
 export function placeOf(x: number, y: number): string {
@@ -126,6 +134,8 @@ export class PhotoStage {
     this.ty = this.vh / 2 - (r.y + r.h / 2) * this.bh * z;
     this.apply();
   }
+  /** Доли кадра под точкой экрана (перетаскивание подписи на фото). */
+  fracAt(clientX: number, clientY: number): { x: number; y: number } { return this.toFrac(clientX, clientY); }
   private toFrac(clientX: number, clientY: number): { x: number; y: number } {
     const r = this.viewport.getBoundingClientRect();
     return { x: (clientX - r.left - this.tx) / (this.bw * this.z), y: (clientY - r.top - this.ty) / (this.bh * this.z) };
@@ -269,6 +279,15 @@ export class PhotoStage {
     }
     for (const p of this.polys) {
       const cls = { idle: "c-zone", selected: "c-selected", assigned: "c-zone", target: "c-correct", wrong: "c-wrong", correct: "c-correct" }[p.state];
+      if (p.pin != null) {   // «подпиши»: булавка с номером, подпись справа
+        const c = centroid(p.poly);
+        const cx = c[0] * W, cy = c[1] * H, r = 13 * k;
+        g.push(s("circle", { class: `ov-pin ${cls}`, cx, cy, r }));
+        g.push(...this.sandwich((cc, w) => s("circle", { class: cc, cx, cy, r, fill: "none", "stroke-width": w }), cls, k));
+        g.push(s("text", { class: "ov-num", x: cx, y: cy + 5 * k, "font-size": 14 * k, "text-anchor": "middle" }, String(p.pin)));
+        if (p.label) g.push(this.tag(cx + r + 6 * k, cy, p.label, k, cls, "right"));
+        continue;
+      }
       if (p.state === "selected" || p.state === "target") g.push(s("polygon", { class: `ov-fill ${cls}`, points: pts(p.poly) }));
       g.push(...this.sandwich((c, w) => s("polygon", { class: c, points: pts(p.poly), fill: "none", "stroke-width": w }), cls, k, p.dashed || p.state === "target"));
       if (p.label) {
@@ -285,10 +304,13 @@ export class PhotoStage {
     }
     this.marks.forEach((m, i) => {
       const cx = m.x * W, cy = m.y * H, r = 13 * k;
-      const cls = m.verdict === "hit" ? "c-correct" : m.verdict === "miss" ? "c-wrong" : "c-selected";
+      const cls = m.verdict === "hit" ? "c-correct" : m.verdict === "miss" ? "c-wrong" : m.verdict === "info" ? "c-zone" : "c-selected";
       g.push(s("circle", { class: `ov-mark ${cls}`, cx, cy, r }));
       g.push(...this.sandwich((c, w) => s("circle", { class: c, cx, cy, r, fill: "none", "stroke-width": w }), cls, k));
-      if (m.verdict === "miss") {
+      if (m.tag) {
+        if (!m.noNum) g.push(s("text", { class: "ov-num", x: cx, y: cy + 5 * k, "font-size": 14 * k, "text-anchor": "middle" }, String(i + 1)));
+        g.push(this.tag(cx + r + 6 * k, cy, m.tag, k, cls, "right"));
+      } else if (m.verdict === "miss") {
         const d = 7 * k;
         g.push(s("path", { class: "ov-x", d: `M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx + d} ${cy - d}L${cx - d} ${cy + d}`, "stroke-width": 2.5 * k }));
         g.push(this.tag(cx + r + 6 * k, cy, `${i + 1} · ${m.zoneName ?? "не то"}`, k, cls, "right"));

@@ -2,9 +2,10 @@
 // Движок отвечает только за поле задания и элементы управления; проверку делает Api (сервер или демо).
 import type { AnswerResult, AttemptView, Fact, PayloadChoice, PayloadDiag, PayloadFind, PayloadInput, PayloadLabel, PayloadMatch, PayloadUart, Response, ActionKind } from "../api/types.ts";
 import { announce, btn, css, h, icon, s } from "../ui/dom.ts";
-import { PhotoStage, placeOf } from "../ui/photo.ts";
+import { PhotoStage, centroid, placeOf } from "../ui/photo.ts";
 import type { Mark } from "../ui/photo.ts";
 import { creditLine } from "../ui/poster.ts";
+import { OrderEngine, PhotoChoiceEngine, SeriesEngine, UartBuildEngine, readCells, uartSvg } from "./engines-lab.ts";
 
 export type Layout = "photo" | "diag" | "q";
 export type EngineHost = {
@@ -14,6 +15,8 @@ export type EngineHost = {
   changed(): void;        // ответ изменился → обновить кнопку «Проверить»
   log(kind: ActionKind, data?: { x?: number; y?: number; zoom?: number; data?: object }): void;
   inspect(pointId: string): Promise<Fact>;
+  /** стенд: клик по фото → место неисправности или «Здесь ошибки нет» */
+  locate(x: number, y: number): Promise<{ hit: boolean; text: string; fact?: Fact }>;
   submit(): void;         // Enter в поле ввода
   exam: boolean;
 };
@@ -34,14 +37,20 @@ export interface Engine {
 }
 
 export function layoutFor(a: AttemptView): Layout {
-  if (a.task.engine === "find" || a.task.engine === "label") return a.photo ? "photo" : "q";
-  if (a.task.engine === "diag") return "diag";
+  const e = a.task.engine;
+  if (e === "find" || e === "label" || e === "series") return a.photo || a.photos?.length ? "photo" : "q";
+  if (e === "diag") return "diag";
+  if (e === "choice") {
+    const p = a.payload as PayloadChoice;
+    if ((p.highlight && a.photo) || (p.photos?.length && a.photos?.length)) return "photo";
+  }
   return "q";
 }
 
 export const TYPE_NAMES: Record<string, string> = {
   T01: "Найди на фото", T02: "Отметь все", T03: "Разметь кристалл", T04: "Собери схему", T05: "Подключи модуль",
   T06: "Кадр UART", T08: "Заявка клиента", T11: "Сосчитай точно", T17: "Расчёт", Q: "Вопрос",
+  T20: "Серия", T21: "Что это", T22: "Подпиши", T23: "Сравни", T24: "Найди неисправность", T25: "Порядок сборки", T26: "Построй кадр",
 };
 
 export function createEngine(host: EngineHost): Engine {
@@ -49,7 +58,13 @@ export function createEngine(host: EngineHost): Engine {
     case "find": return new FindEngine(host);
     case "label": return new LabelEngine(host);
     case "diag": return new DiagEngine(host);
-    case "choice": return new ChoiceEngine(host);
+    case "choice": {
+      const p = host.attempt.payload as PayloadChoice;
+      return layoutFor(host.attempt) === "photo" && (p.highlight || p.photos) ? new PhotoChoiceEngine(host) : new ChoiceEngine(host);
+    }
+    case "series": return new SeriesEngine(host);
+    case "order": return new OrderEngine(host);
+    case "uartbuild": return new UartBuildEngine(host);
     case "match": return new MatchEngine(host);
     case "input": return new InputEngine(host);
     case "uart": return new UartEngine(host);
@@ -134,8 +149,22 @@ class LabelEngine implements Engine {
     if (host.attempt.photo) {
       this.stage = new PhotoStage({ photo: host.attempt.photo, title: host.attempt.task.title,
         keyboardHelp: "Стрелки влево и вправо — выбрать зону, плюс и минус — масштаб. Название выбирается в списке справа.",
-        onTap: (x, y) => { const z = this.stage!.polyAt(x, y); if (z) this.select(z.id); }, onZoom: (z) => host.log("zoom", { zoom: +z.toFixed(2) }) });
+        onTap: (x, y) => { const z = this.p.pins ? this.pinAt(x, y, 28) : this.stage!.polyAt(x, y)?.id; if (z) this.select(z); }, onZoom: (z) => host.log("zoom", { zoom: +z.toFixed(2) }) });
       host.work.append(this.stage.el);
+      if (this.p.pins) {
+        // «подпиши»: подпись перетаскивается мышью на номер (HTML Drag and Drop); на телефоне — тап по номеру, потом по подписи
+        const vp = this.stage.viewport;
+        vp.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("text/plain")) { e.preventDefault(); vp.classList.add("drop-on"); } });
+        vp.addEventListener("dragleave", () => vp.classList.remove("drop-on"));
+        vp.addEventListener("drop", (e) => {
+          e.preventDefault(); vp.classList.remove("drop-on");
+          const lid = e.dataTransfer?.getData("text/plain");
+          const f = this.stage!.fracAt(e.clientX, e.clientY);
+          const z = this.pinAt(f.x, f.y, 48);
+          if (lid && z && this.p.labels.some((l) => l.id === lid)) { this.sel = z; this.put(lid); }
+          else announce("Отпусти подпись на номер узла");
+        });
+      }
       // клавиатура: стрелки влево/вправо — соседняя зона (кодов зон студент не видит)
       this.stage.viewport.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -152,6 +181,17 @@ class LabelEngine implements Engine {
     this.render();
   }
   private no(id: string) { return this.p.zones.findIndex((z) => z.id === id) + 1; }
+  /** Ближайшая булавка (центр зоны) не дальше r экранных пикселей. */
+  private pinAt(x: number, y: number, r: number): string | null {
+    const f = this.stage!.fracPerPx(r);
+    let best: string | null = null, bd = Infinity;
+    for (const z of this.p.zones) {
+      const [cx, cy] = centroid(z.poly);
+      const d = Math.hypot((cx - x) / f.x, (cy - y) / f.y);
+      if (d <= 1 && d < bd) { bd = d; best = z.id; }
+    }
+    return best;
+  }
   private text(lid: string) { return this.p.labels.find((l) => l.id === lid)?.text ?? ""; }
   private select(id: string) {
     this.sel = id; this.host.log("select", { data: { zone: id } });
@@ -175,15 +215,16 @@ class LabelEngine implements Engine {
     css(this.fill, { width: `${n ? (100 * done) / n : 0}%` });
     this.selLine.textContent = this.sel ? `Выбрана зона ${this.no(this.sel)}${this.assign[this.sel] ? `: ${this.text(this.assign[this.sel]!)}` : " — выбери название"}` : "Кликни зону на фото";
     const used = (lid: string) => Object.values(this.assign).filter((x) => x === lid).length;
-    this.labelsBox.replaceChildren(...this.p.labels.map((l) => h("button", { type: "button", class: `lbl-name ${used(l.id) ? "used" : ""} ${this.sel && this.assign[this.sel] === l.id ? "on" : ""}`, onclick: () => this.put(l.id), disabled: !this.sel },
+    this.labelsBox.replaceChildren(...this.p.labels.map((l) => h("button", { type: "button", class: `lbl-name ${used(l.id) ? "used" : ""} ${this.sel && this.assign[this.sel] === l.id ? "on" : ""}`, onclick: () => this.put(l.id), disabled: !this.sel,
+      draggable: this.p.pins ? "true" : null, ondragstart: this.p.pins ? (e: DragEvent) => { e.dataTransfer?.setData("text/plain", l.id); if (e.dataTransfer) e.dataTransfer.effectAllowed = "move"; } : null },
       h("span", {}, l.text), used(l.id) ? h("span", { class: "mono cnt" }, used(l.id) > 1 ? `×${used(l.id)}` : "✓") : null)));
     if (this.stage) {
-      this.stage.polys = this.p.zones.map((z) => ({ id: z.id, poly: z.poly, state: this.sel === z.id ? "selected" as const : this.verdict === "correct" ? "correct" as const : "idle" as const,
-        label: this.assign[z.id] ? short(this.text(this.assign[z.id]!)) : "?" }));
+      this.stage.polys = this.p.zones.map((z, i) => ({ id: z.id, poly: z.poly, state: this.sel === z.id ? "selected" as const : this.verdict === "correct" ? "correct" as const : "idle" as const,
+        label: this.assign[z.id] ? short(this.text(this.assign[z.id]!), this.p.pins ? 26 : 18) : this.p.pins ? undefined : "?", pin: this.p.pins ? i + 1 : undefined }));
       this.stage.draw();
     }
   }
-  instruction(): string { return "Кликни зону на фото и выбери название. В списке есть лишние."; }
+  instruction(): string { return this.p.pins ? "Перетащи название на номер узла (или нажми номер, потом название). Есть лишние." : "Кликни зону на фото и выбери название. В списке есть лишние."; }
   response(): Response | null { return Object.keys(this.assign).length ? { assign: { ...this.assign } } : null; }
   reset() { this.assign = {}; this.verdict = null; this.sel = this.p.zones[0]?.id ?? null; this.render(); this.host.changed(); }
   restore(resp: Response) {
@@ -195,7 +236,9 @@ class LabelEngine implements Engine {
   destroy() { this.stage?.destroy(); }
 }
 
-// ===================== diag: шаги «Осмотри» → «Причина» → «Действие» (spec п. 7) =====================
+// ===================== diag: стенд «Нет связи» — «Осмотри» → «Причина» → «Действие» (labs-spec п. 1) =====================
+// На фото нет кругов-подсказок: кликабельно всё фото, клик спрашивает сервер «здесь неисправность?».
+// Попал — «Неисправность здесь» (место запоминается), мимо — «Здесь ошибки нет» (где она — не раскрывается).
 class DiagEngine implements Engine {
   private p: PayloadDiag;
   private facts = new Map<string, Fact>();
@@ -203,8 +246,12 @@ class DiagEngine implements Engine {
   private cause: string | null = null;
   private action: string | null = null;
   private step = 0;
+  private found: { x: number; y: number; label: string } | null = null;
+  private miss: { x: number; y: number } | null = null;
+  private busy = false;
   private stepBox = h("div", { class: "diag-step" });
   private stepHead = h("div", { class: "diag-steps" });
+  private locLine = h("p", { class: "diag-loc small", role: "status" });
   private host: EngineHost;
   constructor(host: EngineHost) {
     this.host = host;
@@ -213,22 +260,31 @@ class DiagEngine implements Engine {
       h("p", { class: "client-req" }, this.p.client.request),
       this.p.client.specs ? h("details", { class: "specs" }, h("summary", {}, "Паспорт модуля"), h("p", { class: "mono small" }, this.p.client.specs)) : null);
     if (host.attempt.photo) {
-      this.stage = new PhotoStage({ photo: host.attempt.photo, title: "Стенд", maxZoom: 3, keyboardHelp: "Места осмотра — кнопками справа.",
-        onTap: (x, y) => {
-          const f = this.stage!.fracPerPx(22);
-          const pt = this.stage!.points.find((q) => Math.abs(q.x - x) < f.x && Math.abs(q.y - y) < f.y);
-          if (pt) { this.step = 0; void this.look(pt.id); }
-        } });
+      this.stage = new PhotoStage({ photo: host.attempt.photo, title: "Стенд", maxZoom: 4,
+        keyboardHelp: "Стрелки — прицел, Enter — проверить это место на неисправность, плюс и минус — масштаб. Проверки цепей — списком справа.",
+        onTap: (x, y) => void this.locate(x, y), onZoom: (z) => host.log("zoom", { zoom: +z.toFixed(2) }) });
       host.work.append(this.stage.el);
       requestAnimationFrame(() => this.stage!.mount());
       host.controls.append(req);
     } else {
-      // без фото заявка — слева крупно (в панели не дублируем)
       host.work.append(h("div", { class: "diag-nophoto" }, h("p", { class: "caps" }, "Заявка клиента"), h("p", { class: "lead" }, this.p.client.request),
         this.p.client.specs ? h("details", { class: "specs" }, h("summary", {}, "Паспорт модуля"), h("p", { class: "mono small" }, this.p.client.specs)) : null));
     }
     host.controls.append(this.stepHead, this.stepBox);
     this.render();
+  }
+  private async locate(x: number, y: number) {
+    if (this.busy) return;
+    this.busy = true;
+    this.host.log("click", { x: +x.toFixed(4), y: +y.toFixed(4), zoom: this.stage ? +this.stage.z.toFixed(2) : 1, data: { locate: true } });
+    try {
+      const r = await this.host.locate(+x.toFixed(4), +y.toFixed(4));
+      if (r.hit) { this.found = { x, y, label: r.fact?.label ?? "место неисправности" }; this.miss = null; this.host.changed(); }
+      else this.miss = { x, y };
+      announce(r.hit ? `Неисправность здесь: ${r.fact?.label ?? ""}` : "Здесь ошибки нет");
+      this.render();
+    } catch { announce("Проверка места не удалась, повтори"); }
+    finally { this.busy = false; }
   }
   private async look(id: string) {
     if (this.facts.has(id)) { this.render(); return; }
@@ -236,7 +292,7 @@ class DiagEngine implements Engine {
       const f = await this.host.inspect(id);
       this.facts.set(id, f);
       this.host.log("inspect", { data: { point: id } });
-      announce(`${f.label}: ${f.text}`);
+      announce(`${f.label}: ${f.norm ? "норма" : "не норма"}. ${f.why ?? f.text}`);
       this.render();
       this.host.changed();
     } catch { announce("Осмотр не удался, повтори"); }
@@ -250,40 +306,64 @@ class DiagEngine implements Engine {
           this.host.log("select", { data: { [name]: o.id } }); this.host.changed();
         } }), h("span", {}, o.text))));
   }
+  /** Факт: новый табличный вид «Чем · Должно быть · Есть · Вывод» или старый текст. */
+  private factBody(f: Fact): HTMLElement {
+    if (f.expect || f.actual || f.why) {
+      const row = (k: string, v: string | undefined, cls = "") => v ? h("div", { class: `fr ${cls}` }, h("dt", {}, k), h("dd", {}, v)) : null;
+      return h("dl", { class: "insp-tbl" },
+        row("Чем", f.tool), row("Должно быть", f.expect), row("Есть", f.actual),
+        h("div", { class: `fr fr-verdict ${f.norm ? "ok" : "bad"}` }, h("dt", {}, "Вывод"), h("dd", {}, icon(f.norm ? "check" : "cross"), h("strong", {}, f.norm ? "норма" : "не норма"), f.why ? ` — ${f.why}` : "")),
+        f.extra ? h("p", { class: "mono small scope" }, f.extra) : null);
+    }
+    return h("p", { class: "insp-fact" }, h("strong", {}, f.norm ? "норма" : "не норма"), ` — ${f.text}`, f.extra ? h("span", { class: "mono small scope" }, f.extra) : null);
+  }
   private render() {
     const titles = ["Осмотри", "Причина", "Действие"];
     this.stepHead.replaceChildren(h("p", { class: "caps" }, `Шаг ${this.step + 1} из 3 · ${titles[this.step]}`),
       h("div", { class: "segs", "aria-hidden": "true" }, [0, 1, 2].map((i) => h("span", { class: `seg ${i < this.step ? "seg-done" : i === this.step ? "seg-current" : "seg-todo"}` }))));
+    this.locLine.className = `diag-loc small ${this.found ? "found" : ""}`;
+    this.locLine.replaceChildren(...(this.found ? [icon("check"), h("span", {}, "Место неисправности найдено: ", h("strong", {}, this.found.label))]
+      : [icon("target"), h("span", {}, this.stage ? "Покажи на фото место неисправности: кликни туда, где ошибка в проводке. Ошибка в программе на фото не видна." : "Проверь цепи по списку.")]));
     if (this.step === 0) {
-      this.stepBox.replaceChildren(h("ul", { class: "inspect", role: "list" }, this.p.points.map((pt) => {
-        const f = this.facts.get(pt.id);
-        return h("li", { class: `insp ${f ? (f.norm ? "ok" : "bad") : ""}` },
-          h("button", { type: "button", class: "insp-btn", "aria-expanded": String(!!f), onclick: () => void this.look(pt.id) }, f ? icon(f.norm ? "check" : "cross") : icon("search"), pt.label),
-          f ? h("p", { class: "insp-fact" }, h("strong", {}, f.norm ? "норма" : "не норма"), ` — ${f.text}`, f.extra ? h("span", { class: "mono small scope" }, f.extra) : null) : null);
-      })));
+      this.stepBox.replaceChildren(this.locLine, h("p", { class: "caps insp-cap" }, "Проверки цепей"),
+        h("ul", { class: "inspect", role: "list" }, this.p.points.map((pt) => {
+          const f = this.facts.get(pt.id);
+          return h("li", { class: `insp ${f ? (f.norm ? "ok" : "bad") : ""}` },
+            h("button", { type: "button", class: "insp-btn", "aria-expanded": String(!!f), onclick: () => void this.look(pt.id) },
+              f ? icon(f.norm ? "check" : "cross") : icon("search"), h("span", { class: "insp-what" }, pt.label),
+              f?.tool ? h("span", { class: "insp-tool mono" }, f.tool.split(/[,:(]/)[0]!.trim()) : null),
+            f ? this.factBody(f) : null);
+        })));
     } else {
       this.stepBox.replaceChildren(this.step === 1 ? this.radios("cause", this.p.causes) : this.radios("action", this.p.actions),
         btn("Назад", { kind: "link", icon: "back", onclick: () => { this.step--; this.render(); this.host.changed(); } }));
     }
     if (this.stage) {
-      this.stage.points = this.p.points.filter((q) => q.at).map((q) => {
-        const f = this.facts.get(q.id);
-        return { id: q.id, x: q.at!.x, y: q.at!.y, label: f ? `${q.label} · ${f.norm ? "норма" : "не норма"}` : q.label, state: f ? (f.norm ? "done" as const : "bad" as const) : "idle" as const };
-      });
+      const ms: Mark[] = [];
+      if (this.found) ms.push({ x: this.found.x, y: this.found.y, verdict: "hit", tag: "Неисправность здесь", noNum: true });
+      if (this.miss) ms.push({ x: this.miss.x, y: this.miss.y, verdict: "info", tag: "Здесь ошибки нет", noNum: true });
+      this.stage.marks = ms;
+      this.stage.points = [];
       this.stage.draw();
     }
   }
   /** Главная кнопка панели: «Дальше» на шагах 1–2, «Проверить» на шаге 3 (TaskView). */
   primary(): { label: string; enabled: boolean; run: () => void } | null {
-    if (this.step === 0) return { label: "Дальше", enabled: this.facts.size > 0, run: () => { this.step = 1; this.render(); this.host.changed(); } };
+    if (this.step === 0) return { label: "Дальше", enabled: this.facts.size > 0 || !!this.found, run: () => { this.step = 1; this.render(); this.host.changed(); } };
     if (this.step === 1) return { label: "Дальше", enabled: !!this.cause, run: () => { this.step = 2; this.render(); this.host.changed(); } };
     return null;
   }
   instruction(): string | null { return null; }
   response(): Response | null { return this.step === 2 && this.cause && this.action ? { cause: this.cause, action: this.action } : null; }
   draft(): Response | null { return this.cause || this.action ? { cause: this.cause ?? "", action: this.action ?? "" } : null; }
-  /** осмотренные раньше точки (сервер помнит осмотр попытки) */
-  restoreFacts(facts: Fact[]) { for (const f of facts) this.facts.set(f.pointId, f); this.render(); }
+  /** осмотренные раньше точки и найденное место (сервер помнит их в попытке) */
+  restoreFacts(facts: Fact[]) {
+    for (const f of facts) {
+      if (f.located) this.found = { x: f.at?.x ?? 0.5, y: f.at?.y ?? 0.5, label: f.label };
+      else this.facts.set(f.pointId, f);
+    }
+    this.render();
+  }
   restore(resp: Response) {
     const r = resp as { cause?: string; action?: string };
     this.cause = r.cause || null; this.action = r.action || null;
@@ -392,16 +472,18 @@ class InputEngine implements Engine {
   constructor(host: EngineHost, extra?: HTMLElement) {
     this.host = host;
     const p = host.attempt.payload as PayloadInput | PayloadUart;
-    const kind = "kind" in p ? p.kind : "hex";
+    const kind = "kind" in p ? p.kind : (p as PayloadUart).ask === "bin" ? "bin" : "hex";
     const unit = "unit" in p ? p.unit : null;
     this.inp = h("input", { id: `in-${host.attempt.id}`, class: "answer-input mono", autocomplete: "off", spellcheck: "false",
-      inputmode: kind === "number" ? "decimal" : "text", placeholder: kind === "hex" ? "например 0x41" : kind === "number" ? "число" : "ответ",
+      inputmode: kind === "number" ? "decimal" : kind === "bin" ? "numeric" : "text",
+      placeholder: kind === "hex" ? "например 0x41" : kind === "bin" ? "8 цифр, например 01000001" : kind === "number" ? "число" : "ответ",
       oninput: () => host.changed(), onchange: () => host.log("input", { data: { value: this.inp.value } }),
       onkeydown: (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); host.submit(); } } }) as HTMLInputElement;
     const ph = qPhoto(host.attempt);
     host.work.append(h("div", { class: `q-body ${ph ? "with-photo" : ""}` }, ph,
       h("div", { class: "answer-box" }, extra ?? null,
-        h("label", { for: this.inp.id, class: "field-label" }, kind === "hex" ? "Ответ (HEX)" : kind === "number" ? "Ответ (число)" : "Ответ"),
+        h("label", { for: this.inp.id, class: "field-label" }, kind === "hex" ? h("span", {}, "Ответ в ", h("strong", {}, h("em", {}, "HEX")), " — шестнадцатеричная система")
+          : kind === "bin" ? h("span", {}, "Ответ в ", h("strong", {}, "двоичном"), " виде — 8 цифр 0/1, старший бит слева") : kind === "number" ? "Ответ (число)" : "Ответ"),
         h("div", { class: "answer-row" }, this.inp, unit ? h("span", { class: "unit" }, unit) : null))));
     requestAnimationFrame(() => this.inp.focus({ preventScroll: true }));
   }
@@ -413,26 +495,12 @@ class InputEngine implements Engine {
   destroy() {}
 }
 
-/** Кадр UART 8N1: простой → старт (0) → 8 бит данных как на линии → стоп (1). Графика симулятора, не фото. */
-function uartWave(bits: (0 | 1)[]): SVGElement {
-  const seq: { v: 0 | 1; lab: string; cls: string }[] = [{ v: 1, lab: "", cls: "idle" }, { v: 0, lab: "старт", cls: "start" },
-    ...bits.map((b, i) => ({ v: b, lab: String(i + 1), cls: "data" })), { v: 1, lab: "стоп", cls: "stop" }, { v: 1, lab: "", cls: "idle" }];
-  const cw = 56, hi = 24, lo = 96, W = seq.length * cw;
-  let d = `M0 ${seq[0]!.v ? hi : lo}`;
-  seq.forEach((b, i) => { const y = b.v ? hi : lo; d += ` V${y} H${(i + 1) * cw}`; });
-  return s("svg", { class: "uart", viewBox: `0 0 ${W} 150`, role: "img", "aria-label": `Линия UART: старт-бит, затем биты ${bits.join(" ")}, стоп-бит` },
-    ...seq.map((b, i) => s("rect", { class: `u-cell u-${b.cls}`, x: i * cw, y: 10, width: cw, height: 100 })),
-    ...seq.map((_, i) => s("line", { class: "u-grid", x1: i * cw, x2: i * cw, y1: 10, y2: 110 })),
-    s("path", { class: "u-wave", d, fill: "none" }),
-    ...seq.map((b, i) => s("text", { class: "u-lab", x: i * cw + cw / 2, y: 132, "text-anchor": "middle" }, b.lab)),
-    ...seq.map((b, i) => (b.cls === "data" ? s("text", { class: "u-bit", x: i * cw + cw / 2, y: 70, "text-anchor": "middle" }, String(b.v)) : s("g", {}))),
-    s("text", { class: "u-lab", x: 4, y: 20 }, "1"), s("text", { class: "u-lab", x: 4, y: 104 }, "0"));
-}
-
 class UartEngine extends InputEngine {
   constructor(host: EngineHost) {
     const p = host.attempt.payload as PayloadUart;
-    super(host, h("figure", { class: "uart-box" }, uartWave(p.bits), h("figcaption", { class: "mono small muted" }, `Формат ${p.format} · снимок линии осциллографом · клетка = 1 бит`)));
+    super(host, h("figure", { class: "uart-box" },
+      uartSvg(readCells(p.bits), { label: `Линия UART: старт-бит, затем биты ${p.bits.join(" ")}, стоп-бит`, showBits: true }),
+      h("figcaption", { class: "mono small muted" }, `Формат ${p.format} · снимок линии осциллографом · клетка = 1 бит`)));
   }
 }
 

@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import json
 import math
+import re
 
 from . import bank as bankmod
 from . import checks, config, photos, schedule, timing
@@ -23,7 +24,7 @@ SERVER_SEQ = 1_000_000          # seq действий, записанных с�
 TOO_FAST_MS = 3000
 SPRAY_MISSES = 5
 CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-PHOTO_ENGINES = {"find", "label", "diag"}
+PHOTO_ENGINES = {"find", "label", "diag", "series"}
 
 
 # ---------- состояние прохождения ----------
@@ -385,7 +386,8 @@ def attempt_view(con, b, run, att, total: int | None = None) -> dict:
                      "title": pub.get("title") or t["title"], "sub": pub.get("sub", t.get("sub")),
                      "draft": bool(t.get("draft"))},  # §12.6: плашка «Черновик на проверку»
             "variant": att["variant"], "bankVersion": b.label, "hintLevel": att["hint_level"],
-            "photo": b.photo_view(item["photo"]), "payload": pub["payload"]}
+            "photo": b.photo_view(item["photo"]), "payload": pub["payload"],
+            **({"photos": [b.photo_view(p) for p in b.photos_of(item)]} if pub.get("photos") else {})}
 
 
 def _create_attempt(con, b, run, qrow, hint_level: int, inspected: str | None = None, same=None) -> int:
@@ -397,7 +399,8 @@ def _create_attempt(con, b, run, qrow, hint_level: int, inspected: str | None = 
         inst, variant = same["instance_no"], same["variant"]
     else:
         inst, variant, repeat = photos.choose(b, qrow["task_key"], qrow["variant"], photos.seen_map(con, run["user_id"]))
-        photos.mark_seen(con, run["user_id"], b.item(qrow["task_key"], inst)["photo"], t)
+        for pid in b.photos_of(b.item(qrow["task_key"], inst)):
+            photos.mark_seen(con, run["user_id"], pid, t)
     n = con.execute("SELECT COUNT(*) FROM attempt WHERE run_id = ? AND task_key = ?",
                     (run["id"], qrow["task_key"])).fetchone()[0]
     cur = con.execute(
@@ -444,13 +447,50 @@ def attempt_bundle(con, b, run, att) -> dict:
     if att["inspected_json"]:
         item = b.item(att["task_key"], att["instance_no"])
         pts = {p["id"]: p for p in item["public"]["payload"].get("points", [])}
+        faults = {f"@{z['id']}": z for z in item["answer"].get("faultZones") or []}
         for pid in json.loads(att["inspected_json"]):
             if pid in pts:
-                f = (item["answer"].get("facts") or {}).get(pid) or {"text": "Ничего необычного.", "norm": True}
-                facts.append({"pointId": pid, "label": pts[pid]["label"], "text": f["text"], "norm": bool(f.get("norm")),
-                              "extra": f.get("extra")})
+                facts.append(fact_view(item, pts[pid]))
+            elif pid in faults:  # найденное на фото место неисправности (стенд)
+                facts.append(located_view(faults[pid]))
     return {"attempt": attempt_view(con, b, run, att), "draft": _draft_of(con, att["id"]), "prev": prev, "inspected": facts,
             "run": run_state(con, run)}
+
+
+def fact_view(item: dict, point: dict) -> dict:
+    """Факт осмотра: старый формат (text) и новый табличный (tool · expect · actual · why — от МЕТОДИСТА)."""
+    f = (item["answer"].get("facts") or {}).get(point["id"]) or {"text": "Ничего необычного.", "norm": True}
+    out = {"pointId": point["id"], "label": point["label"], "text": f.get("text") or f.get("why") or "", "norm": bool(f.get("norm")),
+           "extra": f.get("extra")}
+    parts = {k: f[k] for k in ("tool", "expect", "actual", "why") if f.get(k)} or split_fact(f.get("text") or "")
+    out.update(parts)
+    return out
+
+
+FACT_PARTS = (("Чем:", "tool"), ("Должно быть:", "expect"), ("Есть:", "actual"), ("Почему:", "why"))
+
+
+def split_fact(text: str) -> dict:
+    """Текст МЕТОДИСТА «Чем: … · Должно быть: … · Есть: … · Почему: …» → поля таблицы (если узнано ≥ 3 части)."""
+    out = {}
+    for part in text.split(" · "):
+        for lab, key in FACT_PARTS:
+            if part.startswith(lab) and key not in out:
+                out[key] = part[len(lab):].strip()
+                break
+        else:
+            if out:  # продолжение предыдущей части (в тексте встретилось « · »)
+                last = list(out)[-1]
+                out[last] += " · " + part
+    return out if len(out) >= 3 else {}
+
+
+def located_view(z: dict) -> dict:
+    """Найденное место неисправности; at — центр рамки зоны (отметка после перезагрузки; студент её уже нашёл)."""
+    xs, ys = [p[0] for p in z["poly"]], [p[1] for p in z["poly"]]
+    at = {"x": round((min(xs) + max(xs)) / 2, 4), "y": round((min(ys) + max(ys)) / 2, 4)}
+    return {"pointId": f"@{z['id']}", "label": z.get("label") or "Место неисправности", "text": "Неисправность здесь",
+            "norm": False, "extra": None, "located": True, "at": at}
 
 
 def _attempt_for_row(con, b, run, qrow):
@@ -534,6 +574,8 @@ def open_task(req: Request):
 
 def validate_draft(engine: str, payload: dict, resp) -> dict:
     """Черновик может быть неполным: diag — без причины/действия, match — не все пары."""
+    if engine == "series" and isinstance(resp, dict):
+        return validate_response(engine, payload, resp)
     if engine == "diag" and isinstance(resp, dict):
         resp = {"cause": resp.get("cause") or "", "action": resp.get("action") or ""}
         if not isinstance(resp["cause"], str) or not isinstance(resp["action"], str) or max(len(resp["cause"]), len(resp["action"])) > 100:
@@ -615,6 +657,24 @@ def validate_response(engine: str, payload: dict, resp) -> dict:
                 isinstance(k, str) and isinstance(v, str) for k, v in pairs.items()):
             raise bad("pairs — {левый: правый}", field="response")
         return {"pairs": pairs}
+    if engine == "series":
+        marks = resp.get("marks")
+        n = len(payload.get("steps") or [])
+        if not isinstance(marks, list) or len(marks) != n or not all(
+                m is None or (isinstance(m, dict) and _num01(m.get("x")) and _num01(m.get("y"))) for m in marks):
+            raise bad(f"marks — список из {n} отметок {{x, y}} или null", field="response")
+        return {"marks": [None if m is None else {"x": float(m["x"]), "y": float(m["y"])} for m in marks]}
+    if engine == "order":
+        order = resp.get("order")
+        ids = [i["id"] for i in payload.get("items") or []]
+        if not isinstance(order, list) or sorted(map(str, order)) != sorted(ids):
+            raise bad("order — все шаги по одному разу", field="response")
+        return {"order": order}
+    if engine == "uartbuild":
+        bits = resp.get("bits")
+        if not isinstance(bits, list) or len(bits) != 10 or not all(b in (0, 1) and not isinstance(b, bool) for b in bits):
+            raise bad("bits — 10 значений 0/1 (старт, 8 бит, стоп)", field="response")
+        return {"bits": bits}
     if engine in ("input", "uart"):
         v = resp.get("value")
         if not isinstance(v, str) or len(v) > 100:
@@ -661,9 +721,23 @@ def _zones_for(b, task: dict, item: dict) -> tuple[list[dict], int, int]:
     return b.zone_list(item["photo"]), w, h
 
 
+def check_ctx(b, task: dict, item: dict, att) -> dict:
+    zones, w, h = _zones_for(b, task, item)
+    ctx = {"zones": zones, "width": w, "height": h, "inspected": json.loads(att["inspected_json"] or "[]")}
+    if item["public"].get("photos"):
+        ctx["photos"] = b.photo_ctx(item)
+    return ctx
+
+
 TEXT_BY_CODE = {
     "E-UART-MSB": "Похоже, биты прочитаны старшим вперёд. В UART первым после старт-бита идёт младший бит.",
     "E-DIAG-NOINSPECT": "Сначала осмотри нужные места — без осмотра вывод не засчитывается.",
+    "E-DIAG-NOLOCATE": "Покажи на фото место неисправности: кликни туда, где ошибка в проводке. Если ошибка в программе, на фото её нет.",
+    "E-UART-LINE": "Ты записал биты в том порядке, как они идут по линии. Первым идёт младший бит — в записи числа он справа. Переверни порядок.",
+    "E-UART-NEEDBIN": "Здесь нужен ответ в двоичном виде: 8 цифр 0 и 1, старший бит слева.",
+    "E-UART-START": "Кадр начинается со старт-бита: линия уходит из 1 в 0. Проверь первую клетку.",
+    "E-UART-STOP": "Кадр заканчивается стоп-битом: линия возвращается в 1. Проверь последнюю клетку.",
+    "E-SERIES-MISS": "Не все узлы найдены. Красные отметки — мимо. Вопросы с ошибкой можно поправить.",
 }
 TEXT_BY_ENGINE = {
     "label": "Не все зоны подписаны верно. Проверь каждую подпись.",
@@ -672,7 +746,18 @@ TEXT_BY_ENGINE = {
     "input": "Неверно. Проверь расчёт и единицы.",
     "uart": "Неверно. Разбери кадр бит за битом.",
     "diag": "Причина или действие выбраны неверно. Сверь то, что увидел при осмотре.",
+    "uartbuild": "Кадр собран неверно. Старт — 0, затем 8 бит младшим вперёд, стоп — 1.",
+    "order": "Порядок неверный. Подумай, что нельзя поставить, пока не установлено предыдущее.",
+    "series": "Не все узлы найдены. Проверь отмеченные красным.",
 }
+
+
+def hex_bin_text(raw: str) -> str:
+    """E-HEX-BIN: студент ввёл верную двоичную запись вместо HEX — объясняем и показываем перевод его же числа."""
+    v = checks.parse_bin(raw) or 0
+    t = re.sub(r"\s+", "", raw or "")
+    return (f"{t} — это двоичная запись (система счисления по основанию 2). Здесь нужен HEX — шестнадцатеричная система: "
+            f"{t[:4]} = {v >> 4:X}, {t[4:8]} = {v & 15:X}, ответ 0x{v:02X}. Двоичное число верное, запиши его в HEX.")
 
 
 def _feedback(b, task, item, r: dict, level: int) -> dict:
@@ -682,6 +767,16 @@ def _feedback(b, task, item, r: dict, level: int) -> dict:
     fb: dict = {"level": level, "text": ""}
     entry = b.error_codes.get(r.get("errorCode") or "") or {}
     takt = entry.get("takt") or {}
+    if engine == "series":
+        names = []
+        photos_ = item["public"]["payload"].get("photos") or []
+        steps = item["public"]["payload"].get("steps") or []
+        for m in r.get("marks", []):
+            st = ans["steps"][m["index"] - 1]
+            pid = photos_[steps[m["index"] - 1]["photo"]]
+            names.append({"index": m["index"], "verdict": "hit" if m["zoneId"] in st["targets"] else "miss",
+                          "zoneName": b.zone_name(pid, m["zoneId"]) if m["zoneId"] else None})
+        fb["marks"] = names
     if level == 0:
         fb["text"] = ans.get("okText") or "Верно."
         if engine == "find":
@@ -705,6 +800,12 @@ def _feedback(b, task, item, r: dict, level: int) -> dict:
             text = "Ты ничего не отметил."
         else:
             text = "Найдено не всё. Посмотри на снимок ещё раз."
+    elif r.get("errorCode") == "E-HEX-BIN":
+        text = hex_bin_text((r.get("_response") or {}).get("value", ""))
+    elif engine == "series":
+        bad_n = [m["index"] for m in fb["marks"] if m["verdict"] != "hit"]
+        text = (f"Мимо в вопросах {', '.join(map(str, bad_n))} из {len(fb['marks'])}: отмеченное красным — не тот узел. "
+                "Остальные ответы верны." + (f" {takt['1']}" if takt.get("1") else ""))
     else:
         text = takt.get("1") or TEXT_BY_CODE.get(r.get("errorCode") or "", TEXT_BY_ENGINE.get(engine, "Неверно."))
     lec = entry.get("lecture") or b.lecture_for(task["key"])
@@ -777,8 +878,8 @@ def answer(req: Request):
     actions = validate_actions(body.get("actions"))
     late = timing.is_late(con, run)  # §13.2: наряд не блокируется, ответ после срока помечается
 
-    zones, w, h = _zones_for(b, task, item)
-    ctx = {"zones": zones, "width": w, "height": h, "inspected": json.loads(att["inspected_json"] or "[]")}
+    ctx = check_ctx(b, task, item, att)
+    zones, w, h = ctx["zones"], ctx["width"], ctx["height"]
     r = checks.check(task["engine"], payload, item["answer"], resp, ctx)
     t_now = now()
     duration = ms_between(att["shown_at"], t_now)
@@ -830,7 +931,7 @@ def answer(req: Request):
         level = 1 if run["mode"] == "endless" else min(wrong_before + 1, 3)
         if run["mode"] == "endless" or level == 3:
             requeued = True
-    fb = _feedback(b, task, item, r, level)
+    fb = _feedback(b, task, item, {**r, "_response": resp}, level)
     if run["mode"] == "endless" and requeued:
         lec = b.lecture_for(task["key"])
         fb["text"] += " Вопрос вернётся в этом раунде в другом варианте."
@@ -882,7 +983,6 @@ def inspect(req: Request):
     point = next((p for p in item["public"]["payload"].get("points", []) if p["id"] == pid), None)
     if not isinstance(pid, str) or point is None:
         raise bad("Нет такой точки осмотра", field="pointId")
-    fact = (item["answer"].get("facts") or {}).get(pid) or {"text": "Ничего необычного.", "norm": True}
     inspected = json.loads(att["inspected_json"] or "[]")
     if pid not in inspected:
         inspected.append(pid)
@@ -890,8 +990,44 @@ def inspect(req: Request):
         con.execute("INSERT INTO action(attempt_id, seq, kind, t_ms, zone_id, data_json) VALUES (?, ?, 'inspect', ?, ?, ?)",
                     (att["id"], SERVER_SEQ + len(inspected), max(0, ms_between(att["shown_at"], now())), pid,
                      dumps({"pointId": pid})))
-    return 200, {"fact": {"pointId": pid, "label": point["label"], "text": fact["text"], "norm": bool(fact.get("norm")),
-                          "extra": fact.get("extra")}}
+    return 200, {"fact": fact_view(item, point)}
+
+
+def locate(req: Request):
+    """POST /attempts/{id}/locate {x, y} — стенд «Нет связи»: клик по фото. Попал в зону неисправности → она отмечается
+    найденной (в inspected_json как "@зона"); мимо → «Здесь ошибки нет» (где она — не раскрываем)."""
+    u = require_user(req)
+    con = req.con
+    att = _own_attempt(req, req.int_param("attemptId"))
+    if att["answered_at"]:
+        raise ApiError(409, "conflict", "Ответ уже принят")
+    run = con.execute("SELECT * FROM run WHERE id = ?", (att["run_id"],)).fetchone()
+    if run["archived"] or run["status"] == "closed":
+        raise ApiError(409, "conflict", "Прохождение закрыто")
+    _require_run_access(con, u, run)
+    b = bankmod.by_id(con, run["bank_version_id"])
+    task = b.task(att["task_key"])
+    if task["engine"] != "diag":
+        raise bad("Поиск места неисправности есть только в заданиях «Нет связи»")
+    body = req.json()
+    x, y = body.get("x"), body.get("y")
+    if not (_num01(x) and _num01(y)):
+        raise bad("x, y — доли 0..1", field="x")
+    item = b.item(att["task_key"], att["instance_no"])
+    ph = b.photos.get(item["photo"] or "") or {}
+    z = checks.locate(item["answer"], float(x), float(y), ph.get("width", 1), ph.get("height", 1))
+    inspected = json.loads(att["inspected_json"] or "[]")
+    t_ms = max(0, ms_between(att["shown_at"], now()))
+    n_act = con.execute("SELECT COUNT(*) FROM action WHERE attempt_id = ? AND seq >= ?", (att["id"], SERVER_SEQ)).fetchone()[0]
+    con.execute("INSERT INTO action(attempt_id, seq, kind, t_ms, x, y, zone_id, data_json) VALUES (?, ?, 'click', ?, ?, ?, ?, ?)",
+                (att["id"], SERVER_SEQ + 100 + n_act, t_ms, float(x), float(y), z["id"] if z else "background", dumps({"locate": True})))
+    if z is None:
+        return 200, {"hit": False, "text": "Здесь ошибки нет"}
+    key = f"@{z['id']}"
+    if key not in inspected:
+        inspected.append(key)
+        con.execute("UPDATE attempt SET inspected_json = ? WHERE id = ?", (dumps(inspected), att["id"]))
+    return 200, {"hit": True, "text": "Неисправность здесь", "fact": located_view(z)}
 
 
 def events(req: Request):
@@ -1039,8 +1175,7 @@ def finish_exam(con, ea, auto: bool = False, at: str | None = None):
             continue
         task = b.task(att["task_key"])
         item = b.item(att["task_key"], att["instance_no"])
-        zones, w, h = _zones_for(b, task, item)
-        ctx = {"zones": zones, "width": w, "height": h, "inspected": json.loads(att["inspected_json"] or "[]")}
+        ctx = check_ctx(b, task, item, att)
         try:
             resp = validate_response(task["engine"], item["public"]["payload"], resp)
             r = checks.check(task["engine"], item["public"]["payload"], item["answer"], resp, ctx)

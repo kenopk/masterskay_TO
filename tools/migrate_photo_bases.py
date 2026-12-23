@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 BASE_BY_PREFIX = [("mb-", "mb"), ("board-", "mb"), ("sock-", "socket"), ("socket-", "socket"), ("io-", "io"),
-                  ("die-", "die"), ("mcu-", "mcu"), ("stand-", "stand")]
+                  ("die-", "die"), ("mcu-", "mcu"), ("stand-", "stand"), ("pc-", "pc")]
 
 # старые id зон → kind (порядок важен, fullmatch). Перенесено из классификаторов МЕТОДИСТА (gen_ch1.py MB_T, MCU_T, io_kind).
 LEGACY = {
@@ -54,6 +54,7 @@ LEGACY = {
     "socket": [(k, k) for k in ("contacts", "holes", "lever", "frame", "load_plate", "cavity", "label", "silk", "housing",
                                 "caps", "dimm", "dimm_label")],
     "stand": [],
+    "pc": [],
 }
 
 # подписи снимков для формулировок (из генераторов МЕТОДИСТА: MCU_BOARD, DIE_CAP)

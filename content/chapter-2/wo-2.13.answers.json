@@ -7924,9 +7924,9 @@
     "errors": {
      "2136": "E-CASE-UNIT",
      "2112": "E-CASE-UNIT",
-     "23164,8": "E-CASE-UNIT",
      "23164.8": "E-CASE-UNIT",
-     "23165": "E-CASE-UNIT"
+     "23165": "E-CASE-UNIT",
+     "23164,8": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 48 × 44,45 = 2133,6 мм."
@@ -8055,9 +8055,9 @@
     "errors": {
      "1424": "E-CASE-UNIT",
      "1408": "E-CASE-UNIT",
-     "15443,2": "E-CASE-UNIT",
+     "15443.2": "E-CASE-UNIT",
      "15443": "E-CASE-UNIT",
-     "15443.2": "E-CASE-UNIT"
+     "15443,2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 32 × 44,45 = 1422,4 мм."
@@ -8136,8 +8136,8 @@
     "errors": {
      "979": "E-CASE-UNIT",
      "968": "E-CASE-UNIT",
-     "10617,2": "E-CASE-UNIT",
      "10617": "E-CASE-UNIT",
+     "10617,2": "E-CASE-UNIT",
      "10617.2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8150,12 +8150,12 @@
     },
     "errors": {
      "1379,5": "E-CASE-UNIT",
-     "1379.5": "E-CASE-UNIT",
      "1380": "E-CASE-UNIT",
+     "1379.5": "E-CASE-UNIT",
      "1364": "E-CASE-UNIT",
-     "14960,6": "E-CASE-UNIT",
      "14960.6": "E-CASE-UNIT",
-     "14961": "E-CASE-UNIT"
+     "14961": "E-CASE-UNIT",
+     "14960,6": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 31 × 44,45 = 1377,95 мм."
@@ -8166,9 +8166,9 @@
      "tol": 0.011
     },
     "errors": {
-     "222.5": "E-CASE-UNIT",
      "222": "E-CASE-UNIT",
      "222,5": "E-CASE-UNIT",
+     "222.5": "E-CASE-UNIT",
      "220": "E-CASE-UNIT",
      "2413": "E-CASE-UNIT"
     },
@@ -8203,9 +8203,9 @@
      "tol": 0.011
     },
     "errors": {
-     "846": "E-CASE-UNIT",
      "845.5": "E-CASE-UNIT",
      "845,5": "E-CASE-UNIT",
+     "846": "E-CASE-UNIT",
      "836": "E-CASE-UNIT",
      "9169,4": "E-CASE-UNIT",
      "9169.4": "E-CASE-UNIT",
@@ -8235,9 +8235,9 @@
      "1290.5": "E-CASE-UNIT",
      "1290,5": "E-CASE-UNIT",
      "1276": "E-CASE-UNIT",
-     "13995.4": "E-CASE-UNIT",
+     "13995": "E-CASE-UNIT",
      "13995,4": "E-CASE-UNIT",
-     "13995": "E-CASE-UNIT"
+     "13995.4": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 29 × 44,45 = 1289,05 мм."
@@ -8248,13 +8248,13 @@
      "tol": 0.011
     },
     "errors": {
-     "1201.5": "E-CASE-UNIT",
-     "1201,5": "E-CASE-UNIT",
      "1202": "E-CASE-UNIT",
+     "1201,5": "E-CASE-UNIT",
+     "1201.5": "E-CASE-UNIT",
      "1188": "E-CASE-UNIT",
      "13030.2": "E-CASE-UNIT",
-     "13030,2": "E-CASE-UNIT",
-     "13030": "E-CASE-UNIT"
+     "13030": "E-CASE-UNIT",
+     "13030,2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 27 × 44,45 = 1200,15 мм."
@@ -8282,9 +8282,9 @@
     "errors": {
      "1246": "E-CASE-UNIT",
      "1232": "E-CASE-UNIT",
-     "13513": "E-CASE-UNIT",
+     "13512,8": "E-CASE-UNIT",
      "13512.8": "E-CASE-UNIT",
-     "13512,8": "E-CASE-UNIT"
+     "13513": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 28 × 44,45 = 1244,6 мм."
@@ -8341,8 +8341,8 @@
     "errors": {
      "89": "E-CASE-UNIT",
      "88": "E-CASE-UNIT",
-     "965": "E-CASE-UNIT",
      "965.2": "E-CASE-UNIT",
+     "965": "E-CASE-UNIT",
      "965,2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8414,11 +8414,11 @@
     },
     "errors": {
      "44": "E-CASE-UNIT",
-     "44.5": "E-CASE-UNIT",
      "44,5": "E-CASE-UNIT",
-     "482,6": "E-CASE-UNIT",
+     "44.5": "E-CASE-UNIT",
+     "482.6": "E-CASE-UNIT",
      "483": "E-CASE-UNIT",
-     "482.6": "E-CASE-UNIT"
+     "482,6": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 1 × 44,45 = 44,45 мм."
@@ -8431,8 +8431,8 @@
     "errors": {
      "1068": "E-CASE-UNIT",
      "1056": "E-CASE-UNIT",
-     "11582,4": "E-CASE-UNIT",
      "11582": "E-CASE-UNIT",
+     "11582,4": "E-CASE-UNIT",
      "11582.4": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8527,9 +8527,9 @@
      "133.5": "E-CASE-UNIT",
      "134": "E-CASE-UNIT",
      "132": "E-CASE-UNIT",
-     "1447,8": "E-CASE-UNIT",
+     "1448": "E-CASE-UNIT",
      "1447.8": "E-CASE-UNIT",
-     "1448": "E-CASE-UNIT"
+     "1447,8": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 3 × 44,45 = 133,35 мм."
@@ -8553,8 +8553,8 @@
     "errors": {
      "267": "E-CASE-UNIT",
      "264": "E-CASE-UNIT",
-     "2895,6": "E-CASE-UNIT",
      "2896": "E-CASE-UNIT",
+     "2895,6": "E-CASE-UNIT",
      "2895.6": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8568,8 +8568,8 @@
     "errors": {
      "1513": "E-CASE-UNIT",
      "1496": "E-CASE-UNIT",
-     "16408.4": "E-CASE-UNIT",
      "16408,4": "E-CASE-UNIT",
+     "16408.4": "E-CASE-UNIT",
      "16408": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8581,12 +8581,12 @@
      "tol": 0.011
     },
     "errors": {
-     "312": "E-CASE-UNIT",
-     "311.5": "E-CASE-UNIT",
      "311,5": "E-CASE-UNIT",
+     "311.5": "E-CASE-UNIT",
+     "312": "E-CASE-UNIT",
      "308": "E-CASE-UNIT",
-     "3378.2": "E-CASE-UNIT",
      "3378": "E-CASE-UNIT",
+     "3378.2": "E-CASE-UNIT",
      "3378,2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8611,9 +8611,9 @@
     "errors": {
      "712": "E-CASE-UNIT",
      "704": "E-CASE-UNIT",
-     "7722": "E-CASE-UNIT",
      "7721,6": "E-CASE-UNIT",
-     "7721.6": "E-CASE-UNIT"
+     "7721.6": "E-CASE-UNIT",
+     "7722": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 16 × 44,45 = 711,2 мм."
@@ -8648,8 +8648,8 @@
     "errors": {
      "801": "E-CASE-UNIT",
      "792": "E-CASE-UNIT",
-     "8686.8": "E-CASE-UNIT",
      "8686,8": "E-CASE-UNIT",
+     "8686.8": "E-CASE-UNIT",
      "8687": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8663,9 +8663,9 @@
     "errors": {
      "2047": "E-CASE-UNIT",
      "2024": "E-CASE-UNIT",
+     "22200": "E-CASE-UNIT",
      "22199,6": "E-CASE-UNIT",
-     "22199.6": "E-CASE-UNIT",
-     "22200": "E-CASE-UNIT"
+     "22199.6": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 46 × 44,45 = 2044,7 мм."
@@ -8678,9 +8678,9 @@
     "errors": {
      "178": "E-CASE-UNIT",
      "176": "E-CASE-UNIT",
+     "1930,4": "E-CASE-UNIT",
      "1930": "E-CASE-UNIT",
-     "1930.4": "E-CASE-UNIT",
-     "1930,4": "E-CASE-UNIT"
+     "1930.4": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 4 × 44,45 = 177,8 мм."
@@ -8691,12 +8691,12 @@
      "tol": 0.011
     },
     "errors": {
+     "1736": "E-CASE-UNIT",
      "1735.5": "E-CASE-UNIT",
      "1735,5": "E-CASE-UNIT",
-     "1736": "E-CASE-UNIT",
      "1716": "E-CASE-UNIT",
-     "18821,4": "E-CASE-UNIT",
      "18821": "E-CASE-UNIT",
+     "18821,4": "E-CASE-UNIT",
      "18821.4": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
@@ -8731,12 +8731,12 @@
     },
     "errors": {
      "1023.5": "E-CASE-UNIT",
-     "1024": "E-CASE-UNIT",
      "1023,5": "E-CASE-UNIT",
+     "1024": "E-CASE-UNIT",
      "1012": "E-CASE-UNIT",
-     "11099.8": "E-CASE-UNIT",
+     "11100": "E-CASE-UNIT",
      "11099,8": "E-CASE-UNIT",
-     "11100": "E-CASE-UNIT"
+     "11099.8": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 23 × 44,45 = 1022,35 мм."
@@ -8747,13 +8747,13 @@
      "tol": 0.011
     },
     "errors": {
-     "1468": "E-CASE-UNIT",
      "1468.5": "E-CASE-UNIT",
+     "1468": "E-CASE-UNIT",
      "1468,5": "E-CASE-UNIT",
      "1452": "E-CASE-UNIT",
-     "15925,8": "E-CASE-UNIT",
      "15926": "E-CASE-UNIT",
-     "15925.8": "E-CASE-UNIT"
+     "15925.8": "E-CASE-UNIT",
+     "15925,8": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 33 × 44,45 = 1466,85 мм."
@@ -8797,13 +8797,13 @@
      "tol": 0.011
     },
     "errors": {
-     "400.5": "E-CASE-UNIT",
      "400,5": "E-CASE-UNIT",
      "400": "E-CASE-UNIT",
+     "400.5": "E-CASE-UNIT",
      "396": "E-CASE-UNIT",
-     "4343.4": "E-CASE-UNIT",
+     "4343": "E-CASE-UNIT",
      "4343,4": "E-CASE-UNIT",
-     "4343": "E-CASE-UNIT"
+     "4343.4": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 9 × 44,45 = 400,05 мм."
@@ -8837,12 +8837,12 @@
     },
     "errors": {
      "1824,5": "E-CASE-UNIT",
-     "1824.5": "E-CASE-UNIT",
      "1824": "E-CASE-UNIT",
+     "1824.5": "E-CASE-UNIT",
      "1804": "E-CASE-UNIT",
-     "19787": "E-CASE-UNIT",
      "19786,6": "E-CASE-UNIT",
-     "19786.6": "E-CASE-UNIT"
+     "19786.6": "E-CASE-UNIT",
+     "19787": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 41 × 44,45 = 1822,45 мм."
@@ -8853,9 +8853,9 @@
      "tol": 0.011
     },
     "errors": {
-     "1913.5": "E-CASE-UNIT",
-     "1913,5": "E-CASE-UNIT",
      "1914": "E-CASE-UNIT",
+     "1913,5": "E-CASE-UNIT",
+     "1913.5": "E-CASE-UNIT",
      "1892": "E-CASE-UNIT",
      "20752": "E-CASE-UNIT",
      "20751.8": "E-CASE-UNIT",
@@ -8894,9 +8894,9 @@
      "tol": 0.011
     },
     "errors": {
+     "1112": "E-CASE-UNIT",
      "1112.5": "E-CASE-UNIT",
      "1112,5": "E-CASE-UNIT",
-     "1112": "E-CASE-UNIT",
      "1100": "E-CASE-UNIT",
      "12065": "E-CASE-UNIT"
     },
@@ -8920,8 +8920,8 @@
      "tol": 0.011
     },
     "errors": {
-     "2002": "E-CASE-UNIT",
      "2002,5": "E-CASE-UNIT",
+     "2002": "E-CASE-UNIT",
      "2002.5": "E-CASE-UNIT",
      "1980": "E-CASE-UNIT",
      "21717": "E-CASE-UNIT"
@@ -8957,13 +8957,13 @@
      "tol": 0.011
     },
     "errors": {
-     "489,5": "E-CASE-UNIT",
-     "490": "E-CASE-UNIT",
      "489.5": "E-CASE-UNIT",
+     "490": "E-CASE-UNIT",
+     "489,5": "E-CASE-UNIT",
      "484": "E-CASE-UNIT",
-     "5308.6": "E-CASE-UNIT",
      "5308,6": "E-CASE-UNIT",
-     "5309": "E-CASE-UNIT"
+     "5309": "E-CASE-UNIT",
+     "5308.6": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 11 × 44,45 = 488,95 мм."
@@ -8976,9 +8976,9 @@
     "errors": {
      "356": "E-CASE-UNIT",
      "352": "E-CASE-UNIT",
-     "3860,8": "E-CASE-UNIT",
+     "3861": "E-CASE-UNIT",
      "3860.8": "E-CASE-UNIT",
-     "3861": "E-CASE-UNIT"
+     "3860,8": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 8 × 44,45 = 355,6 мм."
@@ -9006,9 +9006,9 @@
     "errors": {
      "1691": "E-CASE-UNIT",
      "1672": "E-CASE-UNIT",
+     "18338,8": "E-CASE-UNIT",
      "18338.8": "E-CASE-UNIT",
-     "18339": "E-CASE-UNIT",
-     "18338,8": "E-CASE-UNIT"
+     "18339": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 38 × 44,45 = 1689,1 мм."
@@ -9030,8 +9030,8 @@
      "tol": 0.011
     },
     "errors": {
-     "756.5": "E-CASE-UNIT",
      "756,5": "E-CASE-UNIT",
+     "756.5": "E-CASE-UNIT",
      "756": "E-CASE-UNIT",
      "748": "E-CASE-UNIT",
      "8204,2": "E-CASE-UNIT",
@@ -9059,12 +9059,12 @@
     },
     "errors": {
      "934,5": "E-CASE-UNIT",
-     "934.5": "E-CASE-UNIT",
      "934": "E-CASE-UNIT",
+     "934.5": "E-CASE-UNIT",
      "924": "E-CASE-UNIT",
-     "10134,6": "E-CASE-UNIT",
+     "10134.6": "E-CASE-UNIT",
      "10135": "E-CASE-UNIT",
-     "10134.6": "E-CASE-UNIT"
+     "10134,6": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 21 × 44,45 = 933,45 мм."
@@ -9075,13 +9075,13 @@
      "tol": 0.011
     },
     "errors": {
-     "1646,5": "E-CASE-UNIT",
-     "1646": "E-CASE-UNIT",
      "1646.5": "E-CASE-UNIT",
+     "1646": "E-CASE-UNIT",
+     "1646,5": "E-CASE-UNIT",
      "1628": "E-CASE-UNIT",
-     "17856,2": "E-CASE-UNIT",
      "17856": "E-CASE-UNIT",
-     "17856.2": "E-CASE-UNIT"
+     "17856.2": "E-CASE-UNIT",
+     "17856,2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 37 × 44,45 = 1644,65 мм."
@@ -9094,9 +9094,9 @@
     "errors": {
      "1869": "E-CASE-UNIT",
      "1848": "E-CASE-UNIT",
-     "20269.2": "E-CASE-UNIT",
+     "20269": "E-CASE-UNIT",
      "20269,2": "E-CASE-UNIT",
-     "20269": "E-CASE-UNIT"
+     "20269.2": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 42 × 44,45 = 1866,9 мм."
@@ -9107,13 +9107,13 @@
      "tol": 0.011
     },
     "errors": {
-     "578.5": "E-CASE-UNIT",
      "578": "E-CASE-UNIT",
      "578,5": "E-CASE-UNIT",
+     "578.5": "E-CASE-UNIT",
      "572": "E-CASE-UNIT",
+     "6273.8": "E-CASE-UNIT",
      "6273,8": "E-CASE-UNIT",
-     "6274": "E-CASE-UNIT",
-     "6273.8": "E-CASE-UNIT"
+     "6274": "E-CASE-UNIT"
     },
     "defaultError": "E-CASE-UNIT",
     "okText": "Верно. 13 × 44,45 = 577,85 мм."
@@ -9196,9 +9196,9 @@
      "tol": 0.011
     },
     "errors": {
+     "1557.5": "E-CASE-UNIT",
      "1558": "E-CASE-UNIT",
      "1557,5": "E-CASE-UNIT",
-     "1557.5": "E-CASE-UNIT",
      "1540": "E-CASE-UNIT",
      "16891": "E-CASE-UNIT"
     },
@@ -9211,9 +9211,9 @@
      "tol": 0.011
     },
     "errors": {
+     "2092": "E-CASE-UNIT",
      "2091,5": "E-CASE-UNIT",
      "2091.5": "E-CASE-UNIT",
-     "2092": "E-CASE-UNIT",
      "2068": "E-CASE-UNIT",
      "22682": "E-CASE-UNIT",
      "22682,2": "E-CASE-UNIT",
@@ -11190,8 +11190,8 @@
     "errors": {
      "325": "E-CASE-LOSS",
      "130": "E-CASE-LOSS",
-     "276": "E-CASE-LOSS",
      "276,2": "E-CASE-LOSS",
+     "276": "E-CASE-LOSS",
      "276.2": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11215,9 +11215,9 @@
     },
     "errors": {
      "150": "E-CASE-LOSS",
+     "22": "E-CASE-LOSS",
      "22.5": "E-CASE-LOSS",
      "22,5": "E-CASE-LOSS",
-     "22": "E-CASE-LOSS",
      "90": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11244,9 +11244,9 @@
     "errors": {
      "70": "E-CASE-LOSS",
      "28": "E-CASE-LOSS",
-     "59,5": "E-CASE-LOSS",
+     "60": "E-CASE-LOSS",
      "59.5": "E-CASE-LOSS",
-     "60": "E-CASE-LOSS"
+     "59,5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 2 × 35 × 0,6 = 42 CFM."
@@ -11269,9 +11269,9 @@
     },
     "errors": {
      "30": "E-CASE-LOSS",
-     "4,5": "E-CASE-LOSS",
      "4": "E-CASE-LOSS",
      "4.5": "E-CASE-LOSS",
+     "4,5": "E-CASE-LOSS",
      "18": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11286,8 +11286,8 @@
      "35": "E-CASE-LOSS",
      "14": "E-CASE-LOSS",
      "30": "E-CASE-LOSS",
-     "29.8": "E-CASE-LOSS",
-     "29,8": "E-CASE-LOSS"
+     "29,8": "E-CASE-LOSS",
+     "29.8": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 1 × 35 × 0,6 = 21 CFM."
@@ -11335,9 +11335,9 @@
     "errors": {
      "195": "E-CASE-LOSS",
      "78": "E-CASE-LOSS",
+     "165,8": "E-CASE-LOSS",
      "165.8": "E-CASE-LOSS",
-     "166": "E-CASE-LOSS",
-     "165,8": "E-CASE-LOSS"
+     "166": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 3 × 65 × 0,6 = 117 CFM."
@@ -11350,9 +11350,9 @@
     "errors": {
      "210": "E-CASE-LOSS",
      "84": "E-CASE-LOSS",
-     "178": "E-CASE-LOSS",
      "178.5": "E-CASE-LOSS",
-     "178,5": "E-CASE-LOSS"
+     "178,5": "E-CASE-LOSS",
+     "178": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 3 × 70 × 0,6 = 126 CFM."
@@ -11388,9 +11388,9 @@
     },
     "errors": {
      "50": "E-CASE-LOSS",
-     "7,5": "E-CASE-LOSS",
      "8": "E-CASE-LOSS",
      "7.5": "E-CASE-LOSS",
+     "7,5": "E-CASE-LOSS",
      "30": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11417,8 +11417,8 @@
     "errors": {
      "90": "E-CASE-LOSS",
      "14": "E-CASE-LOSS",
-     "13,5": "E-CASE-LOSS",
      "13.5": "E-CASE-LOSS",
+     "13,5": "E-CASE-LOSS",
      "54": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11522,9 +11522,9 @@
     "errors": {
      "225": "E-CASE-LOSS",
      "90": "E-CASE-LOSS",
-     "191.2": "E-CASE-LOSS",
+     "191,2": "E-CASE-LOSS",
      "191": "E-CASE-LOSS",
-     "191,2": "E-CASE-LOSS"
+     "191.2": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 5 × 45 × 0,6 = 135 CFM."
@@ -11537,9 +11537,9 @@
     "errors": {
      "90": "E-CASE-LOSS",
      "36": "E-CASE-LOSS",
+     "76": "E-CASE-LOSS",
      "76,5": "E-CASE-LOSS",
-     "76.5": "E-CASE-LOSS",
-     "76": "E-CASE-LOSS"
+     "76.5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 2 × 45 × 0,6 = 54 CFM."
@@ -11577,8 +11577,8 @@
      "130": "E-CASE-LOSS",
      "52": "E-CASE-LOSS",
      "110": "E-CASE-LOSS",
-     "110.5": "E-CASE-LOSS",
-     "110,5": "E-CASE-LOSS"
+     "110,5": "E-CASE-LOSS",
+     "110.5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 2 × 65 × 0,6 = 78 CFM."
@@ -11591,8 +11591,8 @@
     "errors": {
      "350": "E-CASE-LOSS",
      "140": "E-CASE-LOSS",
-     "297,5": "E-CASE-LOSS",
      "297.5": "E-CASE-LOSS",
+     "297,5": "E-CASE-LOSS",
      "298": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11605,9 +11605,9 @@
     },
     "errors": {
      "165": "E-CASE-LOSS",
+     "24.8": "E-CASE-LOSS",
      "25": "E-CASE-LOSS",
      "24,8": "E-CASE-LOSS",
-     "24.8": "E-CASE-LOSS",
      "99": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11621,9 +11621,9 @@
     "errors": {
      "70": "E-CASE-LOSS",
      "28": "E-CASE-LOSS",
-     "59,5": "E-CASE-LOSS",
+     "60": "E-CASE-LOSS",
      "59.5": "E-CASE-LOSS",
-     "60": "E-CASE-LOSS"
+     "59,5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 1 × 70 × 0,6 = 42 CFM."
@@ -11687,9 +11687,9 @@
     "errors": {
      "90": "E-CASE-LOSS",
      "36": "E-CASE-LOSS",
+     "76": "E-CASE-LOSS",
      "76,5": "E-CASE-LOSS",
-     "76.5": "E-CASE-LOSS",
-     "76": "E-CASE-LOSS"
+     "76.5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 3 × 30 × 0,6 = 54 CFM."
@@ -11739,9 +11739,9 @@
     },
     "errors": {
      "45": "E-CASE-LOSS",
-     "7": "E-CASE-LOSS",
-     "6,8": "E-CASE-LOSS",
      "6.8": "E-CASE-LOSS",
+     "6,8": "E-CASE-LOSS",
+     "7": "E-CASE-LOSS",
      "27": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11755,8 +11755,8 @@
     "errors": {
      "210": "E-CASE-LOSS",
      "32": "E-CASE-LOSS",
-     "31,5": "E-CASE-LOSS",
      "31.5": "E-CASE-LOSS",
+     "31,5": "E-CASE-LOSS",
      "126": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11770,8 +11770,8 @@
     "errors": {
      "105": "E-CASE-LOSS",
      "42": "E-CASE-LOSS",
-     "89,2": "E-CASE-LOSS",
      "89": "E-CASE-LOSS",
+     "89,2": "E-CASE-LOSS",
      "89.2": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11848,9 +11848,9 @@
     "errors": {
      "150": "E-CASE-LOSS",
      "60": "E-CASE-LOSS",
-     "128": "E-CASE-LOSS",
+     "127,5": "E-CASE-LOSS",
      "127.5": "E-CASE-LOSS",
-     "127,5": "E-CASE-LOSS"
+     "128": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 3 × 50 × 0,6 = 90 CFM."
@@ -11876,8 +11876,8 @@
     "errors": {
      "65": "E-CASE-LOSS",
      "9,8": "E-CASE-LOSS",
-     "9.8": "E-CASE-LOSS",
      "10": "E-CASE-LOSS",
+     "9.8": "E-CASE-LOSS",
      "39": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11891,8 +11891,8 @@
     "errors": {
      "50": "E-CASE-LOSS",
      "20": "E-CASE-LOSS",
-     "42,5": "E-CASE-LOSS",
      "42": "E-CASE-LOSS",
+     "42,5": "E-CASE-LOSS",
      "42.5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11931,9 +11931,9 @@
     "errors": {
      "175": "E-CASE-LOSS",
      "70": "E-CASE-LOSS",
-     "148,8": "E-CASE-LOSS",
+     "149": "E-CASE-LOSS",
      "148.8": "E-CASE-LOSS",
-     "149": "E-CASE-LOSS"
+     "148,8": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 5 × 35 × 0,6 = 105 CFM."
@@ -11956,9 +11956,9 @@
     },
     "errors": {
      "135": "E-CASE-LOSS",
-     "20,2": "E-CASE-LOSS",
      "20.2": "E-CASE-LOSS",
      "20": "E-CASE-LOSS",
+     "20,2": "E-CASE-LOSS",
      "81": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -11994,8 +11994,8 @@
     "errors": {
      "110": "E-CASE-LOSS",
      "16.5": "E-CASE-LOSS",
-     "16": "E-CASE-LOSS",
      "16,5": "E-CASE-LOSS",
+     "16": "E-CASE-LOSS",
      "66": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12032,9 +12032,9 @@
     },
     "errors": {
      "250": "E-CASE-LOSS",
-     "37,5": "E-CASE-LOSS",
      "38": "E-CASE-LOSS",
      "37.5": "E-CASE-LOSS",
+     "37,5": "E-CASE-LOSS",
      "150": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12085,8 +12085,8 @@
     "errors": {
      "250": "E-CASE-LOSS",
      "100": "E-CASE-LOSS",
-     "212.5": "E-CASE-LOSS",
      "212,5": "E-CASE-LOSS",
+     "212.5": "E-CASE-LOSS",
      "212": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12139,8 +12139,8 @@
     "errors": {
      "275": "E-CASE-LOSS",
      "41": "E-CASE-LOSS",
-     "41,2": "E-CASE-LOSS",
      "41.2": "E-CASE-LOSS",
+     "41,2": "E-CASE-LOSS",
      "165": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12166,9 +12166,9 @@
     },
     "errors": {
      "175": "E-CASE-LOSS",
+     "26": "E-CASE-LOSS",
      "26.2": "E-CASE-LOSS",
      "26,2": "E-CASE-LOSS",
-     "26": "E-CASE-LOSS",
      "105": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12182,9 +12182,9 @@
     "errors": {
      "30": "E-CASE-LOSS",
      "12": "E-CASE-LOSS",
+     "26": "E-CASE-LOSS",
      "25,5": "E-CASE-LOSS",
-     "25.5": "E-CASE-LOSS",
-     "26": "E-CASE-LOSS"
+     "25.5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 1 × 30 × 0,6 = 18 CFM."
@@ -12207,9 +12207,9 @@
     },
     "errors": {
      "130": "E-CASE-LOSS",
-     "19,5": "E-CASE-LOSS",
      "19.5": "E-CASE-LOSS",
      "20": "E-CASE-LOSS",
+     "19,5": "E-CASE-LOSS",
      "78": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12236,8 +12236,8 @@
     "errors": {
      "275": "E-CASE-LOSS",
      "110": "E-CASE-LOSS",
-     "233.8": "E-CASE-LOSS",
      "234": "E-CASE-LOSS",
+     "233.8": "E-CASE-LOSS",
      "233,8": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12273,8 +12273,8 @@
     },
     "errors": {
      "325": "E-CASE-LOSS",
-     "49": "E-CASE-LOSS",
      "48,8": "E-CASE-LOSS",
+     "49": "E-CASE-LOSS",
      "48.8": "E-CASE-LOSS",
      "195": "E-CASE-LOSS"
     },
@@ -12299,8 +12299,8 @@
     },
     "errors": {
      "350": "E-CASE-LOSS",
-     "52.5": "E-CASE-LOSS",
      "52": "E-CASE-LOSS",
+     "52.5": "E-CASE-LOSS",
      "52,5": "E-CASE-LOSS",
      "210": "E-CASE-LOSS"
     },
@@ -12315,8 +12315,8 @@
     "errors": {
      "55": "E-CASE-LOSS",
      "8": "E-CASE-LOSS",
-     "8,2": "E-CASE-LOSS",
      "8.2": "E-CASE-LOSS",
+     "8,2": "E-CASE-LOSS",
      "33": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12366,9 +12366,9 @@
     },
     "errors": {
      "105": "E-CASE-LOSS",
+     "15,8": "E-CASE-LOSS",
      "16": "E-CASE-LOSS",
      "15.8": "E-CASE-LOSS",
-     "15,8": "E-CASE-LOSS",
      "63": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12435,9 +12435,9 @@
     },
     "errors": {
      "150": "E-CASE-LOSS",
+     "22": "E-CASE-LOSS",
      "22.5": "E-CASE-LOSS",
      "22,5": "E-CASE-LOSS",
-     "22": "E-CASE-LOSS",
      "90": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12527,9 +12527,9 @@
     },
     "errors": {
      "195": "E-CASE-LOSS",
-     "29.2": "E-CASE-LOSS",
-     "29,2": "E-CASE-LOSS",
      "29": "E-CASE-LOSS",
+     "29,2": "E-CASE-LOSS",
+     "29.2": "E-CASE-LOSS",
      "117": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12582,9 +12582,9 @@
     "errors": {
      "45": "E-CASE-LOSS",
      "18": "E-CASE-LOSS",
-     "38,2": "E-CASE-LOSS",
      "38": "E-CASE-LOSS",
-     "38.2": "E-CASE-LOSS"
+     "38.2": "E-CASE-LOSS",
+     "38,2": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 1 × 45 × 0,6 = 27 CFM."
@@ -12635,9 +12635,9 @@
     },
     "errors": {
      "35": "E-CASE-LOSS",
-     "5": "E-CASE-LOSS",
-     "5,2": "E-CASE-LOSS",
      "5.2": "E-CASE-LOSS",
+     "5,2": "E-CASE-LOSS",
+     "5": "E-CASE-LOSS",
      "21": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12651,8 +12651,8 @@
     "errors": {
      "90": "E-CASE-LOSS",
      "14": "E-CASE-LOSS",
-     "13,5": "E-CASE-LOSS",
      "13.5": "E-CASE-LOSS",
+     "13,5": "E-CASE-LOSS",
      "54": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12666,9 +12666,9 @@
     "errors": {
      "165": "E-CASE-LOSS",
      "66": "E-CASE-LOSS",
-     "140,2": "E-CASE-LOSS",
+     "140.2": "E-CASE-LOSS",
      "140": "E-CASE-LOSS",
-     "140.2": "E-CASE-LOSS"
+     "140,2": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 3 × 55 × 0,6 = 99 CFM."
@@ -12682,8 +12682,8 @@
      "110": "E-CASE-LOSS",
      "44": "E-CASE-LOSS",
      "93,5": "E-CASE-LOSS",
-     "93.5": "E-CASE-LOSS",
-     "94": "E-CASE-LOSS"
+     "94": "E-CASE-LOSS",
+     "93.5": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 2 × 55 × 0,6 = 66 CFM."
@@ -12709,8 +12709,8 @@
     "errors": {
      "225": "E-CASE-LOSS",
      "33,8": "E-CASE-LOSS",
-     "33.8": "E-CASE-LOSS",
      "34": "E-CASE-LOSS",
+     "33.8": "E-CASE-LOSS",
      "135": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
@@ -12724,9 +12724,9 @@
     "errors": {
      "150": "E-CASE-LOSS",
      "60": "E-CASE-LOSS",
-     "128": "E-CASE-LOSS",
+     "127,5": "E-CASE-LOSS",
      "127.5": "E-CASE-LOSS",
-     "127,5": "E-CASE-LOSS"
+     "128": "E-CASE-LOSS"
     },
     "defaultError": "E-CASE-LOSS",
     "okText": "Верно. 5 × 30 × 0,6 = 90 CFM."

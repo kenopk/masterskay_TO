@@ -127,6 +127,7 @@ export class MockApi implements Api {
   saveDraft(attemptId: number, response: Response | null) { return this.exec((s) => s.saveDraft(attemptId, response as Record<string, any> | null)); }
   answer(attemptId: number, response: Response, actions: Action[]) { return this.exec((s) => s.answer(attemptId, response as Record<string, any>, actions)); }
   inspect(attemptId: number, pointId: string) { return this.exec((s) => s.inspect(attemptId, pointId)); }
+  locate(attemptId: number, x: number, y: number) { return this.exec((s) => s.locate(attemptId, x, y)); }
   events(runId: number, events: { kind: EventKind; at: string; data?: object }[]) { return this.exec((s) => s.events(runId, events)); }
   // 4.3
   attestationJoin(code: string) { return this.exec((s) => s.attestationJoin(code)); }

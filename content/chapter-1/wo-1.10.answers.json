@@ -1,0 +1,5 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-1.10",
+ "answers": {}
+}

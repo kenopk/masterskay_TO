@@ -13,6 +13,8 @@ class CheckCases(unittest.TestCase):
         for c in FX["cases"]:
             with self.subTest(c["name"]):
                 ctx = {**(FX["ctxPhoto"] if c.get("photo") else {}), "inspected": c.get("inspected", [])}
+                if c.get("photos"):
+                    ctx["photos"] = {"p1": FX["ctxPhoto"], "p2": FX["ctxPhoto"]}
                 r = check(c["engine"], c["payload"], c["answer"], c["response"], ctx)
                 self.assertEqual(r["result"], c["expect"]["result"])
                 self.assertEqual(r["errorCode"], c["expect"]["errorCode"])

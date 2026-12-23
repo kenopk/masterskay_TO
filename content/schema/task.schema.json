@@ -33,6 +33,13 @@
     "T08",
     "T11",
     "T17",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
     "Q"
    ]
   },
@@ -44,7 +51,10 @@
     "choice",
     "match",
     "input",
-    "uart"
+    "uart",
+    "series",
+    "order",
+    "uartbuild"
    ]
   },
   "level": {
@@ -97,6 +107,9 @@
   },
   "pool": {
    "$ref": "#/$defs/pool"
+  },
+  "series": {
+   "$ref": "#/$defs/series"
   }
  },
  "oneOf": [
@@ -113,6 +126,11 @@
   {
    "required": [
     "pool"
+   ]
+  },
+  {
+   "required": [
+    "series"
    ]
   }
  ],
@@ -345,13 +363,36 @@
    "properties": {
     "kind": {
      "enum": [
-      "uart-byte"
+      "uart-byte",
+      "uart-build"
      ]
     },
     "chars": {
      "type": "string",
      "minLength": 1,
      "description": "uart-byte: из каких символов брать байт (ASCII)"
+    },
+    "ask": {
+     "enum": [
+      "hex",
+      "bin"
+     ],
+     "description": "uart-byte: в каком виде ответ (по умолчанию hex)"
+    },
+    "show": {
+     "enum": [
+      "hex",
+      "bin",
+      "char"
+     ],
+     "description": "uart-build: в каком виде дан байт"
+    },
+    "title": {
+     "type": "string",
+     "description": "шаблон формулировки: {hex} {bin} {char}"
+    },
+    "sub": {
+     "type": "string"
     }
    },
    "additionalProperties": false
@@ -923,6 +964,102 @@
      "minItems": 1
     }
    }
+  },
+  "series": {
+   "type": "object",
+   "description": "Серия «найди узел» по 4–5 фото одной базы (content/SCHEMA.md §12)",
+   "required": [
+    "base",
+    "asks"
+   ],
+   "properties": {
+    "base": {
+     "type": "string"
+    },
+    "minStatus": {
+     "enum": [
+      "draft",
+      "checked",
+      "verified"
+     ]
+    },
+    "photos": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 6
+    },
+    "steps": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 30
+    },
+    "instances": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 300
+    },
+    "minAsks": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "skipPhotos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipFlags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "okText": {
+     "type": "string"
+    },
+    "defaultError": {
+     "type": "string"
+    },
+    "asks": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "title",
+       "accept"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "accept": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "description": "kind зон, любая из которых засчитывается"
+       },
+       "errors": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       },
+       "defaultError": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
   }
  }
 }

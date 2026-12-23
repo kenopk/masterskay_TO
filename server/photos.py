@@ -23,23 +23,25 @@ def seen_map(con, user_id: int) -> dict[str, str]:
 def choose(b, key: str, variant: int, seen: dict[str, str]) -> tuple[int, int, bool]:
     """(экземпляр, вариант, повтор фото). Задание без фото — экземпляр варианта, как раньше."""
     vmap = b.vmap[key]
-    photo = lambda i: b.items[(key, i)]["photo"]  # noqa: E731
+    pics = lambda i: b.photos_of(b.items[(key, i)])  # noqa: E731  серия — несколько фото: свежий, если не видено ни одно
+    unseen = lambda i: not any(p in seen for p in pics(i))  # noqa: E731
+    last = lambda i: max((seen.get(p, "") for p in pics(i)), default="")  # noqa: E731
     nominal = vmap[variant - 1]
     all_inst = b.instances.get(key, [nominal])
-    if not any(photo(i) for i in all_inst):
+    if not any(pics(i) for i in all_inst):
         return nominal, variant, False
-    if not photo(nominal) or photo(nominal) not in seen:
+    if unseen(nominal):
         return nominal, variant, False
     for k in range(1, bankmod.VARIANTS):
         vk = bankmod.return_variant(variant, k)
         i = vmap[vk - 1]
-        if not photo(i) or photo(i) not in seen:
+        if unseen(i):
             return i, vk, False
-    fresh = [i for i in all_inst if not photo(i) or photo(i) not in seen]
+    fresh = [i for i in all_inst if unseen(i)]
     if fresh:
         return min(fresh, key=lambda i: (bankmod.H(f"fresh|{key}|{variant}|{i}"), i)), variant, False
     # все фото пула уже видены — наименее давно показанное
-    best = min(all_inst, key=lambda i: (seen.get(photo(i), ""), bankmod.H(f"fresh|{key}|{variant}|{i}"), i))
+    best = min(all_inst, key=lambda i: (last(i), bankmod.H(f"fresh|{key}|{variant}|{i}"), i))
     back = next((v for v in range(1, bankmod.VARIANTS + 1) if vmap[v - 1] == best), variant)
     return best, back, True
 

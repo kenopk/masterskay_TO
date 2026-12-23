@@ -6,15 +6,35 @@ type Obj = Record<string, any>;
 export type TaktIn = {
   engine: string; level: 1 | 2 | 3; result: "wrong" | "partial";
   errorCode: string | null; payload: Obj; answer: Obj; response: Obj;
-  marks?: { verdict: "hit" | "miss"; zoneName: string; zoneId: string }[];
+  marks?: { index?: number; verdict: "hit" | "miss"; zoneName: string; zoneId: string }[];
   lecture: LectureRef | null;
 };
 
 const optText = (opts: { id: string; text: string }[] | undefined, id: string | undefined) =>
   opts?.find((o) => o.id === id)?.text ?? "—";
 
+/** E-HEX-BIN: ввёл верную двоичную запись вместо HEX — объяснить и перевести его же число (как hex_bin_text сервера). */
+export function hexBinText(raw: string): string {
+  const t = (raw ?? "").replace(/\s+/g, "");
+  const b = t.replace(/^0b/i, "").replace(/b$/i, "");
+  const v = parseInt(b, 2) || 0;
+  return `${b} — это двоичная запись (система счисления по основанию 2). Здесь нужен HEX — шестнадцатеричная система: `
+    + `${b.slice(0, 4)} = ${(v >> 4).toString(16).toUpperCase()}, ${b.slice(4, 8)} = ${(v & 15).toString(16).toUpperCase()}, `
+    + `ответ 0x${v.toString(16).toUpperCase().padStart(2, "0")}. Двоичное число верное, запиши его в HEX.`;
+}
+
+const CODE_TEXT: Record<string, string> = {
+  "E-UART-LINE": "Ты записал биты в том порядке, как они идут по линии. Первым идёт младший бит — в записи числа он справа. Переверни порядок.",
+  "E-UART-NEEDBIN": "Здесь нужен ответ в двоичном виде: 8 цифр 0 и 1, старший бит слева.",
+  "E-UART-START": "Кадр начинается со старт-бита: линия уходит из 1 в 0. Проверь первую клетку.",
+  "E-UART-STOP": "Кадр заканчивается стоп-битом: линия возвращается в 1. Проверь последнюю клетку.",
+  "E-DIAG-NOLOCATE": "Покажи на фото место неисправности: кликни туда, где ошибка в проводке. Если ошибка в программе, на фото её нет.",
+};
+
 function level1(t: TaktIn): string {
   const { engine, payload, answer, response } = t;
+  if (t.errorCode === "E-HEX-BIN") return hexBinText(String(response.value ?? ""));
+  if (t.errorCode && CODE_TEXT[t.errorCode] && engine !== "series") return CODE_TEXT[t.errorCode]!;
   switch (engine) {
     case "find": {
       const miss = (t.marks ?? []).filter((m) => m.verdict === "miss");
@@ -51,6 +71,18 @@ function level1(t: TaktIn): string {
     case "uart":
       if (t.errorCode === "E-UART-MSB") return "Похоже, ты читал биты старшим вперёд. В UART первым после старт-бита идёт младший бит (бит 0).";
       return `Ты ввёл «${String(response.value ?? "").trim() || "пусто"}». Байт собран неверно.`;
+    case "series": {
+      const bad = (t.marks ?? []).filter((m) => m.verdict !== "hit").map((m) => m.index);
+      return `Мимо в вопросах ${bad.join(", ")} из ${t.marks?.length ?? 0}: отмеченное красным — не тот узел. Остальные ответы верны.`;
+    }
+    case "order": {
+      const want: string[] = answer.order ?? [];
+      const ok = (response.order ?? []).filter((v: string, i: number) => v === want[i]).length;
+      return `На своём месте шагов: ${ok} из ${want.length}.`;
+    }
+    case "uartbuild":
+      if (t.errorCode === "E-UART-MSB") return "Биты данных стоят старшим вперёд. По линии первым после старт-бита идёт младший бит (бит 0).";
+      return "Байт в кадре собран неверно. Переведи его в двоичный вид и расставь биты младшим вперёд.";
     case "diag": {
       if (t.errorCode === "E-DIAG-NOINSPECT") return "Вывод без осмотра не засчитывается. Сначала осмотри места, где может быть причина.";
       const c = response.cause === answer.cause, a = response.action === answer.action;
@@ -71,6 +103,9 @@ function level2(t: TaktIn): string {
     case "input": return t.payload.kind === "hex" ? "Ответ — в шестнадцатеричном виде, например 0x41." : t.payload.kind === "number" ? "Проверь единицы измерения и округление." : "Проверь написание термина.";
     case "uart": return "Выпиши 8 бит данных, разверни порядок (бит 0 — первый) и переведи в HEX.";
     case "diag": return "Сравни факты с нормой: где написано «не норма»? Причина там.";
+    case "series": return "Перечитай вопрос: узел назван точно (например, кулер процессора — не вентилятор корпуса).";
+    case "order": return "Подумай, что нельзя установить, пока не стоит предыдущая деталь.";
+    case "uartbuild": return "Порядок: старт 0 → биты 0…7 (младший первым) → стоп 1.";
   }
   return "Посмотри на условие ещё раз.";
 }

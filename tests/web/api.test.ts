@@ -27,7 +27,8 @@ function respond(a: AttemptView, ok: boolean) {
   // экземпляр — по payload (у демо он совпадает с instances[i].payload)
   const i = t.instances.findIndex((x) => JSON.stringify(x.payload) === JSON.stringify(a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title && (x.sub ?? t.sub) === a.task.sub);
   const inst = t.instances[i]!;
-  return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : []);
+  const pz = Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
+  return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : [], pz);
 }
 
 async function registerStudent(api: MockApi, login = "ivanov.ii") {
@@ -101,8 +102,9 @@ test("наряд: верные ответы закрывают наряд, close
     if ("done" in nx) break;
     const again = await api.next(run.id);
     assert.ok("attempt" in again && again.attempt.id === nx.attempt.id, "next идемпотентен");
-    const { response, inspect } = respond(nx.attempt, true);
+    const { response, inspect, locate } = respond(nx.attempt, true);
     for (const p of inspect) await api.inspect(nx.attempt.id, p);
+    for (const q of locate ?? []) await api.locate(nx.attempt.id, q.x, q.y);
     const res = (await api.answer(nx.attempt.id, response as never, [])) as AnswerResult;
     assert.equal(res.result, "correct", nx.attempt.task.key);
     assert.equal(res.feedback.level, 0);
@@ -124,8 +126,9 @@ test("лестница ТАКТ: 1 → 2 (зона поиска) → 3 (лекц
   const { run } = await api.startWorkOrder(wo.id);
   let nx = await api.next(run.id);
   while ("attempt" in nx && nx.attempt.task.key !== key) {
-    const { response, inspect } = respond(nx.attempt, true);
+    const { response, inspect, locate } = respond(nx.attempt, true);
     for (const p of inspect) await api.inspect(nx.attempt.id, p);
+    for (const q of locate ?? []) await api.locate(nx.attempt.id, q.x, q.y);
     await api.answer(nx.attempt.id, response as never, []);
     nx = await api.next(run.id);
   }
@@ -160,6 +163,7 @@ test("бесконечный тест: раунд из пула, ошибка в
     if ("done" in nx) { assert.equal(nx.run.status, "closed"); return; }
     const r = respond(nx.attempt, true);
     for (const p of r.inspect) await api.inspect(nx.attempt.id, p);
+    for (const q of r.locate ?? []) await api.locate(nx.attempt.id, q.x, q.y);
     await api.answer(nx.attempt.id, r.response as never, []);
   }
   assert.fail("раунд не закрылся");
@@ -175,6 +179,7 @@ test("аттестация по коду DEMO-0000: без отклика, ит�
     if ("done" in nx) break;
     const r = respond(nx.attempt, true);
     for (const p of r.inspect) await api.inspect(nx.attempt.id, p).catch(() => undefined);
+    for (const q of r.locate ?? []) await api.locate(nx.attempt.id, q.x, q.y).catch(() => undefined);
     const acc = (await api.answer(nx.attempt.id, r.response as never, [])) as ExamAccepted;
     assert.equal(acc.accepted, true);
     assert.ok(!("feedback" in acc));
@@ -356,14 +361,16 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
     for (let g = 0; g < 200; g++) {
       const nx = await api.next(run.id);
       if ("done" in nx) break;
-      const { response, inspect } = respond(nx.attempt, !wrongOnce);
+      const { response, inspect, locate } = respond(nx.attempt, !wrongOnce);
       for (const p of inspect) await api.inspect(nx.attempt.id, p).catch(() => undefined);
+      for (const q of locate ?? []) await api.locate(nx.attempt.id, q.x, q.y).catch(() => undefined);
       let res = (await api.answer(nx.attempt.id, response as never, [])) as AnswerResult;
       wrongOnce = false;
       while (res.retry) {
         const view = (await api.next(run.id)) as { attempt: AttemptView };
         const r2 = respond(view.attempt, true);
         for (const p of r2.inspect) await api.inspect(view.attempt.id, p).catch(() => undefined);
+        for (const q of r2.locate ?? []) await api.locate(view.attempt.id, q.x, q.y).catch(() => undefined);
         res = (await api.answer(view.attempt.id, r2.response as never, [])) as AnswerResult;
       }
     }
@@ -387,6 +394,7 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
     if ("done" in nx) break;
     const r = respond(nx.attempt, true);
     for (const pid of r.inspect) await api.inspect(nx.attempt.id, pid).catch(() => undefined);
+    for (const q of r.locate ?? []) await api.locate(nx.attempt.id, q.x, q.y).catch(() => undefined);
     await api.answer(nx.attempt.id, r.response as never, []);
   }
   await api.attestationFinish(exam.id);

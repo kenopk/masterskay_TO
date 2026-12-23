@@ -65,6 +65,7 @@ ROUTES: list[tuple[str, str, Callable]] = [
     ("PUT", "/api/attempts/{attemptId}/draft", play.save_draft),    # §13.1 черновик ответа
     ("POST", "/api/attempts/{attemptId}/answer", play.answer),
     ("POST", "/api/attempts/{attemptId}/inspect", play.inspect),
+    ("POST", "/api/attempts/{attemptId}/locate", play.locate),
     ("POST", "/api/runs/{runId}/events", play.events),
     # 12 профиль и лекции
     ("GET", "/api/me/profile", profile.me_profile),

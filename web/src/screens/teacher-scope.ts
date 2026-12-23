@@ -2,7 +2,7 @@
 // Группа · Глава · Наряд · Задание · Период. Выбор живёт в адресе (#/t…?g=&ch=&wo=&task=&from=&to=) и в localStorage.
 import type { Outline, Scope } from "../api/types.ts";
 import { field, h } from "../ui/dom.ts";
-import { fmtDate } from "../core/text.ts";
+import { fmtDate, woName } from "../core/text.ts";
 import type { Ctx } from "./ctx.ts";
 
 export type TScope = { g: number | "all"; ch: string; wo: string | null; task: string | null; from: string | null; to: string | null };
@@ -80,7 +80,7 @@ export function scopeText(sc: TScope, outline: Outline, groups: TGroup[]): strin
   const ch = outline.chapters.find((c) => c.id === sc.ch);
   const wo = woOf(outline, sc), t = taskOf(outline, sc);
   const parts = [sc.g === "all" ? "все группы" : `группа ${groups.find((g) => g.id === sc.g)?.name ?? "?"}`, `глава ${ch?.no ?? sc.ch.replace("ch", "")}`,
-    wo ? `наряд ${wo.no}` : "все наряды", t ? `задание №${t.no} «${shortT(t.title, 40)}»` : wo ? "все задания" : null,
+    wo ? `${woName(wo.no, true)}` : "все наряды", t ? `задание №${t.no} «${shortT(t.title, 40)}»` : wo ? "все задания" : null,
     sc.from || sc.to ? `период ${sc.from ? dd(sc.from) : "…"} – ${sc.to ? dd(sc.to) : "…"}` : "за всё время"];
   return parts.filter(Boolean).join(" · ");
 }

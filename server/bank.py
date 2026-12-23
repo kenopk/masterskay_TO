@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import secrets
 import threading
 
@@ -34,6 +35,15 @@ def pick_return(v: int, variant_map: list[int], shown: set[int]) -> int:
         if variant_map[vk - 1] not in shown:
             return vk
     return return_variant(v, 1)
+
+
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITALIC = re.compile(r"(^|[\s(«\"'—–-])_([^_\n]+?)_(?=$|[\s.,:;!?)»\"'—–-])")
+
+
+def plain_rich(text: str) -> str:
+    """Текст задания без разметки **жирный** / _курсив_ (зеркало plainRich в web/src/core/text.ts)."""
+    return _ITALIC.sub(lambda m: m.group(1) + m.group(2), _BOLD.sub(lambda m: m.group(1), text or ""))
 
 
 class Bank:
@@ -111,6 +121,21 @@ class Bank:
         p = self.photos[photo_id]
         return {k: p[k] for k in ("id", "src", "width", "height", "caption", "credit") if k in p}
 
+    def photos_of(self, item: dict) -> list[str]:
+        """Все фото экземпляра: серия/сравнение/порядок — список payload.photos или public.photos; иначе одно фото."""
+        many = item["public"].get("photos")
+        if many:
+            return list(many)
+        return [item["photo"]] if item["photo"] else []
+
+    def photo_ctx(self, item: dict) -> dict:
+        """ctx.photos для проверки: фото → зоны и размеры."""
+        out = {}
+        for pid in self.photos_of(item):
+            ph = self.photos.get(pid) or {}
+            out[pid] = {"zones": self.zones.get(pid, []), "width": ph.get("width", 1), "height": ph.get("height", 1)}
+        return out
+
     def zone_list(self, photo_id: str | None) -> list[dict]:
         return self.zones.get(photo_id or "", [])
 
@@ -125,8 +150,9 @@ class Bank:
     def task_label(self, key: str) -> str:
         t = self.tasks[key]
         wo = self.wo.get(t.get("workOrder") or "")
-        where = f"Наряд {wo['no']}" if wo else ("Бесконечный тест" if "/endless/" in key else "Аттестация")
-        title = t["title"] if len(t["title"]) <= 60 else t["title"][:57] + "…"
+        where = (f"Наряд {wo['no']}" if str(wo["no"])[:1].isdigit() else str(wo["no"])) if wo else ("Бесконечный тест" if "/endless/" in key else "Аттестация")
+        plain = plain_rich(t["title"])
+        title = plain if len(plain) <= 60 else plain[:57] + "…"
         return f"{where} · №{t['no']} · {t['type']} · {title}"
 
 

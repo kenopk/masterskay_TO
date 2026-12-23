@@ -4507,11 +4507,11 @@
        },
        {
         "id": "dimm",
-        "label": "Слоты памяти"
+        "label": "Модули памяти"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS (наклейка, сайт производителя)"
+        "label": "Версия BIOS"
        },
        {
         "id": "gpu",
@@ -4587,11 +4587,11 @@
        },
        {
         "id": "dimm",
-        "label": "Слоты памяти"
+        "label": "Модули памяти"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS (наклейка, сайт производителя)"
+        "label": "Версия BIOS"
        },
        {
         "id": "gpu",
@@ -4667,11 +4667,11 @@
        },
        {
         "id": "dimm",
-        "label": "Слоты памяти"
+        "label": "Модули памяти"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS (наклейка, сайт производителя)"
+        "label": "Версия BIOS"
        },
        {
         "id": "gpu",
@@ -4747,11 +4747,11 @@
        },
        {
         "id": "dimm",
-        "label": "Слоты памяти"
+        "label": "Модули памяти"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS (наклейка, сайт производителя)"
+        "label": "Версия BIOS"
        },
        {
         "id": "gpu",
@@ -4819,15 +4819,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -4899,15 +4899,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -4979,15 +4979,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5059,15 +5059,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5139,15 +5139,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5219,15 +5219,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5299,15 +5299,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5379,15 +5379,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5459,15 +5459,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5539,15 +5539,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5619,15 +5619,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5699,15 +5699,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5779,15 +5779,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5859,15 +5859,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -5939,15 +5939,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6019,15 +6019,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6099,15 +6099,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6179,15 +6179,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6259,15 +6259,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6339,15 +6339,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6419,15 +6419,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6499,15 +6499,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6579,15 +6579,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6659,15 +6659,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6739,15 +6739,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6819,15 +6819,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6899,15 +6899,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -6979,15 +6979,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7059,15 +7059,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7139,15 +7139,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7219,15 +7219,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7299,15 +7299,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7379,15 +7379,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7459,15 +7459,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7539,15 +7539,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7619,15 +7619,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7699,15 +7699,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7779,15 +7779,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7859,15 +7859,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -7939,15 +7939,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8019,15 +8019,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8099,15 +8099,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8179,15 +8179,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8259,15 +8259,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8339,15 +8339,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8419,15 +8419,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8499,15 +8499,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8579,15 +8579,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8659,15 +8659,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8739,15 +8739,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8819,15 +8819,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8899,15 +8899,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -8979,15 +8979,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9059,15 +9059,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9139,15 +9139,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9219,15 +9219,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9299,15 +9299,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9379,15 +9379,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9459,15 +9459,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9539,15 +9539,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9619,15 +9619,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9699,15 +9699,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9779,15 +9779,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9859,15 +9859,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -9939,15 +9939,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10019,15 +10019,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10099,15 +10099,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10179,15 +10179,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10259,15 +10259,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10339,15 +10339,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10419,15 +10419,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10499,15 +10499,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10579,15 +10579,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10659,15 +10659,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10739,15 +10739,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10819,15 +10819,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10899,15 +10899,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -10979,15 +10979,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11059,15 +11059,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11139,15 +11139,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11219,15 +11219,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11299,15 +11299,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11379,15 +11379,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11459,15 +11459,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11539,15 +11539,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11619,15 +11619,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11699,15 +11699,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11779,15 +11779,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11859,15 +11859,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -11939,15 +11939,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12019,15 +12019,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12099,15 +12099,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12179,15 +12179,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12259,15 +12259,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12339,15 +12339,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12419,15 +12419,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12499,15 +12499,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12579,15 +12579,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12659,15 +12659,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12739,15 +12739,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",
@@ -12819,15 +12819,15 @@
       "points": [
        {
         "id": "leds",
-        "label": "Индикаторы CPU, DRAM, VGA, BOOT"
+        "label": "Индикаторы POST на плате (CPU, DRAM, VGA, BOOT)"
        },
        {
         "id": "bios",
-        "label": "Версия BIOS и список поддержки"
+        "label": "Версия BIOS"
        },
        {
         "id": "eps",
-        "label": "Разъём EPS 8-pin"
+        "label": "Разъём EPS12V"
        },
        {
         "id": "dimm",

@@ -28,7 +28,8 @@ function respond(a: AttemptView, ok: boolean) {
   const t = bank.tasks[a.task.key]!;
   const i = t.instances.findIndex((x) => JSON.stringify(x.payload) === JSON.stringify(a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title && (x.sub ?? t.sub) === a.task.sub);
   const inst = t.instances[i]!;
-  return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : []);
+  const pz = Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
+  return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : [], pz);
 }
 /** Проходит наряд верно; возвращает фото по порядку показа. */
 async function playWo(api: MockApi, runId: number): Promise<string[]> {
@@ -39,6 +40,7 @@ async function playWo(api: MockApi, runId: number): Promise<string[]> {
     if (nx.attempt.photo) shown.push(nx.attempt.photo.id);
     const ok = respond(nx.attempt, true);
     for (const p of ok.inspect) await api.inspect(nx.attempt.id, p);
+    for (const q of ok.locate ?? []) await api.locate(nx.attempt.id, q.x, q.y);
     const r = (await api.answer(nx.attempt.id, ok.response as Response, [])) as AnswerResult;
     assert.equal(r.result, "correct", nx.attempt.task.key);
   }
@@ -217,6 +219,7 @@ test("§14.3 аттестация: закрыта — не войти по ко�
   const o = bundle(await api.openTask(exam.runId, 1));
   const ok = respond(o.attempt, true);
   for (const p of ok.inspect) await api.inspect(o.attempt.id, p);
+  for (const q of ok.locate ?? []) await api.locate(o.attempt.id, q.x, q.y);
   await api.saveDraft(o.attempt.id, ok.response as Response);
   now = new Date("2026-12-23T09:05:00Z");
   await api.logout();

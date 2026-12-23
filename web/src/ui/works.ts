@@ -1,5 +1,6 @@
 // «Мои работы» (spec п. 11.2, CONTRACT.md §12.3): одна таблица для профиля студента и карточки студента в кабинете.
 // Строки: глава (итог справа) → наряды (раскрываются в задания) → аттестация главы. Статусы — словами и значком, не только цветом.
+import { plainRich, woName } from "../core/text.ts";
 import type { ChapterProfile, StudentProfile, TaskProfile, WorkOrderProfile, WorkTime } from "../api/types.ts";
 import { badge, h, icon } from "./dom.ts";
 import { fmtDate, workTimeText } from "../core/text.ts";
@@ -72,7 +73,7 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
       const tasks: HTMLElement[] = [];
       const wBtn = h("button", { type: "button", class: "tw-toggle sub", "aria-expanded": "false", "aria-label": `Задания наряда ${w.no}` }, icon("chev", "tw-ic"));
       const row = h("tr", { class: "tw-wo", hidden: !started },
-        h("th", { scope: "row" }, h("span", { class: "tw-name" }, wBtn, `Наряд ${w.no} «${w.title}»`)),
+        h("th", { scope: "row" }, h("span", { class: "tw-name" }, wBtn, `${woName(w.no)} «${w.title}»`)),
         h("td", {}, w.passed ? grade(w.grade, w.firstTryPct) : "—"),
         h("td", {}, woResult(w)),
         h("td", { class: "tw-time" }, timeCell(w.time)),
@@ -85,7 +86,7 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
       chRows.push(row); tbody.append(row);
       for (const t of w.tasks) {
         const tr = h("tr", { class: "tw-task", hidden: true },
-          h("th", { scope: "row" }, `Задание ${t.no} · ${t.title}`),
+          h("th", { scope: "row" }, `Задание ${t.no} · ${plainRich(t.title)}`),
           h("td", {}, t.passed ? grade(t.grade, null) : ""),
           h("td", {}, taskResult(t)),
           h("td", { class: "tw-time mono small" }, t.closedAt ? fmtDate(t.closedAt, true) : ""),

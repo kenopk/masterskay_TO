@@ -8,15 +8,15 @@ import type {
   ExamAttemptState, ExamResult, Fact, FlagRow, FrequentError, Grade, GradeRules, GroupTable, Lecture, LectureChapter, LectureRef, Me, Mode,
   Name, Outline, RunDone, RunState, Scope, ScopeLevel, Slot, SolvedSlot, StudentAccount, StudentPatch, StudentProfile, ChapterProfile, StudentRef,
   TaskBundle, TaskStat, TimeLimits, Timer, WorkOrderCard, WorkOrderProfile, WorkTime,
-  Access, PhotoStats, Retake, Schedule, ScheduleChange, ScheduleRule,
+  Access, PhotoStats, PhotoView, Retake, Schedule, ScheduleChange, ScheduleRule,
 } from "./types.ts";
 import { toScope } from "./types.ts";
-import type { BankChapter, BankTask, DemoBank } from "./bank.ts";
+import type { BankChapter, BankInstance, BankTask, DemoBank } from "./bank.ts";
 import { errorLabel, locateTask } from "./bank.ts";
-import { check, zoneAt } from "../core/check.ts";
-import type { Zone } from "../core/check.ts";
+import { check, locate, zoneAt } from "../core/check.ts";
+import type { PhotoCtx, Zone } from "../core/check.ts";
 import { H, pickReturn, studentVariant } from "../core/variants.ts";
-import { taktText } from "../core/takt.ts";
+import { hexBinText, taktText } from "../core/takt.ts";
 import { isGroup } from "../core/group.ts";
 import { actCanon, actCode } from "../core/actcode.ts";
 import { choosePhoto } from "../core/photos.ts";
@@ -136,6 +136,27 @@ export const BLOCKED_MSG = "Учётная запись заблокирован
 export async function sha256hex(s: string): Promise<string> {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
   return [...d].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Текст «Чем: … · Должно быть: … · Есть: … · Почему: …» → поля таблицы (≥ 3 части). Как split_fact сервера. */
+export function splitFact(text: string): Partial<Fact> {
+  const LAB: [string, "tool" | "expect" | "actual" | "why"][] = [["Чем:", "tool"], ["Должно быть:", "expect"], ["Есть:", "actual"], ["Почему:", "why"]];
+  const out: Partial<Record<"tool" | "expect" | "actual" | "why", string>> = {};
+  let last: "tool" | "expect" | "actual" | "why" | null = null;
+  for (const part of text.split(" · ")) {
+    const hit = LAB.find(([l, k]) => part.startsWith(l) && !(k in out));
+    if (hit) { out[hit[1]] = part.slice(hit[0].length).trim(); last = hit[1]; }
+    else if (last) out[last] += " · " + part;
+  }
+  return Object.keys(out).length >= 3 ? out : {};
+}
+
+/** Найденное на фото место неисправности (стенд) — как located_view сервера. */
+function locatedView(z: { id: string; label?: string; poly?: [number, number][] }): Fact {
+  const xs = (z.poly ?? [[0.5, 0.5]]).map((q) => q[0]), ys = (z.poly ?? [[0.5, 0.5]]).map((q) => q[1]);
+  const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+  const at = { x: r4((Math.min(...xs) + Math.max(...xs)) / 2), y: r4((Math.min(...ys) + Math.max(...ys)) / 2) };
+  return { pointId: `@${z.id}`, label: z.label ?? "Место неисправности", text: "Неисправность здесь", norm: false, extra: null, located: true, at };
 }
 
 export class DemoServer {
@@ -691,9 +712,9 @@ export class DemoServer {
     else {
       const seen = new Map(this.st.photoSeen.filter((x) => x.userId === r.userId).map((x) => [x.photoId, x.lastAt] as const));
       const pick = await choosePhoto({ key: it.taskKey, variant: it.variant, variantMap: t.variantMap, instances: t.instances.map((_, i) => i),
-        photoOf: (i) => t.instances[i]?.photo ?? null, seen });
+        photoOf: (i) => t.instances[i]?.photo ?? null, photosOf: (i) => this.photosOf(t.instances[i]), seen });
       inst = pick.instance; variant = pick.variant; repeat = pick.repeat;
-      this.markSeen(r.userId, t.instances[inst]?.photo ?? null);
+      for (const pid of this.photosOf(t.instances[inst])) this.markSeen(r.userId, pid);
     }
     if (!it.shown.includes(inst)) it.shown.push(inst);
     const a: Attempt = {
@@ -704,6 +725,17 @@ export class DemoServer {
     this.st.attempts.push(a);
     r.current = a.id;
     return a;
+  }
+
+  /** Все фото экземпляра (серия, сравни, порядок — список photos; иначе одно фото). Как Bank.photos_of сервера. */
+  private photosOf(inst: BankInstance | undefined): string[] {
+    if (!inst) return [];
+    if (inst.photos?.length) return [...inst.photos];
+    return inst.photo ? [inst.photo] : [];
+  }
+  private photoView(id: string): PhotoView | null {
+    const ph = this.bank.photos[id];
+    return ph ? { id: ph.id, src: ph.src, width: ph.width, height: ph.height, caption: ph.caption, credit: ph.credit } : null;
   }
 
   private markSeen(userId: number, photoId: string | null): void {
@@ -730,6 +762,7 @@ export class DemoServer {
       variant: a.variant, bankVersion: this.bank.bankVersion, hintLevel: a.hintLevel,
       photo: ph ? { id: ph.id, src: ph.src, width: ph.width, height: ph.height, caption: ph.caption, credit: ph.credit } : null,
       payload: inst.payload as AttemptView["payload"],
+      ...(inst.photos?.length ? { photos: inst.photos.map((p) => this.photoView(p)).filter((x): x is PhotoView => !!x) } : {}),
     };
   }
 
@@ -744,10 +777,12 @@ export class DemoServer {
     const t = this.task(a.taskKey);
     const inst = t.instances[a.instance]!;
     const pts = (inst.payload.points ?? []) as { id: string; label: string }[];
+    const faults = (this.answerKey(a).faultZones ?? []) as { id: string; label?: string; poly?: [number, number][] }[];
     const inspected: Fact[] = a.inspected.map((pid) => {
       const p = pts.find((x) => x.id === pid);
-      const f = this.answerKey(a).facts?.[pid] ?? { text: "Отклонений не видно.", norm: true };
-      return p ? { pointId: pid, label: p.label, text: f.text, norm: !!f.norm, extra: f.extra ?? null } : null;
+      if (p) return this.factView(a, p);
+      const z = faults.find((f) => `@${f.id}` === pid);
+      return z ? locatedView(z) : null;
     }).filter((x): x is Fact => !!x);
     return { attempt: this.attemptView(a), draft: (a.draft ?? null) as TaskBundle["draft"], prev, inspected, run: this.runState(r) };
   }
@@ -818,11 +853,29 @@ export class DemoServer {
     return { ok: true, savedAt: response != null ? this.iso() : null, run: this.runState(r) };
   }
 
-  ctxFor(a: Attempt): { zones: Zone[]; width: number; height: number } {
+  ctxFor(a: Attempt): { zones: Zone[]; width: number; height: number; photos?: Record<string, PhotoCtx> } {
     const t = this.task(a.taskKey);
     const inst = t.instances[a.instance]!;
     const ph = inst.photo ? this.bank.photos[inst.photo] : undefined;
-    return { zones: (inst.photo ? this.bank.zones[inst.photo] : undefined) ?? [], width: ph?.width ?? 1, height: ph?.height ?? 1 };
+    const out: { zones: Zone[]; width: number; height: number; photos?: Record<string, PhotoCtx> } =
+      { zones: (inst.photo ? this.bank.zones[inst.photo] : undefined) ?? [], width: ph?.width ?? 1, height: ph?.height ?? 1 };
+    if (inst.photos?.length) {
+      out.photos = {};
+      for (const pid of inst.photos) {
+        const p = this.bank.photos[pid];
+        out.photos[pid] = { zones: this.bank.zones[pid] ?? [], width: p?.width ?? 1, height: p?.height ?? 1 };
+      }
+    }
+    return out;
+  }
+  /** Факт осмотра: старый вид (text) и табличный (tool · expect · actual · why). Как fact_view сервера. */
+  private factView(a: Attempt, p: { id: string; label: string }): Fact {
+    const f = this.answerKey(a).facts?.[p.id] ?? { text: "Ничего необычного.", norm: true };
+    const out: Fact = { pointId: p.id, label: p.label, text: f.text || f.why || "", norm: !!f.norm, extra: f.extra ?? null };
+    let parts: Partial<Fact> = {};
+    for (const k of ["tool", "expect", "actual", "why"] as const) if (f[k]) parts[k] = f[k];
+    if (!Object.keys(parts).length) parts = splitFact(f.text ?? "");
+    return { ...out, ...parts };
   }
   answerKey(a: Attempt): Record<string, any> {
     return this.bank.answers[a.taskKey]?.[a.instance] ?? {};
@@ -864,7 +917,8 @@ export class DemoServer {
     this.speedFlag(u, a);
 
     const zoneName = (id: string) => ctx.zones.find((z) => z.id === id)?.name ?? (id === "background" ? "текстолит, здесь ничего нет" : id);
-    const marks = res.marks?.map((m) => ({ index: m.index, verdict: (key.targets ?? []).includes(m.zoneId) ? "hit" as const : "miss" as const, zoneName: zoneName(m.zoneId), zoneId: m.zoneId }));
+    const marks = t.engine === "series" ? this.seriesMarks(inst, key, ctx, res.marks ?? [])
+      : res.marks?.map((m) => ({ index: m.index, verdict: (key.targets ?? []).includes(m.zoneId) ? "hit" as const : "miss" as const, zoneName: zoneName(m.zoneId), zoneId: m.zoneId }));
     let out: AnswerResult;
     if (res.result === "correct") {
       it.solved = true;
@@ -878,7 +932,12 @@ export class DemoServer {
       const ecObj = ec && typeof ec === "object" ? ec : undefined;
       const missZone = marks?.find((m) => m.verdict === "miss")?.zoneId;
       // §8 SCHEMA: ступень 1 — takt1 экземпляра (find), иначе takt.1 кода; 2 — takt.2; 3 — takt.3 + лекция кода; иначе общие фразы
-      const fromBank = level === 1 && missZone && key.takt1?.[missZone] ? key.takt1[missZone] : ecObj?.takt?.[String(level)];
+      // E-HEX-BIN: перевод числа студента пишется всегда (как на сервере), тексты МЕТОДИСТА — со 2-й ступени
+      const hexBin = (res.errorCode === "E-HEX-BIN" || t.engine === "series") && level < 3;
+      // серия: «мимо в вопросах …» всегда, текст МЕТОДИСТА — дополнением (как на сервере)
+      const own = () => t.engine === "series" ? taktText({ engine: "series", level: 1, result: res.result as "wrong" | "partial", errorCode: res.errorCode, payload: inst.payload, answer: key, response, marks, lecture }) : hexBinText(String(response.value ?? ""));
+      const fromBank = hexBin ? (ecObj?.takt?.[String(level)] && (t.engine === "series" || level === 2) ? `${own()} ${ecObj.takt[String(level)]}` : own())
+        : level === 1 && missZone && key.takt1?.[missZone] ? key.takt1[missZone] : ecObj?.takt?.[String(level)];
       const text = fromBank ?? taktText({ engine: t.engine, level, result: res.result as "wrong" | "partial", errorCode: res.errorCode, payload: inst.payload, answer: key, response, marks, lecture });
       if (level === 3 && ecObj?.lecture) lecture = ecObj.lecture;
       const fb: AnswerResult["feedback"] = { level, text, ...(marks ? { marks: marks.map(({ zoneId: _z, ...m }) => m) } : {}) };
@@ -906,6 +965,19 @@ export class DemoServer {
     }
     a.stored = out;
     return { ...out, late };
+  }
+
+  /** Серия: вердикт и имя отмеченной зоны по фото каждого шага (как _feedback сервера). */
+  private seriesMarks(inst: BankInstance, key: Record<string, any>, ctx: ReturnType<DemoServer["ctxFor"]>, marks: { index: number; zoneId: string }[]) {
+    const steps = (inst.payload.steps ?? []) as { photo: number }[];
+    const photos = (inst.payload.photos ?? []) as string[];
+    return marks.map((m) => {
+      const st = key.steps?.[m.index - 1] ?? { targets: [] };
+      const pid = photos[steps[m.index - 1]?.photo ?? 0] ?? "";
+      const zones = ctx.photos?.[pid]?.zones ?? [];
+      const name = m.zoneId ? zones.find((z) => z.id === m.zoneId)?.name ?? (m.zoneId === "background" ? "фон, здесь ничего нет" : m.zoneId) : "нет отметки";
+      return { index: m.index, verdict: (st.targets as string[]).includes(m.zoneId) ? "hit" as const : "miss" as const, zoneName: name, zoneId: m.zoneId };
+    });
   }
 
   /** М09: 6 ответов подряд быстрее 3 с → флаг преподавателю (без санкций). */
@@ -938,7 +1010,25 @@ export class DemoServer {
       const cur = this.st.attempts.find((x) => x.id === r.current);
       if (cur && cur.instance === a.instance && !cur.inspected.includes(pointId)) cur.inspected.push(pointId);
     }
-    return { fact: { pointId, label: p.label, text: f.text, norm: !!f.norm, extra: f.extra ?? null } };
+    void f;
+    return { fact: this.factView(a, p) };
+  }
+
+  /** Стенд: клик по фото → место неисправности (запоминается как "@зона") или «Здесь ошибки нет». Как locate сервера. */
+  locate(attemptId: number, x: number, y: number): { hit: boolean; text: string; fact?: Fact } {
+    const u = this.sessionUser();
+    const a = this.st.attempts.find((q) => q.id === attemptId && q.userId === u.id);
+    if (!a) throw err(404, "not_found", "Нет такой попытки");
+    if (a.answeredAt) throw err(409, "conflict", "Ответ уже принят");
+    const t = this.task(a.taskKey);
+    if (t.engine !== "diag") throw err(400, "bad_request", "Поиск места неисправности есть только в заданиях «Нет связи»");
+    if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) throw err(400, "bad_request", "x, y — доли 0..1");
+    const c = this.ctxFor(a);
+    const z = locate(this.answerKey(a), x, y, c.width, c.height);
+    if (!z) return { hit: false, text: "Здесь ошибки нет" };
+    const k = `@${z.id}`;
+    if (!a.inspected.includes(k)) a.inspected.push(k);
+    return { hit: true, text: "Неисправность здесь", fact: locatedView(z) };
   }
 
   events(runId: number, events: { kind: string; at: string }[]): { ok: true } {

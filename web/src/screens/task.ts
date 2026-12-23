@@ -4,7 +4,8 @@
 // в аттестации черновик и есть ответ до «Сдать аттестацию».
 import type { Action, ActionKind, AnswerResult, Api, AttemptView, LectureRef, Response, RunState, TaskBundle } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
-import { announce, badge, btn, h, icon, modal, nn, toast } from "../ui/dom.ts";
+import { announce, badge, btn, h, icon, modal, nn, rich, toast } from "../ui/dom.ts";
+import { ResultToast } from "../ui/result-toast.ts";
 import { createEngine, layoutFor } from "./engines.ts";
 import type { Engine } from "./engines.ts";
 import { lectureHref } from "../ui/lecture.ts";
@@ -45,6 +46,7 @@ export class TaskView {
 
   private verdictEl = h("p", { class: "task-ok", role: "status", hidden: true }, icon("check"), "Верно");
   private instr = h("p", { class: "task-instr muted" });
+  private resToast: ResultToast | null = null;
 
   constructor(o: TaskViewOpts) {
     this.o = o;
@@ -57,9 +59,11 @@ export class TaskView {
       t.draft ? badge("draft", "Черновик на проверку") : null,
       this.a.isReturn && !this.exam ? h("p", { class: "task-ret" }, icon("returns"), "Другой вариант задания") : null,
       this.verdictEl,
-      h("h2", { class: "task-title", id: `tt-${this.a.id}`, tabindex: "-1" }, t.title),
-      t.sub ? h("p", { class: "task-sub" }, t.sub) : null, this.instr);
+      h("h2", { class: "task-title", id: `tt-${this.a.id}`, tabindex: "-1" }, rich(t.title)),
+      t.sub ? h("p", { class: "task-sub" }, rich(t.sub)) : null, this.instr);
     const work = h("div", { class: `task-work lay-${layout}` });
+    // labs-spec п. 0: итог проверки — поверх фото вверху справа (во всех заданиях с фото)
+    this.resToast = layout === "q" ? null : new ResultToast(work);
     const controls = h("div", { class: "task-controls" });
     this.takt = h("div", { class: "takt idle", role: "status", "aria-live": "polite" });
     this.checkBtn = btn(this.examLabel(), { kind: "primary", iconEnd: this.exam && o.examLast ? "check" : "arrow", cls: "wide check", disabled: !this.exam, onclick: () => void this.primary() });
@@ -80,6 +84,7 @@ export class TaskView {
       changed: () => this.refresh(),
       log: (kind, data) => this.log(kind, data),
       inspect: async (pid) => (await o.api.inspect(this.a.id, pid)).fact,
+      locate: (x, y) => o.api.locate(this.a.id, x, y),
       submit: () => void this.primary(),
     });
     // §13.1: восстановить осмотр (diag) и черновик
@@ -99,7 +104,7 @@ export class TaskView {
   }
 
   get attemptId(): number { return this.a.id; }
-  destroy(): void { void this.flush(); this.eng.destroy(); document.removeEventListener("keydown", this.keyHandler); }
+  destroy(): void { void this.flush(); this.eng.destroy(); this.resToast?.destroy(); document.removeEventListener("keydown", this.keyHandler); }
 
   private examLabel(): string { return this.o.examLast ? "Сдать аттестацию" : "Дальше"; }
   private log(kind: ActionKind, data: { x?: number; y?: number; zoom?: number; data?: object } = {}) {
@@ -169,6 +174,7 @@ export class TaskView {
       recent.push(dur); if (recent.length > 6) recent.shift();
       this.eng.feedback(res);
       this.renderTakt(res);
+      this.resToast?.show(res);
       if (res.retry) {
         // ошибка: тот же экземпляр, новая попытка; прежний ответ сервер оставил черновиком
         const nb = await this.o.api.openTask(this.a.runId, this.a.task.no);

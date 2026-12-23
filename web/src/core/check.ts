@@ -9,7 +9,8 @@ export type CheckResult = {
   marks?: { index: number; zoneId: string }[];
 };
 export type Zone = { id: string; name: string; poly?: [number, number][]; background?: true };
-export type CheckCtx = { zones?: Zone[]; width?: number; height?: number; inspected?: string[] };
+export type PhotoCtx = { zones: Zone[]; width: number; height: number };
+export type CheckCtx = { zones?: Zone[]; width?: number; height?: number; inspected?: string[]; photos?: Record<string, PhotoCtx> };
 type Obj = Record<string, any>;
 
 const DEFAULT_TOL = 0.006;
@@ -132,7 +133,9 @@ function checkInput(payload: Obj, answer: Obj, response: Obj): CheckResult {
     return res(v !== null && Math.abs(v - n.value) <= n.tol ? "correct" : "wrong", err(answer, "input", normText(raw)));
   }
   if (payload.kind === "hex") {
-    return res(parseHex(raw) === answer.hex ? "correct" : "wrong", err(answer, "input", normText(raw)));
+    if (parseHex(raw) === answer.hex) return res("correct", null);
+    if (binaryInsteadOfHex(raw, answer.hex) && !(normText(raw) in (answer.errors ?? {}))) return res("wrong", "E-HEX-BIN");
+    return res("wrong", err(answer, "input", normText(raw)));
   }
   const ok = (answer.text as string[]).map(normText).includes(normText(raw));
   return res(ok ? "correct" : "wrong", err(answer, "input", normText(raw)));
@@ -142,11 +145,94 @@ export function bitReverse8(b: number): number {
   return parseInt(b.toString(2).padStart(8, "0").split("").reverse().join(""), 2);
 }
 
-function checkUart(_payload: Obj, answer: Obj, response: Obj): CheckResult {
-  const v = parseHex(response.value ?? "");
-  if (v === answer.byte) return res("correct", null);
-  if (v !== null && v === bitReverse8(answer.byte)) return res("wrong", "E-UART-MSB");
+/** Двоичная запись: 8 цифр 0/1 (пробелы, 0b, суффикс b допускаются) → число; иначе null. Зеркало parse_bin. */
+export function parseBin(s: string): number | null {
+  let t = (s ?? "").trim().toLowerCase().replace(/[ _]/g, "");
+  if (t.startsWith("0b")) t = t.slice(2);
+  else if (t.endsWith("b") && t.length === 9) t = t.slice(0, -1);
+  return /^[01]{8}$/.test(t) ? parseInt(t, 2) : null;
+}
+/** Ввёл верную ДВОИЧНУЮ запись там, где нужен HEX. */
+export function binaryInsteadOfHex(raw: string, want: number): boolean {
+  return !(raw ?? "").trim().toLowerCase().startsWith("0x") && parseBin(raw) === want;
+}
+
+function checkUart(payload: Obj, answer: Obj, response: Obj): CheckResult {
+  const raw: string = response.value ?? "";
+  const b: number = answer.byte;
+  if (payload.ask === "bin") {
+    const v = parseBin(raw);
+    if (v === b) return res("correct", null);
+    if (v !== null && v === bitReverse8(b)) return res("wrong", "E-UART-LINE");
+    if (parseHex(raw) === b && !/^\s*[01]{8}\s*$/.test(raw)) return res("wrong", "E-UART-NEEDBIN");
+    return res("wrong", err(answer, "uart"));
+  }
+  const v = parseHex(raw);
+  if (v === b) return res("correct", null);
+  if (binaryInsteadOfHex(raw, b)) return res("wrong", "E-HEX-BIN");
+  if (v !== null && v === bitReverse8(b)) return res("wrong", "E-UART-MSB");
+  const vb = parseBin(raw);
+  if (vb !== null && vb === bitReverse8(b)) return res("wrong", "E-UART-LINE");
   return res("wrong", err(answer, "uart"));
+}
+
+/** Построй кадр 8N1: bits = [старт, d0..d7 (младший первым), стоп]. */
+function checkUartBuild(_payload: Obj, answer: Obj, response: Obj): CheckResult {
+  const bits: number[] = response.bits ?? [];
+  if (bits.length !== 10) return res("wrong", err(answer, "uartbuild"));
+  const b: number = answer.byte;
+  const data = bits.slice(1, 9);
+  const want = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (b >> i) & 1);
+  const eq = (x: number[], y: number[]) => x.length === y.length && x.every((v, i) => v === y[i]);
+  const frameOk = bits[0] === 0 && bits[9] === 1;
+  const frameCode = bits[0] !== 0 ? "E-UART-START" : "E-UART-STOP";
+  if (frameOk && eq(data, want)) return res("correct", null);
+  if (eq(data, want)) return res("partial", frameCode);
+  if (eq(data, [...want].reverse())) return res("wrong", "E-UART-MSB");
+  if (!frameOk) return res("wrong", frameCode);
+  return res("wrong", err(answer, "uartbuild"));
+}
+
+/** Серия «найди узел»: одна отметка на вопрос; засчитано, если в любой зоне из targets шага. Зеркало check_series. */
+function checkSeries(payload: Obj, answer: Obj, response: Obj, ctx: CheckCtx): CheckResult {
+  const marks: ({ x: number; y: number } | null)[] = response.marks ?? [];
+  const steps: Obj[] = answer.steps;
+  const photos: string[] = payload.photos ?? [];
+  const out: { index: number; zoneId: string }[] = [];
+  let ok = 0;
+  let firstBad: [Obj, string | null] | null = null;
+  steps.forEach((st, i) => {
+    const m = marks[i];
+    const pid = photos[payload.steps[i].photo]!;
+    const pc = ctx.photos?.[pid] ?? { zones: [], width: 1, height: 1 };
+    if (!m || typeof m !== "object") { out.push({ index: i + 1, zoneId: null as unknown as string }); if (!firstBad) firstBad = [st, null]; return; }
+    const z = zoneAt(m.x, m.y, pc.zones, pc.width, pc.height, answer.tol ?? DEFAULT_TOL, st.targets);
+    out.push({ index: i + 1, zoneId: z });
+    if ((st.targets as string[]).includes(z)) ok++;
+    else if (!firstBad) firstBad = [st, z];
+  });
+  if (ok === steps.length) return res("correct", null, { marks: out });
+  let code: string = answer.defaultError ?? "E-SERIES-MISS";
+  if (firstBad) {
+    const [st, z] = firstBad as [Obj, string | null];
+    code = st.errors?.[z ?? ""] ?? st.defaultError ?? code;
+  }
+  return res(ok ? "partial" : "wrong", code, { marks: out });
+}
+
+function checkOrder(_payload: Obj, answer: Obj, response: Obj): CheckResult {
+  const got: string[] = response.order ?? [];
+  const want: string[] = answer.order;
+  if (got.length === want.length && got.every((v, i) => v === want[i])) return res("correct", null);
+  const same = got.filter((v, i) => v === want[i]).length;
+  return res(same * 2 >= want.length && got.length === want.length ? "partial" : "wrong", err(answer, "order"));
+}
+
+/** Стенд: зона неисправности под кликом (ключ faultZones) или null — «Здесь ошибки нет». */
+export function locate(answer: Obj, x: number, y: number, w: number, h: number): { id: string; label?: string } | null {
+  const zones: Zone[] = (answer.faultZones ?? []).filter((z: Zone) => z.poly);
+  const id = zoneAt(x, y, zones, w, h, answer.tol ?? DEFAULT_TOL);
+  return (zones.find((z) => z.id === id) as { id: string; label?: string } | undefined) ?? null;
 }
 
 function checkDiag(_payload: Obj, answer: Obj, response: Obj, ctx: CheckCtx): CheckResult {
@@ -154,6 +240,8 @@ function checkDiag(_payload: Obj, answer: Obj, response: Obj, ctx: CheckCtx): Ch
   const causeOk = response.cause === answer.cause;
   const actionOk = response.action === answer.action;
   if (!(answer.mustInspect as string[]).every((p) => inspected.has(p))) return res("wrong", "E-DIAG-NOINSPECT");
+  const faults: string[] = (answer.faultZones ?? []).map((z: { id: string }) => `@${z.id}`);
+  if (faults.length && !faults.some((f) => inspected.has(f))) return res("wrong", "E-DIAG-NOLOCATE");
   if (causeOk && actionOk) return res("correct", null);
   const key = !actionOk ? response.action : response.cause;
   return res(causeOk || actionOk ? "partial" : "wrong", err(answer, "diag", key));
@@ -161,7 +249,7 @@ function checkDiag(_payload: Obj, answer: Obj, response: Obj, ctx: CheckCtx): Ch
 
 const ENGINES: Record<string, (p: Obj, a: Obj, r: Obj, c: CheckCtx) => CheckResult> = {
   find: checkFind, label: checkLabel, choice: checkChoice, match: checkMatch,
-  input: checkInput, uart: checkUart, diag: checkDiag,
+  input: checkInput, uart: checkUart, diag: checkDiag, uartbuild: checkUartBuild, series: checkSeries, order: checkOrder,
 };
 
 export function check(engine: string, payload: Obj, answer: Obj, response: Obj, ctx: CheckCtx = {}): CheckResult {

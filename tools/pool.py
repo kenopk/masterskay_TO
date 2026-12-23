@@ -132,6 +132,10 @@ def match(ask: dict, pid: str, ph: dict, min_rank: int):
     attr = ask.get("attr")
     if attr and (ph.get("attrs") or {}).get(attr) not in (ask.get("table") or {}):
         return None
+    if ask.get("whatis"):
+        min_rank = rank(ask.get("minStatus", "checked"))   # «что это»: подсвеченная зона должна быть проверенной
+        tz = [z for z in zones if z.get("kind") in (ask.get("labels") or {}) and rank(z.get("status")) >= min_rank]
+        return (tz, by) if tz else None
     # цели — все зоны нужных kind, включая черновые: если хоть одна черновая, фото не берём
     # (студент мог бы честно попасть в неуверенную зону — правило МЕТОДИСТА из gen_ch1.py)
     tkinds = set(ask.get("targets") or (need + [k for k in anyof if by.get(k)]))
@@ -189,6 +193,25 @@ def expand_ask(task_key: str, ask: dict, pid: str, ph: dict, min_rank: int, erro
         inst = {"id": iid, "photo": pid, "title": fmt(ask["title"], ctx, miss), "payload": {"kind": "number", "unit": None}}
         ans = {"number": {"value": len(tz), "tol": 0}}
         out.append((inst, ans))
+    elif engine == "choice" and ask.get("whatis"):
+        # «что это»: подсвечен один узел, выбрать его название из k вариантов (лишние — названия других узлов словаря)
+        labels = ask["labels"]
+        r = random.Random(f"whatis|{task_key}|{pid}|{ask['id']}")
+        cands, kinds_used = [], set()
+        for z in sorted(tz, key=lambda z: H(f"whatis|{task_key}|{pid}|{z['id']}")):
+            if z["kind"] in kinds_used or hits_ok(ph, [z["id"]], "single") is None:
+                continue
+            kinds_used.add(z["kind"])
+            cands.append(z)
+        for z in cands[: ask.get("perPhoto", 3)]:
+            right = labels[z["kind"]]
+            pool_texts = sorted(set(labels.values()) - {right})
+            r.shuffle(pool_texts)
+            texts = [right] + pool_texts[: ask.get("k", 4) - 1]
+            opts = [{"id": f"o{n + 1}", "text": t} for n, t in enumerate(texts)]
+            inst = {"id": f"{iid}-{z['id']}", "photo": pid, "title": fmt(ask["title"], ctx, miss),
+                    "payload": {"multiple": False, "options": opts, "highlight": z["poly"]}}
+            out.append((inst, {"correct": ["o1"], "zoneKind": z["kind"]}))
     elif engine == "choice":
         val = (ph.get("attrs") or {}).get(ask["attr"])
         right = ask["table"][val]
@@ -245,7 +268,8 @@ def expand_ask(task_key: str, ask: dict, pid: str, ph: dict, min_rank: int, erro
             ex = [extra[i] for i in c]
             inst = {"id": f"{iid}-{n + 1}", "photo": pid,
                     "payload": {"zones": [z["id"] for z in lz],
-                                "labels": right + [{"id": e[0], "text": e[1]} for e in ex]}}
+                                "labels": right + [{"id": e[0], "text": e[1]} for e in ex],
+                                **({"pins": True} if ask.get("pins") else {})}}
             ans = {"accept": {z["id"]: [labels[z["kind"]][0]] for z in lz}}
             errs = {e[0]: e[2] for e in ex if len(e) > 2 and e[2]}
             if errs:
@@ -288,7 +312,11 @@ def check_pool(task_key: str, pool, engine: str, kinds: dict, errors: list) -> N
             errors.append(f"{task_key}/{a.get('id')}: нет title")
         if eng in ("find", "input") and not (a.get("needZones") or a.get("anyOf") or a.get("targets")):
             errors.append(f"{task_key}/{a.get('id')}: нужны needZones или anyOf")
-        if eng == "choice" and not (a.get("attr") and a.get("table")):
+        if eng == "choice" and a.get("whatis") and not a.get("labels"):
+            errors.append(f"{task_key}/{a.get('id')}: «что это» — labels (kind → название)")
+        if eng == "choice" and a.get("compare") and not a.get("needZones"):
+            errors.append(f"{task_key}/{a.get('id')}: «сравни» — needZones (что есть только на одном фото)")
+        if eng == "choice" and not a.get("whatis") and not a.get("compare") and not (a.get("attr") and a.get("table")):
             errors.append(f"{task_key}/{a.get('id')}: choice в pool — attr + table")
         if eng == "label" and not a.get("labels"):
             errors.append(f"{task_key}/{a.get('id')}: label в pool — labels")
@@ -310,6 +338,12 @@ def expand(task_key: str, task: dict, photos: dict, errors: list):
     out, seen_ids = [], set()
     for ask in asks_of(pool):
         ask = {"engine": task["engine"], **ask}
+        if ask.get("compare"):
+            for inst, ans in expand_compare(task_key, ask, photos, min_rank, errors):
+                inst["_ask"] = ask["id"]
+                seen_ids.add(inst["id"])
+                out.append((inst, ans))
+            continue
         for pid in sorted(photos):
             for inst, ans in expand_ask(task_key, ask, pid, photos[pid], min_rank, errors):
                 base_id, n = inst["id"], 2
@@ -319,6 +353,51 @@ def expand(task_key: str, task: dict, photos: dict, errors: list):
                 seen_ids.add(inst["id"])
                 inst["_ask"] = ask["id"]
                 out.append((inst, ans))
+    return out
+
+
+COMPARE_MIN_ZONES = 8     # «на каком фото НЕТ узла» честно только для хорошо размеченного фото
+
+
+def expand_compare(task_key: str, ask: dict, photos: dict, min_rank: int, errors: list):
+    """«Сравни две платы»: на фото A есть узел needZones, на фото B (та же база, размечено полностью) его нет.
+    Вопрос — «на каком фото …?», ответ — тык по фото. Пары детерминированы, A не повторяется."""
+    out = []
+    a_ok, b_ok = [], []
+    for pid in sorted(photos):
+        ph = photos[pid]
+        if ph.get("base") != ask.get("base") or max(ph.get("width", 0), ph.get("height", 0)) < POOL_MIN_SIDE:
+            continue
+        if pid in ask.get("skipPhotos", []) or set(ph.get("flags") or []) & set(ask.get("skipFlags", [])):
+            continue
+        zs = [z for z in ph.get("zones", []) if not z.get("background")]
+        kinds = {z.get("kind") for z in zs}
+        has = all(any(z.get("kind") == k and rank(z.get("status")) >= min_rank for z in zs) for k in ask["needZones"])
+        if has:
+            a_ok.append(pid)
+        elif not kinds & set(ask["needZones"]) and len(zs) >= COMPARE_MIN_ZONES and \
+                ph.get("zonesStatus") in ("checked", "verified") and not kinds & set(ask.get("notZones", [])):
+            b_ok.append(pid)
+    if not a_ok or not b_ok:
+        return out
+    for n, pa in enumerate(a_ok[: ask.get("limit", 100)]):
+        pb = min(b_ok, key=lambda p: (H(f"cmp|{task_key}|{ask['id']}|{pa}|{p}"), p))
+        first_a = H(f"cmp-order|{task_key}|{pa}|{pb}") % 2 == 0
+        pair = [pa, pb] if first_a else [pb, pa]
+        miss: list = []
+        ctx = _ctx(pa, photos[pa], ask, [])
+        inst = {"id": f"{short(pa)}-{short(pb)}-{ask['id']}", "photo": pair[0], "photos": pair,
+                "title": fmt(ask["title"], ctx, miss),
+                "payload": {"multiple": False, "photos": pair,
+                            "options": [{"id": "pa", "text": "Фото А"}, {"id": "pb", "text": "Фото Б"}]}}
+        ans = {"correct": ["pa" if first_a else "pb"], "okText": fmt(ask.get("okText", "Верно."), ctx, miss)}
+        if ask.get("wrongError"):
+            ans["errors"] = {("pb" if first_a else "pa"): ask["wrongError"]}
+        if ask.get("sub"):
+            inst["sub"] = fmt(ask["sub"], ctx, miss)
+        if miss:
+            errors.append(f"{task_key}/{ask['id']}: неизвестные подстановки {sorted(set(miss))}")
+        out.append((inst, ans))
     return out
 
 
@@ -344,7 +423,8 @@ def signature(engine: str, inst: dict, ans: dict):
         return ("input", ph, inst.get("title"), json.dumps(ans.get("number") or ans.get("text") or ans.get("hex"), sort_keys=True))
     if engine == "choice":
         right = frozenset(o["text"] for o in p.get("options", []) if o["id"] in ans.get("correct", []))
-        return ("choice", ph, inst.get("title"), right)
+        extra = (tuple(p["photos"]),) if p.get("photos") else (json.dumps(p["highlight"]),) if p.get("highlight") else ()
+        return ("choice", ph, inst.get("title"), right) + extra
     if engine == "label":
         return ("label", ph, frozenset(p.get("zones", [])))
     return (engine, ph, inst.get("id"))

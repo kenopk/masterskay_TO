@@ -8,7 +8,7 @@ const fx = JSON.parse(readFileSync(new URL("../fixtures/check-cases.json", impor
 
 for (const c of fx.cases) {
   test(`check: ${c.name}`, () => {
-    const ctx = { ...(c.photo ? fx.ctxPhoto : {}), inspected: c.inspected ?? [] };
+    const ctx = { ...(c.photo ? fx.ctxPhoto : {}), inspected: c.inspected ?? [], ...(c.photos ? { photos: { p1: fx.ctxPhoto, p2: fx.ctxPhoto } } : {}) };
     const r = check(c.engine, c.payload, c.answer, c.response, ctx);
     assert.equal(r.result, c.expect.result);
     assert.equal(r.errorCode, c.expect.errorCode);

@@ -29,12 +29,16 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from tools import pool as poolmod  # noqa: E402  задания на общих базах фото (поле pool)
+from tools import series as seriesmod  # noqa: E402  серия «найди узел» по нескольким фото (поле series)
 VARIANTS = 100
 MIN_INSTANCES_GOAL = 25
 ENGINES_BY_TYPE = {
     "T01": {"find"}, "T02": {"find"}, "T03": {"label"}, "T04": {"match", "choice"},
     "T05": {"match", "choice"}, "T06": {"uart"}, "T08": {"diag"}, "T11": {"input"},
     "T17": {"input"}, "Q": {"choice", "match", "input"},
+    # раунд «Лабы и интерактив» (23.12 вечер): серия, что это, подпиши, сравни, неисправность, порядок, построй кадр
+    "T20": {"series"}, "T21": {"choice"}, "T22": {"label"}, "T23": {"choice"}, "T24": {"find"}, "T25": {"order"},
+    "T26": {"uartbuild"},
 }
 
 
@@ -287,7 +291,18 @@ class Build:
         engine, ttype = task["engine"], task["type"]
         if engine not in ENGINES_BY_TYPE.get(ttype, set()):
             self.err(where, f"тип {ttype} не допускает движок {engine}")
-        if "generator" in task:
+        if "series" in task:
+            errs: list[str] = []
+            seriesmod.check_spec(key, task["series"], self.kinds, errs)
+            gen = [] if errs else seriesmod.expand(key, task["series"], self.photos, errs)
+            src_instances, src_answers = [i for i, _ in gen], [x for _, x in gen]
+            for e in errs:
+                self.err(where, e)
+            if not src_instances:
+                if not errs:
+                    self.err(where, "series не дала ни одного экземпляра")
+                return
+        elif "generator" in task:
             src_instances, src_answers = self.expand_generator(task["generator"], where)
         else:
             src_instances = task.get("instances") or []
@@ -376,18 +391,36 @@ class Build:
         return [i for i, _ in chosen], [copy.deepcopy(a) for _, a in chosen]
 
     def expand_generator(self, gen: dict, where: str):
-        if gen.get("kind") != "uart-byte":
+        kind = gen.get("kind")
+        if kind not in ("uart-byte", "uart-build"):
             self.err(where, f"неизвестный генератор {gen.get('kind')}")
             return [], []
         insts, answers = [], []
+        ask, show = gen.get("ask", "hex"), gen.get("show", "hex")
+        if ask not in ("hex", "bin") or show not in ("hex", "bin", "char"):
+            self.err(where, f"{kind}: ask = hex | bin, show = hex | bin | char")
         for ch in gen.get("chars", "A"):
             b = ord(ch)
             if b > 0x7F:
-                self.err(where, f"uart-byte: символ {ch!r} не ASCII")
+                self.err(where, f"{kind}: символ {ch!r} не ASCII")
+                continue
+            vars_ = {"hex": f"0x{b:02X}", "bin": f"{b:08b}", "char": ch}
+            extra = {}
+            for f in ("title", "sub"):
+                if gen.get(f):
+                    try:
+                        extra[f] = gen[f].format(**vars_)
+                    except (KeyError, IndexError, ValueError):
+                        self.err(where, f"{kind}: в {f} допустимы {{hex}} {{bin}} {{char}}")
+            if kind == "uart-build":
+                insts.append({"id": f"k{b:02x}", **extra, "payload": {"format": "8N1", "show": show, "value": vars_[show]}})
+                answers.append({"byte": b, "okText": f"Верно. Старт 0, затем биты 0x{b:02X} младшим вперёд ({''.join(str((b >> i) & 1) for i in range(8))}), стоп 1."})
                 continue
             bits = [(b >> i) & 1 for i in range(8)]  # младший бит первым, как на линии
-            insts.append({"id": f"b{b:02x}", "payload": {"format": "8N1", "bits": bits, "ask": "hex"}})
-            answers.append({"byte": b, "okText": f"Верно. 0x{b:02X} — символ «{ch}». Биты идут младшим вперёд."})
+            insts.append({"id": f"b{b:02x}", **extra, "payload": {"format": "8N1", "bits": bits, "ask": ask}})
+            ok = (f"Верно. {b:08b} = 0x{b:02X}: по линии биты идут младшим вперёд, а записываем число старшим слева." if ask == "bin"
+                  else f"Верно. 0x{b:02X} — символ «{ch}». Биты идут младшим вперёд.")
+            answers.append({"byte": b, "okText": ok})
         return insts, answers
 
     def compile_instance(self, key, engine, inst, ans, where):
@@ -403,6 +436,19 @@ class Build:
             else:
                 self.used_photos.add(photo)
         pub["photo"] = photo
+        many = inst.get("photos") or payload.get("photos")
+        if many:
+            if not isinstance(many, list) or not all(isinstance(x, str) for x in many):
+                self.err(where, "photos — список id фото")
+                many = []
+            for x in many:
+                if x not in self.photos:
+                    self.err(where, f"нет фото {x} в media/photos.json")
+                else:
+                    self.used_photos.add(x)
+            pub["photos"] = list(many)
+            if pub["photo"] is None and many:
+                pub["photo"] = many[0]
         zone_ids = {z["id"] for z in self.photos.get(photo, {}).get("zones", [])} if photo else set()
         iid = str(inst.get("id"))
 
@@ -456,8 +502,14 @@ class Build:
             ans["accept"] = {zm.get(z, z): [lm.get(l, l) for l in labs] for z, labs in acc.items()}
             ans["zoneNames"] = {zm[z]: zones[z]["name"] for z in zm}
             remap_errors(lm)
-            payload = {"zones": pz, "labels": labels}
+            payload = {"zones": pz, "labels": labels, **({"pins": True} if payload.get("pins") else {})}
         elif engine == "diag":
+            for z in ans.get("faultZones") or []:   # стенд: где на фото неисправность (только в ключе)
+                if not z.get("id") or not isinstance(z.get("poly"), list) or len(z["poly"]) < 3:
+                    self.err(where, "diag: faultZones — [{id, label, poly ≥ 3 точек}]")
+            for f in (ans.get("facts") or {}).values():
+                if not (f.get("text") or f.get("why")):
+                    self.err(where, "diag: у факта нужен text или why")
             causes, cm = remap(payload.get("causes", []), "causes")
             actions, am = remap(payload.get("actions", []), "actions")
             pids = {p["id"] for p in payload.get("points", [])}
@@ -472,6 +524,11 @@ class Build:
             payload["causes"], payload["actions"] = causes, actions
         elif engine == "choice":
             opts, m = remap(payload.get("options", []), "options")
+            if payload.get("photos"):          # «сравни»: вариант i — фото i, порядок не перемешиваем
+                order = [m[o["id"]] for o in payload.get("options", [])]
+                opts.sort(key=lambda o: order.index(o["id"]))
+                if len(opts) != len(payload["photos"]):
+                    self.err(where, "сравни: вариантов столько же, сколько фото")
             need(ans.get("correct", []), m, "correct")
             ans["correct"] = [m.get(i, i) for i in ans.get("correct", [])]
             if not payload.get("multiple") and len(ans["correct"]) != 1:
@@ -495,6 +552,39 @@ class Build:
         elif engine == "uart":
             if "byte" not in ans:
                 self.err(where, "uart: в ключе нет byte")
+        elif engine == "uartbuild":
+            if "byte" not in ans:
+                self.err(where, "uartbuild: в ключе нет byte")
+        elif engine == "series":
+            steps, ast = payload.get("steps") or [], ans.get("steps") or []
+            phs = payload.get("photos") or []
+            if not steps or len(steps) != len(ast):
+                self.err(where, "series: шагов в payload и в ключе должно быть поровну")
+            for i, (st, a) in enumerate(zip(steps, ast)):
+                if not isinstance(st.get("photo"), int) or not 0 <= st["photo"] < len(phs):
+                    self.err(where, f"series: шаг {i + 1} — photo = номер фото серии")
+                    continue
+                zs = {z["id"] for z in self.photos.get(phs[st["photo"]], {}).get("zones", [])}
+                need(a.get("targets", []), zs, f"шаг {i + 1} targets")
+                if not a.get("targets"):
+                    self.err(where, f"series: шаг {i + 1} — пустой targets")
+        elif engine == "order":
+            items, om = remap(payload.get("items", []), "items")
+            src = {o["id"]: o for o in payload.get("items", [])}
+            phs = pub.get("photos") or []
+            for o in items:
+                orig = next(k for k, v in om.items() if v == o["id"])
+                p_ = src[orig].get("photo")
+                if p_ is not None:
+                    if p_ not in phs:
+                        self.err(where, f"order: фото {p_} шага {orig} нет в photos экземпляра")
+                    else:
+                        o["photo"] = phs.index(p_)
+            need(ans.get("order", []), om, "order")
+            if sorted(ans.get("order", [])) != sorted(om):
+                self.err(where, "order: в ключе каждый шаг ровно один раз")
+            ans["order"] = [om.get(i, i) for i in ans.get("order", [])]
+            payload["items"] = items
         pub["payload"] = payload
         return pub, ans
 

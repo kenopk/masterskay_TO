@@ -25,7 +25,8 @@ function respond(a: AttemptView, ok: boolean) {
   const t = bank.tasks[a.task.key]!;
   const i = t.instances.findIndex((x) => JSON.stringify(x.payload) === JSON.stringify(a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title && (x.sub ?? t.sub) === a.task.sub);
   const inst = t.instances[i]!;
-  return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : []);
+  const pz = Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
+  return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : [], pz);
 }
 const bundle = (x: unknown) => { assert.ok(x && typeof x === "object" && "attempt" in x, "ожидалось задание"); return x as TaskBundle; };
 
@@ -50,6 +51,7 @@ test("§13.1 наряд: Назад/Вперёд, черновик до пров
   // ошибка на первом: тот же номер, прежний ответ — черновик новой попытки, подсказка ТАКТ сохраняется
   const w1 = respond(o1.attempt, false);
   for (const p of w1.inspect) await api.inspect(o1.attempt.id, p);
+  for (const q of w1.locate ?? []) await api.locate(o1.attempt.id, q.x, q.y);
   const r = (await api.answer(o1.attempt.id, w1.response as Response, [])) as AnswerResult;
   assert.equal(r.result, "wrong");
   assert.equal(r.late, false);
@@ -61,6 +63,7 @@ test("§13.1 наряд: Назад/Вперёд, черновик до пров
   assert.ok(again.prev?.feedback?.text);
   const ok1 = respond(again.attempt, true);
   for (const p of ok1.inspect) await api.inspect(again.attempt.id, p);
+  for (const q of ok1.locate ?? []) await api.locate(again.attempt.id, q.x, q.y);
   const r2 = (await api.answer(again.attempt.id, ok1.response as Response, [])) as AnswerResult;
   assert.equal(r2.result, "correct");
   const solved = (await api.openTask(run.id, 1)) as SolvedSlot;
@@ -83,6 +86,7 @@ test("§13.1 аттестация: свободная навигация, отв
     ids[no] = o.attempt.id;
     const ok = respond(o.attempt, true);
     for (const p of ok.inspect) await api.inspect(o.attempt.id, p);
+    for (const q of ok.locate ?? []) await api.locate(o.attempt.id, q.x, q.y);
     answers[no] = ok.response as Response;
     if (no !== n) await api.saveDraft(o.attempt.id, respond(o.attempt, false).response as Response);
   }
@@ -139,6 +143,7 @@ test("§13.2 лимиты: демо-пример 53-55, по умолчанию 
   assert.deepEqual([o1.run.timer!.leftSec, o1.run.timer!.over, o1.run.timer!.overMin], [0, true, 3]);
   const ok = respond(o1.attempt, true);
   for (const p of ok.inspect) await api.inspect(o1.attempt.id, p);
+  for (const q of ok.locate ?? []) await api.locate(o1.attempt.id, q.x, q.y);
   const r = (await api.answer(o1.attempt.id, ok.response as Response, [])) as AnswerResult;
   assert.equal(r.result, "correct");
   assert.equal(r.late, true, "наряд не блокируется, ответ помечен «после срока»");
@@ -160,6 +165,7 @@ test("§13.2 аттестация: по истечении времени сда
   const o = bundle(await api.openTask(exam.runId, 1));
   const ok = respond(o.attempt, true);
   for (const p of ok.inspect) await api.inspect(o.attempt.id, p);
+  for (const q of ok.locate ?? []) await api.locate(o.attempt.id, q.x, q.y);
   await api.saveDraft(o.attempt.id, ok.response as Response);
   now = new Date("2026-12-23T09:35:00Z");
   const st = await api.attestation(exam.id);
@@ -182,6 +188,7 @@ async function closeWo(api: MockApi, woId: string) {
     const o = bundle(await api.openTask(run.id, no));
     const ok = respond(o.attempt, true);
     for (const p of ok.inspect) await api.inspect(o.attempt.id, p);
+    for (const q of ok.locate ?? []) await api.locate(o.attempt.id, q.x, q.y);
     const r = (await api.answer(o.attempt.id, ok.response as Response, [])) as AnswerResult;
     assert.equal(r.result, "correct");
   }
@@ -194,7 +201,10 @@ test("«Дальше» после наряда: первый незакрыты�
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
   await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "пароль-123" });
   const ws = (ch: ChapterDetail) => ch.sections.flatMap((s) => s.workOrders).filter((w) => w.taskCount > 0);
-  const ids = ws((await api.chapter("ch1")).chapter).map((w) => w.id);
+  // наряды Лаб (order-v3 МЕТОДИСТА) стоят первыми — закрываем их, дальше порядок 1.1 → 1.2 → 1.3
+  const labs: string[] = ws((await api.chapter("ch1")).chapter).map((w) => w.id).filter((id) => id === "wo-1.9" || id === "wo-1.10");
+  for (const l of labs) await closeWo(api, l);
+  const ids = ws((await api.chapter("ch1")).chapter).map((w) => w.id).filter((id) => !(labs as string[]).includes(id));
   assert.ok(ids.length >= 3 && ids[0] === "wo-1.1" && ids[1] === "wo-1.2" && ids[2] === "wo-1.3");
   // закрыли 1.1 → 1.2
   await closeWo(api, "wo-1.1");

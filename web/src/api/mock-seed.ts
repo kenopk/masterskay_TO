@@ -59,6 +59,7 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     students.push(u);
   }
 
+  const photoZones = (inst: { photos?: string[] }) => Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
   const play = async (u: User, runId: number, skill: number, pauseAfter = -1) => {
     for (let guard = 0; guard < 80; guard++) {
       if (guard === pauseAfter) clock += (18 + Math.floor(rnd() * 10)) * 60_000;  // отвлёкся — наряд сдан позже срока
@@ -70,8 +71,9 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       const key = bank.answers[a.task.key]?.[instanceOf(srv, a)] ?? {};
       const inst = bank.tasks[a.task.key]!.instances[instanceOf(srv, a)]!;
       const zones = inst.photo ? bank.zones[inst.photo] ?? [] : [];
-      const { response, inspect } = solve(a.task.engine, a.payload as Record<string, any>, key, ok, zones);
+      const { response, inspect, locate } = solve(a.task.engine, a.payload as Record<string, any>, key, ok, zones, photoZones(inst));
       for (const pid of inspect) srv.inspect(a.id, pid);
+      for (const p of locate ?? []) srv.locate(a.id, p.x, p.y);
       const actions: Action[] = [];
       let t = 2000 + Math.floor(rnd() * 4000);
       for (const m of (response.marks ?? []) as { x: number; y: number }[]) { actions.push({ seq: actions.length + 1, kind: "click", tMs: t, x: m.x, y: m.y, zoom: 1 }); t += 3000 + Math.floor(rnd() * 5000); }
@@ -97,7 +99,7 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
           clock += 8000;
           const key = bank.answers[nx.attempt.task.key]?.[instanceOf(srv, nx.attempt)] ?? {};
           const inst = bank.tasks[nx.attempt.task.key]!.instances[instanceOf(srv, nx.attempt)]!;
-          const { response } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, true, inst.photo ? bank.zones[inst.photo] ?? [] : []);
+          const { response } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, true, inst.photo ? bank.zones[inst.photo] ?? [] : [], photoZones(inst));
           await srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 5000, ...((response.marks?.[0]) ?? {}) }]);
         }
       } else {
@@ -136,8 +138,9 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       clock += 9000 + Math.floor(rnd() * 20000);
       const inst = bank.tasks[nx.attempt.task.key]!.instances[instanceOf(srv, nx.attempt)]!;
       const key = bank.answers[nx.attempt.task.key]?.[instanceOf(srv, nx.attempt)] ?? {};
-      const { response, inspect } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, rnd() < okRate, inst.photo ? bank.zones[inst.photo] ?? [] : []);
+      const { response, inspect, locate } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, rnd() < okRate, inst.photo ? bank.zones[inst.photo] ?? [] : [], photoZones(inst));
       for (const pid of inspect) srv.inspect(nx.attempt.id, pid);
+      for (const p of locate ?? []) srv.locate(nx.attempt.id, p.x, p.y);
       await srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 6000, ...((response.marks?.[0]) ?? {}) }]);
     }
   };

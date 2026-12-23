@@ -92,13 +92,27 @@ class Bank(unittest.TestCase):
                 elif e == "match":
                     resp = {"pairs": a["pairs"]}
                 elif e == "uart":
-                    resp = {"value": hex(a["byte"])}
+                    resp = {"value": f"{a['byte']:08b}" if p.get("ask") == "bin" else hex(a["byte"])}
+                elif e == "uartbuild":
+                    resp = {"bits": [0] + [(a["byte"] >> k) & 1 for k in range(8)] + [1]}
+                elif e == "order":
+                    resp = {"order": a["order"]}
+                elif e == "series":
+                    marks = []
+                    for st, ps in zip(a["steps"], p["steps"]):
+                        zs = {z["id"]: z for z in zones[p["photos"][ps["photo"]]]}
+                        poly = zs[st["targets"][0]]["poly"]
+                        marks.append({"x": sum(q[0] for q in poly) / len(poly), "y": sum(q[1] for q in poly) / len(poly)})
+                    resp = {"marks": marks}
                 else:
                     resp = {"value": str(a["number"]["value"]) if "number" in a else
                             (hex(a["hex"]) if "hex" in a else a["text"][0])}
                 ph = self.pub["photos"].get(inst.get("photo") or "", {"width": 1, "height": 1})
                 ctx = {"zones": zones.get(inst.get("photo") or "", []), "width": ph["width"], "height": ph["height"],
-                       "inspected": a.get("mustInspect", [])}
+                       "inspected": a.get("mustInspect", []) + [f"@{z['id']}" for z in a.get("faultZones") or []]}
+                if inst.get("photos"):
+                    ctx["photos"] = {pid: {"zones": zones.get(pid, []), "width": self.pub["photos"][pid]["width"],
+                                           "height": self.pub["photos"][pid]["height"]} for pid in inst["photos"]}
                 r = check(e, p, a, validate_response(e, p, resp), ctx)
                 self.assertEqual(r["result"], "correct", f"{key}#{inst.get('id')}")
 

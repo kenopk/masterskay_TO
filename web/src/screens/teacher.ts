@@ -1,5 +1,6 @@
 // Кабинет преподавателя: 10 таблица группы (§11: фильтр по группе, поиск, сортировки, «Пройдено», массовые действия),
 // 11 разбор студента (клики на фото, даты), аттестация (код на пару, проверка акта, защита), частые ошибки, выгрузка.
+import { plainRich, woName } from "../core/text.ts";
 import type { Access, Act, Api, AttemptDetail, AttemptRow, Cell, Grade, GroupTable, Outline, Schedule, ScheduleChange, ScheduleRow, ScheduleRule, StudentPatch } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, btn, css, field, h, icon, link, modal, nn, pad3, rowMenu, s, toast } from "../ui/dom.ts";
@@ -154,7 +155,7 @@ async function scheduleDialog(c: Ctx, groups: Group[], outline: Outline, g: numb
       sched = r.schedule;
       const fresh = r.schedule.rows.find((x) => x.kind === u.row.kind && x.target === u.row.target);
       if (fresh) paint(u, fresh);
-      toast(state === "open" ? `${u.row.kind === "exam" ? "Аттестация открыта" : `Наряд ${u.row.no} открыт`}` : `${u.row.kind === "exam" ? "Аттестация закрыта" : `Наряд ${u.row.no} закрыт`}`);
+      toast(state === "open" ? `${u.row.kind === "exam" ? "Аттестация открыта" : `${woName(u.row.no)} открыт`}` : `${u.row.kind === "exam" ? "Аттестация закрыта" : `${woName(u.row.no)} закрыт`}`);
     } catch (e) { fail(e instanceof ApiError ? e.message : "Не удалось сохранить"); }
   };
   const load = async () => {
@@ -165,11 +166,11 @@ async function scheduleDialog(c: Ctx, groups: Group[], outline: Outline, g: numb
       nowLine.textContent = `Время московское, по часам сервера: сейчас ${fmtMsk(schedule.serverNow)}.`;
       const inherit = scope === "all" ? "Открыт (без правила)" : "Как для всех групп";
       rows = schedule.rows.map((r) => {
-        const sel = h("select", { "aria-label": `${r.kind === "exam" ? r.title : `Наряд ${r.no}`}: режим` },
+        const sel = h("select", { "aria-label": `${r.kind === "exam" ? r.title : `${woName(r.no)}`}: режим` },
           h("option", { value: "" }, inherit),
           h("option", { value: "open" }, "Открыт сразу"), h("option", { value: "date" }, "Откроется по дате"), h("option", { value: "closed" }, "Закрыт")) as HTMLSelectElement;
         const dt = (lbl: string) => h("input", { type: "text", class: "mono sch-dt", placeholder: "ДД.ММ.ГГГГ ЧЧ:ММ", autocomplete: "off", spellcheck: "false",
-          "aria-label": `${r.kind === "exam" ? r.title : `Наряд ${r.no}`}: ${lbl}` }) as HTMLInputElement;
+          "aria-label": `${r.kind === "exam" ? r.title : `${woName(r.no)}`}: ${lbl}` }) as HTMLInputElement;
         const u: RowUi = { row: r, sel, opens: dt("когда открыть"), closes: dt("когда закрыть (необязательно)"), status: h("p", {}), el: h("li", {}) };
         sel.addEventListener("change", () => { syncInputs(u); if (sel.value === "date" && !u.opens.value) u.opens.focus(); });
         u.el.className = `sch-row ${r.kind === "exam" ? "sch-exam" : ""}`.trim();
@@ -277,7 +278,7 @@ async function timeLimitsDialog(c: Ctx, groups: Group[], outline: Outline, g: nu
       inputs = [];
       const rows = limits.rows.map((r) => {
         const inp = h("input", { type: "text", inputmode: "numeric", class: "tl-min mono", value: r.minutes ?? "", placeholder: r.defaultMinutes != null ? String(r.defaultMinutes) : "—",
-          "aria-label": `${r.kind === "exam" ? r.title : `Наряд ${r.no} «${r.title}»`}, минут`, maxlength: 3, autocomplete: "off" }) as HTMLInputElement;
+          "aria-label": `${r.kind === "exam" ? r.title : `${woName(r.no)} «${r.title}»`}, минут`, maxlength: 3, autocomplete: "off" }) as HTMLInputElement;
         inputs.push({ kind: r.kind, target: r.target, inp, was: r.minutes });
         const note = scope !== "all" && r.minutes == null && r.defaultMinutes != null ? `по умолчанию ${r.defaultMinutes} мин` : r.minutes == null ? "без ограничения" : "";
         return h("tr", { class: r.kind === "exam" ? "tl-exam" : "" },
@@ -379,8 +380,8 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
   };
   const sync = () => history.replaceState(null, "", scopeHref("t", sc, extra()));
   const gName = sc.g === "all" ? "Все группы" : `Группа ${groups.find((x) => x.id === sc.g)?.name ?? ""}`;
-  const title = h("h1", { class: "display-s" }, level === "chapter" ? `${gName} · Глава ${ch?.no ?? 1}` : level === "wo" ? `${gName} · Наряд ${wo!.no}` : `${gName} · ${wo!.no} · №${tk!.no}`);
-  const sub = level === "chapter" ? null : h("p", { class: "t-sub" }, level === "wo" ? `«${wo!.title}» — по заданиям` : `«${tk!.title}» — по студентам`);
+  const title = h("h1", { class: "display-s" }, level === "chapter" ? `${gName} · Глава ${ch?.no ?? 1}` : level === "wo" ? `${gName} · ${woName(wo!.no)}` : `${gName} · ${wo!.no} · №${tk!.no}`);
+  const sub = level === "chapter" ? null : h("p", { class: "t-sub" }, level === "wo" ? `«${wo!.title}» — по заданиям` : `«${plainRich(tk!.title)}» — по студентам`);
   const meta = h("p", { class: "mono muted small" });
   const tableBox = h("div", { class: "tbl-wrap", tabindex: "0", role: "region", "aria-label": "Таблица студентов (прокрутка)" });
   const actRow = h("div", { class: "act-row" });
@@ -490,7 +491,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
     let head: Kid[], body: (r: Row) => Kid[];
     if (level === "chapter") {
       const wos = data.columns.filter((x) => x.kind === "wo");
-      head = [...leadHead(), ...wos.map((x) => drillTh(x.no, `наряд ${x.no} «${x.title}» по заданиям`, { ...sc, wo: x.id, task: null }, "wo-col")),
+      head = [...leadHead(), ...wos.map((x) => drillTh(x.no, `${woName(x.no, true)} «${x.title}» по заданиям`, { ...sc, wo: x.id, task: null }, "wo-col")),
         sortTh("Глава", "progress"), sortTh("Аттестация", "attestation"), sortTh("Дата прохождения", "completed"), menuHead];
       body = (r) => {
         const a = r.cells.attestation;
@@ -501,7 +502,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
       };
     } else if (level === "wo") {
       const ts = taskCols();
-      head = [...leadHead(), ...ts.map((x) => drillTh(`№${x.no}`, `задание №${x.no} «${x.title}» по студентам`, { ...sc, task: x.id }, "wo-col task-col")),
+      head = [...leadHead(), ...ts.map((x) => drillTh(`№${x.no}`, `задание №${x.no} «${plainRich(x.title)}» по студентам`, { ...sc, task: x.id }, "wo-col task-col")),
         sortTh("Решено", "progress"), sortTh("Наряд закрыт", "wo"), menuHead];
       body = (r) => [...lead(r), ts.map((x) => h("td", { class: "c" }, taskCellView(r.cells[x.id]))),
         h("td", { class: "mono" }, `${r.progressPct ?? 0} %`),
@@ -685,11 +686,11 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
         { label: t.ch.total.manual ? "Изменить оценку…" : "Поставить оценку…", icon: "edit", onclick: () => void gradeDialog(c, uid, t.ch) },
         t.ch.total.manual ? { label: "Снять ручную оценку", icon: "cross", onclick: async () => { await c.api.tSetGrade(uid, t.ch.id, null); toast("Ручная оценка снята"); c.rerender(); } } : null,
         { label: "Сменить вариант главы…", icon: "returns", onclick: () => void variantDialog(c, uid, t.ch.id, t.ch.id === sc.ch ? st.variant : null) }]);
-      if (t.kind === "wo") return t.wo.status === "not_started" ? null : rowMenu(`Действия: наряд ${t.wo.no}`, [
+      if (t.kind === "wo") return t.wo.status === "not_started" ? null : rowMenu(`Действия: ${woName(t.wo.no, true)}`, [
         { label: "Сбросить наряд", icon: "reset", danger: true, onclick: async () => {
           const runId = await runIdOf(t.ch.id, t.wo.id);
           if (!runId) { toast("Нет прохождения для сброса"); return; }
-          const v = await modal({ title: `Сбросить наряд ${t.wo.no}?`, body: h("p", {}, "Старое прохождение уйдёт в архив (не удаляется), студент начнёт наряд заново."),
+          const v = await modal({ title: `Сбросить ${woName(t.wo.no, true)}?`, body: h("p", {}, "Старое прохождение уйдёт в архив (не удаляется), студент начнёт наряд заново."),
             actions: [{ label: "Отмена", value: "cancel" }, { label: "Сбросить", value: "ok", kind: "danger", icon: "reset" }] });
           if (v === "ok") { await c.api.tResetRun(runId); toast("Наряд сброшен"); c.rerender(); }
         } },
@@ -826,7 +827,7 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
     }));
   box.replaceChildren(
     h("p", { class: "mono small" }, `${caps(d.label)} · вариант ${pad3(d.variant)} · ${d.mode === "train" ? "наряд" : d.mode === "endless" ? "тренировка" : "аттестация"}`),
-    h("h2", {}, d.task.title), h("div", { class: "row between wrap" }, tabs, nav),
+    h("h2", {}, plainRich(d.task.title)), h("div", { class: "row between wrap" }, tabs, nav),
     h("div", { class: `att-grid ${photo ? "" : "no-photo"}` }, photo, info),
     h("p", { class: "caps" }, "Лента времени"), tl,
     h("p", { class: "muted small" }, "Верный ответ видит только преподаватель."));

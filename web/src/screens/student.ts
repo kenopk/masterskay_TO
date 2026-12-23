@@ -9,7 +9,7 @@ import { block, inline, lectureHref } from "../ui/lecture.ts";
 import { worksTable } from "../ui/works.ts";
 import { bigDigits, flag, posterHead } from "../ui/sheet.ts";
 import { dayKey, pickFacts } from "../core/facts.ts";
-import { fmtDate, fullName, plural } from "../core/text.ts";
+import { fmtDate, fullName, plural, woName } from "../core/text.ts";
 import { fmtMskAt } from "../core/msk.ts";
 import { woOpen } from "../core/next.ts";
 import { passwordInput } from "./auth.ts";
@@ -62,7 +62,7 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
     card = h("section", { class: "cont-card", "aria-labelledby": "cont-h" },
       h("div", { class: "cont-text" },
         h("p", { class: "caps" }, started ? "Продолжить" : "Начать"),
-        h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · Наряд ${w.no} «${w.title}»`),
+        h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · ${woName(w.no)} «${w.title}»`),
         started ? h("div", { class: "cont-prog" }, h("span", { class: "muted" }, `Задание ${Math.min(w.correct + 1, w.total)} из ${w.total}`), woSegs(w)) : h("p", { class: "muted" }, `${w.taskCount} ${plural(w.taskCount, "задание", "задания", "заданий")}`)),
       link(started ? "Продолжить" : "Начать", `#/work-order/${w.id}`, { kind: "primary", iconEnd: "arrow", cls: "cont-btn" }),
       bigDigits(nn2(cont.ch.no), "cc-digits"));
@@ -70,7 +70,7 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
     // §14.3: открытых нарядов нет — следующий откроется по расписанию преподавателя
     const w = waitingWo(cont.ch)!;
     card = h("section", { class: "cont-card wait", "aria-labelledby": "cont-h" },
-      h("div", { class: "cont-text" }, h("p", { class: "caps" }, "Следующий наряд"), h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · Наряд ${w.no} «${w.title}»`),
+      h("div", { class: "cont-text" }, h("p", { class: "caps" }, "Следующий наряд"), h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · ${woName(w.no)} «${w.title}»`),
         h("p", { class: "cont-wait" }, icon("lock"), `${accessText(w.access)} (МСК)`)),
       link("К главе", `#/chapter/${cont.ch.id}`, { kind: "secondary", iconEnd: "arrow", cls: "cont-btn" }),
       bigDigits(nn2(cont.ch.no), "cc-digits"));
@@ -160,7 +160,7 @@ export async function chapterScreen(c: Ctx): Promise<void> {
   const locked = ch.state === "locked";
   const wait = !locked && !nw && !staff ? waitingWo(ch) : null;
   const main = locked ? null
-    : nw ? link(`${nw.status === "in_progress" ? "Продолжить" : "Начать"} наряд ${nw.no}`, `#/work-order/${nw.id}`, { kind: "primary", iconEnd: "arrow" })
+    : nw ? link(`${nw.status === "in_progress" ? "Продолжить" : "Начать"} ${woName(nw.no, true)}`, `#/work-order/${nw.id}`, { kind: "primary", iconEnd: "arrow" })
     : ch.hasAttestation && !ch.completedAt && !staff ? link("К аттестации", `#/attestation?chapter=${ch.id}`, { kind: "primary", iconEnd: "arrow" }) : null;
   const ribbon = h("header", { class: "ch-ribbon" },
     h("div", { class: "rb-text" },
@@ -168,7 +168,7 @@ export async function chapterScreen(c: Ctx): Promise<void> {
       h("p", { class: "rb-k" }, `Глава ${ch.no}`, ch.draft ? draftBadge() : null),
       h("h1", {}, ch.title),
       h("p", { class: "rb-st" }, locked ? `Закрыто до аттестации главы ${ch.no - 1}` : ws.length ? `Закрыто ${closed} из ${ws.length} ${plural(ws.length, "наряда", "нарядов", "нарядов")}` : "Наряды готовятся"),
-      wait ? h("p", { class: "rb-wait" }, icon("lock"), `Наряд ${wait.no}: ${accessText(wait.access).toLowerCase()} (МСК)`) : null,
+      wait ? h("p", { class: "rb-wait" }, icon("lock"), `${woName(wait.no)}: ${accessText(wait.access).toLowerCase()} (МСК)`) : null,
       main ? h("div", { class: "rb-act" }, main) : null),
     posterDigits({ text: nn2(ch.no), img: { src: "public/img/cutout-dimm-up.png", alt: "", cls: "cut-dimm" }, label: `Глава ${nn2(ch.no)}`, cls: "rb-digits" }),
     h("div", { class: "rb-credit" }, creditLine(CUTOUT_CREDITS.dimm)));

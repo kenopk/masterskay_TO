@@ -8,13 +8,16 @@ export type PhotoPick = { instance: number; variant: number; repeat: boolean };
 export async function choosePhoto(o: {
   key: string; variant: number; variantMap: number[]; instances: number[];
   photoOf: (instance: number) => string | null;
+  /** серия / сравни: все фото экземпляра (свежий — если не видено ни одно); по умолчанию [photoOf] */
+  photosOf?: (instance: number) => string[];
   /** фото → когда последний раз показано (ISO) */
   seen: ReadonlyMap<string, string>;
 }): Promise<PhotoPick> {
   const { key, variant, variantMap, instances, photoOf, seen } = o;
+  const pics = o.photosOf ?? ((i: number) => { const p = photoOf(i); return p ? [p] : []; });
   const nominal = instances.includes(variantMap[variant - 1] ?? -1) ? variantMap[variant - 1]! : instances[0] ?? 0;
-  const fresh = (i: number) => { const p = photoOf(i); return !p || !seen.has(p); };
-  if (!instances.some((i) => photoOf(i))) return { instance: nominal, variant, repeat: false };
+  const fresh = (i: number) => !pics(i).some((p) => seen.has(p));
+  if (!instances.some((i) => pics(i).length)) return { instance: nominal, variant, repeat: false };
   if (fresh(nominal)) return { instance: nominal, variant, repeat: false };
   for (let k = 1; k < VARIANTS; k++) {
     const vk = returnVariant(variant, k);
@@ -27,7 +30,7 @@ export async function choosePhoto(o: {
   const byHash = (a: number, z: number) => h.get(a)! - h.get(z)! || a - z;
   const free = instances.filter(fresh);
   if (free.length) return { instance: [...free].sort(byHash)[0]!, variant, repeat: false };
-  const last = (i: number) => seen.get(photoOf(i) ?? "") ?? "";
+  const last = (i: number) => pics(i).map((p) => seen.get(p) ?? "").sort().pop() ?? "";
   const best = [...instances].sort((a, z) => (last(a) < last(z) ? -1 : last(a) > last(z) ? 1 : byHash(a, z)))[0]!;
   const back = variantMap.indexOf(best);
   return { instance: best, variant: back >= 0 ? back + 1 : variant, repeat: true };

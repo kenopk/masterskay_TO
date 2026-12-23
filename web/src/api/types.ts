@@ -7,8 +7,8 @@ export type Me = { id: number; login: string; role: Role; name: Name; group: { i
   /** §12.2: вошёл паролем, который задал преподаватель — предложить (не требовать) сменить */
   passwordFromTeacher?: boolean };
 
-export type TaskType = "T01" | "T02" | "T03" | "T04" | "T05" | "T06" | "T08" | "T11" | "T17" | "Q";
-export type Engine = "find" | "label" | "diag" | "choice" | "match" | "input" | "uart";
+export type TaskType = "T01" | "T02" | "T03" | "T04" | "T05" | "T06" | "T08" | "T11" | "T17" | "T20" | "T21" | "T22" | "T23" | "T24" | "T25" | "T26" | "Q";
+export type Engine = "find" | "label" | "diag" | "choice" | "match" | "input" | "uart" | "series" | "order" | "uartbuild";
 /** §12.4: lectureId/anchor — открыть лекцию на нужном пункте (GET /lectures/{lectureId}, раздел с id = anchor) */
 export type LectureRef = { label: string; url: string | null; lectureId?: string | null; anchor?: string | null };
 export type Mode = "train" | "endless" | "exam";
@@ -86,20 +86,30 @@ export type Option = { id: string; text: string };
 
 // payload по движкам (§4.5) — без ответов
 export type PayloadFind = { mode: "single" | "all" };
-export type PayloadLabel = { zones: { id: string; poly: [number, number][] }[]; labels: Option[] };
+/** pins — «подпиши» (T22): булавки в центрах зон, подписи перетаскиваются */
+export type PayloadLabel = { zones: { id: string; poly: [number, number][] }[]; labels: Option[]; pins?: boolean };
 export type PayloadDiag = {
   client: { name: string; request: string; specs?: string };
   points: { id: string; label: string; at?: Pt }[]; causes: Option[]; actions: Option[];
 };
-export type PayloadChoice = { options: Option[]; multiple: boolean };
+/** highlight — «что это» (T21): подсвеченная зона на фото; photos — «сравни» (T23): вариант i = фото i */
+export type PayloadChoice = { options: Option[]; multiple: boolean; highlight?: [number, number][]; photos?: string[] };
 export type PayloadMatch = { left: Option[]; right: Option[] };
 export type PayloadInput = { kind: "number" | "text" | "hex"; unit: string | null };
-export type PayloadUart = { format: "8N1"; bits: (0 | 1)[]; ask: "hex" };
-export type Payload = PayloadFind | PayloadLabel | PayloadDiag | PayloadChoice | PayloadMatch | PayloadInput | PayloadUart;
+export type PayloadUart = { format: "8N1"; bits: (0 | 1)[]; ask: "hex" | "bin" };
+/** T26: дан байт (value в виде show), студент строит кадр */
+export type PayloadUartBuild = { format: "8N1"; show: "hex" | "bin" | "char"; value: string };
+/** T20: серия — фото (id, по порядку AttemptView.photos) и шаги «найди X на фото N» */
+export type PayloadSeries = { photos: string[]; steps: { photo: number; title: string }[] };
+/** T25: порядок — шаги (photo — номер в AttemptView.photos) */
+export type PayloadOrder = { items: { id: string; text: string; photo?: number }[] };
+export type Payload = PayloadFind | PayloadLabel | PayloadDiag | PayloadChoice | PayloadMatch | PayloadInput | PayloadUart
+  | PayloadUartBuild | PayloadSeries | PayloadOrder;
 
 export type Response =
   | { marks: Pt[] } | { assign: Record<string, string> } | { cause: string; action: string }
-  | { selected: string[] } | { pairs: Record<string, string> } | { value: string };
+  | { selected: string[] } | { pairs: Record<string, string> } | { value: string }
+  | { marks: (Pt | null)[] } | { order: string[] } | { bits: (0 | 1)[] };
 
 export type AttemptView = {
   id: number; runId: number; mode: Mode; isReturn: boolean;
@@ -107,6 +117,8 @@ export type AttemptView = {
     /** §12.6: задание — черновик на проверку заказчика */
     draft?: boolean };
   variant: number; bankVersion: string; hintLevel: 0 | 1 | 2 | 3; photo: PhotoView | null; payload: Payload;
+  /** серия / сравни / порядок: все фото экземпляра */
+  photos?: PhotoView[];
 };
 export type ActionKind = "click" | "unmark" | "assign" | "select" | "input" | "zoom" | "inspect";
 export type Action = { seq: number; kind: ActionKind; tMs: number; x?: number; y?: number; zoom?: number; data?: object };
@@ -129,7 +141,9 @@ export type TaskBundle = { attempt: AttemptView; draft: Response | null; run: Ru
   prev: { result: AnswerResult["result"]; feedback: AnswerResult["feedback"] | null; requeued: boolean } | null; inspected: Fact[] };
 export type SolvedSlot = { solved: { no: number; of: number; key: string; title: string; text: string; answeredAt: string | null; attempts: number }; run: RunState };
 export type RunDone = { done: true; run: RunState };
-export type Fact = { pointId: string; label: string; text: string; norm: boolean; extra: string | null };
+/** Факт осмотра (стенд). Новый табличный вид — tool · expect · actual · why; located — найденное на фото место неисправности. */
+export type Fact = { pointId: string; label: string; text: string; norm: boolean; extra: string | null;
+  tool?: string; expect?: string; actual?: string; why?: string; located?: boolean; at?: Pt | null };
 export type EventKind = "tab_hidden" | "tab_visible" | "copy" | "paste";
 
 export type ExamAttemptState = { id: number; runId: number; chapterId: string; total: number; answered: number; startedAt: string; closesAt: string; timePerTaskSec: number | null;
@@ -316,6 +330,8 @@ export interface Api {
   saveDraft(attemptId: number, response: Response | null): Promise<{ ok: true; savedAt: string | null; run: RunState }>;
   answer(attemptId: number, response: Response, actions: Action[]): Promise<AnswerResult | ExamAccepted>;
   inspect(attemptId: number, pointId: string): Promise<{ fact: Fact }>;
+  /** стенд: клик по фото — попал в место неисправности или «Здесь ошибки нет» */
+  locate(attemptId: number, x: number, y: number): Promise<{ hit: boolean; text: string; fact?: Fact }>;
   events(runId: number, events: { kind: EventKind; at: string; data?: object }[]): Promise<{ ok: true }>;
   // 4.3
   attestationJoin(code: string): Promise<{ exam: ExamAttemptState }>;

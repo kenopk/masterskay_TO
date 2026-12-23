@@ -13,14 +13,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.lab_content import ERROR_CODES, PLACE_MORE, TASKS_MORE  # noqa: E402  (контент раунда 3, МЕТОДИСТ)
 
 # наряд → задания (id задания уникален в наряде; номер — следующий после последнего). Задание из TASKS, которого
 # нет в PLACE у наряда, из этого наряда убирается (перенос между нарядами).
 PLACE = {
-    "chapter-1/wo-1.9": ["lab1", "compare", "order"],
+    "chapter-1/wo-1.9": ["lab1"],
     "chapter-1/wo-1.10": ["lab2", "whatis", "tagmcu"],
     "chapter-1/wo-1.2": ["uartbin", "uartbuild"],
+    # порядок сборки без фото шагов — не в Лабу 1 (заказчик: «порядок сборки по фото»), а в наряд «Сборка» главы 2
+    "chapter-2/wo-2.15": ["order"],
 }
+# раунд 3 (tools/lab_content.py): дописать задания; в нарядах Лаб — порядок показа ниже (фото и текст чередуются)
+for _wo, _ids in PLACE_MORE.items():
+    PLACE.setdefault(_wo, [])
+    PLACE[_wo] += [i for i in _ids if i not in PLACE[_wo]]
+LAB_ORDER = {
+    "chapter-1/wo-1.9": ["lab1", "l1whatis", "q-bus", "lab1case", "l1cool", "q-air", "l1all", "lab1board", "l1slot", "q-slot", "l1count",
+                         "lab1power", "l1power", "q-psu", "q-fanhdr", "lab1front", "l1drive", "q-drive", "l1tag", "l1compare", "l1defect", "q-form",
+                         "q-cmos", "q-to"],
+    "chapter-1/wo-1.10": ["lab2", "whatis", "q-usbuart", "lab2pwr", "l2usb", "q-usbtype", "q-ldo", "l2chip", "lab2core", "q-clk", "l2conn",
+                          "q-dbg", "tagmcu", "lab2io", "l2btn", "q-boot", "l2all", "q-led", "l2count", "l2compare"],
+}
+for _wo, _ids in LAB_ORDER.items():
+    assert sorted(_ids) == sorted(PLACE[_wo]), (_wo, set(_ids) ^ set(PLACE[_wo]))
+    PLACE[_wo] = list(_ids)
 
 # новые наряды Лаб (order-v3 МЕТОДИСТА §6): создаются, если файла нет; ставятся ПЕРВЫМИ в chapter.json
 # (и их участки — первыми в sections: экран главы показывает наряды по участкам)
@@ -134,6 +153,8 @@ TASKS: dict[str, tuple[dict, dict | None]] = {
     }, None),
 }
 
+TASKS.update(TASKS_MORE)   # раунд 3: lab1, lab2, whatis, compare переопределены там же
+
 ORDER_STEPS = [
     ("s1", "Установить стойки и заглушку задней панели в корпус"),
     ("s2", "Поднять рычаг сокета и установить процессор по ключу"),
@@ -222,8 +243,18 @@ def ensure_lab_work_orders() -> None:
     save(ch_p, ch)
 
 
+def merge_error_codes() -> None:
+    """Коды ТАКТ раунда 3 — в chapter-1/errors.json (генератор МЕТОДИСТА его перезаписывает, поэтому дописываем здесь)."""
+    p = CONTENT / "chapter-1" / "errors.json"
+    d = load(p)
+    for code, e in ERROR_CODES.items():
+        d.setdefault("codes", {})[code] = e
+    save(p, d)
+
+
 def main() -> int:
     ensure_lab_work_orders()
+    merge_error_codes()
     changed = []
     # перенос: убрать наши задания из нарядов главы 1, где их нет в PLACE
     for wo_p in sorted((CONTENT / "chapter-1").glob("wo-*.json")):
@@ -261,6 +292,11 @@ def main() -> int:
             else:
                 ans.get("answers", {}).pop(tid, None)
             changed.append(f"{wo}/{tid}")
+        if wo in LAB_ORDER:      # наряды Лаб целиком наши: порядок и номера — по LAB_ORDER
+            pos = {tid: n for n, tid in enumerate(LAB_ORDER[wo])}
+            tasks.sort(key=lambda t: pos.get(t["id"], len(pos)))
+            for n, t in enumerate(tasks, 1):
+                t["no"] = n
         if wo == HEX_TITLE[0]:
             t = next((t for t in tasks if t["id"] == HEX_TITLE[1]), None)
             if t is not None:

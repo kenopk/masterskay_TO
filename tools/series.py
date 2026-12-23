@@ -47,7 +47,15 @@ def available(spec: dict, photos: dict) -> dict[str, list[tuple[dict, list[str]]
             continue
         if pid in spec.get("skipPhotos", []) or set(ph.get("flags") or []) & set(spec.get("skipFlags", [])):
             continue
-        av = [(a, t) for a in spec["asks"] if (t := _targets(ph, a["accept"], min_rank))]
+        kinds_here = {z.get("kind") for z in ph.get("zones", []) if not z.get("background")}
+        av, seen_t = [], set()
+        for a in spec["asks"]:
+            if kinds_here & set(a.get("notZones", [])) or not (t := _targets(ph, a["accept"], min_rank)):
+                continue
+            if frozenset(t) in seen_t:
+                continue    # тот же ответ, что у вопроса выше («стабилизатор» и «стабилизатор 5 → 3,3 В»): берём первый
+            seen_t.add(frozenset(t))
+            av.append((a, t))
         if len(av) >= spec.get("minAsks", 2):
             out[pid] = av
     return out
@@ -145,6 +153,6 @@ def check_spec(key: str, spec, kinds: dict, errors: list) -> None:
         if a["id"] in ids:
             errors.append(f"{key}: series — повтор id {a['id']}")
         ids.add(a["id"])
-        for k in list(a["accept"]) + list((a.get("errors") or {}).keys()):
+        for k in list(a["accept"]) + list((a.get("errors") or {}).keys()) + list(a.get("notZones", [])):
             if k not in known:
                 errors.append(f"{key}/{a['id']}: kind {k!r} нет в словаре баз {', '.join(bs)}")

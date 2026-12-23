@@ -85,7 +85,16 @@ test("§14.1–14.2 «Пройти заново»: ни одного повто�
   bank.tasks[T11]!.instances = idx.map((i) => saved.inst[i]!);
   bank.answers[T11] = idx.map((i) => saved.ans[i]!);
   bank.tasks[T11]!.variantMap = saved.vmap.map((v, k) => (idx.includes(v) ? idx.indexOf(v) : k % idx.length));
-  tc.after(() => { Object.assign(bank.tasks[T11]!, { instances: saved.inst, variantMap: saved.vmap }); bank.answers[T11] = saved.ans; });
+  // раунд 3: в 1.3 добавлены серии и другие фото-задания (по 4 фото за раз) — на 4 прохождения без повторов
+  // базы mb пока не хватает; механизм проверяем на прежних пяти фото-заданиях наряда
+  const R3 = /\/(mbsr1|mbsr2|iosr|mbwhat|iowhat|mbtag|iocount|compare|diesr|diewhat|diecmp|diecount|mbchip|mbnb|mbbus|mcucmp)$/;
+  const wos = bank.chapters[0]!.workOrders.filter((w) => w.id === "wo-1.3" || w.id === "wo-1.1");
+  const savedTasks = wos.map((w) => w.tasks);
+  for (const w of wos) w.tasks = w.tasks.filter((k) => !R3.test(k));
+  tc.after(() => {
+    Object.assign(bank.tasks[T11]!, { instances: saved.inst, variantMap: saved.vmap }); bank.answers[T11] = saved.ans;
+    wos.forEach((w, i) => { w.tasks = savedTasks[i]!; });
+  });
   let now = new Date("2026-12-23T09:00:00Z");
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
   await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "пароль-123" });

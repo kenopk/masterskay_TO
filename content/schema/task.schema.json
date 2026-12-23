@@ -389,10 +389,24 @@
     },
     "title": {
      "type": "string",
-     "description": "шаблон формулировки: {hex} {bin} {char}"
+     "description": "шаблон формулировки: {hex} {bin} {char} {dec}"
     },
     "sub": {
      "type": "string"
+    },
+    "bytes": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+     },
+     "description": "байты числами (вместо chars): адрес Modbus, код функции"
+    },
+    "okText": {
+     "type": "string",
+     "description": "шаблон текста «верно»: {hex} {bin} {char} {dec}"
     }
    },
    "additionalProperties": false
@@ -540,6 +554,9 @@
     },
     "multiple": {
      "type": "boolean"
+    },
+    "wave": {
+     "$ref": "#/$defs/uartWave"
     }
    },
    "additionalProperties": false
@@ -586,6 +603,9 @@
       "string",
       "null"
      ]
+    },
+    "wave": {
+     "$ref": "#/$defs/uartWave"
     }
    },
    "additionalProperties": false
@@ -1060,6 +1080,33 @@
     }
    },
    "additionalProperties": false
+  },
+  "uartWave": {
+   "type": "object",
+   "required": [
+    "format",
+    "bits"
+   ],
+   "additionalProperties": false,
+   "description": "кадр UART диаграммой (биты в порядке линии, D0 первым)",
+   "properties": {
+    "format": {
+     "enum": [
+      "8N1"
+     ]
+    },
+    "bits": {
+     "type": "array",
+     "minItems": 8,
+     "maxItems": 8,
+     "items": {
+      "enum": [
+       0,
+       1
+      ]
+     }
+    }
+   }
   }
  }
 }

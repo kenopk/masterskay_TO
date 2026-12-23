@@ -93,9 +93,11 @@ export type PayloadDiag = {
   points: { id: string; label: string; at?: Pt }[]; causes: Option[]; actions: Option[];
 };
 /** highlight — «что это» (T21): подсвеченная зона на фото; photos — «сравни» (T23): вариант i = фото i */
-export type PayloadChoice = { options: Option[]; multiple: boolean; highlight?: [number, number][]; photos?: string[] };
+/** wave — кадр UART на диаграмме для вопроса выбора/ввода (биты в порядке линии, D0 первым) */
+export type UartWave = { format: "8N1"; bits: (0 | 1)[] };
+export type PayloadChoice = { options: Option[]; multiple: boolean; highlight?: [number, number][]; photos?: string[]; wave?: UartWave };
 export type PayloadMatch = { left: Option[]; right: Option[] };
-export type PayloadInput = { kind: "number" | "text" | "hex"; unit: string | null };
+export type PayloadInput = { kind: "number" | "text" | "hex"; unit: string | null; wave?: UartWave };
 export type PayloadUart = { format: "8N1"; bits: (0 | 1)[]; ask: "hex" | "bin" };
 /** T26: дан байт (value в виде show), студент строит кадр */
 export type PayloadUartBuild = { format: "8N1"; show: "hex" | "bin" | "char"; value: string };

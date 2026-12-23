@@ -284,12 +284,12 @@
      "tol": 0.3
     },
     "errors": {
-     "43,7": "E-COOL-NOAIR",
      "43.7": "E-COOL-NOAIR",
+     "43,7": "E-COOL-NOAIR",
      "44": "E-COOL-NOAIR",
-     "49.5": "E-COOL-TEMP",
+     "49,5": "E-COOL-TEMP",
      "50": "E-COOL-TEMP",
-     "49,5": "E-COOL-TEMP"
+     "49.5": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 40 + 95 × 0,46 = 83,7 °C."
@@ -324,12 +324,12 @@
      "tol": 0.3
     },
     "errors": {
-     "45": "E-COOL-NOAIR",
      "45.1": "E-COOL-NOAIR",
      "45,1": "E-COOL-NOAIR",
+     "45": "E-COOL-NOAIR",
+     "35": "E-COOL-TEMP",
      "34,6": "E-COOL-TEMP",
-     "34.6": "E-COOL-TEMP",
-     "35": "E-COOL-TEMP"
+     "34.6": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 22 + 105 × 0,43 = 67,2 °C."
@@ -343,8 +343,8 @@
      "38": "E-COOL-NOAIR",
      "37.8": "E-COOL-NOAIR",
      "37,8": "E-COOL-NOAIR",
-     "30": "E-COOL-TEMP",
      "30.4": "E-COOL-TEMP",
+     "30": "E-COOL-TEMP",
      "30,4": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -356,12 +356,12 @@
      "tol": 0.3
     },
     "errors": {
+     "66": "E-COOL-NOAIR",
      "66,3": "E-COOL-NOAIR",
      "66.3": "E-COOL-NOAIR",
-     "66": "E-COOL-NOAIR",
-     "36": "E-COOL-TEMP",
+     "35.6": "E-COOL-TEMP",
      "35,6": "E-COOL-TEMP",
-     "35.6": "E-COOL-TEMP"
+     "36": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 22 + 170 × 0,39 = 88,3 °C."
@@ -372,11 +372,11 @@
      "tol": 0.3
     },
     "errors": {
-     "29": "E-COOL-NOAIR",
      "28,6": "E-COOL-NOAIR",
+     "29": "E-COOL-NOAIR",
      "28.6": "E-COOL-NOAIR",
-     "32.8": "E-COOL-TEMP",
      "32,8": "E-COOL-TEMP",
+     "32.8": "E-COOL-TEMP",
      "33": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -389,11 +389,11 @@
     },
     "errors": {
      "76": "E-COOL-NOAIR",
-     "75.9": "E-COOL-NOAIR",
      "75,9": "E-COOL-NOAIR",
-     "53,8": "E-COOL-TEMP",
+     "75.9": "E-COOL-NOAIR",
+     "54": "E-COOL-TEMP",
      "53.8": "E-COOL-TEMP",
-     "54": "E-COOL-TEMP"
+     "53,8": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 40 + 230 × 0,33 = 115,9 °C."
@@ -404,9 +404,9 @@
      "tol": 0.3
     },
     "errors": {
+     "52,5": "E-COOL-NOAIR",
      "52": "E-COOL-NOAIR",
      "52.5": "E-COOL-NOAIR",
-     "52,5": "E-COOL-NOAIR",
      "55": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -430,8 +430,8 @@
      "tol": 0.3
     },
     "errors": {
-     "56.2": "E-COOL-NOAIR",
      "56": "E-COOL-NOAIR",
+     "56.2": "E-COOL-NOAIR",
      "56,2": "E-COOL-NOAIR",
      "45": "E-COOL-TEMP"
     },
@@ -444,11 +444,11 @@
      "tol": 0.3
     },
     "errors": {
-     "45": "E-COOL-NOAIR",
-     "44.7": "E-COOL-NOAIR",
      "44,7": "E-COOL-NOAIR",
-     "32.8": "E-COOL-TEMP",
+     "44.7": "E-COOL-NOAIR",
+     "45": "E-COOL-NOAIR",
      "32,8": "E-COOL-TEMP",
+     "32.8": "E-COOL-TEMP",
      "33": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -472,9 +472,9 @@
      "tol": 0.3
     },
     "errors": {
+     "52,5": "E-COOL-NOAIR",
      "52": "E-COOL-NOAIR",
      "52.5": "E-COOL-NOAIR",
-     "52,5": "E-COOL-NOAIR",
      "52.6": "E-COOL-TEMP",
      "53": "E-COOL-TEMP",
      "52,6": "E-COOL-TEMP"
@@ -515,8 +515,8 @@
     },
     "errors": {
      "26": "E-COOL-NOAIR",
-     "30": "E-COOL-TEMP",
      "29,8": "E-COOL-TEMP",
+     "30": "E-COOL-TEMP",
      "29.8": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -529,11 +529,11 @@
     },
     "errors": {
      "104": "E-COOL-NOAIR",
-     "103,5": "E-COOL-NOAIR",
      "103.5": "E-COOL-NOAIR",
-     "49.6": "E-COOL-TEMP",
+     "103,5": "E-COOL-NOAIR",
+     "49,6": "E-COOL-TEMP",
      "50": "E-COOL-TEMP",
-     "49,6": "E-COOL-TEMP"
+     "49.6": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 22 + 230 × 0,45 = 125,5 °C."
@@ -544,12 +544,12 @@
      "tol": 0.3
     },
     "errors": {
-     "41": "E-COOL-NOAIR",
      "40,9": "E-COOL-NOAIR",
      "40.9": "E-COOL-NOAIR",
+     "41": "E-COOL-NOAIR",
      "51,4": "E-COOL-TEMP",
-     "51": "E-COOL-TEMP",
-     "51.4": "E-COOL-TEMP"
+     "51.4": "E-COOL-TEMP",
+     "51": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 40 + 95 × 0,43 = 80,8 °C."
@@ -561,9 +561,9 @@
     },
     "errors": {
      "85": "E-COOL-NOAIR",
-     "40,5": "E-COOL-TEMP",
      "40": "E-COOL-TEMP",
-     "40.5": "E-COOL-TEMP"
+     "40.5": "E-COOL-TEMP",
+     "40,5": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 28 + 250 × 0,34 = 113 °C."
@@ -622,11 +622,11 @@
      "tol": 0.3
     },
     "errors": {
-     "71,3": "E-COOL-NOAIR",
-     "71": "E-COOL-NOAIR",
      "71.3": "E-COOL-NOAIR",
-     "34": "E-COOL-TEMP",
+     "71": "E-COOL-NOAIR",
+     "71,3": "E-COOL-NOAIR",
      "33,5": "E-COOL-TEMP",
+     "34": "E-COOL-TEMP",
      "33.5": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -650,12 +650,12 @@
      "tol": 0.3
     },
     "errors": {
+     "44.1": "E-COOL-NOAIR",
      "44,1": "E-COOL-NOAIR",
      "44": "E-COOL-NOAIR",
-     "44.1": "E-COOL-NOAIR",
-     "35,2": "E-COOL-TEMP",
+     "35": "E-COOL-TEMP",
      "35.2": "E-COOL-TEMP",
-     "35": "E-COOL-TEMP"
+     "35,2": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 30 + 105 × 0,42 = 74,1 °C."
@@ -679,9 +679,9 @@
     },
     "errors": {
      "85": "E-COOL-NOAIR",
-     "48": "E-COOL-TEMP",
      "48,4": "E-COOL-TEMP",
-     "48.4": "E-COOL-TEMP"
+     "48.4": "E-COOL-TEMP",
+     "48": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 28 + 170 × 0,5 = 113 °C."
@@ -692,9 +692,9 @@
      "tol": 0.3
     },
     "errors": {
+     "97": "E-COOL-NOAIR",
      "96,6": "E-COOL-NOAIR",
      "96.6": "E-COOL-NOAIR",
-     "97": "E-COOL-NOAIR",
      "53": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -707,9 +707,9 @@
     },
     "errors": {
      "39": "E-COOL-NOAIR",
-     "30.7": "E-COOL-TEMP",
      "31": "E-COOL-TEMP",
-     "30,7": "E-COOL-TEMP"
+     "30,7": "E-COOL-TEMP",
+     "30.7": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 25 + 95 × 0,41 = 64 °C."
@@ -758,8 +758,8 @@
      "tol": 0.3
     },
     "errors": {
-     "76": "E-COOL-NOAIR",
      "76,5": "E-COOL-NOAIR",
+     "76": "E-COOL-NOAIR",
      "76.5": "E-COOL-NOAIR",
      "39": "E-COOL-TEMP"
     },
@@ -772,9 +772,9 @@
      "tol": 0.3
     },
     "errors": {
+     "67.5": "E-COOL-NOAIR",
      "67,5": "E-COOL-NOAIR",
      "68": "E-COOL-NOAIR",
-     "67.5": "E-COOL-NOAIR",
      "58": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -786,9 +786,9 @@
      "tol": 0.3
     },
     "errors": {
-     "32": "E-COOL-NOAIR",
      "32,3": "E-COOL-NOAIR",
      "32.3": "E-COOL-NOAIR",
+     "32": "E-COOL-NOAIR",
      "31.5": "E-COOL-TEMP",
      "31,5": "E-COOL-TEMP"
     },
@@ -801,12 +801,12 @@
      "tol": 0.3
     },
     "errors": {
-     "51": "E-COOL-NOAIR",
      "51,3": "E-COOL-NOAIR",
+     "51": "E-COOL-NOAIR",
      "51.3": "E-COOL-NOAIR",
+     "34,2": "E-COOL-TEMP",
      "34": "E-COOL-TEMP",
-     "34.2": "E-COOL-TEMP",
-     "34,2": "E-COOL-TEMP"
+     "34.2": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 28 + 125 × 0,41 = 79,2 °C."
@@ -818,8 +818,8 @@
     },
     "errors": {
      "26,7": "E-COOL-NOAIR",
-     "27": "E-COOL-NOAIR",
      "26.7": "E-COOL-NOAIR",
+     "27": "E-COOL-NOAIR",
      "27,2": "E-COOL-TEMP",
      "27.2": "E-COOL-TEMP"
     },
@@ -833,11 +833,11 @@
     },
     "errors": {
      "105.8": "E-COOL-NOAIR",
-     "105,8": "E-COOL-NOAIR",
      "106": "E-COOL-NOAIR",
-     "35,8": "E-COOL-TEMP",
+     "105,8": "E-COOL-NOAIR",
      "35.8": "E-COOL-TEMP",
-     "36": "E-COOL-TEMP"
+     "36": "E-COOL-TEMP",
+     "35,8": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 22 + 230 × 0,46 = 127,8 °C."
@@ -861,8 +861,8 @@
     },
     "errors": {
      "64,6": "E-COOL-NOAIR",
-     "65": "E-COOL-NOAIR",
      "64.6": "E-COOL-NOAIR",
+     "65": "E-COOL-NOAIR",
      "30": "E-COOL-TEMP",
      "30.5": "E-COOL-TEMP",
      "30,5": "E-COOL-TEMP"
@@ -892,12 +892,12 @@
      "tol": 0.3
     },
     "errors": {
-     "46,2": "E-COOL-NOAIR",
      "46": "E-COOL-NOAIR",
+     "46,2": "E-COOL-NOAIR",
      "46.2": "E-COOL-NOAIR",
      "45.2": "E-COOL-TEMP",
-     "45": "E-COOL-TEMP",
-     "45,2": "E-COOL-TEMP"
+     "45,2": "E-COOL-TEMP",
+     "45": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 40 + 105 × 0,44 = 86,2 °C."
@@ -908,8 +908,8 @@
      "tol": 0.3
     },
     "errors": {
-     "51": "E-COOL-NOAIR",
      "51,3": "E-COOL-NOAIR",
+     "51": "E-COOL-NOAIR",
      "51.3": "E-COOL-NOAIR",
      "42": "E-COOL-TEMP",
      "42,5": "E-COOL-TEMP",
@@ -924,12 +924,12 @@
      "tol": 0.3
     },
     "errors": {
-     "69.7": "E-COOL-NOAIR",
      "69,7": "E-COOL-NOAIR",
      "70": "E-COOL-NOAIR",
-     "50.2": "E-COOL-TEMP",
+     "69.7": "E-COOL-NOAIR",
+     "50,2": "E-COOL-TEMP",
      "50": "E-COOL-TEMP",
-     "50,2": "E-COOL-TEMP"
+     "50.2": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 40 + 170 × 0,41 = 109,7 °C."
@@ -953,8 +953,8 @@
     },
     "errors": {
      "70,5": "E-COOL-NOAIR",
-     "70": "E-COOL-NOAIR",
      "70.5": "E-COOL-NOAIR",
+     "70": "E-COOL-NOAIR",
      "43": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -967,8 +967,8 @@
     },
     "errors": {
      "101.2": "E-COOL-NOAIR",
-     "101": "E-COOL-NOAIR",
      "101,2": "E-COOL-NOAIR",
+     "101": "E-COOL-NOAIR",
      "42": "E-COOL-TEMP",
      "41,8": "E-COOL-TEMP",
      "41.8": "E-COOL-TEMP"
@@ -982,12 +982,12 @@
      "tol": 0.3
     },
     "errors": {
-     "60": "E-COOL-NOAIR",
      "59.5": "E-COOL-NOAIR",
+     "60": "E-COOL-NOAIR",
      "59,5": "E-COOL-NOAIR",
-     "35,2": "E-COOL-TEMP",
+     "35": "E-COOL-TEMP",
      "35.2": "E-COOL-TEMP",
-     "35": "E-COOL-TEMP"
+     "35,2": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 25 + 170 × 0,35 = 84,5 °C."
@@ -1010,11 +1010,11 @@
      "tol": 0.3
     },
     "errors": {
-     "60": "E-COOL-NOAIR",
      "59.5": "E-COOL-NOAIR",
+     "60": "E-COOL-NOAIR",
      "59,5": "E-COOL-NOAIR",
-     "34": "E-COOL-TEMP",
      "33,5": "E-COOL-TEMP",
+     "34": "E-COOL-TEMP",
      "33.5": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -1026,12 +1026,12 @@
      "tol": 0.3
     },
     "errors": {
-     "99": "E-COOL-NOAIR",
      "98,9": "E-COOL-NOAIR",
+     "99": "E-COOL-NOAIR",
      "98.9": "E-COOL-NOAIR",
      "40": "E-COOL-TEMP",
-     "39,5": "E-COOL-TEMP",
-     "39.5": "E-COOL-TEMP"
+     "39.5": "E-COOL-TEMP",
+     "39,5": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 28 + 230 × 0,43 = 126,9 °C."
@@ -1042,8 +1042,8 @@
      "tol": 0.3
     },
     "errors": {
-     "51": "E-COOL-NOAIR",
      "51,2": "E-COOL-NOAIR",
+     "51": "E-COOL-NOAIR",
      "51.2": "E-COOL-NOAIR",
      "42": "E-COOL-TEMP",
      "42,5": "E-COOL-TEMP",
@@ -1071,8 +1071,8 @@
     },
     "errors": {
      "73,1": "E-COOL-NOAIR",
-     "73.1": "E-COOL-NOAIR",
      "73": "E-COOL-NOAIR",
+     "73.1": "E-COOL-NOAIR",
      "36.5": "E-COOL-TEMP",
      "36": "E-COOL-TEMP",
      "36,5": "E-COOL-TEMP"
@@ -1086,9 +1086,9 @@
      "tol": 0.3
     },
     "errors": {
+     "25": "E-COOL-NOAIR",
      "24.7": "E-COOL-NOAIR",
      "24,7": "E-COOL-NOAIR",
-     "25": "E-COOL-NOAIR",
      "27,2": "E-COOL-TEMP",
      "27": "E-COOL-TEMP",
      "27.2": "E-COOL-TEMP"
@@ -1102,12 +1102,12 @@
      "tol": 0.3
     },
     "errors": {
-     "53,6": "E-COOL-NOAIR",
-     "53.6": "E-COOL-NOAIR",
      "54": "E-COOL-NOAIR",
+     "53.6": "E-COOL-NOAIR",
+     "53,6": "E-COOL-NOAIR",
      "47.6": "E-COOL-TEMP",
-     "48": "E-COOL-TEMP",
-     "47,6": "E-COOL-TEMP"
+     "47,6": "E-COOL-TEMP",
+     "48": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 35 + 105 × 0,51 = 88,6 °C."
@@ -1131,8 +1131,8 @@
     },
     "errors": {
      "26,7": "E-COOL-NOAIR",
-     "27": "E-COOL-NOAIR",
      "26.7": "E-COOL-NOAIR",
+     "27": "E-COOL-NOAIR",
      "36.5": "E-COOL-TEMP",
      "36": "E-COOL-TEMP",
      "36,5": "E-COOL-TEMP"
@@ -1171,8 +1171,8 @@
     },
     "errors": {
      "73.5": "E-COOL-NOAIR",
-     "73,5": "E-COOL-NOAIR",
      "74": "E-COOL-NOAIR",
+     "73,5": "E-COOL-NOAIR",
      "43": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -1185,9 +1185,9 @@
     },
     "errors": {
      "38": "E-COOL-NOAIR",
-     "42,6": "E-COOL-TEMP",
+     "42.6": "E-COOL-TEMP",
      "43": "E-COOL-TEMP",
-     "42.6": "E-COOL-TEMP"
+     "42,6": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 35 + 95 × 0,4 = 73 °C."
@@ -1198,12 +1198,12 @@
      "tol": 0.3
     },
     "errors": {
-     "51": "E-COOL-NOAIR",
      "51,3": "E-COOL-NOAIR",
+     "51": "E-COOL-NOAIR",
      "51.3": "E-COOL-NOAIR",
+     "52,5": "E-COOL-TEMP",
      "52": "E-COOL-TEMP",
-     "52.5": "E-COOL-TEMP",
-     "52,5": "E-COOL-TEMP"
+     "52.5": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 40 + 125 × 0,41 = 91,2 °C."
@@ -1214,12 +1214,12 @@
      "tol": 0.3
     },
     "errors": {
-     "29": "E-COOL-NOAIR",
      "28,6": "E-COOL-NOAIR",
+     "29": "E-COOL-NOAIR",
      "28.6": "E-COOL-NOAIR",
+     "31,2": "E-COOL-TEMP",
      "31": "E-COOL-TEMP",
-     "31.2": "E-COOL-TEMP",
-     "31,2": "E-COOL-TEMP"
+     "31.2": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 28 + 65 × 0,44 = 56,6 °C."
@@ -1230,12 +1230,12 @@
      "tol": 0.3
     },
     "errors": {
-     "76": "E-COOL-NOAIR",
      "76,5": "E-COOL-NOAIR",
+     "76": "E-COOL-NOAIR",
      "76.5": "E-COOL-NOAIR",
-     "48": "E-COOL-TEMP",
      "48,4": "E-COOL-TEMP",
-     "48.4": "E-COOL-TEMP"
+     "48.4": "E-COOL-TEMP",
+     "48": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 28 + 170 × 0,45 = 104,5 °C."
@@ -1246,8 +1246,8 @@
      "tol": 0.3
     },
     "errors": {
-     "39,9": "E-COOL-NOAIR",
      "40": "E-COOL-NOAIR",
+     "39,9": "E-COOL-NOAIR",
      "39.9": "E-COOL-NOAIR",
      "36,3": "E-COOL-TEMP",
      "36": "E-COOL-TEMP",
@@ -1262,8 +1262,8 @@
      "tol": 0.3
     },
     "errors": {
-     "46,2": "E-COOL-NOAIR",
      "46": "E-COOL-NOAIR",
+     "46,2": "E-COOL-NOAIR",
      "46.2": "E-COOL-NOAIR",
      "28.2": "E-COOL-TEMP",
      "28,2": "E-COOL-TEMP",
@@ -1278,11 +1278,11 @@
      "tol": 0.3
     },
     "errors": {
-     "79,9": "E-COOL-NOAIR",
      "80": "E-COOL-NOAIR",
      "79.9": "E-COOL-NOAIR",
-     "42": "E-COOL-TEMP",
+     "79,9": "E-COOL-NOAIR",
      "42.4": "E-COOL-TEMP",
+     "42": "E-COOL-TEMP",
      "42,4": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
@@ -1294,8 +1294,8 @@
      "tol": 0.3
     },
     "errors": {
-     "36,8": "E-COOL-NOAIR",
      "37": "E-COOL-NOAIR",
+     "36,8": "E-COOL-NOAIR",
      "36.8": "E-COOL-NOAIR",
      "27,2": "E-COOL-TEMP",
      "27": "E-COOL-TEMP",
@@ -1336,12 +1336,12 @@
      "tol": 0.3
     },
     "errors": {
-     "112.7": "E-COOL-NOAIR",
      "113": "E-COOL-NOAIR",
+     "112.7": "E-COOL-NOAIR",
      "112,7": "E-COOL-NOAIR",
-     "58": "E-COOL-TEMP",
      "57,6": "E-COOL-TEMP",
-     "57.6": "E-COOL-TEMP"
+     "57.6": "E-COOL-TEMP",
+     "58": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 30 + 230 × 0,49 = 142,7 °C."
@@ -1365,11 +1365,11 @@
     },
     "errors": {
      "105.8": "E-COOL-NOAIR",
-     "105,8": "E-COOL-NOAIR",
      "106": "E-COOL-NOAIR",
+     "105,8": "E-COOL-NOAIR",
+     "43.8": "E-COOL-TEMP",
      "44": "E-COOL-TEMP",
-     "43,8": "E-COOL-TEMP",
-     "43.8": "E-COOL-TEMP"
+     "43,8": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 30 + 230 × 0,46 = 135,8 °C."
@@ -1380,9 +1380,9 @@
      "tol": 0.3
     },
     "errors": {
-     "69.7": "E-COOL-NOAIR",
      "69,7": "E-COOL-NOAIR",
      "70": "E-COOL-NOAIR",
+     "69.7": "E-COOL-NOAIR",
      "36.5": "E-COOL-TEMP",
      "36": "E-COOL-TEMP",
      "36,5": "E-COOL-TEMP"
@@ -1397,11 +1397,11 @@
     },
     "errors": {
      "38,9": "E-COOL-NOAIR",
-     "38.9": "E-COOL-NOAIR",
      "39": "E-COOL-NOAIR",
+     "38.9": "E-COOL-NOAIR",
      "28,3": "E-COOL-TEMP",
-     "28.3": "E-COOL-TEMP",
-     "28": "E-COOL-TEMP"
+     "28": "E-COOL-TEMP",
+     "28.3": "E-COOL-TEMP"
     },
     "defaultError": "E-COOL-TEMP",
     "okText": "Верно. 22 + 105 × 0,37 = 60,9 °C."
@@ -1412,9 +1412,9 @@
      "tol": 0.3
     },
     "errors": {
-     "49.3": "E-COOL-NOAIR",
      "49,3": "E-COOL-NOAIR",
      "49": "E-COOL-NOAIR",
+     "49.3": "E-COOL-NOAIR",
      "40,2": "E-COOL-TEMP",
      "40": "E-COOL-TEMP",
      "40.2": "E-COOL-TEMP"
@@ -1428,8 +1428,8 @@
      "tol": 0.3
     },
     "errors": {
-     "55,5": "E-COOL-NOAIR",
      "56": "E-COOL-NOAIR",
+     "55,5": "E-COOL-NOAIR",
      "55.5": "E-COOL-NOAIR",
      "50": "E-COOL-TEMP"
     },
@@ -2802,8 +2802,8 @@
     },
     "errors": {
      "162": "E-COOL-CFM",
-     "161.5": "E-COOL-CFM",
-     "161,5": "E-COOL-CFM"
+     "161,5": "E-COOL-CFM",
+     "161.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 95 ÷ 1,7 ≈ 55,9 CFM."
@@ -2814,9 +2814,9 @@
      "tol": 0.2
     },
     "errors": {
+     "56": "E-COOL-CFM",
      "56,5": "E-COOL-CFM",
-     "56.5": "E-COOL-CFM",
-     "56": "E-COOL-CFM"
+     "56.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 96 × 1,7 = 163,2 м³/ч."
@@ -2828,8 +2828,8 @@
     },
     "errors": {
      "229,5": "E-COOL-CFM",
-     "229.5": "E-COOL-CFM",
-     "230": "E-COOL-CFM"
+     "230": "E-COOL-CFM",
+     "229.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 135 ÷ 1,7 ≈ 79,4 CFM."
@@ -2840,9 +2840,9 @@
      "tol": 0.2
     },
     "errors": {
-     "212,5": "E-COOL-CFM",
+     "212": "E-COOL-CFM",
      "212.5": "E-COOL-CFM",
-     "212": "E-COOL-CFM"
+     "212,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 125 ÷ 1,7 ≈ 73,5 CFM."
@@ -2864,9 +2864,9 @@
      "tol": 0.2
     },
     "errors": {
-     "314,5": "E-COOL-CFM",
      "314.5": "E-COOL-CFM",
-     "314": "E-COOL-CFM"
+     "314": "E-COOL-CFM",
+     "314,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 185 ÷ 1,7 ≈ 108,8 CFM."
@@ -2912,9 +2912,9 @@
      "tol": 0.2
     },
     "errors": {
-     "13": "E-COOL-CFM",
+     "12.9": "E-COOL-CFM",
      "12,9": "E-COOL-CFM",
-     "12.9": "E-COOL-CFM"
+     "13": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 22 × 1,7 = 37,4 м³/ч."
@@ -2925,9 +2925,9 @@
      "tol": 0.2
     },
     "errors": {
-     "195.5": "E-COOL-CFM",
      "196": "E-COOL-CFM",
-     "195,5": "E-COOL-CFM"
+     "195,5": "E-COOL-CFM",
+     "195.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 115 ÷ 1,7 ≈ 67,6 CFM."
@@ -2938,9 +2938,9 @@
      "tol": 0.2
     },
     "errors": {
-     "32": "E-COOL-CFM",
+     "31.8": "E-COOL-CFM",
      "31,8": "E-COOL-CFM",
-     "31.8": "E-COOL-CFM"
+     "32": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 54 × 1,7 = 91,8 м³/ч."
@@ -2952,8 +2952,8 @@
     },
     "errors": {
      "127,5": "E-COOL-CFM",
-     "127.5": "E-COOL-CFM",
-     "128": "E-COOL-CFM"
+     "128": "E-COOL-CFM",
+     "127.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 75 ÷ 1,7 ≈ 44,1 CFM."
@@ -2964,9 +2964,9 @@
      "tol": 0.2
     },
     "errors": {
-     "45.9": "E-COOL-CFM",
      "46": "E-COOL-CFM",
-     "45,9": "E-COOL-CFM"
+     "45,9": "E-COOL-CFM",
+     "45.9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 78 × 1,7 = 132,6 м³/ч."
@@ -3036,8 +3036,8 @@
      "tol": 0.2
     },
     "errors": {
-     "34": "E-COOL-CFM",
      "34,1": "E-COOL-CFM",
+     "34": "E-COOL-CFM",
      "34.1": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3049,8 +3049,8 @@
      "tol": 0.2
     },
     "errors": {
-     "15": "E-COOL-CFM",
      "15,3": "E-COOL-CFM",
+     "15": "E-COOL-CFM",
      "15.3": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3099,9 +3099,9 @@
      "tol": 0.2
     },
     "errors": {
-     "58": "E-COOL-CFM",
      "57,6": "E-COOL-CFM",
-     "57.6": "E-COOL-CFM"
+     "57.6": "E-COOL-CFM",
+     "58": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 98 × 1,7 = 166,6 м³/ч."
@@ -3123,9 +3123,9 @@
      "tol": 0.2
     },
     "errors": {
-     "41": "E-COOL-CFM",
      "41.2": "E-COOL-CFM",
-     "41,2": "E-COOL-CFM"
+     "41,2": "E-COOL-CFM",
+     "41": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 70 × 1,7 = 119 м³/ч."
@@ -3136,9 +3136,9 @@
      "tol": 0.2
     },
     "errors": {
-     "52,9": "E-COOL-CFM",
      "53": "E-COOL-CFM",
-     "52.9": "E-COOL-CFM"
+     "52.9": "E-COOL-CFM",
+     "52,9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 90 × 1,7 = 153 м³/ч."
@@ -3150,8 +3150,8 @@
     },
     "errors": {
      "63.5": "E-COOL-CFM",
-     "63,5": "E-COOL-CFM",
-     "64": "E-COOL-CFM"
+     "64": "E-COOL-CFM",
+     "63,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 108 × 1,7 = 183,6 м³/ч."
@@ -3162,9 +3162,9 @@
      "tol": 0.2
     },
     "errors": {
-     "7.1": "E-COOL-CFM",
+     "7": "E-COOL-CFM",
      "7,1": "E-COOL-CFM",
-     "7": "E-COOL-CFM"
+     "7.1": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 12 × 1,7 = 20,4 м³/ч."
@@ -3175,9 +3175,9 @@
      "tol": 0.2
     },
     "errors": {
-     "264": "E-COOL-CFM",
+     "263.5": "E-COOL-CFM",
      "263,5": "E-COOL-CFM",
-     "263.5": "E-COOL-CFM"
+     "264": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 155 ÷ 1,7 ≈ 91,2 CFM."
@@ -3188,9 +3188,9 @@
      "tol": 0.2
     },
     "errors": {
+     "61.2": "E-COOL-CFM",
      "61": "E-COOL-CFM",
-     "61,2": "E-COOL-CFM",
-     "61.2": "E-COOL-CFM"
+     "61,2": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 104 × 1,7 = 176,8 м³/ч."
@@ -3202,8 +3202,8 @@
     },
     "errors": {
      "8": "E-COOL-CFM",
-     "8.2": "E-COOL-CFM",
-     "8,2": "E-COOL-CFM"
+     "8,2": "E-COOL-CFM",
+     "8.2": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 14 × 1,7 = 23,8 м³/ч."
@@ -3227,8 +3227,8 @@
      "tol": 0.2
     },
     "errors": {
-     "38.8": "E-COOL-CFM",
      "38,8": "E-COOL-CFM",
+     "38.8": "E-COOL-CFM",
      "39": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3240,9 +3240,9 @@
      "tol": 0.2
     },
     "errors": {
-     "74,1": "E-COOL-CFM",
      "74.1": "E-COOL-CFM",
-     "74": "E-COOL-CFM"
+     "74": "E-COOL-CFM",
+     "74,1": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 126 × 1,7 = 214,2 м³/ч."
@@ -3253,8 +3253,8 @@
      "tol": 0.2
     },
     "errors": {
-     "6": "E-COOL-CFM",
      "5,9": "E-COOL-CFM",
+     "6": "E-COOL-CFM",
      "5.9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3266,9 +3266,9 @@
      "tol": 0.2
     },
     "errors": {
-     "29": "E-COOL-CFM",
+     "29.4": "E-COOL-CFM",
      "29,4": "E-COOL-CFM",
-     "29.4": "E-COOL-CFM"
+     "29": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 50 × 1,7 = 85 м³/ч."
@@ -3293,8 +3293,8 @@
     },
     "errors": {
      "43.5": "E-COOL-CFM",
-     "44": "E-COOL-CFM",
-     "43,5": "E-COOL-CFM"
+     "43,5": "E-COOL-CFM",
+     "44": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 74 × 1,7 = 125,8 м³/ч."
@@ -3316,8 +3316,8 @@
      "tol": 0.2
     },
     "errors": {
-     "76": "E-COOL-CFM",
      "76,5": "E-COOL-CFM",
+     "76": "E-COOL-CFM",
      "76.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3329,8 +3329,8 @@
      "tol": 0.2
     },
     "errors": {
-     "62,4": "E-COOL-CFM",
      "62.4": "E-COOL-CFM",
+     "62,4": "E-COOL-CFM",
      "62": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3342,9 +3342,9 @@
      "tol": 0.2
     },
     "errors": {
-     "65,9": "E-COOL-CFM",
      "66": "E-COOL-CFM",
-     "65.9": "E-COOL-CFM"
+     "65.9": "E-COOL-CFM",
+     "65,9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 112 × 1,7 = 190,4 м³/ч."
@@ -3366,9 +3366,9 @@
      "tol": 0.2
     },
     "errors": {
+     "58,8": "E-COOL-CFM",
      "59": "E-COOL-CFM",
-     "58.8": "E-COOL-CFM",
-     "58,8": "E-COOL-CFM"
+     "58.8": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 100 × 1,7 = 170 м³/ч."
@@ -3390,9 +3390,9 @@
      "tol": 0.2
     },
     "errors": {
-     "297.5": "E-COOL-CFM",
      "297,5": "E-COOL-CFM",
-     "298": "E-COOL-CFM"
+     "298": "E-COOL-CFM",
+     "297.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 175 ÷ 1,7 ≈ 102,9 CFM."
@@ -3403,8 +3403,8 @@
      "tol": 0.2
     },
     "errors": {
-     "75.3": "E-COOL-CFM",
      "75,3": "E-COOL-CFM",
+     "75.3": "E-COOL-CFM",
      "75": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3416,9 +3416,9 @@
      "tol": 0.2
     },
     "errors": {
-     "47.1": "E-COOL-CFM",
      "47": "E-COOL-CFM",
-     "47,1": "E-COOL-CFM"
+     "47,1": "E-COOL-CFM",
+     "47.1": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 80 × 1,7 = 136 м³/ч."
@@ -3440,9 +3440,9 @@
      "tol": 0.2
     },
     "errors": {
-     "26": "E-COOL-CFM",
+     "25,9": "E-COOL-CFM",
      "25.9": "E-COOL-CFM",
-     "25,9": "E-COOL-CFM"
+     "26": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 44 × 1,7 = 74,8 м³/ч."
@@ -3453,9 +3453,9 @@
      "tol": 0.2
     },
     "errors": {
-     "64,7": "E-COOL-CFM",
+     "64.7": "E-COOL-CFM",
      "65": "E-COOL-CFM",
-     "64.7": "E-COOL-CFM"
+     "64,7": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 110 × 1,7 = 187 м³/ч."
@@ -3467,8 +3467,8 @@
     },
     "errors": {
      "27,1": "E-COOL-CFM",
-     "27": "E-COOL-CFM",
-     "27.1": "E-COOL-CFM"
+     "27.1": "E-COOL-CFM",
+     "27": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 46 × 1,7 = 78,2 м³/ч."
@@ -3490,9 +3490,9 @@
      "tol": 0.2
     },
     "errors": {
+     "50.6": "E-COOL-CFM",
      "51": "E-COOL-CFM",
-     "50,6": "E-COOL-CFM",
-     "50.6": "E-COOL-CFM"
+     "50,6": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 86 × 1,7 = 146,2 м³/ч."
@@ -3503,9 +3503,9 @@
      "tol": 0.2
     },
     "errors": {
-     "35,3": "E-COOL-CFM",
+     "35": "E-COOL-CFM",
      "35.3": "E-COOL-CFM",
-     "35": "E-COOL-CFM"
+     "35,3": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 60 × 1,7 = 102 м³/ч."
@@ -3516,8 +3516,8 @@
      "tol": 0.2
     },
     "errors": {
-     "31": "E-COOL-CFM",
      "30.6": "E-COOL-CFM",
+     "31": "E-COOL-CFM",
      "30,6": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3529,9 +3529,9 @@
      "tol": 0.2
     },
     "errors": {
+     "348": "E-COOL-CFM",
      "348.5": "E-COOL-CFM",
-     "348,5": "E-COOL-CFM",
-     "348": "E-COOL-CFM"
+     "348,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 205 ÷ 1,7 ≈ 120,6 CFM."
@@ -3542,9 +3542,9 @@
      "tol": 0.2
     },
     "errors": {
-     "178.5": "E-COOL-CFM",
      "178,5": "E-COOL-CFM",
-     "178": "E-COOL-CFM"
+     "178": "E-COOL-CFM",
+     "178.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 105 ÷ 1,7 ≈ 61,8 CFM."
@@ -3556,8 +3556,8 @@
     },
     "errors": {
      "365,5": "E-COOL-CFM",
-     "366": "E-COOL-CFM",
-     "365.5": "E-COOL-CFM"
+     "365.5": "E-COOL-CFM",
+     "366": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 215 ÷ 1,7 ≈ 126,5 CFM."
@@ -3579,8 +3579,8 @@
      "tol": 0.2
     },
     "errors": {
-     "42": "E-COOL-CFM",
      "42.4": "E-COOL-CFM",
+     "42": "E-COOL-CFM",
      "42,4": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3603,9 +3603,9 @@
      "tol": 0.2
     },
     "errors": {
+     "110.5": "E-COOL-CFM",
      "110": "E-COOL-CFM",
-     "110,5": "E-COOL-CFM",
-     "110.5": "E-COOL-CFM"
+     "110,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 65 ÷ 1,7 ≈ 38,2 CFM."
@@ -3617,8 +3617,8 @@
     },
     "errors": {
      "19": "E-COOL-CFM",
-     "18,8": "E-COOL-CFM",
-     "18.8": "E-COOL-CFM"
+     "18.8": "E-COOL-CFM",
+     "18,8": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 32 × 1,7 = 54,4 м³/ч."
@@ -3629,8 +3629,8 @@
      "tol": 0.2
     },
     "errors": {
-     "76": "E-COOL-CFM",
      "76,5": "E-COOL-CFM",
+     "76": "E-COOL-CFM",
      "76.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3666,9 +3666,9 @@
      "tol": 0.2
     },
     "errors": {
-     "45": "E-COOL-CFM",
+     "44,7": "E-COOL-CFM",
      "44.7": "E-COOL-CFM",
-     "44,7": "E-COOL-CFM"
+     "45": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 76 × 1,7 = 129,2 м³/ч."
@@ -3690,9 +3690,9 @@
      "tol": 0.2
     },
     "errors": {
-     "331,5": "E-COOL-CFM",
      "331.5": "E-COOL-CFM",
-     "332": "E-COOL-CFM"
+     "332": "E-COOL-CFM",
+     "331,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 195 ÷ 1,7 ≈ 114,7 CFM."
@@ -3703,9 +3703,9 @@
      "tol": 0.2
     },
     "errors": {
+     "54": "E-COOL-CFM",
      "54.1": "E-COOL-CFM",
-     "54,1": "E-COOL-CFM",
-     "54": "E-COOL-CFM"
+     "54,1": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 92 × 1,7 = 156,4 м³/ч."
@@ -3716,8 +3716,8 @@
      "tol": 0.2
     },
     "errors": {
-     "11,8": "E-COOL-CFM",
      "11.8": "E-COOL-CFM",
+     "11,8": "E-COOL-CFM",
      "12": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3729,9 +3729,9 @@
      "tol": 0.2
     },
     "errors": {
+     "25": "E-COOL-CFM",
      "24.7": "E-COOL-CFM",
-     "24,7": "E-COOL-CFM",
-     "25": "E-COOL-CFM"
+     "24,7": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 42 × 1,7 = 71,4 м³/ч."
@@ -3766,9 +3766,9 @@
      "tol": 0.2
     },
     "errors": {
-     "72": "E-COOL-CFM",
      "71.8": "E-COOL-CFM",
-     "71,8": "E-COOL-CFM"
+     "71,8": "E-COOL-CFM",
+     "72": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 122 × 1,7 = 207,4 м³/ч."
@@ -3792,9 +3792,9 @@
      "tol": 0.2
     },
     "errors": {
-     "9,4": "E-COOL-CFM",
+     "9.4": "E-COOL-CFM",
      "9": "E-COOL-CFM",
-     "9.4": "E-COOL-CFM"
+     "9,4": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 16 × 1,7 = 27,2 м³/ч."
@@ -3817,8 +3817,8 @@
     },
     "errors": {
      "69,4": "E-COOL-CFM",
-     "69": "E-COOL-CFM",
-     "69.4": "E-COOL-CFM"
+     "69.4": "E-COOL-CFM",
+     "69": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 118 × 1,7 = 200,6 м³/ч."
@@ -3841,8 +3841,8 @@
     },
     "errors": {
      "21.2": "E-COOL-CFM",
-     "21,2": "E-COOL-CFM",
-     "21": "E-COOL-CFM"
+     "21": "E-COOL-CFM",
+     "21,2": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 36 × 1,7 = 61,2 м³/ч."
@@ -3877,9 +3877,9 @@
      "tol": 0.2
     },
     "errors": {
+     "49": "E-COOL-CFM",
      "49.4": "E-COOL-CFM",
-     "49,4": "E-COOL-CFM",
-     "49": "E-COOL-CFM"
+     "49,4": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 84 × 1,7 = 142,8 м³/ч."
@@ -3891,8 +3891,8 @@
     },
     "errors": {
      "280.5": "E-COOL-CFM",
-     "280": "E-COOL-CFM",
-     "280,5": "E-COOL-CFM"
+     "280,5": "E-COOL-CFM",
+     "280": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 165 ÷ 1,7 ≈ 97,1 CFM."
@@ -3903,8 +3903,8 @@
      "tol": 0.2
     },
     "errors": {
-     "16.5": "E-COOL-CFM",
      "16,5": "E-COOL-CFM",
+     "16.5": "E-COOL-CFM",
      "16": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3916,9 +3916,9 @@
      "tol": 0.2
     },
     "errors": {
-     "72.9": "E-COOL-CFM",
      "73": "E-COOL-CFM",
-     "72,9": "E-COOL-CFM"
+     "72,9": "E-COOL-CFM",
+     "72.9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 124 × 1,7 = 210,8 м³/ч."
@@ -3929,9 +3929,9 @@
      "tol": 0.2
     },
     "errors": {
-     "10,6": "E-COOL-CFM",
      "10.6": "E-COOL-CFM",
-     "11": "E-COOL-CFM"
+     "11": "E-COOL-CFM",
+     "10,6": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 18 × 1,7 = 30,6 м³/ч."
@@ -3942,8 +3942,8 @@
      "tol": 0.2
     },
     "errors": {
-     "18": "E-COOL-CFM",
      "17.6": "E-COOL-CFM",
+     "18": "E-COOL-CFM",
      "17,6": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -3979,8 +3979,8 @@
      "tol": 0.2
     },
     "errors": {
-     "60": "E-COOL-CFM",
      "59.5": "E-COOL-CFM",
+     "60": "E-COOL-CFM",
      "59,5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -4004,8 +4004,8 @@
     },
     "errors": {
      "52": "E-COOL-CFM",
-     "51,8": "E-COOL-CFM",
-     "51.8": "E-COOL-CFM"
+     "51.8": "E-COOL-CFM",
+     "51,8": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 88 × 1,7 = 149,6 м³/ч."
@@ -4016,9 +4016,9 @@
      "tol": 0.2
     },
     "errors": {
-     "68": "E-COOL-CFM",
+     "68.2": "E-COOL-CFM",
      "68,2": "E-COOL-CFM",
-     "68.2": "E-COOL-CFM"
+     "68": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
     "okText": "Верно. 116 × 1,7 = 197,2 м³/ч."
@@ -4029,8 +4029,8 @@
      "tol": 0.2
     },
     "errors": {
-     "93,5": "E-COOL-CFM",
      "94": "E-COOL-CFM",
+     "93,5": "E-COOL-CFM",
      "93.5": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CFM",
@@ -5142,11 +5142,11 @@
      "tol": 0.0011
     },
     "errors": {
-     "1.462": "E-COOL-RMAX",
-     "1.46": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX",
-     "1,46": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
+     "1,46": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
+     "1.46": "E-COOL-RMAX",
+     "1.462": "E-COOL-RMAX",
      "1,462": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -5158,18 +5158,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.64": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0,64": "E-COOL-RMAX",
+     "0.64": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
+     "2,8": "E-COOL-RMAX",
      "2,778": "E-COOL-RMAX",
+     "2.778": "E-COOL-RMAX",
      "2,78": "E-COOL-RMAX",
      "2.8": "E-COOL-RMAX",
-     "2.78": "E-COOL-RMAX",
-     "2.778": "E-COOL-RMAX",
-     "2,8": "E-COOL-RMAX"
+     "2.78": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 35) ÷ 125 ≈ 0,36 К/Вт."
@@ -5180,14 +5180,14 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
      "0.895": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "0,895": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "1,9": "E-COOL-RMAX",
      "1.9": "E-COOL-RMAX",
-     "1,9": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 35) ÷ 95 ≈ 0,526 К/Вт."
@@ -5199,11 +5199,11 @@
     },
     "errors": {
      "1.385": "E-COOL-RMAX",
-     "1,39": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
-     "1,385": "E-COOL-RMAX",
      "1.39": "E-COOL-RMAX",
-     "1.4": "E-COOL-RMAX"
+     "1,39": "E-COOL-RMAX",
+     "1.4": "E-COOL-RMAX",
+     "1,385": "E-COOL-RMAX",
+     "1,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 65 ≈ 1 К/Вт."
@@ -5214,18 +5214,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,45": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.45": "E-COOL-RMAX",
+     "0,45": "E-COOL-RMAX",
      "0,5": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "3.08": "E-COOL-RMAX",
-     "3,077": "E-COOL-RMAX",
-     "3,08": "E-COOL-RMAX",
-     "3.1": "E-COOL-RMAX",
      "3.077": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3,08": "E-COOL-RMAX",
+     "3.08": "E-COOL-RMAX",
+     "3.1": "E-COOL-RMAX",
+     "3,077": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 200 ≈ 0,325 К/Вт."
@@ -5236,16 +5236,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,567": "E-COOL-RMAX",
      "0.567": "E-COOL-RMAX",
-     "0,57": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.57": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0,567": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0,57": "E-COOL-RMAX",
+     "2,5": "E-COOL-RMAX",
      "2.5": "E-COOL-RMAX",
-     "2,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 25) ÷ 150 ≈ 0,4 К/Вт."
@@ -5256,10 +5256,10 @@
      "tol": 0.0011
     },
     "errors": {
+     "0": "E-COOL-RMAX",
      "0.32": "E-COOL-RMAX",
      "0,3": "E-COOL-RMAX",
      "0.3": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
      "0,32": "E-COOL-RMAX",
      "5": "E-COOL-RMAX"
     },
@@ -5272,18 +5272,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.64": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0,64": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
-     "2,3": "E-COOL-RMAX",
+     "0.64": "E-COOL-RMAX",
      "2,27": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2.273": "E-COOL-RMAX",
      "2.27": "E-COOL-RMAX",
-     "2,273": "E-COOL-RMAX"
+     "2,3": "E-COOL-RMAX",
+     "2.273": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,273": "E-COOL-RMAX",
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 125 ≈ 0,44 К/Вт."
@@ -5294,20 +5294,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.529": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,529": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.529": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3.09": "E-COOL-RMAX",
-     "3.091": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3,091": "E-COOL-RMAX",
-     "3.1": "E-COOL-RMAX",
      "3,09": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3.1": "E-COOL-RMAX",
+     "3.091": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 170 ≈ 0,324 К/Вт."
@@ -5318,14 +5318,14 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,72": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "0.72": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.72": "E-COOL-RMAX",
+     "0,72": "E-COOL-RMAX",
+     "2,5": "E-COOL-RMAX",
      "2.5": "E-COOL-RMAX",
-     "2,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 40) ÷ 125 ≈ 0,4 К/Вт."
@@ -5336,20 +5336,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.857": "E-COOL-RMAX",
      "0.86": "E-COOL-RMAX",
-     "0,9": "E-COOL-RMAX",
-     "0,86": "E-COOL-RMAX",
      "0,857": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
+     "0.857": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.91": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.9": "E-COOL-RMAX",
-     "1.909": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,86": "E-COOL-RMAX",
      "1,91": "E-COOL-RMAX",
      "1,9": "E-COOL-RMAX",
-     "1,909": "E-COOL-RMAX"
+     "1.909": "E-COOL-RMAX",
+     "1,909": "E-COOL-RMAX",
+     "1.91": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "1.9": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 105 ≈ 0,524 К/Вт."
@@ -5360,20 +5360,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0,475": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
+     "0,475": "E-COOL-RMAX",
      "0.475": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2.86": "E-COOL-RMAX",
-     "2,857": "E-COOL-RMAX",
-     "2,86": "E-COOL-RMAX",
-     "2,9": "E-COOL-RMAX",
      "2.9": "E-COOL-RMAX",
-     "2.857": "E-COOL-RMAX"
+     "2,86": "E-COOL-RMAX",
+     "2.857": "E-COOL-RMAX",
+     "2,9": "E-COOL-RMAX",
+     "2,857": "E-COOL-RMAX",
+     "2.86": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 200 ≈ 0,35 К/Вт."
@@ -5384,20 +5384,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,633": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
      "0,63": "E-COOL-RMAX",
-     "0.633": "E-COOL-RMAX",
      "0.63": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
+     "0.633": "E-COOL-RMAX",
+     "0,633": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "2,3": "E-COOL-RMAX",
-     "2,308": "E-COOL-RMAX",
      "2": "E-COOL-RMAX",
-     "2.31": "E-COOL-RMAX",
+     "2,31": "E-COOL-RMAX",
      "2.308": "E-COOL-RMAX",
-     "2,31": "E-COOL-RMAX"
+     "2.31": "E-COOL-RMAX",
+     "2,308": "E-COOL-RMAX",
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 30) ÷ 150 ≈ 0,433 К/Вт."
@@ -5408,20 +5408,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,567": "E-COOL-RMAX",
      "0.567": "E-COOL-RMAX",
-     "0,57": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.57": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "0,567": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0,57": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2.73": "E-COOL-RMAX",
      "2,7": "E-COOL-RMAX",
-     "2.7": "E-COOL-RMAX",
-     "2,73": "E-COOL-RMAX",
      "2,727": "E-COOL-RMAX",
-     "2.727": "E-COOL-RMAX"
+     "2.727": "E-COOL-RMAX",
+     "2.73": "E-COOL-RMAX",
+     "2,73": "E-COOL-RMAX",
+     "2.7": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 150 ≈ 0,367 К/Вт."
@@ -5432,20 +5432,20 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
+     "0,762": "E-COOL-RMAX",
      "0.762": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0,762": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
      "2.33": "E-COOL-RMAX",
      "2,3": "E-COOL-RMAX",
+     "2,33": "E-COOL-RMAX",
      "2": "E-COOL-RMAX",
      "2.333": "E-COOL-RMAX",
      "2,333": "E-COOL-RMAX",
-     "2,33": "E-COOL-RMAX"
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 35) ÷ 105 ≈ 0,429 К/Вт."
@@ -5457,15 +5457,15 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2.73": "E-COOL-RMAX",
      "2,7": "E-COOL-RMAX",
-     "2.7": "E-COOL-RMAX",
-     "2,73": "E-COOL-RMAX",
      "2,727": "E-COOL-RMAX",
-     "2.727": "E-COOL-RMAX"
+     "2.727": "E-COOL-RMAX",
+     "2.73": "E-COOL-RMAX",
+     "2,73": "E-COOL-RMAX",
+     "2.7": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 150 ≈ 0,367 К/Вт."
@@ -5477,15 +5477,15 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "2,3": "E-COOL-RMAX",
-     "2,308": "E-COOL-RMAX",
      "2": "E-COOL-RMAX",
-     "2.31": "E-COOL-RMAX",
+     "2,31": "E-COOL-RMAX",
      "2.308": "E-COOL-RMAX",
-     "2,31": "E-COOL-RMAX"
+     "2.31": "E-COOL-RMAX",
+     "2,308": "E-COOL-RMAX",
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 150 ≈ 0,433 К/Вт."
@@ -5496,19 +5496,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1.462": "E-COOL-RMAX",
-     "1.46": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX",
-     "1,46": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
-     "1,462": "E-COOL-RMAX",
+     "1,46": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0.93": "E-COOL-RMAX",
+     "1.46": "E-COOL-RMAX",
+     "1.462": "E-COOL-RMAX",
+     "1,462": "E-COOL-RMAX",
      "0,9": "E-COOL-RMAX",
-     "0,929": "E-COOL-RMAX",
+     "0.929": "E-COOL-RMAX",
      "0,93": "E-COOL-RMAX",
      "0.9": "E-COOL-RMAX",
-     "0.929": "E-COOL-RMAX"
+     "0.93": "E-COOL-RMAX",
+     "0,929": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 65 ≈ 1,077 К/Вт."
@@ -5520,17 +5520,17 @@
     },
     "errors": {
      "0,8": "E-COOL-RMAX",
-     "0,81": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
      "0.81": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
+     "0,81": "E-COOL-RMAX",
      "2.33": "E-COOL-RMAX",
      "2,3": "E-COOL-RMAX",
+     "2,33": "E-COOL-RMAX",
      "2": "E-COOL-RMAX",
      "2.333": "E-COOL-RMAX",
      "2,333": "E-COOL-RMAX",
-     "2,33": "E-COOL-RMAX"
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 40) ÷ 105 ≈ 0,429 К/Вт."
@@ -5541,18 +5541,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,38": "E-COOL-RMAX",
-     "0.38": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
+     "0,38": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.38": "E-COOL-RMAX",
+     "3.8": "E-COOL-RMAX",
+     "3,85": "E-COOL-RMAX",
      "3,8": "E-COOL-RMAX",
      "3.85": "E-COOL-RMAX",
-     "3.8": "E-COOL-RMAX",
      "3.846": "E-COOL-RMAX",
-     "3,85": "E-COOL-RMAX",
-     "3,846": "E-COOL-RMAX"
+     "3,846": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 30) ÷ 250 ≈ 0,26 К/Вт."
@@ -5563,18 +5563,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,38": "E-COOL-RMAX",
-     "0.38": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0,38": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.38": "E-COOL-RMAX",
      "4": "E-COOL-RMAX",
-     "4,2": "E-COOL-RMAX",
+     "4,17": "E-COOL-RMAX",
+     "4.2": "E-COOL-RMAX",
+     "4,167": "E-COOL-RMAX",
      "4.17": "E-COOL-RMAX",
      "4.167": "E-COOL-RMAX",
-     "4,167": "E-COOL-RMAX",
-     "4.2": "E-COOL-RMAX",
-     "4,17": "E-COOL-RMAX"
+     "4,2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 35) ÷ 250 ≈ 0,24 К/Вт."
@@ -5585,12 +5585,12 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,5": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "3,4": "E-COOL-RMAX",
+     "3.4": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "3.4": "E-COOL-RMAX"
+     "3,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 35) ÷ 170 ≈ 0,294 К/Вт."
@@ -5601,18 +5601,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,38": "E-COOL-RMAX",
-     "0.38": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "3.57": "E-COOL-RMAX",
+     "0,38": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.38": "E-COOL-RMAX",
      "3,57": "E-COOL-RMAX",
+     "3.6": "E-COOL-RMAX",
      "3,571": "E-COOL-RMAX",
      "3,6": "E-COOL-RMAX",
      "3.571": "E-COOL-RMAX",
-     "3.6": "E-COOL-RMAX"
+     "4": "E-COOL-RMAX",
+     "3.57": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 250 ≈ 0,28 К/Вт."
@@ -5623,19 +5623,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1.462": "E-COOL-RMAX",
-     "1.46": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX",
-     "1,46": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
-     "1,462": "E-COOL-RMAX",
+     "1,46": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1,18": "E-COOL-RMAX",
-     "1.182": "E-COOL-RMAX",
+     "1.46": "E-COOL-RMAX",
+     "1.462": "E-COOL-RMAX",
+     "1,462": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1.18": "E-COOL-RMAX",
+     "1.182": "E-COOL-RMAX",
      "1,182": "E-COOL-RMAX",
-     "1.18": "E-COOL-RMAX"
+     "1,18": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 65 ≈ 0,846 К/Вт."
@@ -5646,19 +5646,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0,475": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
+     "0,475": "E-COOL-RMAX",
      "0.475": "E-COOL-RMAX",
-     "3,3": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
-     "3,333": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3.333": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3.33": "E-COOL-RMAX",
      "3.3": "E-COOL-RMAX",
+     "3,333": "E-COOL-RMAX",
+     "3,3": "E-COOL-RMAX",
      "3,33": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -5670,20 +5670,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.857": "E-COOL-RMAX",
      "0.86": "E-COOL-RMAX",
-     "0,9": "E-COOL-RMAX",
-     "0,86": "E-COOL-RMAX",
      "0,857": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
+     "0.857": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,86": "E-COOL-RMAX",
      "1,61": "E-COOL-RMAX",
-     "1,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.6": "E-COOL-RMAX",
      "1.61": "E-COOL-RMAX",
      "1,615": "E-COOL-RMAX",
-     "1.615": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "1.615": "E-COOL-RMAX",
+     "1.6": "E-COOL-RMAX",
+     "1,6": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 105 ≈ 0,619 К/Вт."
@@ -5695,13 +5695,13 @@
     },
     "errors": {
      "0,8": "E-COOL-RMAX",
-     "0,81": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
      "0.81": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0,81": "E-COOL-RMAX",
      "1.8": "E-COOL-RMAX",
      "1,75": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1,8": "E-COOL-RMAX",
      "1.75": "E-COOL-RMAX"
     },
@@ -5714,16 +5714,16 @@
      "tol": 0.0011
     },
     "errors": {
+     "0": "E-COOL-RMAX",
      "0.32": "E-COOL-RMAX",
      "0,3": "E-COOL-RMAX",
      "0.3": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
      "0,32": "E-COOL-RMAX",
-     "6,2": "E-COOL-RMAX",
-     "6.2": "E-COOL-RMAX",
      "6,25": "E-COOL-RMAX",
+     "6.2": "E-COOL-RMAX",
      "6": "E-COOL-RMAX",
-     "6.25": "E-COOL-RMAX"
+     "6.25": "E-COOL-RMAX",
+     "6,2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 40) ÷ 250 ≈ 0,16 К/Вт."
@@ -5734,20 +5734,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
      "0,947": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
+     "0.947": "E-COOL-RMAX",
      "0,95": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0.95": "E-COOL-RMAX",
      "0.9": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
-     "0.947": "E-COOL-RMAX",
-     "1,58": "E-COOL-RMAX",
-     "1,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
      "1.583": "E-COOL-RMAX",
-     "1.6": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1,583": "E-COOL-RMAX",
-     "1.58": "E-COOL-RMAX"
+     "1,58": "E-COOL-RMAX",
+     "1.58": "E-COOL-RMAX",
+     "1.6": "E-COOL-RMAX",
+     "1,6": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 30) ÷ 95 ≈ 0,632 К/Вт."
@@ -5758,18 +5758,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
      "0,947": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
+     "0.947": "E-COOL-RMAX",
      "0,95": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0.95": "E-COOL-RMAX",
      "0.9": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
-     "0.947": "E-COOL-RMAX",
-     "1.462": "E-COOL-RMAX",
-     "1.46": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX",
-     "1,46": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
+     "1,46": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
+     "1.46": "E-COOL-RMAX",
+     "1.462": "E-COOL-RMAX",
      "1,462": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -5781,19 +5781,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,42": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
-     "0.42": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "0.425": "E-COOL-RMAX",
      "0,425": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "3,636": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.425": "E-COOL-RMAX",
+     "0,42": "E-COOL-RMAX",
+     "0.42": "E-COOL-RMAX",
      "3,64": "E-COOL-RMAX",
+     "3.6": "E-COOL-RMAX",
      "3,6": "E-COOL-RMAX",
      "3.64": "E-COOL-RMAX",
-     "3.6": "E-COOL-RMAX",
+     "3,636": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
      "3.636": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -5805,18 +5805,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
      "0.895": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "0,895": "E-COOL-RMAX",
-     "1.727": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
      "1,727": "E-COOL-RMAX",
-     "1.73": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
      "1,7": "E-COOL-RMAX",
+     "1,73": "E-COOL-RMAX",
      "1.7": "E-COOL-RMAX",
-     "1,73": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "1.73": "E-COOL-RMAX",
+     "1.727": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 95 ≈ 0,579 К/Вт."
@@ -5827,20 +5827,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,8": "E-COOL-RMAX",
      "0,84": "E-COOL-RMAX",
      "0.842": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
+     "0,8": "E-COOL-RMAX",
      "0.84": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
      "0,842": "E-COOL-RMAX",
-     "2,11": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX",
      "2.11": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2,111": "E-COOL-RMAX",
-     "2.111": "E-COOL-RMAX"
+     "2,11": "E-COOL-RMAX",
+     "2.111": "E-COOL-RMAX",
+     "2,1": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,111": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 35) ÷ 95 ≈ 0,474 К/Вт."
@@ -5851,17 +5851,17 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,45": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.45": "E-COOL-RMAX",
+     "0,45": "E-COOL-RMAX",
      "0,5": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
-     "3,3": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
-     "3,333": "E-COOL-RMAX",
      "3.333": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3.33": "E-COOL-RMAX",
      "3.3": "E-COOL-RMAX",
+     "3,333": "E-COOL-RMAX",
+     "3,3": "E-COOL-RMAX",
      "3,33": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -5873,19 +5873,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,308": "E-COOL-RMAX",
+     "1.3": "E-COOL-RMAX",
      "1.308": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "1.31": "E-COOL-RMAX",
+     "1,308": "E-COOL-RMAX",
      "1,3": "E-COOL-RMAX",
      "1,31": "E-COOL-RMAX",
-     "1.3": "E-COOL-RMAX",
-     "1.31": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1,18": "E-COOL-RMAX",
-     "1.182": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1.18": "E-COOL-RMAX",
+     "1.182": "E-COOL-RMAX",
      "1,182": "E-COOL-RMAX",
-     "1.18": "E-COOL-RMAX"
+     "1,18": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 65 ≈ 0,846 К/Вт."
@@ -5896,20 +5896,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.529": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,529": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
-     "2,83": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.529": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2,833": "E-COOL-RMAX",
+     "2,8": "E-COOL-RMAX",
      "2.83": "E-COOL-RMAX",
      "2.833": "E-COOL-RMAX",
-     "2.8": "E-COOL-RMAX",
-     "2,8": "E-COOL-RMAX"
+     "2,83": "E-COOL-RMAX",
+     "2,833": "E-COOL-RMAX",
+     "2.8": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 30) ÷ 170 ≈ 0,353 К/Вт."
@@ -5920,17 +5920,17 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,45": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.45": "E-COOL-RMAX",
+     "0,45": "E-COOL-RMAX",
      "0,5": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "3,636": "E-COOL-RMAX",
      "3,64": "E-COOL-RMAX",
+     "3.6": "E-COOL-RMAX",
      "3,6": "E-COOL-RMAX",
      "3.64": "E-COOL-RMAX",
-     "3.6": "E-COOL-RMAX",
+     "3,636": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
      "3.636": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -5943,15 +5943,15 @@
     },
     "errors": {
      "0.471": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
      "0,471": "E-COOL-RMAX",
-     "3,4": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
+     "3.4": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "3.4": "E-COOL-RMAX"
+     "3,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 30) ÷ 170 ≈ 0,294 К/Вт."
@@ -5962,20 +5962,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,633": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
      "0,63": "E-COOL-RMAX",
-     "0.633": "E-COOL-RMAX",
      "0.63": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX",
-     "2.14": "E-COOL-RMAX",
-     "2,14": "E-COOL-RMAX",
-     "2,143": "E-COOL-RMAX",
+     "0.633": "E-COOL-RMAX",
+     "0,633": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2.143": "E-COOL-RMAX"
+     "2,1": "E-COOL-RMAX",
+     "2,14": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2.14": "E-COOL-RMAX",
+     "2.143": "E-COOL-RMAX",
+     "2,143": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 150 ≈ 0,467 К/Вт."
@@ -5986,18 +5986,18 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
      "1.92": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1,92": "E-COOL-RMAX",
-     "1.9": "E-COOL-RMAX",
+     "1,9": "E-COOL-RMAX",
      "1,923": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1.923": "E-COOL-RMAX",
-     "1,9": "E-COOL-RMAX"
+     "1,92": "E-COOL-RMAX",
+     "1.9": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 30) ÷ 125 ≈ 0,52 К/Вт."
@@ -6008,20 +6008,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0.533": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
      "0,533": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.533": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2.73": "E-COOL-RMAX",
      "2,7": "E-COOL-RMAX",
-     "2.7": "E-COOL-RMAX",
-     "2,73": "E-COOL-RMAX",
      "2,727": "E-COOL-RMAX",
-     "2.727": "E-COOL-RMAX"
+     "2.727": "E-COOL-RMAX",
+     "2.73": "E-COOL-RMAX",
+     "2,73": "E-COOL-RMAX",
+     "2.7": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 150 ≈ 0,367 К/Вт."
@@ -6032,19 +6032,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,567": "E-COOL-RMAX",
      "0.567": "E-COOL-RMAX",
-     "0,57": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.57": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
-     "3,3": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
-     "3,333": "E-COOL-RMAX",
+     "0,567": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0,57": "E-COOL-RMAX",
      "3.333": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3.33": "E-COOL-RMAX",
      "3.3": "E-COOL-RMAX",
+     "3,333": "E-COOL-RMAX",
+     "3,3": "E-COOL-RMAX",
      "3,33": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6056,8 +6056,8 @@
      "tol": 0.0011
     },
     "errors": {
-     "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.4": "E-COOL-RMAX",
      "4": "E-COOL-RMAX"
     },
@@ -6070,15 +6070,15 @@
      "tol": 0.0011
     },
     "errors": {
-     "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.4": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "3,636": "E-COOL-RMAX",
      "3,64": "E-COOL-RMAX",
+     "3.6": "E-COOL-RMAX",
      "3,6": "E-COOL-RMAX",
      "3.64": "E-COOL-RMAX",
-     "3.6": "E-COOL-RMAX",
+     "3,636": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
      "3.636": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6090,16 +6090,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,91": "E-COOL-RMAX",
      "0.905": "E-COOL-RMAX",
      "0,9": "E-COOL-RMAX",
      "0.91": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
-     "0,905": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0,905": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,91": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 105 ≈ 0,667 К/Вт."
@@ -6110,18 +6110,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.34": "E-COOL-RMAX",
-     "0,34": "E-COOL-RMAX",
-     "0,3": "E-COOL-RMAX",
-     "0.3": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0,3": "E-COOL-RMAX",
+     "0,34": "E-COOL-RMAX",
+     "0.3": "E-COOL-RMAX",
+     "0.34": "E-COOL-RMAX",
+     "5,56": "E-COOL-RMAX",
+     "5,6": "E-COOL-RMAX",
      "5.56": "E-COOL-RMAX",
-     "5.556": "E-COOL-RMAX",
      "6": "E-COOL-RMAX",
      "5.6": "E-COOL-RMAX",
-     "5,56": "E-COOL-RMAX",
-     "5,556": "E-COOL-RMAX",
-     "5,6": "E-COOL-RMAX"
+     "5.556": "E-COOL-RMAX",
+     "5,556": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 40) ÷ 250 ≈ 0,18 К/Вт."
@@ -6132,13 +6132,13 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,567": "E-COOL-RMAX",
      "0.567": "E-COOL-RMAX",
-     "0,57": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.57": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "0,567": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0,57": "E-COOL-RMAX",
      "3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6150,19 +6150,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1.462": "E-COOL-RMAX",
-     "1.46": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX",
-     "1,46": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
-     "1,462": "E-COOL-RMAX",
+     "1,46": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.08": "E-COOL-RMAX",
-     "1,08": "E-COOL-RMAX",
-     "1.083": "E-COOL-RMAX",
+     "1.46": "E-COOL-RMAX",
+     "1.462": "E-COOL-RMAX",
+     "1,462": "E-COOL-RMAX",
      "1,1": "E-COOL-RMAX",
+     "1,08": "E-COOL-RMAX",
+     "1.1": "E-COOL-RMAX",
+     "1.083": "E-COOL-RMAX",
      "1,083": "E-COOL-RMAX",
-     "1.1": "E-COOL-RMAX"
+     "1.08": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 35) ÷ 65 ≈ 0,923 К/Вт."
@@ -6173,20 +6173,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,91": "E-COOL-RMAX",
      "0.905": "E-COOL-RMAX",
      "0,9": "E-COOL-RMAX",
      "0.91": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
-     "0,905": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "0,905": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,91": "E-COOL-RMAX",
      "1,61": "E-COOL-RMAX",
-     "1,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.6": "E-COOL-RMAX",
      "1.61": "E-COOL-RMAX",
      "1,615": "E-COOL-RMAX",
-     "1.615": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "1.615": "E-COOL-RMAX",
+     "1.6": "E-COOL-RMAX",
+     "1,6": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 30) ÷ 105 ≈ 0,619 К/Вт."
@@ -6197,15 +6197,15 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,5": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
+     "3.8": "E-COOL-RMAX",
      "3,8": "E-COOL-RMAX",
-     "3.778": "E-COOL-RMAX",
      "3,778": "E-COOL-RMAX",
      "3,78": "E-COOL-RMAX",
-     "3.8": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
+     "3.778": "E-COOL-RMAX",
      "3.78": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6217,18 +6217,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.34": "E-COOL-RMAX",
-     "0,34": "E-COOL-RMAX",
-     "0,3": "E-COOL-RMAX",
-     "0.3": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
-     "4.5": "E-COOL-RMAX",
-     "4,545": "E-COOL-RMAX",
+     "0,3": "E-COOL-RMAX",
+     "0,34": "E-COOL-RMAX",
+     "0.3": "E-COOL-RMAX",
+     "0.34": "E-COOL-RMAX",
      "4.545": "E-COOL-RMAX",
-     "4,54": "E-COOL-RMAX",
      "4,5": "E-COOL-RMAX",
+     "4,545": "E-COOL-RMAX",
+     "4.5": "E-COOL-RMAX",
+     "5": "E-COOL-RMAX",
      "4.54": "E-COOL-RMAX",
-     "5": "E-COOL-RMAX"
+     "4,54": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 250 ≈ 0,22 К/Вт."
@@ -6240,11 +6240,11 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "1.462": "E-COOL-RMAX",
-     "1.46": "E-COOL-RMAX",
-     "1,5": "E-COOL-RMAX",
-     "1,46": "E-COOL-RMAX",
      "1.5": "E-COOL-RMAX",
+     "1,46": "E-COOL-RMAX",
+     "1,5": "E-COOL-RMAX",
+     "1.46": "E-COOL-RMAX",
+     "1.462": "E-COOL-RMAX",
      "1,462": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6256,14 +6256,14 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.64": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0,64": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0.64": "E-COOL-RMAX",
+     "2,5": "E-COOL-RMAX",
      "2.5": "E-COOL-RMAX",
-     "2,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 30) ÷ 125 ≈ 0,4 К/Вт."
@@ -6275,8 +6275,8 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6289,10 +6289,10 @@
     },
     "errors": {
      "0,36": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
-     "0.36": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0.36": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
      "5": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6304,16 +6304,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,8": "E-COOL-RMAX",
      "0,84": "E-COOL-RMAX",
      "0.842": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
+     "0,8": "E-COOL-RMAX",
      "0.84": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
      "0,842": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "1,9": "E-COOL-RMAX",
      "1.9": "E-COOL-RMAX",
-     "1,9": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 30) ÷ 95 ≈ 0,526 К/Вт."
@@ -6324,16 +6324,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.857": "E-COOL-RMAX",
      "0.86": "E-COOL-RMAX",
-     "0,9": "E-COOL-RMAX",
-     "0,86": "E-COOL-RMAX",
      "0,857": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
+     "0.857": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,86": "E-COOL-RMAX",
      "1.8": "E-COOL-RMAX",
      "1,75": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1,8": "E-COOL-RMAX",
      "1.75": "E-COOL-RMAX"
     },
@@ -6347,11 +6347,11 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
+     "2,5": "E-COOL-RMAX",
      "2.5": "E-COOL-RMAX",
-     "2,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 30) ÷ 150 ≈ 0,4 К/Вт."
@@ -6362,18 +6362,18 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
-     "2.08": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2.083": "E-COOL-RMAX",
+     "2,1": "E-COOL-RMAX",
+     "2,083": "E-COOL-RMAX",
+     "2.08": "E-COOL-RMAX",
      "2,08": "E-COOL-RMAX",
-     "2,083": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "2.083": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 35) ÷ 125 ≈ 0,48 К/Вт."
@@ -6384,19 +6384,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0.533": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
      "0,533": "E-COOL-RMAX",
-     "3,3": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
-     "3,333": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.533": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3.333": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3.33": "E-COOL-RMAX",
      "3.3": "E-COOL-RMAX",
+     "3,333": "E-COOL-RMAX",
+     "3,3": "E-COOL-RMAX",
      "3,33": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6408,18 +6408,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.64": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0,64": "E-COOL-RMAX",
+     "0.64": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "3.125": "E-COOL-RMAX",
-     "3.12": "E-COOL-RMAX",
      "3.1": "E-COOL-RMAX",
-     "3,12": "E-COOL-RMAX",
      "3,125": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3.125": "E-COOL-RMAX",
+     "3,12": "E-COOL-RMAX",
+     "3.12": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 40) ÷ 125 ≈ 0,32 К/Вт."
@@ -6430,19 +6430,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,308": "E-COOL-RMAX",
+     "1.3": "E-COOL-RMAX",
      "1.308": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "1.31": "E-COOL-RMAX",
+     "1,308": "E-COOL-RMAX",
      "1,3": "E-COOL-RMAX",
      "1,31": "E-COOL-RMAX",
-     "1.3": "E-COOL-RMAX",
-     "1.31": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "1.444": "E-COOL-RMAX",
      "1.44": "E-COOL-RMAX",
      "1,44": "E-COOL-RMAX",
-     "1.444": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
+     "1.4": "E-COOL-RMAX",
      "1,444": "E-COOL-RMAX",
-     "1.4": "E-COOL-RMAX"
+     "1,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 40) ÷ 65 ≈ 0,692 К/Вт."
@@ -6454,18 +6454,18 @@
     },
     "errors": {
      "1.385": "E-COOL-RMAX",
-     "1,39": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
-     "1,385": "E-COOL-RMAX",
      "1.39": "E-COOL-RMAX",
-     "1.4": "E-COOL-RMAX",
+     "1,39": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.08": "E-COOL-RMAX",
-     "1,08": "E-COOL-RMAX",
-     "1.083": "E-COOL-RMAX",
+     "1.4": "E-COOL-RMAX",
+     "1,385": "E-COOL-RMAX",
+     "1,4": "E-COOL-RMAX",
      "1,1": "E-COOL-RMAX",
+     "1,08": "E-COOL-RMAX",
+     "1.1": "E-COOL-RMAX",
+     "1.083": "E-COOL-RMAX",
      "1,083": "E-COOL-RMAX",
-     "1.1": "E-COOL-RMAX"
+     "1.08": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 30) ÷ 65 ≈ 0,923 К/Вт."
@@ -6476,20 +6476,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,42": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
-     "0.42": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "0.425": "E-COOL-RMAX",
      "0,425": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "4,4": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.425": "E-COOL-RMAX",
+     "0,42": "E-COOL-RMAX",
+     "0.42": "E-COOL-RMAX",
      "4.4": "E-COOL-RMAX",
-     "4,44": "E-COOL-RMAX",
-     "4.444": "E-COOL-RMAX",
+     "4,444": "E-COOL-RMAX",
      "4.44": "E-COOL-RMAX",
-     "4,444": "E-COOL-RMAX"
+     "4.444": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
+     "4,44": "E-COOL-RMAX",
+     "4,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 40) ÷ 200 ≈ 0,225 К/Вт."
@@ -6500,20 +6500,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.529": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,529": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.529": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
+     "2.62": "E-COOL-RMAX",
+     "2.6": "E-COOL-RMAX",
      "2,6": "E-COOL-RMAX",
      "2,62": "E-COOL-RMAX",
-     "2,615": "E-COOL-RMAX",
-     "2.62": "E-COOL-RMAX",
      "2.615": "E-COOL-RMAX",
-     "2.6": "E-COOL-RMAX"
+     "2,615": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 170 ≈ 0,382 К/Вт."
@@ -6524,13 +6524,13 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,42": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
-     "0.42": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "0.425": "E-COOL-RMAX",
      "0,425": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.425": "E-COOL-RMAX",
+     "0,42": "E-COOL-RMAX",
+     "0.42": "E-COOL-RMAX",
      "4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6542,19 +6542,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,308": "E-COOL-RMAX",
+     "1.3": "E-COOL-RMAX",
      "1.308": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "1.31": "E-COOL-RMAX",
+     "1,308": "E-COOL-RMAX",
      "1,3": "E-COOL-RMAX",
      "1,31": "E-COOL-RMAX",
-     "1.3": "E-COOL-RMAX",
-     "1.31": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
-     "1.08": "E-COOL-RMAX",
-     "1,08": "E-COOL-RMAX",
-     "1.083": "E-COOL-RMAX",
      "1,1": "E-COOL-RMAX",
+     "1,08": "E-COOL-RMAX",
+     "1.1": "E-COOL-RMAX",
+     "1.083": "E-COOL-RMAX",
      "1,083": "E-COOL-RMAX",
-     "1.1": "E-COOL-RMAX"
+     "1.08": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 25) ÷ 65 ≈ 0,923 К/Вт."
@@ -6565,20 +6565,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,8": "E-COOL-RMAX",
      "0,84": "E-COOL-RMAX",
      "0.842": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
+     "0,8": "E-COOL-RMAX",
      "0.84": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
      "0,842": "E-COOL-RMAX",
-     "1.727": "E-COOL-RMAX",
      "1,727": "E-COOL-RMAX",
-     "1.73": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
      "1,7": "E-COOL-RMAX",
+     "1,73": "E-COOL-RMAX",
      "1.7": "E-COOL-RMAX",
-     "1,73": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "1.73": "E-COOL-RMAX",
+     "1.727": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 95 ≈ 0,579 К/Вт."
@@ -6589,18 +6589,18 @@
      "tol": 0.0011
     },
     "errors": {
+     "0": "E-COOL-RMAX",
      "0.32": "E-COOL-RMAX",
      "0,3": "E-COOL-RMAX",
      "0.3": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
      "0,32": "E-COOL-RMAX",
+     "5,56": "E-COOL-RMAX",
+     "5,6": "E-COOL-RMAX",
      "5.56": "E-COOL-RMAX",
-     "5.556": "E-COOL-RMAX",
      "6": "E-COOL-RMAX",
      "5.6": "E-COOL-RMAX",
-     "5,56": "E-COOL-RMAX",
-     "5,556": "E-COOL-RMAX",
-     "5,6": "E-COOL-RMAX"
+     "5.556": "E-COOL-RMAX",
+     "5,556": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 35) ÷ 250 ≈ 0,18 К/Вт."
@@ -6611,16 +6611,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
      "0,947": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
+     "0.947": "E-COOL-RMAX",
      "0,95": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0.95": "E-COOL-RMAX",
      "0.9": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
-     "0.947": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "1,9": "E-COOL-RMAX",
      "1.9": "E-COOL-RMAX",
-     "1,9": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 40) ÷ 95 ≈ 0,526 К/Вт."
@@ -6631,16 +6631,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,91": "E-COOL-RMAX",
      "0.905": "E-COOL-RMAX",
      "0,9": "E-COOL-RMAX",
      "0.91": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
-     "0,905": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0,905": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,91": "E-COOL-RMAX",
      "1.8": "E-COOL-RMAX",
      "1,75": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1,8": "E-COOL-RMAX",
      "1.75": "E-COOL-RMAX"
     },
@@ -6653,18 +6653,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
      "0.895": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "0,895": "E-COOL-RMAX",
-     "1,58": "E-COOL-RMAX",
-     "1,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
      "1.583": "E-COOL-RMAX",
-     "1.6": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1,583": "E-COOL-RMAX",
-     "1.58": "E-COOL-RMAX"
+     "1,58": "E-COOL-RMAX",
+     "1.58": "E-COOL-RMAX",
+     "1.6": "E-COOL-RMAX",
+     "1,6": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 25) ÷ 95 ≈ 0,632 К/Вт."
@@ -6675,19 +6675,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,231": "E-COOL-RMAX",
-     "1.23": "E-COOL-RMAX",
-     "1,23": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1.231": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1,231": "E-COOL-RMAX",
+     "1,23": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "1.23": "E-COOL-RMAX",
+     "1.231": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX",
+     "1.444": "E-COOL-RMAX",
      "1.44": "E-COOL-RMAX",
      "1,44": "E-COOL-RMAX",
-     "1.444": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
+     "1.4": "E-COOL-RMAX",
      "1,444": "E-COOL-RMAX",
-     "1.4": "E-COOL-RMAX"
+     "1,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 35) ÷ 65 ≈ 0,692 К/Вт."
@@ -6698,20 +6698,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.559": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "0.56": "E-COOL-RMAX",
      "0,559": "E-COOL-RMAX",
-     "0,56": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
+     "0,56": "E-COOL-RMAX",
+     "0.559": "E-COOL-RMAX",
      "3.09": "E-COOL-RMAX",
-     "3.091": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3,091": "E-COOL-RMAX",
-     "3.1": "E-COOL-RMAX",
      "3,09": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3.1": "E-COOL-RMAX",
+     "3.091": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 170 ≈ 0,324 К/Вт."
@@ -6722,18 +6722,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.68": "E-COOL-RMAX",
-     "0,68": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,68": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.68": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
+     "2,8": "E-COOL-RMAX",
      "2,778": "E-COOL-RMAX",
+     "2.778": "E-COOL-RMAX",
      "2,78": "E-COOL-RMAX",
      "2.8": "E-COOL-RMAX",
-     "2.78": "E-COOL-RMAX",
-     "2.778": "E-COOL-RMAX",
-     "2,8": "E-COOL-RMAX"
+     "2.78": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 40) ÷ 125 ≈ 0,36 К/Вт."
@@ -6744,18 +6744,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0.533": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
      "0,533": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "3,8": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.533": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3.8": "E-COOL-RMAX",
      "3.75": "E-COOL-RMAX",
-     "3,75": "E-COOL-RMAX"
+     "3,8": "E-COOL-RMAX",
+     "3,75": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 40) ÷ 150 ≈ 0,267 К/Вт."
@@ -6766,11 +6766,11 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,45": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.45": "E-COOL-RMAX",
+     "0,45": "E-COOL-RMAX",
      "0,5": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
      "4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6782,20 +6782,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,633": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
      "0,63": "E-COOL-RMAX",
-     "0.633": "E-COOL-RMAX",
      "0.63": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
+     "0.633": "E-COOL-RMAX",
+     "0,633": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2.73": "E-COOL-RMAX",
      "2,7": "E-COOL-RMAX",
-     "2.7": "E-COOL-RMAX",
-     "2,73": "E-COOL-RMAX",
      "2,727": "E-COOL-RMAX",
-     "2.727": "E-COOL-RMAX"
+     "2.727": "E-COOL-RMAX",
+     "2.73": "E-COOL-RMAX",
+     "2,73": "E-COOL-RMAX",
+     "2.7": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 150 ≈ 0,367 К/Вт."
@@ -6807,17 +6807,17 @@
     },
     "errors": {
      "0,36": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
-     "0.36": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
+     "0.36": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "3.8": "E-COOL-RMAX",
+     "3,85": "E-COOL-RMAX",
      "3,8": "E-COOL-RMAX",
      "3.85": "E-COOL-RMAX",
-     "3.8": "E-COOL-RMAX",
      "3.846": "E-COOL-RMAX",
-     "3,85": "E-COOL-RMAX",
-     "3,846": "E-COOL-RMAX"
+     "3,846": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 250 ≈ 0,26 К/Вт."
@@ -6829,18 +6829,18 @@
     },
     "errors": {
      "0.471": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
      "0,471": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
+     "3.8": "E-COOL-RMAX",
      "3,8": "E-COOL-RMAX",
-     "3.778": "E-COOL-RMAX",
      "3,778": "E-COOL-RMAX",
      "3,78": "E-COOL-RMAX",
-     "3.8": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
+     "3.778": "E-COOL-RMAX",
      "3.78": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -6852,20 +6852,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,91": "E-COOL-RMAX",
      "0.905": "E-COOL-RMAX",
      "0,9": "E-COOL-RMAX",
      "0.91": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
-     "0,905": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.91": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.9": "E-COOL-RMAX",
-     "1.909": "E-COOL-RMAX",
+     "0,905": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,91": "E-COOL-RMAX",
      "1,91": "E-COOL-RMAX",
      "1,9": "E-COOL-RMAX",
-     "1,909": "E-COOL-RMAX"
+     "1.909": "E-COOL-RMAX",
+     "1,909": "E-COOL-RMAX",
+     "1.91": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "1.9": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 105 ≈ 0,524 К/Вт."
@@ -6876,16 +6876,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.857": "E-COOL-RMAX",
      "0.86": "E-COOL-RMAX",
-     "0,9": "E-COOL-RMAX",
-     "0,86": "E-COOL-RMAX",
      "0,857": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
+     "0.857": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
+     "0,86": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX"
+     "2,1": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 40) ÷ 105 ≈ 0,476 К/Вт."
@@ -6896,16 +6896,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.529": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,529": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
-     "3,4": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.529": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
+     "3.4": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "3.4": "E-COOL-RMAX"
+     "3,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 40) ÷ 170 ≈ 0,294 К/Вт."
@@ -6916,20 +6916,20 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
+     "0,762": "E-COOL-RMAX",
      "0.762": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0,762": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
-     "1.91": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.9": "E-COOL-RMAX",
-     "1.909": "E-COOL-RMAX",
      "1,91": "E-COOL-RMAX",
      "1,9": "E-COOL-RMAX",
-     "1,909": "E-COOL-RMAX"
+     "1.909": "E-COOL-RMAX",
+     "1,909": "E-COOL-RMAX",
+     "1.91": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "1.9": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 105 ≈ 0,524 К/Вт."
@@ -6941,17 +6941,17 @@
     },
     "errors": {
      "0,36": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
-     "0.36": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0.36": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
      "4": "E-COOL-RMAX",
-     "4,2": "E-COOL-RMAX",
+     "4,17": "E-COOL-RMAX",
+     "4.2": "E-COOL-RMAX",
+     "4,167": "E-COOL-RMAX",
      "4.17": "E-COOL-RMAX",
      "4.167": "E-COOL-RMAX",
-     "4,167": "E-COOL-RMAX",
-     "4.2": "E-COOL-RMAX",
-     "4,17": "E-COOL-RMAX"
+     "4,2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 30) ÷ 250 ≈ 0,24 К/Вт."
@@ -6963,18 +6963,18 @@
     },
     "errors": {
      "1.385": "E-COOL-RMAX",
-     "1,39": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
-     "1,385": "E-COOL-RMAX",
      "1.39": "E-COOL-RMAX",
-     "1.4": "E-COOL-RMAX",
+     "1,39": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1,18": "E-COOL-RMAX",
-     "1.182": "E-COOL-RMAX",
+     "1.4": "E-COOL-RMAX",
+     "1,385": "E-COOL-RMAX",
+     "1,4": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1.18": "E-COOL-RMAX",
+     "1.182": "E-COOL-RMAX",
      "1,182": "E-COOL-RMAX",
-     "1.18": "E-COOL-RMAX"
+     "1,18": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 65 ≈ 0,846 К/Вт."
@@ -6985,14 +6985,14 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.68": "E-COOL-RMAX",
-     "0,68": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,68": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.68": "E-COOL-RMAX",
+     "2,5": "E-COOL-RMAX",
      "2.5": "E-COOL-RMAX",
-     "2,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 35) ÷ 125 ≈ 0,4 К/Вт."
@@ -7003,20 +7003,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.559": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "0.56": "E-COOL-RMAX",
      "0,559": "E-COOL-RMAX",
-     "0,56": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
+     "0,56": "E-COOL-RMAX",
+     "0.559": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
+     "2.62": "E-COOL-RMAX",
+     "2.6": "E-COOL-RMAX",
      "2,6": "E-COOL-RMAX",
      "2,62": "E-COOL-RMAX",
-     "2,615": "E-COOL-RMAX",
-     "2.62": "E-COOL-RMAX",
      "2.615": "E-COOL-RMAX",
-     "2.6": "E-COOL-RMAX"
+     "2,615": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 30) ÷ 170 ≈ 0,382 К/Вт."
@@ -7027,18 +7027,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,72": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "0.72": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.72": "E-COOL-RMAX",
+     "0,72": "E-COOL-RMAX",
      "1.92": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1,92": "E-COOL-RMAX",
-     "1.9": "E-COOL-RMAX",
+     "1,9": "E-COOL-RMAX",
      "1,923": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1.923": "E-COOL-RMAX",
-     "1,9": "E-COOL-RMAX"
+     "1,92": "E-COOL-RMAX",
+     "1.9": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 25) ÷ 125 ≈ 0,52 К/Вт."
@@ -7050,17 +7050,17 @@
     },
     "errors": {
      "0.471": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
      "0,471": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "4,2": "E-COOL-RMAX",
-     "4.2": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "4,25": "E-COOL-RMAX",
-     "4.25": "E-COOL-RMAX"
+     "4.2": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
+     "4.25": "E-COOL-RMAX",
+     "4,2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 40) ÷ 170 ≈ 0,235 К/Вт."
@@ -7071,20 +7071,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.559": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "0.56": "E-COOL-RMAX",
      "0,559": "E-COOL-RMAX",
-     "0,56": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0,56": "E-COOL-RMAX",
+     "0.559": "E-COOL-RMAX",
      "2,429": "E-COOL-RMAX",
-     "2,43": "E-COOL-RMAX",
      "2.4": "E-COOL-RMAX",
+     "2.429": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,43": "E-COOL-RMAX",
      "2.43": "E-COOL-RMAX",
-     "2,4": "E-COOL-RMAX",
-     "2.429": "E-COOL-RMAX"
+     "2,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 170 ≈ 0,412 К/Вт."
@@ -7095,20 +7095,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0,475": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
+     "0,475": "E-COOL-RMAX",
      "0.475": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "3.08": "E-COOL-RMAX",
-     "3,077": "E-COOL-RMAX",
-     "3,08": "E-COOL-RMAX",
-     "3.1": "E-COOL-RMAX",
      "3.077": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3,08": "E-COOL-RMAX",
+     "3.08": "E-COOL-RMAX",
+     "3.1": "E-COOL-RMAX",
+     "3,077": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 30) ÷ 200 ≈ 0,325 К/Вт."
@@ -7122,10 +7122,10 @@
      "1": "E-COOL-RMAX",
      "1,36": "E-COOL-RMAX",
      "1.357": "E-COOL-RMAX",
-     "1.36": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
+     "1,357": "E-COOL-RMAX",
      "1.4": "E-COOL-RMAX",
-     "1,357": "E-COOL-RMAX"
+     "1.36": "E-COOL-RMAX",
+     "1,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 25) ÷ 95 ≈ 0,737 К/Вт."
@@ -7136,16 +7136,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,633": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
      "0,63": "E-COOL-RMAX",
-     "0.633": "E-COOL-RMAX",
      "0.63": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
+     "0.633": "E-COOL-RMAX",
+     "0,633": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "2,5": "E-COOL-RMAX",
      "2.5": "E-COOL-RMAX",
-     "2,5": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 35) ÷ 150 ≈ 0,4 К/Вт."
@@ -7157,12 +7157,12 @@
     },
     "errors": {
      "1.385": "E-COOL-RMAX",
-     "1,39": "E-COOL-RMAX",
-     "1,4": "E-COOL-RMAX",
-     "1,385": "E-COOL-RMAX",
      "1.39": "E-COOL-RMAX",
-     "1.4": "E-COOL-RMAX",
+     "1,39": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "1.4": "E-COOL-RMAX",
+     "1,385": "E-COOL-RMAX",
+     "1,4": "E-COOL-RMAX",
      "1.3": "E-COOL-RMAX",
      "1,3": "E-COOL-RMAX"
     },
@@ -7175,19 +7175,19 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
+     "0,762": "E-COOL-RMAX",
      "0.762": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0,762": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
+     "2.62": "E-COOL-RMAX",
+     "2.6": "E-COOL-RMAX",
      "2,6": "E-COOL-RMAX",
      "2,62": "E-COOL-RMAX",
-     "2.62": "E-COOL-RMAX",
      "2,625": "E-COOL-RMAX",
-     "2.6": "E-COOL-RMAX",
      "2.625": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -7199,8 +7199,8 @@
      "tol": 0.0011
     },
     "errors": {
-     "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.4": "E-COOL-RMAX",
      "5": "E-COOL-RMAX"
     },
@@ -7213,17 +7213,17 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,231": "E-COOL-RMAX",
-     "1.23": "E-COOL-RMAX",
-     "1,23": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1.231": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1,231": "E-COOL-RMAX",
+     "1,23": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1,18": "E-COOL-RMAX",
+     "1.23": "E-COOL-RMAX",
+     "1.231": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX",
+     "1.18": "E-COOL-RMAX",
      "1.182": "E-COOL-RMAX",
      "1,182": "E-COOL-RMAX",
-     "1.18": "E-COOL-RMAX"
+     "1,18": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 65 ≈ 0,846 К/Вт."
@@ -7235,17 +7235,17 @@
     },
     "errors": {
      "0,36": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
-     "0.36": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "4.5": "E-COOL-RMAX",
-     "4,545": "E-COOL-RMAX",
+     "0.36": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
      "4.545": "E-COOL-RMAX",
-     "4,54": "E-COOL-RMAX",
      "4,5": "E-COOL-RMAX",
+     "4,545": "E-COOL-RMAX",
+     "4.5": "E-COOL-RMAX",
+     "5": "E-COOL-RMAX",
      "4.54": "E-COOL-RMAX",
-     "5": "E-COOL-RMAX"
+     "4,54": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 250 ≈ 0,22 К/Вт."
@@ -7256,18 +7256,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.68": "E-COOL-RMAX",
-     "0,68": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,68": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
-     "2.08": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.68": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2.083": "E-COOL-RMAX",
+     "2,1": "E-COOL-RMAX",
+     "2,083": "E-COOL-RMAX",
+     "2.08": "E-COOL-RMAX",
      "2,08": "E-COOL-RMAX",
-     "2,083": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "2.083": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 25) ÷ 125 ≈ 0,48 К/Вт."
@@ -7278,16 +7278,16 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
+     "0,762": "E-COOL-RMAX",
      "0.762": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0,762": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX"
+     "2,1": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 30) ÷ 105 ≈ 0,476 К/Вт."
@@ -7298,16 +7298,16 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,5": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "2,83": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2,833": "E-COOL-RMAX",
+     "2,8": "E-COOL-RMAX",
      "2.83": "E-COOL-RMAX",
      "2.833": "E-COOL-RMAX",
-     "2.8": "E-COOL-RMAX",
-     "2,8": "E-COOL-RMAX"
+     "2,83": "E-COOL-RMAX",
+     "2,833": "E-COOL-RMAX",
+     "2.8": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 25) ÷ 170 ≈ 0,353 К/Вт."
@@ -7319,13 +7319,13 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "1,58": "E-COOL-RMAX",
-     "1,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
      "1.583": "E-COOL-RMAX",
-     "1.6": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
      "1,583": "E-COOL-RMAX",
-     "1.58": "E-COOL-RMAX"
+     "1,58": "E-COOL-RMAX",
+     "1.58": "E-COOL-RMAX",
+     "1.6": "E-COOL-RMAX",
+     "1,6": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 35) ÷ 95 ≈ 0,632 К/Вт."
@@ -7336,11 +7336,11 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.34": "E-COOL-RMAX",
-     "0,34": "E-COOL-RMAX",
-     "0,3": "E-COOL-RMAX",
-     "0.3": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0,3": "E-COOL-RMAX",
+     "0,34": "E-COOL-RMAX",
+     "0.3": "E-COOL-RMAX",
+     "0.34": "E-COOL-RMAX",
      "5": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -7352,13 +7352,13 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,308": "E-COOL-RMAX",
-     "1.308": "E-COOL-RMAX",
-     "1,3": "E-COOL-RMAX",
-     "1,31": "E-COOL-RMAX",
      "1.3": "E-COOL-RMAX",
+     "1.308": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "1.31": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX"
+     "1,308": "E-COOL-RMAX",
+     "1,3": "E-COOL-RMAX",
+     "1,31": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 35) ÷ 65 ≈ 0,769 К/Вт."
@@ -7369,18 +7369,18 @@
      "tol": 0.0011
     },
     "errors": {
+     "0": "E-COOL-RMAX",
      "0.32": "E-COOL-RMAX",
      "0,3": "E-COOL-RMAX",
      "0.3": "E-COOL-RMAX",
-     "0": "E-COOL-RMAX",
      "0,32": "E-COOL-RMAX",
-     "4.5": "E-COOL-RMAX",
-     "4,545": "E-COOL-RMAX",
      "4.545": "E-COOL-RMAX",
-     "4,54": "E-COOL-RMAX",
      "4,5": "E-COOL-RMAX",
+     "4,545": "E-COOL-RMAX",
+     "4.5": "E-COOL-RMAX",
+     "5": "E-COOL-RMAX",
      "4.54": "E-COOL-RMAX",
-     "5": "E-COOL-RMAX"
+     "4,54": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 250 ≈ 0,22 К/Вт."
@@ -7391,16 +7391,16 @@
      "tol": 0.0011
     },
     "errors": {
-     "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
+     "0": "E-COOL-RMAX",
      "0.4": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "4,4": "E-COOL-RMAX",
      "4.4": "E-COOL-RMAX",
-     "4,44": "E-COOL-RMAX",
-     "4.444": "E-COOL-RMAX",
+     "4,444": "E-COOL-RMAX",
      "4.44": "E-COOL-RMAX",
-     "4,444": "E-COOL-RMAX"
+     "4.444": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
+     "4,44": "E-COOL-RMAX",
+     "4,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 35) ÷ 200 ≈ 0,225 К/Вт."
@@ -7411,18 +7411,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,72": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "0.72": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
-     "2,3": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.72": "E-COOL-RMAX",
+     "0,72": "E-COOL-RMAX",
      "2,27": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2.273": "E-COOL-RMAX",
      "2.27": "E-COOL-RMAX",
-     "2,273": "E-COOL-RMAX"
+     "2,3": "E-COOL-RMAX",
+     "2.273": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,273": "E-COOL-RMAX",
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 125 ≈ 0,44 К/Вт."
@@ -7433,17 +7433,17 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
-     "1,79": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.79": "E-COOL-RMAX",
      "1.8": "E-COOL-RMAX",
      "1.786": "E-COOL-RMAX",
      "1,786": "E-COOL-RMAX",
+     "1,79": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "1.79": "E-COOL-RMAX",
      "1,8": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -7455,18 +7455,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
-     "0.9": "E-COOL-RMAX",
      "0.895": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
      "0,895": "E-COOL-RMAX",
-     "2,11": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.9": "E-COOL-RMAX",
      "2.11": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2,111": "E-COOL-RMAX",
-     "2.111": "E-COOL-RMAX"
+     "2,11": "E-COOL-RMAX",
+     "2.111": "E-COOL-RMAX",
+     "2,1": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,111": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 40) ÷ 95 ≈ 0,474 К/Вт."
@@ -7477,18 +7477,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.34": "E-COOL-RMAX",
-     "0,34": "E-COOL-RMAX",
-     "0,3": "E-COOL-RMAX",
-     "0.3": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0,3": "E-COOL-RMAX",
+     "0,34": "E-COOL-RMAX",
+     "0.3": "E-COOL-RMAX",
+     "0.34": "E-COOL-RMAX",
      "4": "E-COOL-RMAX",
-     "4,2": "E-COOL-RMAX",
+     "4,17": "E-COOL-RMAX",
+     "4.2": "E-COOL-RMAX",
+     "4,167": "E-COOL-RMAX",
      "4.17": "E-COOL-RMAX",
      "4.167": "E-COOL-RMAX",
-     "4,167": "E-COOL-RMAX",
-     "4.2": "E-COOL-RMAX",
-     "4,17": "E-COOL-RMAX"
+     "4,2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 25) ÷ 250 ≈ 0,24 К/Вт."
@@ -7499,19 +7499,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0,475": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
+     "0,475": "E-COOL-RMAX",
      "0.475": "E-COOL-RMAX",
-     "4": "E-COOL-RMAX",
-     "3,636": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3,64": "E-COOL-RMAX",
+     "3.6": "E-COOL-RMAX",
      "3,6": "E-COOL-RMAX",
      "3.64": "E-COOL-RMAX",
-     "3.6": "E-COOL-RMAX",
+     "3,636": "E-COOL-RMAX",
+     "4": "E-COOL-RMAX",
      "3.636": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -7524,19 +7524,19 @@
     },
     "errors": {
      "0.471": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.47": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
      "0,47": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
+     "0.47": "E-COOL-RMAX",
      "0,471": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3.09": "E-COOL-RMAX",
-     "3.091": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3,091": "E-COOL-RMAX",
-     "3.1": "E-COOL-RMAX",
      "3,09": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3.1": "E-COOL-RMAX",
+     "3.091": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 25) ÷ 170 ≈ 0,324 К/Вт."
@@ -7547,18 +7547,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,38": "E-COOL-RMAX",
-     "0.38": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "4.5": "E-COOL-RMAX",
-     "4,545": "E-COOL-RMAX",
+     "0,38": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.38": "E-COOL-RMAX",
      "4.545": "E-COOL-RMAX",
-     "4,54": "E-COOL-RMAX",
      "4,5": "E-COOL-RMAX",
+     "4,545": "E-COOL-RMAX",
+     "4.5": "E-COOL-RMAX",
+     "5": "E-COOL-RMAX",
      "4.54": "E-COOL-RMAX",
-     "5": "E-COOL-RMAX"
+     "4,54": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 250 ≈ 0,22 К/Вт."
@@ -7569,20 +7569,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,231": "E-COOL-RMAX",
-     "1.23": "E-COOL-RMAX",
-     "1,23": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1.231": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1,231": "E-COOL-RMAX",
+     "1,23": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1,6": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.6": "E-COOL-RMAX",
+     "1.23": "E-COOL-RMAX",
+     "1.231": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX",
      "1,625": "E-COOL-RMAX",
-     "1,62": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "1,6": "E-COOL-RMAX",
+     "1.625": "E-COOL-RMAX",
      "1.62": "E-COOL-RMAX",
-     "1.625": "E-COOL-RMAX"
+     "1.6": "E-COOL-RMAX",
+     "1,62": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 40) ÷ 65 ≈ 0,615 К/Вт."
@@ -7593,20 +7593,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,9": "E-COOL-RMAX",
      "0,947": "E-COOL-RMAX",
+     "0,9": "E-COOL-RMAX",
+     "0.947": "E-COOL-RMAX",
      "0,95": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
      "0.95": "E-COOL-RMAX",
      "0.9": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
-     "0.947": "E-COOL-RMAX",
-     "1.727": "E-COOL-RMAX",
      "1,727": "E-COOL-RMAX",
-     "1.73": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
      "1,7": "E-COOL-RMAX",
+     "1,73": "E-COOL-RMAX",
      "1.7": "E-COOL-RMAX",
-     "1,73": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "1.73": "E-COOL-RMAX",
+     "1.727": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 35) ÷ 95 ≈ 0,579 К/Вт."
@@ -7617,20 +7617,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.559": "E-COOL-RMAX",
      "0.6": "E-COOL-RMAX",
+     "0,6": "E-COOL-RMAX",
      "0.56": "E-COOL-RMAX",
      "0,559": "E-COOL-RMAX",
-     "0,56": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,6": "E-COOL-RMAX",
-     "2,83": "E-COOL-RMAX",
+     "0,56": "E-COOL-RMAX",
+     "0.559": "E-COOL-RMAX",
      "3": "E-COOL-RMAX",
-     "2,833": "E-COOL-RMAX",
+     "2,8": "E-COOL-RMAX",
      "2.83": "E-COOL-RMAX",
      "2.833": "E-COOL-RMAX",
-     "2.8": "E-COOL-RMAX",
-     "2,8": "E-COOL-RMAX"
+     "2,83": "E-COOL-RMAX",
+     "2,833": "E-COOL-RMAX",
+     "2.8": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 35) ÷ 170 ≈ 0,353 К/Вт."
@@ -7641,16 +7641,16 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,5": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
      "0.5": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
      "3.09": "E-COOL-RMAX",
-     "3.091": "E-COOL-RMAX",
+     "3,1": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3,091": "E-COOL-RMAX",
-     "3.1": "E-COOL-RMAX",
      "3,09": "E-COOL-RMAX",
-     "3,1": "E-COOL-RMAX"
+     "3.1": "E-COOL-RMAX",
+     "3.091": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 170 ≈ 0,324 К/Вт."
@@ -7661,18 +7661,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,72": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "0.72": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
-     "2.08": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.72": "E-COOL-RMAX",
+     "0,72": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2.083": "E-COOL-RMAX",
+     "2,1": "E-COOL-RMAX",
+     "2,083": "E-COOL-RMAX",
+     "2.08": "E-COOL-RMAX",
      "2,08": "E-COOL-RMAX",
-     "2,083": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "2.083": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (90 − 30) ÷ 125 ≈ 0,48 К/Вт."
@@ -7683,13 +7683,13 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,53": "E-COOL-RMAX",
-     "0,5": "E-COOL-RMAX",
-     "0.5": "E-COOL-RMAX",
-     "0.533": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
      "0.53": "E-COOL-RMAX",
      "0,533": "E-COOL-RMAX",
+     "0,53": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.533": "E-COOL-RMAX",
+     "0,5": "E-COOL-RMAX",
+     "0.5": "E-COOL-RMAX",
      "3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -7702,13 +7702,13 @@
     },
     "errors": {
      "1": "E-COOL-RMAX",
-     "1.727": "E-COOL-RMAX",
      "1,727": "E-COOL-RMAX",
-     "1.73": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
      "1,7": "E-COOL-RMAX",
+     "1,73": "E-COOL-RMAX",
      "1.7": "E-COOL-RMAX",
-     "1,73": "E-COOL-RMAX"
+     "2": "E-COOL-RMAX",
+     "1.73": "E-COOL-RMAX",
+     "1.727": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 95 ≈ 0,579 К/Вт."
@@ -7719,13 +7719,13 @@
      "tol": 0.0011
     },
     "errors": {
-     "1,231": "E-COOL-RMAX",
-     "1.23": "E-COOL-RMAX",
-     "1,23": "E-COOL-RMAX",
-     "1.2": "E-COOL-RMAX",
-     "1.231": "E-COOL-RMAX",
      "1,2": "E-COOL-RMAX",
+     "1,231": "E-COOL-RMAX",
+     "1,23": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "1.23": "E-COOL-RMAX",
+     "1.231": "E-COOL-RMAX",
+     "1.2": "E-COOL-RMAX",
      "1.3": "E-COOL-RMAX",
      "1,3": "E-COOL-RMAX"
     },
@@ -7738,18 +7738,18 @@
      "tol": 0.0011
     },
     "errors": {
-     "0.68": "E-COOL-RMAX",
-     "0,68": "E-COOL-RMAX",
      "0.7": "E-COOL-RMAX",
-     "1": "E-COOL-RMAX",
+     "0,68": "E-COOL-RMAX",
      "0,7": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
-     "2,3": "E-COOL-RMAX",
+     "1": "E-COOL-RMAX",
+     "0.68": "E-COOL-RMAX",
      "2,27": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2.273": "E-COOL-RMAX",
      "2.27": "E-COOL-RMAX",
-     "2,273": "E-COOL-RMAX"
+     "2,3": "E-COOL-RMAX",
+     "2.273": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,273": "E-COOL-RMAX",
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 125 ≈ 0,44 К/Вт."
@@ -7761,17 +7761,17 @@
     },
     "errors": {
      "0,8": "E-COOL-RMAX",
-     "0,81": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
      "0.81": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "1.91": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "1.9": "E-COOL-RMAX",
-     "1.909": "E-COOL-RMAX",
+     "0,81": "E-COOL-RMAX",
      "1,91": "E-COOL-RMAX",
      "1,9": "E-COOL-RMAX",
-     "1,909": "E-COOL-RMAX"
+     "1.909": "E-COOL-RMAX",
+     "1,909": "E-COOL-RMAX",
+     "1.91": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "1.9": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 30) ÷ 105 ≈ 0,524 К/Вт."
@@ -7783,13 +7783,13 @@
     },
     "errors": {
      "0,8": "E-COOL-RMAX",
-     "0,81": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
      "0.81": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
+     "0,81": "E-COOL-RMAX",
      "2.1": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2,1": "E-COOL-RMAX"
+     "2,1": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (85 − 35) ÷ 105 ≈ 0,476 К/Вт."
@@ -7800,19 +7800,19 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,42": "E-COOL-RMAX",
-     "0.4": "E-COOL-RMAX",
      "0": "E-COOL-RMAX",
-     "0.42": "E-COOL-RMAX",
      "0,4": "E-COOL-RMAX",
-     "0.425": "E-COOL-RMAX",
      "0,425": "E-COOL-RMAX",
-     "3,3": "E-COOL-RMAX",
-     "3": "E-COOL-RMAX",
-     "3,333": "E-COOL-RMAX",
+     "0.4": "E-COOL-RMAX",
+     "0.425": "E-COOL-RMAX",
+     "0,42": "E-COOL-RMAX",
+     "0.42": "E-COOL-RMAX",
      "3.333": "E-COOL-RMAX",
+     "3": "E-COOL-RMAX",
      "3.33": "E-COOL-RMAX",
      "3.3": "E-COOL-RMAX",
+     "3,333": "E-COOL-RMAX",
+     "3,3": "E-COOL-RMAX",
      "3,33": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
@@ -7824,18 +7824,18 @@
      "tol": 0.0011
     },
     "errors": {
+     "0,76": "E-COOL-RMAX",
+     "0.76": "E-COOL-RMAX",
      "0,8": "E-COOL-RMAX",
      "0.8": "E-COOL-RMAX",
-     "0.76": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
-     "0,76": "E-COOL-RMAX",
-     "2.3": "E-COOL-RMAX",
-     "2,3": "E-COOL-RMAX",
      "2,27": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2.273": "E-COOL-RMAX",
      "2.27": "E-COOL-RMAX",
-     "2,273": "E-COOL-RMAX"
+     "2,3": "E-COOL-RMAX",
+     "2.273": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2,273": "E-COOL-RMAX",
+     "2.3": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (95 − 40) ÷ 125 ≈ 0,44 К/Вт."
@@ -7846,20 +7846,20 @@
      "tol": 0.0011
     },
     "errors": {
-     "0,8": "E-COOL-RMAX",
      "0,84": "E-COOL-RMAX",
      "0.842": "E-COOL-RMAX",
-     "0.8": "E-COOL-RMAX",
+     "0,8": "E-COOL-RMAX",
      "0.84": "E-COOL-RMAX",
+     "0.8": "E-COOL-RMAX",
      "1": "E-COOL-RMAX",
      "0,842": "E-COOL-RMAX",
-     "2.375": "E-COOL-RMAX",
-     "2.38": "E-COOL-RMAX",
-     "2": "E-COOL-RMAX",
-     "2.4": "E-COOL-RMAX",
      "2,375": "E-COOL-RMAX",
-     "2,4": "E-COOL-RMAX",
-     "2,38": "E-COOL-RMAX"
+     "2,38": "E-COOL-RMAX",
+     "2.4": "E-COOL-RMAX",
+     "2": "E-COOL-RMAX",
+     "2.38": "E-COOL-RMAX",
+     "2.375": "E-COOL-RMAX",
+     "2,4": "E-COOL-RMAX"
     },
     "defaultError": "E-COOL-RMAX",
     "okText": "Верно. (80 − 40) ÷ 95 ≈ 0,421 К/Вт."
@@ -7896,11 +7896,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,1": "E-COOL-CONV",
-     "0.1": "E-COOL-CONV",
-     "0,12": "E-COOL-CONV",
      "0": "E-COOL-CONV",
      "0.12": "E-COOL-CONV",
+     "0,1": "E-COOL-CONV",
+     "0,12": "E-COOL-CONV",
+     "0.1": "E-COOL-CONV",
      "12": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -7913,10 +7913,10 @@
     },
     "errors": {
      "0,36": "E-COOL-CONV",
-     "0.4": "E-COOL-CONV",
-     "0.36": "E-COOL-CONV",
      "0": "E-COOL-CONV",
      "0,4": "E-COOL-CONV",
+     "0.36": "E-COOL-CONV",
+     "0.4": "E-COOL-CONV",
      "35": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -7929,10 +7929,10 @@
     },
     "errors": {
      "0.22": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
-     "0,22": "E-COOL-CONV",
-     "0.2": "E-COOL-CONV",
      "0,2": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
+     "0.2": "E-COOL-CONV",
+     "0,22": "E-COOL-CONV",
      "22": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -7944,9 +7944,9 @@
      "tol": 0.06
     },
     "errors": {
+     "0.04": "E-COOL-CONV",
      "0": "E-COOL-CONV",
      "0,04": "E-COOL-CONV",
-     "0.04": "E-COOL-CONV",
      "4": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -7959,8 +7959,8 @@
     },
     "errors": {
      "576": "E-COOL-CONV",
-     "576,2": "E-COOL-CONV",
-     "576.2": "E-COOL-CONV"
+     "576.2": "E-COOL-CONV",
+     "576,2": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 58,8 ÷ 9,8 ≈ 6 мм вод. ст."
@@ -7972,10 +7972,10 @@
     },
     "errors": {
      "127,5": "E-COOL-CONV",
-     "127.5": "E-COOL-CONV",
      "128": "E-COOL-CONV",
-     "22": "E-COOL-CFM",
+     "127.5": "E-COOL-CONV",
      "22.1": "E-COOL-CFM",
+     "22": "E-COOL-CFM",
      "22,1": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -7999,11 +7999,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,31": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
      "0,3": "E-COOL-CONV",
      "0.3": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "0.31": "E-COOL-CONV",
+     "0,31": "E-COOL-CONV",
      "30": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8027,12 +8027,12 @@
      "tol": 0.06
     },
     "errors": {
-     "60": "E-COOL-CONV",
      "59.5": "E-COOL-CONV",
+     "60": "E-COOL-CONV",
      "59,5": "E-COOL-CONV",
-     "6,9": "E-COOL-CFM",
      "6.9": "E-COOL-CFM",
-     "7": "E-COOL-CFM"
+     "7": "E-COOL-CFM",
+     "6,9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 35 × 1,7 = 59,5 м³/ч, за 20 мин ≈ 19,8 м³."
@@ -8044,9 +8044,9 @@
     },
     "errors": {
      "153": "E-COOL-CONV",
-     "26": "E-COOL-CFM",
+     "26,5": "E-COOL-CFM",
      "26.5": "E-COOL-CFM",
-     "26,5": "E-COOL-CFM"
+     "26": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 90 × 1,7 = 153 м³/ч, за 30 мин ≈ 76,5 м³."
@@ -8070,8 +8070,8 @@
     },
     "errors": {
      "127,5": "E-COOL-CONV",
-     "127.5": "E-COOL-CONV",
      "128": "E-COOL-CONV",
+     "127.5": "E-COOL-CONV",
      "15": "E-COOL-CFM",
      "14,7": "E-COOL-CFM",
      "14.7": "E-COOL-CFM"
@@ -8097,9 +8097,9 @@
      "tol": 0.06
     },
     "errors": {
+     "0,2": "E-COOL-CONV",
      "0.2": "E-COOL-CONV",
      "0": "E-COOL-CONV",
-     "0,2": "E-COOL-CONV",
      "20": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8112,8 +8112,8 @@
     },
     "errors": {
      "102": "E-COOL-CONV",
-     "11,8": "E-COOL-CFM",
      "11.8": "E-COOL-CFM",
+     "11,8": "E-COOL-CFM",
      "12": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -8137,8 +8137,8 @@
      "tol": 0.06
     },
     "errors": {
-     "259": "E-COOL-CONV",
      "259.3": "E-COOL-CONV",
+     "259": "E-COOL-CONV",
      "259,3": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8151,8 +8151,8 @@
     },
     "errors": {
      "144,1": "E-COOL-CONV",
-     "144.1": "E-COOL-CONV",
-     "144": "E-COOL-CONV"
+     "144": "E-COOL-CONV",
+     "144.1": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 14,7 ÷ 9,8 ≈ 1,5 мм вод. ст."
@@ -8212,11 +8212,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,24": "E-COOL-CONV",
-     "0.24": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
-     "0.2": "E-COOL-CONV",
      "0,2": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
+     "0.24": "E-COOL-CONV",
+     "0,24": "E-COOL-CONV",
+     "0.2": "E-COOL-CONV",
      "24": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8240,11 +8240,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,26": "E-COOL-CONV",
-     "0,3": "E-COOL-CONV",
-     "0.3": "E-COOL-CONV",
      "0": "E-COOL-CONV",
+     "0,3": "E-COOL-CONV",
      "0.26": "E-COOL-CONV",
+     "0.3": "E-COOL-CONV",
+     "0,26": "E-COOL-CONV",
      "25": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8256,8 +8256,8 @@
      "tol": 0.06
     },
     "errors": {
-     "307,3": "E-COOL-CONV",
      "307.3": "E-COOL-CONV",
+     "307,3": "E-COOL-CONV",
      "307": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8269,9 +8269,9 @@
      "tol": 0.06
     },
     "errors": {
+     "134,5": "E-COOL-CONV",
      "134.5": "E-COOL-CONV",
-     "134": "E-COOL-CONV",
-     "134,5": "E-COOL-CONV"
+     "134": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 13,7 ÷ 9,8 ≈ 1,4 мм вод. ст."
@@ -8319,9 +8319,9 @@
     },
     "errors": {
      "0.41": "E-COOL-CONV",
-     "0.4": "E-COOL-CONV",
      "0": "E-COOL-CONV",
      "0,4": "E-COOL-CONV",
+     "0.4": "E-COOL-CONV",
      "0,41": "E-COOL-CONV",
      "40": "E-COOL-CONV"
     },
@@ -8347,10 +8347,10 @@
     },
     "errors": {
      "0.6": "E-COOL-CONV",
-     "0.56": "E-COOL-CONV",
-     "0,56": "E-COOL-CONV",
-     "1": "E-COOL-CONV",
      "0,6": "E-COOL-CONV",
+     "0.56": "E-COOL-CONV",
+     "1": "E-COOL-CONV",
+     "0,56": "E-COOL-CONV",
      "55": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8374,10 +8374,10 @@
      "tol": 0.06
     },
     "errors": {
-     "0.06": "E-COOL-CONV",
-     "0,1": "E-COOL-CONV",
-     "0.1": "E-COOL-CONV",
      "0": "E-COOL-CONV",
+     "0,1": "E-COOL-CONV",
+     "0.06": "E-COOL-CONV",
+     "0.1": "E-COOL-CONV",
      "0,06": "E-COOL-CONV",
      "6": "E-COOL-CONV"
     },
@@ -8390,9 +8390,9 @@
      "tol": 0.06
     },
     "errors": {
+     "153.7": "E-COOL-CONV",
      "153,7": "E-COOL-CONV",
-     "154": "E-COOL-CONV",
-     "153.7": "E-COOL-CONV"
+     "154": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 15,7 ÷ 9,8 ≈ 1,6 мм вод. ст."
@@ -8403,11 +8403,11 @@
      "tol": 0.06
     },
     "errors": {
+     "0": "E-COOL-CONV",
      "0,3": "E-COOL-CONV",
      "0.3": "E-COOL-CONV",
-     "0.33": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "0,33": "E-COOL-CONV",
+     "0.33": "E-COOL-CONV",
      "32": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8419,8 +8419,8 @@
      "tol": 0.06
     },
     "errors": {
-     "528": "E-COOL-CONV",
      "528,2": "E-COOL-CONV",
+     "528": "E-COOL-CONV",
      "528.2": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8432,11 +8432,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,1": "E-COOL-CONV",
-     "0.08": "E-COOL-CONV",
-     "0.1": "E-COOL-CONV",
      "0": "E-COOL-CONV",
+     "0,1": "E-COOL-CONV",
+     "0.1": "E-COOL-CONV",
      "0,08": "E-COOL-CONV",
+     "0.08": "E-COOL-CONV",
      "8": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8449,8 +8449,8 @@
     },
     "errors": {
      "127,5": "E-COOL-CONV",
-     "127.5": "E-COOL-CONV",
      "128": "E-COOL-CONV",
+     "127.5": "E-COOL-CONV",
      "7.4": "E-COOL-CFM",
      "7": "E-COOL-CFM",
      "7,4": "E-COOL-CFM"
@@ -8489,8 +8489,8 @@
     },
     "errors": {
      "384,2": "E-COOL-CONV",
-     "384.2": "E-COOL-CONV",
-     "384": "E-COOL-CONV"
+     "384": "E-COOL-CONV",
+     "384.2": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 39,2 ÷ 9,8 ≈ 4 мм вод. ст."
@@ -8501,9 +8501,9 @@
      "tol": 0.06
     },
     "errors": {
-     "58": "E-COOL-CONV",
      "57,6": "E-COOL-CONV",
-     "57.6": "E-COOL-CONV"
+     "57.6": "E-COOL-CONV",
+     "58": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 5,9 ÷ 9,8 ≈ 0,6 мм вод. ст."
@@ -8515,8 +8515,8 @@
     },
     "errors": {
      "102": "E-COOL-CONV",
-     "6": "E-COOL-CFM",
      "5,9": "E-COOL-CFM",
+     "6": "E-COOL-CFM",
      "5.9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -8528,9 +8528,9 @@
      "tol": 0.06
     },
     "errors": {
-     "336.1": "E-COOL-CONV",
+     "336": "E-COOL-CONV",
      "336,1": "E-COOL-CONV",
-     "336": "E-COOL-CONV"
+     "336.1": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 34,3 ÷ 9,8 ≈ 3,5 мм вод. ст."
@@ -8541,9 +8541,9 @@
      "tol": 0.06
     },
     "errors": {
-     "230,5": "E-COOL-CONV",
+     "230.5": "E-COOL-CONV",
      "230": "E-COOL-CONV",
-     "230.5": "E-COOL-CONV"
+     "230,5": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 23,5 ÷ 9,8 ≈ 2,4 мм вод. ст."
@@ -8567,8 +8567,8 @@
     },
     "errors": {
      "34": "E-COOL-CONV",
-     "6": "E-COOL-CFM",
      "5,9": "E-COOL-CFM",
+     "6": "E-COOL-CFM",
      "5.9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -8604,11 +8604,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0.16": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "0,16": "E-COOL-CONV",
-     "0.2": "E-COOL-CONV",
      "0,2": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
+     "0.16": "E-COOL-CONV",
+     "0.2": "E-COOL-CONV",
      "16": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8620,8 +8620,8 @@
      "tol": 0.06
     },
     "errors": {
-     "211,3": "E-COOL-CONV",
      "211.3": "E-COOL-CONV",
+     "211,3": "E-COOL-CONV",
      "211": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8645,9 +8645,9 @@
      "tol": 0.06
     },
     "errors": {
+     "432.2": "E-COOL-CONV",
      "432,2": "E-COOL-CONV",
-     "432": "E-COOL-CONV",
-     "432.2": "E-COOL-CONV"
+     "432": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 44,1 ÷ 9,8 ≈ 4,5 мм вод. ст."
@@ -8659,8 +8659,8 @@
     },
     "errors": {
      "102": "E-COOL-CONV",
-     "18": "E-COOL-CFM",
      "17.6": "E-COOL-CFM",
+     "18": "E-COOL-CFM",
      "17,6": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -8672,11 +8672,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,1": "E-COOL-CONV",
-     "0,11": "E-COOL-CONV",
-     "0.1": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "0.11": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
+     "0,1": "E-COOL-CONV",
+     "0.1": "E-COOL-CONV",
+     "0,11": "E-COOL-CONV",
      "11": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8714,11 +8714,11 @@
      "tol": 0.06
     },
     "errors": {
+     "0,51": "E-COOL-CONV",
+     "1": "E-COOL-CONV",
      "0.51": "E-COOL-CONV",
      "0,5": "E-COOL-CONV",
-     "0,51": "E-COOL-CONV",
      "0.5": "E-COOL-CONV",
-     "1": "E-COOL-CONV",
      "50": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8730,11 +8730,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0.4": "E-COOL-CONV",
      "0": "E-COOL-CONV",
      "0,39": "E-COOL-CONV",
      "0,4": "E-COOL-CONV",
      "0.39": "E-COOL-CONV",
+     "0.4": "E-COOL-CONV",
      "38": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8746,8 +8746,8 @@
      "tol": 0.06
     },
     "errors": {
-     "192.1": "E-COOL-CONV",
      "192": "E-COOL-CONV",
+     "192.1": "E-COOL-CONV",
      "192,1": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8760,9 +8760,9 @@
     },
     "errors": {
      "153": "E-COOL-CONV",
-     "8.8": "E-COOL-CFM",
+     "8,8": "E-COOL-CFM",
      "9": "E-COOL-CFM",
-     "8,8": "E-COOL-CFM"
+     "8.8": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 90 × 1,7 = 153 м³/ч, за 10 мин ≈ 25,5 м³."
@@ -8774,8 +8774,8 @@
     },
     "errors": {
      "153": "E-COOL-CONV",
-     "18": "E-COOL-CFM",
      "17.6": "E-COOL-CFM",
+     "18": "E-COOL-CFM",
      "17,6": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -8787,9 +8787,9 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-COOL-CONV",
-     "0,1": "E-COOL-CONV",
      "0.1": "E-COOL-CONV",
+     "0,1": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
      "10": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8801,8 +8801,8 @@
      "tol": 0.06
     },
     "errors": {
-     "480,2": "E-COOL-CONV",
      "480.2": "E-COOL-CONV",
+     "480,2": "E-COOL-CONV",
      "480": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8838,11 +8838,11 @@
      "tol": 0.06
     },
     "errors": {
+     "0.46": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
      "0,46": "E-COOL-CONV",
      "0,5": "E-COOL-CONV",
-     "0.46": "E-COOL-CONV",
      "0.5": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "45": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -8866,12 +8866,12 @@
      "tol": 0.06
     },
     "errors": {
-     "60": "E-COOL-CONV",
      "59.5": "E-COOL-CONV",
+     "60": "E-COOL-CONV",
      "59,5": "E-COOL-CONV",
-     "3,4": "E-COOL-CFM",
+     "3.4": "E-COOL-CFM",
      "3": "E-COOL-CFM",
-     "3.4": "E-COOL-CFM"
+     "3,4": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 35 × 1,7 = 59,5 м³/ч, за 10 мин ≈ 9,9 м³."
@@ -8894,9 +8894,9 @@
     },
     "errors": {
      "34": "E-COOL-CONV",
-     "4": "E-COOL-CFM",
+     "3,9": "E-COOL-CFM",
      "3.9": "E-COOL-CFM",
-     "3,9": "E-COOL-CFM"
+     "4": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 20 × 1,7 = 34 м³/ч, за 20 мин ≈ 11,3 м³."
@@ -8907,10 +8907,10 @@
      "tol": 0.06
     },
     "errors": {
+     "0": "E-COOL-CONV",
      "0,1": "E-COOL-CONV",
      "0.05": "E-COOL-CONV",
      "0.1": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "0,05": "E-COOL-CONV",
      "5": "E-COOL-CONV"
     },
@@ -8984,11 +8984,11 @@
      "tol": 0.06
     },
     "errors": {
-     "60": "E-COOL-CONV",
      "59.5": "E-COOL-CONV",
+     "60": "E-COOL-CONV",
      "59,5": "E-COOL-CONV",
-     "10,3": "E-COOL-CFM",
      "10.3": "E-COOL-CFM",
+     "10,3": "E-COOL-CFM",
      "10": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
@@ -9000,11 +9000,11 @@
      "tol": 0.06
     },
     "errors": {
+     "0,14": "E-COOL-CONV",
+     "0.14": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
      "0,1": "E-COOL-CONV",
      "0.1": "E-COOL-CONV",
-     "0,14": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
-     "0.14": "E-COOL-CONV",
      "14": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -9017,9 +9017,9 @@
     },
     "errors": {
      "85": "E-COOL-CONV",
+     "9.8": "E-COOL-CFM",
      "9,8": "E-COOL-CFM",
-     "10": "E-COOL-CFM",
-     "9.8": "E-COOL-CFM"
+     "10": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 50 × 1,7 = 85 м³/ч, за 20 мин ≈ 28,3 м³."
@@ -9031,9 +9031,9 @@
     },
     "errors": {
      "85": "E-COOL-CONV",
-     "4.9": "E-COOL-CFM",
      "4,9": "E-COOL-CFM",
-     "5": "E-COOL-CFM"
+     "5": "E-COOL-CFM",
+     "4.9": "E-COOL-CFM"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 50 × 1,7 = 85 м³/ч, за 10 мин ≈ 14,2 м³."
@@ -9044,11 +9044,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0,61": "E-COOL-CONV",
-     "0.61": "E-COOL-CONV",
      "0.6": "E-COOL-CONV",
-     "1": "E-COOL-CONV",
+     "0.61": "E-COOL-CONV",
      "0,6": "E-COOL-CONV",
+     "1": "E-COOL-CONV",
+     "0,61": "E-COOL-CONV",
      "60": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -9073,8 +9073,8 @@
     },
     "errors": {
      "288,1": "E-COOL-CONV",
-     "288.1": "E-COOL-CONV",
-     "288": "E-COOL-CONV"
+     "288": "E-COOL-CONV",
+     "288.1": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 29,4 ÷ 9,8 ≈ 3 мм вод. ст."
@@ -9085,8 +9085,8 @@
      "tol": 0.06
     },
     "errors": {
-     "173": "E-COOL-CONV",
      "172.9": "E-COOL-CONV",
+     "173": "E-COOL-CONV",
      "172,9": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -9110,8 +9110,8 @@
     },
     "errors": {
      "77": "E-COOL-CONV",
-     "76.8": "E-COOL-CONV",
-     "76,8": "E-COOL-CONV"
+     "76,8": "E-COOL-CONV",
+     "76.8": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
     "okText": "Верно. 7,8 ÷ 9,8 ≈ 0,8 мм вод. ст."
@@ -9122,11 +9122,11 @@
      "tol": 0.06
     },
     "errors": {
+     "0,28": "E-COOL-CONV",
+     "0.28": "E-COOL-CONV",
+     "0": "E-COOL-CONV",
      "0,3": "E-COOL-CONV",
      "0.3": "E-COOL-CONV",
-     "0.28": "E-COOL-CONV",
-     "0,28": "E-COOL-CONV",
-     "0": "E-COOL-CONV",
      "27": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -9150,8 +9150,8 @@
      "tol": 0.06
     },
     "errors": {
-     "38.4": "E-COOL-CONV",
      "38": "E-COOL-CONV",
+     "38.4": "E-COOL-CONV",
      "38,4": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -9176,10 +9176,10 @@
     },
     "errors": {
      "0.18": "E-COOL-CONV",
-     "0,18": "E-COOL-CONV",
+     "0,2": "E-COOL-CONV",
      "0": "E-COOL-CONV",
      "0.2": "E-COOL-CONV",
-     "0,2": "E-COOL-CONV",
+     "0,18": "E-COOL-CONV",
      "18": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -9192,10 +9192,10 @@
     },
     "errors": {
      "0.15": "E-COOL-CONV",
-     "0,1": "E-COOL-CONV",
-     "0.1": "E-COOL-CONV",
      "0,15": "E-COOL-CONV",
      "0": "E-COOL-CONV",
+     "0,1": "E-COOL-CONV",
+     "0.1": "E-COOL-CONV",
      "15": "E-COOL-CONV"
     },
     "defaultError": "E-COOL-CONV",
@@ -14118,15 +14118,15 @@
      "tol": 0.06
     },
     "errors": {
+     "16.8": "E-COOL-DELTA",
      "17": "E-COOL-DELTA",
      "16,8": "E-COOL-DELTA",
-     "16.8": "E-COOL-DELTA",
+     "11": "E-COOL-DELTA",
      "11.2": "E-COOL-DELTA",
      "11,2": "E-COOL-DELTA",
-     "11": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 140 × (0,12 − 0,08) ≈ 5,6 °C."
@@ -14138,9 +14138,9 @@
     },
     "errors": {
      "7": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 35 × (0,2 − 0,1) ≈ 3,5 °C."
@@ -14151,13 +14151,13 @@
      "tol": 0.06
     },
     "errors": {
+     "32,2": "E-COOL-DELTA",
      "32": "E-COOL-DELTA",
      "32.2": "E-COOL-DELTA",
-     "32,2": "E-COOL-DELTA",
      "23": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 230 × (0,14 − 0,1) ≈ 9,2 °C."
@@ -14169,14 +14169,14 @@
     },
     "errors": {
      "54": "E-COOL-DELTA",
+     "21,6": "E-COOL-DELTA",
      "22": "E-COOL-DELTA",
      "21.6": "E-COOL-DELTA",
-     "21,6": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 180 × (0,3 − 0,12) ≈ 32,4 °C."
@@ -14188,10 +14188,10 @@
     },
     "errors": {
      "15": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14203,15 +14203,15 @@
      "tol": 0.06
     },
     "errors": {
+     "5": "E-COOL-DELTA",
      "5,4": "E-COOL-DELTA",
      "5.4": "E-COOL-DELTA",
-     "5": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
      "3,6": "E-COOL-DELTA",
      "3.6": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 45 × (0,12 − 0,08) ≈ 1,8 °C."
@@ -14222,17 +14222,17 @@
      "tol": 0.06
     },
     "errors": {
+     "23.8": "E-COOL-DELTA",
      "23,8": "E-COOL-DELTA",
      "24": "E-COOL-DELTA",
-     "23.8": "E-COOL-DELTA",
      "9,5": "E-COOL-DELTA",
-     "9.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
+     "9.5": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 95 × (0,25 − 0,1) ≈ 14,2 °C."
@@ -14244,11 +14244,11 @@
     },
     "errors": {
      "27": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 150 × (0,18 − 0,09) ≈ 13,5 °C."
@@ -14259,15 +14259,15 @@
      "tol": 0.06
     },
     "errors": {
-     "58": "E-COOL-DELTA",
-     "57.5": "E-COOL-DELTA",
      "57,5": "E-COOL-DELTA",
+     "57.5": "E-COOL-DELTA",
+     "58": "E-COOL-DELTA",
      "23": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 230 × (0,25 − 0,1) ≈ 34,5 °C."
@@ -14278,13 +14278,13 @@
      "tol": 0.06
     },
     "errors": {
-     "25.2": "E-COOL-DELTA",
      "25": "E-COOL-DELTA",
+     "25.2": "E-COOL-DELTA",
      "25,2": "E-COOL-DELTA",
      "18": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 180 × (0,14 − 0,1) ≈ 7,2 °C."
@@ -14295,16 +14295,16 @@
      "tol": 0.06
     },
     "errors": {
+     "34,5": "E-COOL-DELTA",
      "34": "E-COOL-DELTA",
      "34.5": "E-COOL-DELTA",
-     "34,5": "E-COOL-DELTA",
      "18,4": "E-COOL-DELTA",
-     "18.4": "E-COOL-DELTA",
      "18": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "18.4": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14319,10 +14319,10 @@
      "45": "E-COOL-DELTA",
      "18": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 150 × (0,3 − 0,12) ≈ 27 °C."
@@ -14335,9 +14335,9 @@
     "errors": {
      "30": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 250 × (0,12 − 0,08) ≈ 10 °C."
@@ -14348,16 +14348,16 @@
      "tol": 0.06
     },
     "errors": {
-     "15,8": "E-COOL-DELTA",
-     "16": "E-COOL-DELTA",
      "15.8": "E-COOL-DELTA",
+     "16": "E-COOL-DELTA",
+     "15,8": "E-COOL-DELTA",
      "8": "E-COOL-DELTA",
-     "8,4": "E-COOL-DELTA",
      "8.4": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "8,4": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14369,16 +14369,16 @@
      "tol": 0.06
     },
     "errors": {
-     "26": "E-COOL-DELTA",
      "25,5": "E-COOL-DELTA",
      "25.5": "E-COOL-DELTA",
+     "26": "E-COOL-DELTA",
      "14": "E-COOL-DELTA",
      "13,6": "E-COOL-DELTA",
      "13.6": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14394,11 +14394,11 @@
      "28": "E-COOL-DELTA",
      "27.6": "E-COOL-DELTA",
      "18,4": "E-COOL-DELTA",
-     "18.4": "E-COOL-DELTA",
      "18": "E-COOL-DELTA",
+     "18.4": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 230 × (0,12 − 0,08) ≈ 9,2 °C."
@@ -14410,14 +14410,14 @@
     },
     "errors": {
      "8": "E-COOL-DELTA",
-     "7,8": "E-COOL-DELTA",
      "7.8": "E-COOL-DELTA",
+     "7,8": "E-COOL-DELTA",
      "5.2": "E-COOL-DELTA",
      "5,2": "E-COOL-DELTA",
      "5": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 65 × (0,12 − 0,08) ≈ 2,6 °C."
@@ -14428,17 +14428,17 @@
      "tol": 0.06
     },
     "errors": {
-     "32": "E-COOL-DELTA",
      "31.5": "E-COOL-DELTA",
+     "32": "E-COOL-DELTA",
      "31,5": "E-COOL-DELTA",
-     "13": "E-COOL-DELTA",
      "12,6": "E-COOL-DELTA",
      "12.6": "E-COOL-DELTA",
+     "13": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 105 × (0,3 − 0,12) ≈ 18,9 °C."
@@ -14452,10 +14452,10 @@
      "50": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 200 × (0,25 − 0,1) ≈ 30 °C."
@@ -14466,14 +14466,14 @@
      "tol": 0.06
     },
     "errors": {
-     "19": "E-COOL-DELTA",
      "18.9": "E-COOL-DELTA",
+     "19": "E-COOL-DELTA",
      "18,9": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 105 × (0,18 − 0,09) ≈ 9,4 °C."
@@ -14485,13 +14485,13 @@
     },
     "errors": {
      "19": "E-COOL-DELTA",
-     "18,8": "E-COOL-DELTA",
      "18.8": "E-COOL-DELTA",
+     "18,8": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14504,14 +14504,14 @@
     },
     "errors": {
      "62,5": "E-COOL-DELTA",
-     "62": "E-COOL-DELTA",
      "62.5": "E-COOL-DELTA",
+     "62": "E-COOL-DELTA",
      "25": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 250 × (0,25 − 0,1) ≈ 37,5 °C."
@@ -14523,9 +14523,9 @@
     },
     "errors": {
      "40": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 200 × (0,2 − 0,1) ≈ 20 °C."
@@ -14540,12 +14540,12 @@
      "5,2": "E-COOL-DELTA",
      "5": "E-COOL-DELTA",
      "3": "E-COOL-DELTA",
-     "2.8": "E-COOL-DELTA",
      "2,8": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "2.8": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14557,15 +14557,15 @@
      "tol": 0.06
     },
     "errors": {
-     "6": "E-COOL-DELTA",
      "6.3": "E-COOL-DELTA",
+     "6": "E-COOL-DELTA",
      "6,3": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
      "4.5": "E-COOL-DELTA",
      "4,5": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 45 × (0,14 − 0,1) ≈ 1,8 °C."
@@ -14576,14 +14576,14 @@
      "tol": 0.06
     },
     "errors": {
-     "22": "E-COOL-DELTA",
      "22.5": "E-COOL-DELTA",
+     "22": "E-COOL-DELTA",
      "22,5": "E-COOL-DELTA",
      "12": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14595,17 +14595,17 @@
      "tol": 0.06
     },
     "errors": {
-     "19.5": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
+     "19.5": "E-COOL-DELTA",
      "19,5": "E-COOL-DELTA",
      "8": "E-COOL-DELTA",
-     "7,8": "E-COOL-DELTA",
      "7.8": "E-COOL-DELTA",
+     "7,8": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 65 × (0,3 − 0,12) ≈ 11,7 °C."
@@ -14619,14 +14619,14 @@
      "16,2": "E-COOL-DELTA",
      "16": "E-COOL-DELTA",
      "16.2": "E-COOL-DELTA",
-     "6": "E-COOL-DELTA",
-     "6.5": "E-COOL-DELTA",
      "6,5": "E-COOL-DELTA",
+     "6.5": "E-COOL-DELTA",
+     "6": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 65 × (0,25 − 0,1) ≈ 9,8 °C."
@@ -14638,14 +14638,14 @@
     },
     "errors": {
      "51": "E-COOL-DELTA",
-     "20,4": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
+     "20,4": "E-COOL-DELTA",
      "20.4": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 170 × (0,3 − 0,12) ≈ 30,6 °C."
@@ -14659,10 +14659,10 @@
      "45": "E-COOL-DELTA",
      "18": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 180 × (0,25 − 0,1) ≈ 27 °C."
@@ -14675,9 +14675,9 @@
     "errors": {
      "21": "E-COOL-DELTA",
      "15": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 150 × (0,14 − 0,1) ≈ 6 °C."
@@ -14688,13 +14688,13 @@
      "tol": 0.06
     },
     "errors": {
+     "23.8": "E-COOL-DELTA",
      "23,8": "E-COOL-DELTA",
      "24": "E-COOL-DELTA",
-     "23.8": "E-COOL-DELTA",
      "17": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 170 × (0,14 − 0,1) ≈ 6,8 °C."
@@ -14706,10 +14706,10 @@
     },
     "errors": {
      "25": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14722,10 +14722,10 @@
     },
     "errors": {
      "17": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14738,9 +14738,9 @@
     },
     "errors": {
      "25": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 125 × (0,2 − 0,1) ≈ 12,5 °C."
@@ -14752,9 +14752,9 @@
     },
     "errors": {
      "13": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 65 × (0,2 − 0,1) ≈ 6,5 °C."
@@ -14766,10 +14766,10 @@
     },
     "errors": {
      "23": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -14781,14 +14781,14 @@
      "tol": 0.06
     },
     "errors": {
-     "25.2": "E-COOL-DELTA",
      "25": "E-COOL-DELTA",
+     "25.2": "E-COOL-DELTA",
      "25,2": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 140 × (0,18 − 0,09) ≈ 12,6 °C."
@@ -14799,17 +14799,17 @@
      "tol": 0.06
     },
     "errors": {
+     "11": "E-COOL-DELTA",
      "11.2": "E-COOL-DELTA",
      "11,2": "E-COOL-DELTA",
-     "11": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
      "4.5": "E-COOL-DELTA",
      "4,5": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 45 × (0,25 − 0,1) ≈ 6,8 °C."
@@ -14821,13 +14821,13 @@
     },
     "errors": {
      "8": "E-COOL-DELTA",
-     "8,1": "E-COOL-DELTA",
      "8.1": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "8,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 45 × (0,18 − 0,09) ≈ 4 °C."
@@ -14838,14 +14838,14 @@
      "tol": 0.06
     },
     "errors": {
-     "6": "E-COOL-DELTA",
      "6.3": "E-COOL-DELTA",
+     "6": "E-COOL-DELTA",
      "6,3": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 35 × (0,18 − 0,09) ≈ 3,1 °C."
@@ -14856,15 +14856,15 @@
      "tol": 0.06
     },
     "errors": {
-     "11,4": "E-COOL-DELTA",
-     "11.4": "E-COOL-DELTA",
      "11": "E-COOL-DELTA",
+     "11.4": "E-COOL-DELTA",
+     "11,4": "E-COOL-DELTA",
      "8": "E-COOL-DELTA",
      "7.6": "E-COOL-DELTA",
      "7,6": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 95 × (0,12 − 0,08) ≈ 3,8 °C."
@@ -14876,14 +14876,14 @@
     },
     "errors": {
      "42": "E-COOL-DELTA",
+     "16.8": "E-COOL-DELTA",
      "17": "E-COOL-DELTA",
      "16,8": "E-COOL-DELTA",
-     "16.8": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 140 × (0,3 − 0,12) ≈ 25,2 °C."
@@ -14896,9 +14896,9 @@
     "errors": {
      "35": "E-COOL-DELTA",
      "25": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 250 × (0,14 − 0,1) ≈ 10 °C."
@@ -14909,14 +14909,14 @@
      "tol": 0.06
     },
     "errors": {
-     "17": "E-COOL-DELTA",
      "17.1": "E-COOL-DELTA",
+     "17": "E-COOL-DELTA",
      "17,1": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 95 × (0,18 − 0,09) ≈ 8,5 °C."
@@ -14928,11 +14928,11 @@
     },
     "errors": {
      "45": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 250 × (0,18 − 0,09) ≈ 22,5 °C."
@@ -14943,15 +14943,15 @@
      "tol": 0.06
     },
     "errors": {
+     "21,6": "E-COOL-DELTA",
      "22": "E-COOL-DELTA",
      "21.6": "E-COOL-DELTA",
-     "21,6": "E-COOL-DELTA",
      "14": "E-COOL-DELTA",
      "14,4": "E-COOL-DELTA",
      "14.4": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 180 × (0,12 − 0,08) ≈ 7,2 °C."
@@ -14962,15 +14962,15 @@
      "tol": 0.06
     },
     "errors": {
-     "17,5": "E-COOL-DELTA",
-     "18": "E-COOL-DELTA",
      "17.5": "E-COOL-DELTA",
+     "18": "E-COOL-DELTA",
+     "17,5": "E-COOL-DELTA",
+     "12,5": "E-COOL-DELTA",
      "12.5": "E-COOL-DELTA",
      "12": "E-COOL-DELTA",
-     "12,5": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 125 × (0,14 − 0,1) ≈ 5 °C."
@@ -14982,15 +14982,15 @@
     },
     "errors": {
      "6.8": "E-COOL-DELTA",
-     "6,8": "E-COOL-DELTA",
      "7": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
+     "6,8": "E-COOL-DELTA",
      "3,6": "E-COOL-DELTA",
      "3.6": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15004,10 +15004,10 @@
     "errors": {
      "30": "E-COOL-DELTA",
      "16": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15025,9 +15025,9 @@
      "10,5": "E-COOL-DELTA",
      "10.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 105 × (0,14 − 0,1) ≈ 4,2 °C."
@@ -15038,15 +15038,15 @@
      "tol": 0.06
     },
     "errors": {
-     "4.9": "E-COOL-DELTA",
      "4,9": "E-COOL-DELTA",
      "5": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
+     "4.9": "E-COOL-DELTA",
      "3,5": "E-COOL-DELTA",
      "3.5": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 35 × (0,14 − 0,1) ≈ 1,4 °C."
@@ -15057,13 +15057,13 @@
      "tol": 0.06
     },
     "errors": {
+     "12,5": "E-COOL-DELTA",
      "12.5": "E-COOL-DELTA",
      "12": "E-COOL-DELTA",
-     "12,5": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15080,10 +15080,10 @@
      "37,5": "E-COOL-DELTA",
      "15": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 150 × (0,25 − 0,1) ≈ 22,5 °C."
@@ -15096,9 +15096,9 @@
     "errors": {
      "24": "E-COOL-DELTA",
      "16": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 200 × (0,12 − 0,08) ≈ 8 °C."
@@ -15109,15 +15109,15 @@
      "tol": 0.06
     },
     "errors": {
-     "4": "E-COOL-DELTA",
-     "4,2": "E-COOL-DELTA",
      "4.2": "E-COOL-DELTA",
+     "4,2": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
      "3": "E-COOL-DELTA",
-     "2.8": "E-COOL-DELTA",
      "2,8": "E-COOL-DELTA",
+     "2.8": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 35 × (0,12 − 0,08) ≈ 1,4 °C."
@@ -15133,10 +15133,10 @@
      "37,5": "E-COOL-DELTA",
      "15": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 125 × (0,3 − 0,12) ≈ 22,5 °C."
@@ -15148,16 +15148,16 @@
     },
     "errors": {
      "14": "E-COOL-DELTA",
-     "13.5": "E-COOL-DELTA",
      "13,5": "E-COOL-DELTA",
+     "13.5": "E-COOL-DELTA",
+     "5": "E-COOL-DELTA",
      "5,4": "E-COOL-DELTA",
      "5.4": "E-COOL-DELTA",
-     "5": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 45 × (0,3 − 0,12) ≈ 8,1 °C."
@@ -15169,9 +15169,9 @@
     },
     "errors": {
      "50": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 250 × (0,2 − 0,1) ≈ 25 °C."
@@ -15184,9 +15184,9 @@
     "errors": {
      "15": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 125 × (0,12 − 0,08) ≈ 5 °C."
@@ -15197,14 +15197,14 @@
      "tol": 0.06
     },
     "errors": {
-     "32": "E-COOL-DELTA",
-     "32,4": "E-COOL-DELTA",
      "32.4": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "32,4": "E-COOL-DELTA",
+     "32": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 180 × (0,18 − 0,09) ≈ 16,2 °C."
@@ -15221,10 +15221,10 @@
      "8": "E-COOL-DELTA",
      "7.6": "E-COOL-DELTA",
      "7,6": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15237,9 +15237,9 @@
     },
     "errors": {
      "19": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 95 × (0,2 − 0,1) ≈ 9,5 °C."
@@ -15251,10 +15251,10 @@
     },
     "errors": {
      "18": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15271,10 +15271,10 @@
      "28": "E-COOL-DELTA",
      "27.6": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 230 × (0,3 − 0,12) ≈ 41,4 °C."
@@ -15285,15 +15285,15 @@
      "tol": 0.06
     },
     "errors": {
-     "13": "E-COOL-DELTA",
      "13.3": "E-COOL-DELTA",
      "13,3": "E-COOL-DELTA",
+     "13": "E-COOL-DELTA",
      "9,5": "E-COOL-DELTA",
-     "9.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
+     "9.5": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 95 × (0,14 − 0,1) ≈ 3,8 °C."
@@ -15305,10 +15305,10 @@
     },
     "errors": {
      "14": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15320,13 +15320,13 @@
      "tol": 0.06
     },
     "errors": {
-     "19,6": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
+     "19,6": "E-COOL-DELTA",
      "19.6": "E-COOL-DELTA",
      "14": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 140 × (0,14 − 0,1) ≈ 5,6 °C."
@@ -15339,9 +15339,9 @@
     "errors": {
      "28": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 200 × (0,14 − 0,1) ≈ 8 °C."
@@ -15352,14 +15352,14 @@
      "tol": 0.06
     },
     "errors": {
-     "41": "E-COOL-DELTA",
      "41,4": "E-COOL-DELTA",
      "41.4": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "41": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 230 × (0,18 − 0,09) ≈ 20,7 °C."
@@ -15371,9 +15371,9 @@
     },
     "errors": {
      "34": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 170 × (0,2 − 0,1) ≈ 17 °C."
@@ -15384,14 +15384,14 @@
      "tol": 0.06
     },
     "errors": {
-     "22": "E-COOL-DELTA",
      "22.5": "E-COOL-DELTA",
+     "22": "E-COOL-DELTA",
      "22,5": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 125 × (0,18 − 0,09) ≈ 11,2 °C."
@@ -15402,13 +15402,13 @@
      "tol": 0.06
     },
     "errors": {
-     "4": "E-COOL-DELTA",
      "4.5": "E-COOL-DELTA",
      "4,5": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15420,17 +15420,17 @@
      "tol": 0.06
     },
     "errors": {
+     "31,2": "E-COOL-DELTA",
      "31": "E-COOL-DELTA",
      "31.2": "E-COOL-DELTA",
-     "31,2": "E-COOL-DELTA",
+     "12,5": "E-COOL-DELTA",
      "12.5": "E-COOL-DELTA",
      "12": "E-COOL-DELTA",
-     "12,5": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 125 × (0,25 − 0,1) ≈ 18,8 °C."
@@ -15441,15 +15441,15 @@
      "tol": 0.06
     },
     "errors": {
-     "13": "E-COOL-DELTA",
      "12,6": "E-COOL-DELTA",
      "12.6": "E-COOL-DELTA",
+     "13": "E-COOL-DELTA",
      "8": "E-COOL-DELTA",
-     "8,4": "E-COOL-DELTA",
      "8.4": "E-COOL-DELTA",
+     "8,4": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 105 × (0,12 − 0,08) ≈ 4,2 °C."
@@ -15461,12 +15461,12 @@
     },
     "errors": {
      "9,5": "E-COOL-DELTA",
-     "9.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
+     "9.5": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15481,10 +15481,10 @@
      "10,5": "E-COOL-DELTA",
      "10.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15496,14 +15496,14 @@
      "tol": 0.06
     },
     "errors": {
-     "31": "E-COOL-DELTA",
      "30.6": "E-COOL-DELTA",
+     "31": "E-COOL-DELTA",
      "30,6": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 170 × (0,18 − 0,09) ≈ 15,3 °C."
@@ -15515,9 +15515,9 @@
     },
     "errors": {
      "30": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 150 × (0,2 − 0,1) ≈ 15 °C."
@@ -15528,17 +15528,17 @@
      "tol": 0.06
     },
     "errors": {
-     "26": "E-COOL-DELTA",
      "26.2": "E-COOL-DELTA",
+     "26": "E-COOL-DELTA",
      "26,2": "E-COOL-DELTA",
      "10,5": "E-COOL-DELTA",
      "10.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 105 × (0,25 − 0,1) ≈ 15,8 °C."
@@ -15550,10 +15550,10 @@
     },
     "errors": {
      "20": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15566,9 +15566,9 @@
     },
     "errors": {
      "36": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 180 × (0,2 − 0,1) ≈ 18 °C."
@@ -15580,13 +15580,13 @@
     },
     "errors": {
      "11.7": "E-COOL-DELTA",
-     "12": "E-COOL-DELTA",
      "11,7": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
+     "12": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 65 × (0,18 − 0,09) ≈ 5,8 °C."
@@ -15600,10 +15600,10 @@
      "60": "E-COOL-DELTA",
      "24": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 200 × (0,3 − 0,12) ≈ 36 °C."
@@ -15615,11 +15615,11 @@
     },
     "errors": {
      "36": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.09": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
+     "0,09": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,09": "E-COOL-DELTA"
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 200 × (0,18 − 0,09) ≈ 18 °C."
@@ -15631,9 +15631,9 @@
     },
     "errors": {
      "9": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 45 × (0,2 − 0,1) ≈ 4,5 °C."
@@ -15645,9 +15645,9 @@
     },
     "errors": {
      "28": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 140 × (0,2 − 0,1) ≈ 14 °C."
@@ -15658,13 +15658,13 @@
      "tol": 0.06
     },
     "errors": {
-     "4": "E-COOL-DELTA",
      "3,5": "E-COOL-DELTA",
      "3.5": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15676,13 +15676,13 @@
      "tol": 0.06
     },
     "errors": {
-     "6": "E-COOL-DELTA",
-     "6.5": "E-COOL-DELTA",
      "6,5": "E-COOL-DELTA",
+     "6.5": "E-COOL-DELTA",
+     "6": "E-COOL-DELTA",
+     "0": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
      "0.05": "E-COOL-DELTA",
      "0.1": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
      "0,05": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15694,17 +15694,17 @@
      "tol": 0.06
     },
     "errors": {
-     "8.8": "E-COOL-DELTA",
-     "9": "E-COOL-DELTA",
      "8,8": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
+     "9": "E-COOL-DELTA",
+     "8.8": "E-COOL-DELTA",
      "3,5": "E-COOL-DELTA",
      "3.5": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 35 × (0,25 − 0,1) ≈ 5,2 °C."
@@ -15716,14 +15716,14 @@
     },
     "errors": {
      "9,1": "E-COOL-DELTA",
-     "9": "E-COOL-DELTA",
      "9.1": "E-COOL-DELTA",
-     "6": "E-COOL-DELTA",
-     "6.5": "E-COOL-DELTA",
+     "9": "E-COOL-DELTA",
      "6,5": "E-COOL-DELTA",
+     "6.5": "E-COOL-DELTA",
+     "6": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 65 × (0,14 − 0,1) ≈ 2,6 °C."
@@ -15738,10 +15738,10 @@
      "14": "E-COOL-DELTA",
      "14,4": "E-COOL-DELTA",
      "14.4": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15756,14 +15756,14 @@
      "10,5": "E-COOL-DELTA",
      "10.5": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
-     "4": "E-COOL-DELTA",
-     "4,2": "E-COOL-DELTA",
      "4.2": "E-COOL-DELTA",
+     "4,2": "E-COOL-DELTA",
+     "4": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 35 × (0,3 − 0,12) ≈ 6,3 °C."
@@ -15776,9 +15776,9 @@
     "errors": {
      "18": "E-COOL-DELTA",
      "12": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 150 × (0,12 − 0,08) ≈ 6 °C."
@@ -15792,10 +15792,10 @@
      "35": "E-COOL-DELTA",
      "14": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 140 × (0,25 − 0,1) ≈ 21 °C."
@@ -15809,10 +15809,10 @@
      "75": "E-COOL-DELTA",
      "30": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 250 × (0,3 − 0,12) ≈ 45 °C."
@@ -15828,10 +15828,10 @@
      "42.5": "E-COOL-DELTA",
      "17": "E-COOL-DELTA",
      "0.15": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0,15": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 170 × (0,25 − 0,1) ≈ 25,5 °C."
@@ -15842,17 +15842,17 @@
      "tol": 0.06
     },
     "errors": {
-     "28.5": "E-COOL-DELTA",
-     "28": "E-COOL-DELTA",
      "28,5": "E-COOL-DELTA",
-     "11,4": "E-COOL-DELTA",
-     "11.4": "E-COOL-DELTA",
+     "28": "E-COOL-DELTA",
+     "28.5": "E-COOL-DELTA",
      "11": "E-COOL-DELTA",
+     "11.4": "E-COOL-DELTA",
+     "11,4": "E-COOL-DELTA",
      "0.18": "E-COOL-DELTA",
-     "0,18": "E-COOL-DELTA",
+     "0,2": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
      "0.2": "E-COOL-DELTA",
-     "0,2": "E-COOL-DELTA"
+     "0,18": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 95 × (0,3 − 0,12) ≈ 17,1 °C."
@@ -15864,9 +15864,9 @@
     },
     "errors": {
      "21": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 105 × (0,2 − 0,1) ≈ 10,5 °C."
@@ -15877,16 +15877,16 @@
      "tol": 0.06
     },
     "errors": {
+     "9.8": "E-COOL-DELTA",
      "9,8": "E-COOL-DELTA",
      "10": "E-COOL-DELTA",
-     "9.8": "E-COOL-DELTA",
      "5.2": "E-COOL-DELTA",
      "5,2": "E-COOL-DELTA",
      "5": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15902,10 +15902,10 @@
      "37.5": "E-COOL-DELTA",
      "37,5": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15917,15 +15917,15 @@
      "tol": 0.06
     },
     "errors": {
-     "20,4": "E-COOL-DELTA",
      "20": "E-COOL-DELTA",
+     "20,4": "E-COOL-DELTA",
      "20.4": "E-COOL-DELTA",
      "14": "E-COOL-DELTA",
      "13,6": "E-COOL-DELTA",
      "13.6": "E-COOL-DELTA",
+     "0.04": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
-     "0,04": "E-COOL-DELTA",
-     "0.04": "E-COOL-DELTA"
+     "0,04": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 170 × (0,12 − 0,08) ≈ 6,8 °C."
@@ -15937,13 +15937,13 @@
     },
     "errors": {
      "21": "E-COOL-DELTA",
+     "11": "E-COOL-DELTA",
      "11.2": "E-COOL-DELTA",
      "11,2": "E-COOL-DELTA",
-     "11": "E-COOL-DELTA",
-     "0,1": "E-COOL-DELTA",
      "0.07": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA",
      "0": "E-COOL-DELTA",
+     "0,1": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,07": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
@@ -15956,9 +15956,9 @@
     },
     "errors": {
      "46": "E-COOL-DELTA",
-     "0": "E-COOL-DELTA",
+     "0.1": "E-COOL-DELTA",
      "0,1": "E-COOL-DELTA",
-     "0.1": "E-COOL-DELTA"
+     "0": "E-COOL-DELTA"
     },
     "defaultError": "E-COOL-DELTA",
     "okText": "Верно. ΔT = 230 × (0,2 − 0,1) ≈ 23 °C."

@@ -1,6 +1,6 @@
 // Движки заданий (CONTRACT.md §4.5): find (T01/T02), label (T03), diag (T08), choice, match, input, uart (T06).
 // Движок отвечает только за поле задания и элементы управления; проверку делает Api (сервер или демо).
-import type { AnswerResult, AttemptView, Fact, PayloadChoice, PayloadDiag, PayloadFind, PayloadInput, PayloadLabel, PayloadMatch, PayloadUart, Response, ActionKind } from "../api/types.ts";
+import type { AnswerResult, AttemptView, Fact, PayloadChoice, PayloadDiag, PayloadFind, PayloadInput, PayloadLabel, PayloadMatch, PayloadUart, Response, ActionKind, UartWave } from "../api/types.ts";
 import { announce, btn, css, h, icon, s } from "../ui/dom.ts";
 import { PhotoStage, centroid, placeOf } from "../ui/photo.ts";
 import type { Mark } from "../ui/photo.ts";
@@ -383,6 +383,14 @@ function qPhoto(a: AttemptView): HTMLElement | null {
     h("figcaption", {}, creditLine(a.photo.credit, a.photo.caption)));
 }
 
+/** Диаграмма кадра UART в вопросе выбора/ввода (payload.wave): те же клетки, что у движка uart. */
+function waveFigure(w: UartWave | undefined): HTMLElement | null {
+  if (!w || !Array.isArray(w.bits) || w.bits.length !== 8) return null;
+  return h("figure", { class: "uart-box" },
+    uartSvg(readCells(w.bits), { label: `Линия UART: старт-бит, затем биты ${w.bits.join(" ")}, стоп-бит`, showBits: true }),
+    h("figcaption", { class: "mono small muted" }, `Формат ${w.format} · снимок линии осциллографом · клетка = 1 бит`));
+}
+
 class ChoiceEngine implements Engine {
   private p: PayloadChoice;
   private sel = new Set<string>();
@@ -408,7 +416,7 @@ class ChoiceEngine implements Engine {
         return lab;
       }));
     const ph = qPhoto(host.attempt);
-    host.work.append(h("div", { class: `q-body ${ph ? "with-photo" : ""}` }, ph, group));
+    host.work.append(h("div", { class: `q-body ${ph ? "with-photo" : ""}` }, ph, waveFigure(this.p.wave), group));
   }
   instruction(): string { return this.p.multiple ? "Верных ответов может быть несколько." : "Выбери один ответ."; }
   response(): Response | null { return this.sel.size ? { selected: [...this.sel] } : null; }
@@ -481,7 +489,7 @@ class InputEngine implements Engine {
       onkeydown: (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); host.submit(); } } }) as HTMLInputElement;
     const ph = qPhoto(host.attempt);
     host.work.append(h("div", { class: `q-body ${ph ? "with-photo" : ""}` }, ph,
-      h("div", { class: "answer-box" }, extra ?? null,
+      h("div", { class: "answer-box" }, extra ?? waveFigure((p as PayloadInput).wave),
         h("label", { for: this.inp.id, class: "field-label" }, kind === "hex" ? h("span", {}, "Ответ в ", h("strong", {}, h("em", {}, "HEX")), " — шестнадцатеричная система")
           : kind === "bin" ? h("span", {}, "Ответ в ", h("strong", {}, "двоичном"), " виде — 8 цифр 0/1, старший бит слева") : kind === "number" ? "Ответ (число)" : "Ответ"),
         h("div", { class: "answer-row" }, this.inp, unit ? h("span", { class: "unit" }, unit) : null))));

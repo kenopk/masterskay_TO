@@ -322,7 +322,7 @@ def check_pool(task_key: str, pool, engine: str, kinds: dict, errors: list) -> N
             errors.append(f"{task_key}/{a.get('id')}: label в pool — labels")
         used = list(a.get("needZones", [])) + list(a.get("anyOf", [])) + list(a.get("targets") or []) + \
             list(a.get("notZones", [])) + list(a.get("strict", [])) + list((a.get("errors") or {}).keys()) + \
-            list((a.get("labels") or {}).keys()) + list(a.get("ignore", []))
+            list((a.get("labels") or {}).keys()) + list(a.get("ignore", [])) + list(a.get("bNeed", []))
         for k in used:
             if k not in kinds[b]["kinds"]:
                 errors.append(f"{task_key}/{a.get('id')}: kind {k!r} нет в словаре базы {b} (content/media/zone-kinds.json)")
@@ -376,7 +376,10 @@ def expand_compare(task_key: str, ask: dict, photos: dict, min_rank: int, errors
         if has:
             a_ok.append(pid)
         elif not kinds & set(ask["needZones"]) and len(zs) >= COMPARE_MIN_ZONES and \
-                ph.get("zonesStatus") in ("checked", "verified") and not kinds & set(ask.get("notZones", [])):
+                ph.get("zonesStatus") in ("checked", "verified") and not kinds & set(ask.get("notZones", [])) and \
+                all(any(z.get("kind") == k and rank(z.get("status")) >= min_rank for z in zs) for k in ask.get("bNeed", [])):
+            # bNeed: на фото Б должно быть видно то, что стоит «вместо» узла (кулер вместо водоблока СЖО,
+            # пустой слот PCIe x16 вместо видеокарты) — тогда «узла нет» однозначно, а не «не разметили»
             b_ok.append(pid)
     if not a_ok or not b_ok:
         return out

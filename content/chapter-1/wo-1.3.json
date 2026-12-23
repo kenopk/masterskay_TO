@@ -45790,6 +45790,779 @@
      }
     }
    ]
+  },
+  {
+   "id": "mbsr1",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Разъёмы питания и слоты»: найди на четырёх платах.",
+   "sub": "Вопросы идут вперемешку по разным фото. Кликни по узлу, потом «Дальше». Проверка — в конце серии.",
+   "series": {
+    "base": "mb",
+    "photos": 4,
+    "steps": 12,
+    "instances": 100,
+    "minStatus": "checked",
+    "defaultError": "E-SERIES-MISS",
+    "asks": [
+     {
+      "id": "atx24",
+      "title": "Найди разъём ATX 24-pin.",
+      "accept": [
+       "atx24"
+      ],
+      "errors": {
+       "eps": "E-MB-ATX",
+       "usb3_hdr": "E-MB-ATX"
+      }
+     },
+     {
+      "id": "atx20",
+      "title": "Найди разъём ATX 20-pin (старая плата).",
+      "accept": [
+       "atx20"
+      ]
+     },
+     {
+      "id": "eps",
+      "title": "Найди разъём питания процессора EPS.",
+      "accept": [
+       "eps"
+      ],
+      "errors": {
+       "atx24": "E-MB-EPS"
+      }
+     },
+     {
+      "id": "socket",
+      "title": "Найди сокет процессора.",
+      "accept": [
+       "socket"
+      ]
+     },
+     {
+      "id": "dimm",
+      "title": "Найди слот памяти DIMM.",
+      "accept": [
+       "dimm"
+      ],
+      "errors": {
+       "pcie16": "E-MB-DIMM"
+      }
+     },
+     {
+      "id": "pcie16",
+      "title": "Найди слот PCIe x16.",
+      "accept": [
+       "pcie16"
+      ],
+      "errors": {
+       "pcie1": "E-MB-PCIE",
+       "pci": "E-MB-PCI"
+      }
+     },
+     {
+      "id": "pcie1",
+      "title": "Найди слот PCIe x1.",
+      "accept": [
+       "pcie1"
+      ],
+      "errors": {
+       "pcie16": "E-MB-PCIE"
+      }
+     },
+     {
+      "id": "pci",
+      "title": "Найди слот PCI.",
+      "accept": [
+       "pci"
+      ],
+      "errors": {
+       "pcie16": "E-MB-PCI"
+      }
+     },
+     {
+      "id": "m2",
+      "title": "Найди слот M.2.",
+      "accept": [
+       "m2"
+      ],
+      "errors": {
+       "chipset": "E-MB-M2"
+      }
+     },
+     {
+      "id": "vrm",
+      "title": "Найди VRM.",
+      "accept": [
+       "vrm"
+      ],
+      "errors": {
+       "chipset": "E-MB-VRM"
+      }
+     },
+     {
+      "id": "ide",
+      "title": "Найди разъём IDE.",
+      "accept": [
+       "ide"
+      ],
+      "errors": {
+       "fdd": "E-MB-IDE"
+      }
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 2 «Материнская плата и форм-факторы»",
+    "url": null
+   },
+   "no": 16
+  },
+  {
+   "id": "mbsr2",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Колодки, микросхемы, батарейка»: найди на четырёх платах.",
+   "sub": "Вопросы идут вперемешку по разным фото. Кликни по узлу, потом «Дальше». Проверка — в конце серии.",
+   "series": {
+    "base": "mb",
+    "photos": 4,
+    "steps": 12,
+    "instances": 100,
+    "minStatus": "checked",
+    "defaultError": "E-SERIES-MISS",
+    "asks": [
+     {
+      "id": "sata",
+      "title": "Найди разъёмы SATA.",
+      "accept": [
+       "sata"
+      ],
+      "errors": {
+       "usb3_hdr": "E-MB-SATA"
+      }
+     },
+     {
+      "id": "cmos",
+      "title": "Найди батарейку CMOS.",
+      "accept": [
+       "cmos"
+      ]
+     },
+     {
+      "id": "bios",
+      "title": "Найди микросхему BIOS.",
+      "accept": [
+       "bios"
+      ],
+      "errors": {
+       "sio": "E-MB-BIOS"
+      }
+     },
+     {
+      "id": "chipset",
+      "title": "Найди чипсет или южный мост.",
+      "accept": [
+       "chipset",
+       "sb"
+      ],
+      "errors": {
+       "vrm": "E-MB-VRM"
+      }
+     },
+     {
+      "id": "sio",
+      "title": "Найди контроллер Super I/O.",
+      "accept": [
+       "sio"
+      ],
+      "errors": {
+       "bios": "E-MB-BIOS"
+      }
+     },
+     {
+      "id": "fpanel",
+      "title": "Найди колодку F_PANEL.",
+      "accept": [
+       "f_panel"
+      ],
+      "errors": {
+       "usb_hdr": "E-MB-HDR",
+       "audio_hdr": "E-MB-HDR"
+      }
+     },
+     {
+      "id": "usbhdr",
+      "title": "Найди колодку USB 2.0.",
+      "accept": [
+       "usb_hdr"
+      ],
+      "errors": {
+       "usb3_hdr": "E-MB-HDR",
+       "f_panel": "E-MB-HDR"
+      }
+     },
+     {
+      "id": "usb3hdr",
+      "title": "Найди колодку USB 3.0.",
+      "accept": [
+       "usb3_hdr"
+      ],
+      "errors": {
+       "usb_hdr": "E-MB-HDR"
+      }
+     },
+     {
+      "id": "cpufan",
+      "title": "Найди колодку CPU_FAN.",
+      "accept": [
+       "cpu_fan"
+      ],
+      "errors": {
+       "cha_fan": "E-PC-COOLER"
+      }
+     },
+     {
+      "id": "fdd",
+      "title": "Найди разъём FDD.",
+      "accept": [
+       "fdd"
+      ],
+      "errors": {
+       "ide": "E-MB-IDE"
+      }
+     },
+     {
+      "id": "io",
+      "title": "Найди блок разъёмов задней панели.",
+      "accept": [
+       "io"
+      ]
+     },
+     {
+      "id": "cooler",
+      "title": "Найди кулер процессора.",
+      "accept": [
+       "cooler"
+      ]
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 2 «Материнская плата и форм-факторы»",
+    "url": null
+   },
+   "no": 17
+  },
+  {
+   "id": "iosr",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Задняя панель»: найди порты на четырёх панелях.",
+   "sub": "Вопросы идут вперемешку по разным фото. Кликни по узлу, потом «Дальше». Проверка — в конце серии.",
+   "series": {
+    "base": "io",
+    "photos": 4,
+    "steps": 12,
+    "instances": 100,
+    "minStatus": "checked",
+    "defaultError": "E-SERIES-MISS",
+    "asks": [
+     {
+      "id": "usb3",
+      "title": "Найди порт USB 3.x (синий или красный).",
+      "accept": [
+       "usb3"
+      ],
+      "errors": {
+       "usb2": "E-IO-USB"
+      }
+     },
+     {
+      "id": "usbc",
+      "title": "Найди порт USB Type-C.",
+      "accept": [
+       "usbc"
+      ]
+     },
+     {
+      "id": "usb",
+      "title": "Найди любой порт USB.",
+      "accept": [
+       "usb2",
+       "usb3",
+       "usb",
+       "usbc"
+      ],
+      "errors": {
+       "rj45": "E-IO-USB"
+      }
+     },
+     {
+      "id": "rj45",
+      "title": "Найди сетевой порт RJ-45.",
+      "accept": [
+       "rj45"
+      ],
+      "errors": {
+       "usb2": "E-IO-NET",
+       "usb3": "E-IO-NET"
+      }
+     },
+     {
+      "id": "vga",
+      "title": "Найди видеовыход VGA (D-Sub, синий).",
+      "accept": [
+       "vga"
+      ],
+      "errors": {
+       "com": "E-IO-DSUB"
+      }
+     },
+     {
+      "id": "dvi",
+      "title": "Найди видеовыход DVI.",
+      "accept": [
+       "dvi"
+      ],
+      "errors": {
+       "vga": "E-IO-VIDEO"
+      }
+     },
+     {
+      "id": "hdmi",
+      "title": "Найди видеовыход HDMI.",
+      "accept": [
+       "hdmi"
+      ],
+      "errors": {
+       "dp": "E-IO-VIDEO"
+      }
+     },
+     {
+      "id": "dp",
+      "title": "Найди видеовыход DisplayPort.",
+      "accept": [
+       "dp"
+      ],
+      "errors": {
+       "hdmi": "E-IO-VIDEO"
+      }
+     },
+     {
+      "id": "ps2",
+      "title": "Найди порт PS/2.",
+      "accept": [
+       "ps2",
+       "ps2_kb",
+       "ps2_ms"
+      ]
+     },
+     {
+      "id": "com",
+      "title": "Найди порт COM (RS-232).",
+      "accept": [
+       "com"
+      ],
+      "errors": {
+       "vga": "E-IO-DSUB"
+      }
+     },
+     {
+      "id": "lineout",
+      "title": "Найди линейный выход звука (зелёный).",
+      "accept": [
+       "a_lineout"
+      ],
+      "errors": {
+       "a_mic": "E-IO-AUDIO",
+       "a_linein": "E-IO-AUDIO"
+      }
+     },
+     {
+      "id": "mic",
+      "title": "Найди вход микрофона (розовый).",
+      "accept": [
+       "a_mic"
+      ],
+      "errors": {
+       "a_lineout": "E-IO-AUDIO",
+       "a_linein": "E-IO-AUDIO"
+      }
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 14 «Задняя панель: обзор»",
+    "url": null
+   },
+   "no": 18
+  },
+  {
+   "id": "mbwhat",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что это за разъём или слот? Он подсвечен на фото.",
+   "pool": {
+    "base": "mb",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 3,
+    "defaultError": "E-MB-WHAT",
+    "title": "Что это за разъём или слот платы? Он подсвечен на фото.",
+    "labels": {
+     "atx24": "разъём питания ATX 24-pin",
+     "atx20": "разъём питания ATX 20-pin",
+     "eps": "разъём питания процессора EPS",
+     "dimm": "слот памяти DIMM",
+     "pcie16": "слот PCIe x16",
+     "pcie1": "слот PCIe x1",
+     "pci": "слот PCI",
+     "agp": "слот AGP",
+     "isa": "слот ISA",
+     "sata": "разъёмы SATA",
+     "ide": "разъём IDE",
+     "fdd": "разъём FDD",
+     "m2": "слот M.2",
+     "f_panel": "колодка F_PANEL",
+     "usb_hdr": "колодка USB 2.0",
+     "usb3_hdr": "колодка USB 3.0",
+     "cpu_fan": "колодка CPU_FAN",
+     "io": "блок разъёмов задней панели"
+    }
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 2 «Материнская плата и форм-факторы»",
+    "url": null
+   },
+   "no": 19
+  },
+  {
+   "id": "iowhat",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что это за порт задней панели? Он подсвечен на фото.",
+   "pool": {
+    "base": "io",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 4,
+    "defaultError": "E-IO-WHAT",
+    "title": "Что это за порт задней панели? Он подсвечен на фото.",
+    "labels": {
+     "usb2": "USB 2.0",
+     "usb3": "USB 3.x",
+     "usbc": "USB Type-C",
+     "rj45": "сетевой порт RJ-45",
+     "vga": "VGA (D-Sub)",
+     "dvi": "DVI",
+     "hdmi": "HDMI",
+     "dp": "DisplayPort",
+     "ps2_kb": "PS/2 клавиатуры",
+     "ps2_ms": "PS/2 мыши",
+     "ps2": "PS/2 (комбинированный)",
+     "com": "COM (RS-232)",
+     "lpt": "LPT",
+     "a_lineout": "линейный выход звука",
+     "a_mic": "вход микрофона",
+     "a_linein": "линейный вход звука",
+     "spdif_opt": "оптический S/PDIF",
+     "antenna": "разъём антенны Wi-Fi",
+     "firewire": "FireWire (IEEE 1394)",
+     "game": "игровой порт (MIDI)"
+    }
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 14 «Задняя панель: обзор»",
+    "url": null
+   },
+   "no": 20
+  },
+  {
+   "id": "mbtag",
+   "type": "T22",
+   "engine": "label",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Подпиши разъёмы и слоты платы: перетащи названия на номера.",
+   "pool": {
+    "base": "mb",
+    "minStatus": "checked",
+    "pins": true,
+    "perPhoto": 2,
+    "labels": {
+     "socket": [
+      "socket",
+      "сокет процессора"
+     ],
+     "dimm": [
+      "dimm",
+      "слот памяти DIMM"
+     ],
+     "pcie16": [
+      "pcie16",
+      "слот PCIe x16"
+     ],
+     "pcie1": [
+      "pcie1",
+      "слот PCIe x1"
+     ],
+     "pci": [
+      "pci",
+      "слот PCI"
+     ],
+     "atx24": [
+      "atx24",
+      "разъём ATX 24-pin"
+     ],
+     "eps": [
+      "eps",
+      "разъём EPS"
+     ],
+     "sata": [
+      "sata",
+      "разъёмы SATA"
+     ]
+    },
+    "ignore": [
+     "cooler",
+     "cooler_mount",
+     "clr_cmos",
+     "chipset",
+     "nb",
+     "sb",
+     "vrm",
+     "vrm_fan",
+     "bios",
+     "sio",
+     "gpu_chip",
+     "usb_hdr",
+     "usb3_hdr",
+     "f_panel",
+     "cpu_fan",
+     "cha_fan",
+     "aio_pump",
+     "audio_hdr",
+     "rgb_hdr",
+     "com_hdr",
+     "game_hdr",
+     "io",
+     "post_led",
+     "btn_pwr",
+     "btn_reset",
+     "btn_memok",
+     "antenna",
+     "slot_unknown",
+     "molex",
+     "fdd",
+     "atx20",
+     "pcie4",
+     "pcie8",
+     "agp",
+     "isa",
+     "m2",
+     "ide",
+     "cmos"
+    ],
+    "extra": [
+     [
+      "gpu",
+      "видеокарта",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "psu",
+      "блок питания",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "hdd",
+      "жёсткий диск",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "wifi",
+      "модуль Wi-Fi",
+      "E-LABEL-WRONG"
+     ],
+     [
+      "sound",
+      "звуковая карта",
+      "E-LABEL-WRONG"
+     ]
+    ]
+   },
+   "sub": "На телефоне: нажми на номер, потом на название. В списке есть лишние.",
+   "lecture": {
+    "label": "Лекция 1.3, п. 2 «Материнская плата и форм-факторы»",
+    "url": null
+   },
+   "no": 21
+  },
+  {
+   "id": "iocount",
+   "type": "T11",
+   "engine": "input",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сосчитай порты на задней панели. Введи число.",
+   "pool": {
+    "base": "io",
+    "minStatus": "checked",
+    "defaultError": "E-IO-COUNT",
+    "asks": [
+     {
+      "id": "usb",
+      "title": "Сколько всего портов USB на задней панели (любых)?",
+      "anyOf": [
+       "usb2",
+       "usb3",
+       "usb",
+       "usbc"
+      ],
+      "strict": [
+       "usb2",
+       "usb3",
+       "usb",
+       "usbc"
+      ]
+     },
+     {
+      "id": "audio",
+      "title": "Сколько аудиогнёзд на задней панели?",
+      "anyOf": [
+       "a_lineout",
+       "a_mic",
+       "a_linein",
+       "a_csub",
+       "a_rear",
+       "a_side",
+       "audio"
+      ],
+      "strict": [
+       "a_lineout",
+       "a_mic",
+       "a_linein",
+       "a_csub",
+       "a_rear",
+       "a_side",
+       "audio"
+      ]
+     },
+     {
+      "id": "video",
+      "title": "Сколько видеовыходов на задней панели (VGA, DVI, HDMI, DP)?",
+      "anyOf": [
+       "vga",
+       "dvi",
+       "hdmi",
+       "dp"
+      ],
+      "strict": [
+       "vga",
+       "dvi",
+       "hdmi",
+       "dp"
+      ]
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 14 «Задняя панель: обзор»",
+    "url": null
+   },
+   "no": 22
+  },
+  {
+   "id": "compare",
+   "type": "T23",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сравни две платы: на каком фото есть нужный узел?",
+   "pool": {
+    "base": "mb",
+    "compare": true,
+    "minStatus": "checked",
+    "wrongError": "E-MB-CMP",
+    "asks": [
+     {
+      "id": "m2",
+      "needZones": [
+       "m2"
+      ],
+      "bNeed": [
+       "sata"
+      ],
+      "title": "На какой плате есть слот M.2?",
+      "okText": "Верно. На другой плате накопители только SATA."
+     },
+     {
+      "id": "ide",
+      "needZones": [
+       "ide"
+      ],
+      "bNeed": [
+       "sata"
+      ],
+      "title": "На какой плате есть разъём IDE (PATA)?",
+      "okText": "Верно. На другой — только SATA."
+     },
+     {
+      "id": "pci",
+      "needZones": [
+       "pci"
+      ],
+      "bNeed": [
+       "pcie16"
+      ],
+      "title": "На какой плате есть слот PCI?",
+      "okText": "Верно."
+     },
+     {
+      "id": "isa",
+      "needZones": [
+       "isa"
+      ],
+      "title": "На какой плате есть слот ISA?",
+      "okText": "Верно. ISA — слот самых старых плат."
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.3, п. 5 «Слоты расширения PCIe»",
+    "url": null
+   },
+   "no": 23
   }
  ]
 }

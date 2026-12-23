@@ -40835,6 +40835,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "wifiant",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате то, что нужно для Wi-Fi.",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-FIND-WRONG",
+    "asks": [
+     {
+      "id": "ant",
+      "title": "Найди антенну Wi-Fi / Bluetooth.",
+      "needZones": [
+       "antenna"
+      ],
+      "sub": "Зигзаг дорожки или керамическая антенна на краю модуля."
+     },
+     {
+      "id": "module",
+      "title": "Найди модуль Wi-Fi (ESP32 под металлическим экраном).",
+      "needZones": [
+       "module"
+      ],
+      "errors": {
+       "uart": "E-MCU-UART"
+      }
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.8, п. 3 «Wi-Fi у микроконтроллеров»",
+    "url": null
+   },
+   "no": 11
+  },
+  {
+   "id": "wificmp",
+   "type": "T23",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сравни две платы: какая умеет Wi-Fi?",
+   "pool": {
+    "base": "mcu",
+    "compare": true,
+    "minStatus": "checked",
+    "wrongError": "E-MCU-CMP",
+    "asks": [
+     {
+      "id": "wifi",
+      "needZones": [
+       "module",
+       "antenna"
+      ],
+      "bNeed": [
+       "mcu"
+      ],
+      "title": "Какая плата может подключиться к Wi-Fi без доп. модулей?",
+      "okText": "Верно. У неё модуль с антенной; у другой только МК без радиочасти."
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.8, п. 3 «Wi-Fi у микроконтроллеров»",
+    "url": null
+   },
+   "no": 12
   }
  ]
 }

@@ -2837,81 +2837,9 @@
    "draft": "зоны по миниатюрам (zonesStatus draft)",
    "instances": [
     {
-     "id": "zen2-ccd-ccx1-all",
-     "photo": "die-zen2-ccd",
-     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра верхнего комплекса CCX.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "zen2-ccd-cores-all",
-     "photo": "die-zen2-ccd",
-     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "mldr32f2-pads-all",
-     "photo": "die-mldr32f2",
-     "title": "Кристалл Миландр MLDR32F2Q. Отметь все контактные площадки по краям.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "ny8a051-pads-all",
-     "photo": "die-ny8a051",
-     "title": "Кристалл 8-битного МК Nyquest NY8A051H. Отметь все контактные площадки по краям.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "1986ve91t-pads-all",
-     "photo": "die-1986ve91t",
-     "title": "Кристалл МК Миландр 1986ВЕ91Т. Отметь все контактные площадки по краям.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "sh79f1616-pads-all",
-     "photo": "die-sh79f1616",
-     "title": "Кристалл 8-битного МК SH79F1616. Отметь все контактные площадки по краям.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
      "id": "zen2-ccd-ccx2-all",
      "photo": "die-zen2-ccd",
      "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра нижнего комплекса CCX.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "zen2-iod-phy-all",
-     "photo": "die-zen2-iod",
-     "title": "I/O-кристалл AMD Ryzen 5 3600. Отметь все физические интерфейсы (PHY) памяти DDR4 и PCIe.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "esp32-pads-all",
-     "photo": "die-esp32",
-     "title": "Кристалл ESP32. Отметь все контактные площадки по краям.",
-     "payload": {
-      "mode": "all"
-     }
-    },
-    {
-     "id": "zen2-ccd-l3-all",
-     "photo": "die-zen2-ccd",
-     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все блоки кэша L3.",
      "payload": {
       "mode": "all"
      }
@@ -2925,9 +2853,89 @@
      }
     },
     {
+     "id": "ny8a051-pads-all",
+     "photo": "die-ny8a051",
+     "title": "Кристалл 8-битного МК Nyquest NY8A051H. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "sh79f1616-pads-all",
+     "photo": "die-sh79f1616",
+     "title": "Кристалл 8-битного МК SH79F1616. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-iod-phy-all",
+     "photo": "die-zen2-iod",
+     "title": "I/O-кристалл AMD Ryzen 5 3600. Отметь все физические интерфейсы (PHY) памяти DDR4 и PCIe.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "1986ve91t-pads-all",
+     "photo": "die-1986ve91t",
+     "title": "Кристалл МК Миландр 1986ВЕ91Т. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
      "id": "skylake-l3-all",
      "photo": "die-skylake",
      "title": "Кристалл Intel Core i7-6700. Отметь все полосы общего кэша L3.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-l3-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все блоки кэша L3.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "esp32-pads-all",
+     "photo": "die-esp32",
+     "title": "Кристалл ESP32. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-ccx1-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра верхнего комплекса CCX.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "mldr32f2-pads-all",
+     "photo": "die-mldr32f2",
+     "title": "Кристалл Миландр MLDR32F2Q. Отметь все контактные площадки по краям.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "nano-gravitech-usb-all",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Отметь все разъёмы USB.",
+     "payload": {
+      "mode": "all"
+     }
+    },
+    {
+     "id": "zen2-ccd-cores-all",
+     "photo": "die-zen2-ccd",
+     "title": "Кристалл CCD AMD Ryzen 5 3600. Отметь все ядра.",
      "payload": {
       "mode": "all"
      }
@@ -19479,6 +19487,184 @@
     "url": null
    },
    "draft": "зоны плат МК по миниатюрам (zonesStatus draft)",
+   "instances": [
+    {
+     "id": "bluepill-ldo",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-mcu",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-make-usb",
+     "photo": "mcu-nano-make",
+     "title": "Плата Arduino Nano (клон). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-leds",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди светодиоды индикации (RX, TX, L, питание).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f411-usb",
+     "photo": "mcu-nucleo-f411",
+     "title": "Плата STM32 Nucleo-F411RE. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "leonardo-usb",
+     "photo": "mcu-leonardo",
+     "title": "Плата Arduino Leonardo. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-usb",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nucleo-f401-usb",
+     "photo": "mcu-nucleo-f401",
+     "title": "Плата STM32 Nucleo-F401RE. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-uart",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди мост USB-UART (микросхему преобразователя USB в UART).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-usb",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-mcu",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди микроконтроллер.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "bluepill-crystal",
+     "photo": "mcu-bluepill",
+     "title": "Плата Blue Pill (STM32F103C8). Найди резонатор, который задаёт тактовую частоту МК.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c6-usb",
+     "photo": "mcu-esp32-c6",
+     "title": "Плата ESP32-C6. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "iskra-nano-usb",
+     "photo": "mcu-iskra-nano",
+     "title": "Плата Iskra Nano Pro (Амперка). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-usb",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-crystal",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди резонатор, который задаёт тактовую частоту МК.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-devkit-ldo",
+     "photo": "mcu-esp32-devkit",
+     "title": "Плата ESP32 DevKit (ESP-WROOM-32). Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-usb",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-ldo",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "olimexino-32u4-ldo",
+     "photo": "mcu-olimexino-32u4",
+     "title": "Плата OLIMEXINO-32U4. Найди стабилизатор напряжения (LDO).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "esp32-c3-uart",
+     "photo": "mcu-esp32-c3",
+     "title": "Плата ESP32-C3. Найди мост USB-UART (микросхему преобразователя USB в UART).",
+     "payload": {
+      "mode": "single"
+     }
+    },
+    {
+     "id": "nano-gravitech-usb",
+     "photo": "mcu-nano-gravitech",
+     "title": "Плата Arduino Nano (две платы). Найди разъём USB.",
+     "payload": {
+      "mode": "single"
+     }
+    }
+   ],
    "pool": {
     "base": "mcu",
     "minStatus": "checked",
@@ -39598,6 +39784,543 @@
      "sub": "Выбери все нужные блоки."
     }
    ]
+  },
+  {
+   "id": "diesr",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Кристаллы»: найди блоки на четырёх разных кристаллах.",
+   "sub": "Вопросы идут вперемешку по разным кристаллам. Кликни по блоку, потом «Дальше».",
+   "series": {
+    "base": "die",
+    "photos": 4,
+    "steps": 10,
+    "instances": 100,
+    "minStatus": "checked",
+    "defaultError": "E-SERIES-MISS",
+    "asks": [
+     {
+      "id": "pads",
+      "title": "Найди контактные площадки.",
+      "accept": [
+       "pads"
+      ],
+      "errors": {
+       "io_cells": "E-DIE-PADS"
+      }
+     },
+     {
+      "id": "logic",
+      "title": "Найди цифровую логику («рябь» стандартных ячеек).",
+      "accept": [
+       "logic",
+       "digital"
+      ],
+      "errors": {
+       "flash": "E-DIE-LOGIC",
+       "ram": "E-DIE-LOGIC"
+      }
+     },
+     {
+      "id": "l3",
+      "title": "Найди кэш L3.",
+      "accept": [
+       "l3"
+      ],
+      "errors": {
+       "core": "E-DIE-L2L3",
+       "l2": "E-DIE-L2L3"
+      }
+     },
+     {
+      "id": "core",
+      "title": "Найди ядро процессора.",
+      "accept": [
+       "core",
+       "cpu_cluster"
+      ],
+      "errors": {
+       "l3": "E-DIE-CORE"
+      }
+     },
+     {
+      "id": "rf",
+      "title": "Найди радиочасть (катушки индуктивности).",
+      "accept": [
+       "rf"
+      ],
+      "errors": {
+       "analog": "E-DIE-RF"
+      }
+     },
+     {
+      "id": "phy",
+      "title": "Найди физический интерфейс памяти (PHY DDR).",
+      "accept": [
+       "phy_ddr"
+      ],
+      "errors": {
+       "pads": "E-DIE-PHY"
+      }
+     },
+     {
+      "id": "fabric",
+      "title": "Найди межблочную шину (fabric).",
+      "accept": [
+       "fabric"
+      ]
+     },
+     {
+      "id": "flash",
+      "title": "Найди флеш-память на кристалле МК.",
+      "accept": [
+       "flash"
+      ],
+      "errors": {
+       "logic": "E-DIE-MEM",
+       "ram": "E-DIE-MEM"
+      }
+     },
+     {
+      "id": "ram",
+      "title": "Найди ОЗУ (SRAM) на кристалле.",
+      "accept": [
+       "ram"
+      ],
+      "errors": {
+       "flash": "E-DIE-MEM"
+      }
+     },
+     {
+      "id": "gpu",
+      "title": "Найди графическое ядро (GPU).",
+      "accept": [
+       "gpu"
+      ],
+      "errors": {
+       "core": "E-DIE-GPU"
+      }
+     },
+     {
+      "id": "sa",
+      "title": "Найди системный агент (System Agent).",
+      "accept": [
+       "sa"
+      ]
+     },
+     {
+      "id": "analog",
+      "title": "Найди аналоговую часть.",
+      "accept": [
+       "analog",
+       "adc",
+       "dac"
+      ],
+      "errors": {
+       "logic": "E-DIE-LOGIC"
+      }
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
+    "url": null
+   },
+   "no": 16
+  },
+  {
+   "id": "diewhat",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что за блок кристалла подсвечен?",
+   "pool": {
+    "base": "die",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 3,
+    "defaultError": "E-DIE-WHAT",
+    "title": "Что за блок кристалла подсвечен на снимке?",
+    "labels": {
+     "pads": "контактные площадки",
+     "logic": "цифровая логика",
+     "digital": "цифровая логика",
+     "l3": "кэш L3",
+     "l2": "кэш L2",
+     "core": "ядро процессора",
+     "rf": "радиочасть",
+     "phy_ddr": "интерфейс памяти (PHY DDR)",
+     "phy_pcie": "интерфейс PCIe (PHY)",
+     "fabric": "межблочная шина",
+     "flash": "флеш-память",
+     "ram": "ОЗУ (SRAM)",
+     "gpu": "графическое ядро",
+     "sa": "системный агент",
+     "analog": "аналоговая часть",
+     "soc": "блок периферии SoC",
+     "otp": "однократно программируемая память (OTP)"
+    }
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
+    "url": null
+   },
+   "no": 17
+  },
+  {
+   "id": "diecmp",
+   "type": "T23",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сравни два кристалла: на каком есть названный блок?",
+   "pool": {
+    "base": "die",
+    "compare": true,
+    "minStatus": "checked",
+    "wrongError": "E-DIE-CMP",
+    "asks": [
+     {
+      "id": "l3",
+      "needZones": [
+       "l3"
+      ],
+      "title": "На каком кристалле есть кэш L3?",
+      "okText": "Верно. У кристалла МК кэша L3 нет."
+     },
+     {
+      "id": "rf",
+      "needZones": [
+       "rf"
+      ],
+      "title": "На каком кристалле есть радиочасть (Wi-Fi, Bluetooth)?",
+      "okText": "Верно."
+     },
+     {
+      "id": "flash",
+      "needZones": [
+       "flash"
+      ],
+      "title": "На каком кристалле есть встроенная флеш-память?",
+      "okText": "Верно. Флеш на кристалле — признак МК."
+     },
+     {
+      "id": "gpu",
+      "needZones": [
+       "gpu"
+      ],
+      "title": "На каком кристалле есть графическое ядро?",
+      "okText": "Верно."
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
+    "url": null
+   },
+   "no": 18
+  },
+  {
+   "id": "diecount",
+   "type": "T11",
+   "engine": "input",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сосчитай блоки на снимке кристалла. Введи число.",
+   "pool": {
+    "base": "die",
+    "minStatus": "checked",
+    "defaultError": "E-DIE-CORE",
+    "asks": [
+     {
+      "id": "core",
+      "title": "Сколько ядер процессора на снимке кристалла?",
+      "needZones": [
+       "core"
+      ],
+      "strict": [
+       "core",
+       "cpu_cluster"
+      ]
+     },
+     {
+      "id": "l3",
+      "title": "Сколько блоков кэша L3 на снимке кристалла?",
+      "needZones": [
+       "l3"
+      ],
+      "strict": [
+       "l3"
+      ]
+     },
+     {
+      "id": "rf",
+      "title": "Сколько отдельных блоков радиочасти на снимке?",
+      "needZones": [
+       "rf"
+      ],
+      "strict": [
+       "rf"
+      ]
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
+    "url": null
+   },
+   "no": 19
+  },
+  {
+   "id": "mbchip",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что это за микросхема или узел платы? Он подсвечен на фото.",
+   "pool": {
+    "base": "mb",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 2,
+    "defaultError": "E-MB-BRIDGE",
+    "title": "Что это за микросхема или узел платы? Он подсвечен на фото.",
+    "labels": {
+     "nb": "северный мост",
+     "sb": "южный мост",
+     "chipset": "чипсет (PCH)",
+     "sio": "контроллер ввода-вывода (Super I/O)",
+     "bios": "микросхема BIOS",
+     "vrm": "VRM — питание процессора",
+     "socket": "сокет процессора",
+     "cmos": "батарейка CMOS"
+    }
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 6 «Магистрально-модульный принцип и шины»",
+    "url": null
+   },
+   "no": 20
+  },
+  {
+   "id": "mbnb",
+   "type": "T23",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сравни две платы: где есть отдельный северный мост?",
+   "pool": {
+    "base": "mb",
+    "compare": true,
+    "minStatus": "checked",
+    "wrongError": "E-MB-BRIDGE",
+    "asks": [
+     {
+      "id": "nb",
+      "needZones": [
+       "nb"
+      ],
+      "bNeed": [
+       "chipset"
+      ],
+      "title": "На какой плате есть отдельный северный мост?",
+      "okText": "Верно. На другой плате один чипсет: контроллер памяти и PCIe x16 ушли в процессор."
+     },
+     {
+      "id": "agp",
+      "needZones": [
+       "agp"
+      ],
+      "title": "На какой плате есть слот AGP для видеокарты?",
+      "okText": "Верно. AGP подключался к северному мосту."
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 6 «Магистрально-модульный принцип и шины»",
+    "url": null
+   },
+   "no": 21
+  },
+  {
+   "id": "mbbus",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Мосты, шины и слоты»: найди на четырёх платах.",
+   "sub": "Вопросы идут вперемешку по разным фото. Кликни по узлу, потом «Дальше». Проверка — в конце серии.",
+   "series": {
+    "base": "mb",
+    "photos": 4,
+    "steps": 10,
+    "instances": 100,
+    "minStatus": "checked",
+    "defaultError": "E-SERIES-MISS",
+    "asks": [
+     {
+      "id": "nb",
+      "title": "Найди северный мост (контроллер памяти и шины видеокарты).",
+      "accept": [
+       "nb"
+      ],
+      "errors": {
+       "sb": "E-MB-BRIDGE"
+      }
+     },
+     {
+      "id": "sb",
+      "title": "Найди южный мост (диски, USB, звук).",
+      "accept": [
+       "sb"
+      ],
+      "errors": {
+       "nb": "E-MB-BRIDGE"
+      }
+     },
+     {
+      "id": "chipset",
+      "title": "Найди чипсет (на новых платах — один, вместо мостов).",
+      "accept": [
+       "chipset"
+      ],
+      "errors": {
+       "vrm": "E-MB-VRM"
+      }
+     },
+     {
+      "id": "socket",
+      "title": "Найди сокет процессора.",
+      "accept": [
+       "socket"
+      ]
+     },
+     {
+      "id": "dimm",
+      "title": "Найди слот памяти DIMM.",
+      "accept": [
+       "dimm"
+      ]
+     },
+     {
+      "id": "pcie16",
+      "title": "Найди слот PCIe x16 (линии идут от процессора).",
+      "accept": [
+       "pcie16"
+      ],
+      "errors": {
+       "pcie1": "E-MB-PCIE"
+      }
+     },
+     {
+      "id": "agp",
+      "title": "Найди слот AGP (подключён к северному мосту).",
+      "accept": [
+       "agp"
+      ]
+     },
+     {
+      "id": "pci",
+      "title": "Найди слот PCI (подключён к южному мосту).",
+      "accept": [
+       "pci"
+      ]
+     },
+     {
+      "id": "sata",
+      "title": "Найди разъёмы SATA (их даёт чипсет или южный мост).",
+      "accept": [
+       "sata"
+      ]
+     },
+     {
+      "id": "bios",
+      "title": "Найди микросхему BIOS (подключена по SPI).",
+      "accept": [
+       "bios"
+      ]
+     },
+     {
+      "id": "sio",
+      "title": "Найди контроллер ввода-вывода Super I/O.",
+      "accept": [
+       "sio"
+      ]
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 6 «Магистрально-модульный принцип и шины»",
+    "url": null
+   },
+   "no": 22
+  },
+  {
+   "id": "mcucmp",
+   "type": "T23",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Сравни две платы МК: на какой есть названный узел?",
+   "pool": {
+    "base": "mcu",
+    "compare": true,
+    "minStatus": "checked",
+    "wrongError": "E-MCU-CMP",
+    "asks": [
+     {
+      "id": "uart",
+      "needZones": [
+       "uart"
+      ],
+      "bNeed": [
+       "mcu"
+      ],
+      "notZones": [
+       "stlink_mcu"
+      ],
+      "title": "На какой плате есть отдельный преобразователь USB–UART?",
+      "okText": "Верно. Плату без него прошивают программатором или через USB самого МК."
+     },
+     {
+      "id": "module",
+      "needZones": [
+       "module"
+      ],
+      "bNeed": [
+       "mcu"
+      ],
+      "title": "На какой плате микроконтроллер стоит в модуле под металлическим экраном?",
+      "okText": "Верно. Модуль (например ESP32-WROOM) содержит МК, флеш-память, кварц и антенну."
+     }
+    ]
+   },
+   "lecture": {
+    "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
+    "url": null
+   },
+   "no": 23
   }
  ]
 }

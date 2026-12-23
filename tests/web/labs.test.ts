@@ -72,7 +72,10 @@ async function openNo(api: MockApi, wo: string, no: number): Promise<AttemptView
   assert.ok("attempt" in b);
   return b.attempt;
 }
-const noOf = (wo: string, id: string) => bank.chapters[0]!.workOrders.find((w) => w.id === wo)!.tasks.indexOf(`ch1/${wo}/${id}`) + 1;
+const noOf = (wo: string, id: string) => {
+  const ch = bank.chapters.find((c) => c.workOrders.some((w) => w.id === wo))!;
+  return ch.workOrders.find((w) => w.id === wo)!.tasks.indexOf(`${ch.id}/${wo}/${id}`) + 1;
+};
 
 test("демо: стенд — клик мимо «Здесь ошибки нет», в место неисправности — засчитывается; без места — E-DIAG-NOLOCATE", async () => {
   // ищем сценарий с местом неисправности на фото (у «скорость в программе» его нет)
@@ -120,7 +123,8 @@ test("демо: серия Лабы 2 — верные отметки засчи
 
 test("демо: порядок и построй кадр UART", async () => {
   const api = await student();
-  const o = await openNo(api, "wo-1.9", noOf("wo-1.9", "order"));
+  // порядок сборки без фото шагов — в наряде «Сборка» главы 2 (раунд 3: в Лабу 1 только с фото шагов)
+  const o = await openNo(api, "wo-2.15", noOf("wo-2.15", "order"));
   const ok = bank.answers[o.task.key]![instOf(o)]!;
   const r = await api.answer(o.id, { order: [...ok.order].reverse() }, []) as AnswerResult;
   assert.notEqual(r.result, "correct");

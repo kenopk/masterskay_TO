@@ -399,28 +399,38 @@ class Build:
         ask, show = gen.get("ask", "hex"), gen.get("show", "hex")
         if ask not in ("hex", "bin") or show not in ("hex", "bin", "char"):
             self.err(where, f"{kind}: ask = hex | bin, show = hex | bin | char")
-        for ch in gen.get("chars", "A"):
-            b = ord(ch)
-            if b > 0x7F:
-                self.err(where, f"{kind}: символ {ch!r} не ASCII")
+        # bytes — байты числами (адрес ведомого Modbus, код функции: не символы); иначе chars — символы ASCII
+        items = [(int(b), None) for b in gen["bytes"]] if "bytes" in gen else [(ord(ch), ch) for ch in gen.get("chars", "A")]
+        if "bytes" in gen and show == "char":
+            self.err(where, f"{kind}: show = char только для chars")
+        for b, ch in items:
+            if not 0 <= b <= (0x7F if ch is not None else 0xFF):
+                self.err(where, f"{kind}: байт {b!r} вне диапазона" if ch is None else f"{kind}: символ {ch!r} не ASCII")
                 continue
-            vars_ = {"hex": f"0x{b:02X}", "bin": f"{b:08b}", "char": ch}
+            vars_ = {"hex": f"0x{b:02X}", "bin": f"{b:08b}", "char": ch if ch is not None else "", "dec": str(b)}
             extra = {}
             for f in ("title", "sub"):
                 if gen.get(f):
                     try:
                         extra[f] = gen[f].format(**vars_)
                     except (KeyError, IndexError, ValueError):
-                        self.err(where, f"{kind}: в {f} допустимы {{hex}} {{bin}} {{char}}")
+                        self.err(where, f"{kind}: в {f} допустимы {{hex}} {{bin}} {{char}} {{dec}}")
+            custom_ok = None
+            if gen.get("okText"):
+                try:
+                    custom_ok = gen["okText"].format(**vars_)
+                except (KeyError, IndexError, ValueError):
+                    self.err(where, f"{kind}: в okText допустимы {{hex}} {{bin}} {{char}} {{dec}}")
             if kind == "uart-build":
                 insts.append({"id": f"k{b:02x}", **extra, "payload": {"format": "8N1", "show": show, "value": vars_[show]}})
-                answers.append({"byte": b, "okText": f"Верно. Старт 0, затем биты 0x{b:02X} младшим вперёд ({''.join(str((b >> i) & 1) for i in range(8))}), стоп 1."})
+                answers.append({"byte": b, "okText": custom_ok or f"Верно. Старт 0, затем биты 0x{b:02X} младшим вперёд ({''.join(str((b >> i) & 1) for i in range(8))}), стоп 1."})
                 continue
             bits = [(b >> i) & 1 for i in range(8)]  # младший бит первым, как на линии
             insts.append({"id": f"b{b:02x}", **extra, "payload": {"format": "8N1", "bits": bits, "ask": ask}})
             ok = (f"Верно. {b:08b} = 0x{b:02X}: по линии биты идут младшим вперёд, а записываем число старшим слева." if ask == "bin"
-                  else f"Верно. 0x{b:02X} — символ «{ch}». Биты идут младшим вперёд.")
-            answers.append({"byte": b, "okText": ok})
+                  else f"Верно. 0x{b:02X} — символ «{ch}». Биты идут младшим вперёд." if ch is not None
+                  else f"Верно. 0x{b:02X} = {b}. Биты идут младшим вперёд.")
+            answers.append({"byte": b, "okText": custom_ok or ok})
         return insts, answers
 
     def compile_instance(self, key, engine, inst, ans, where):

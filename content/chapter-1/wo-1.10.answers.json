@@ -1,5 +1,7260 @@
 {
  "$schema": "../schema/answers.schema.json",
  "for": "wo-1.10",
- "answers": {}
+ "answers": {
+  "q-usbuart": {
+   "why-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-MEM",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-MEM",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   },
+   "why-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Это преобразователь USB–UART."
+   },
+   "uno-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На Uno второй МК ATmega16U2 работает мостом USB–UART."
+   },
+   "clone-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. На копиях — CH340."
+   },
+   "where-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-UART",
+    "okText": "Верно. Он стоит у разъёма USB."
+   }
+  },
+  "q-usbtype": {
+   "c-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "micro-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это micro-USB."
+   },
+   "b-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE",
+     "o4": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   },
+   "c-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Type-C симметричный."
+   },
+   "b-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. На Uno — USB-B."
+   },
+   "mini-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-USBTYPE",
+     "o3": "E-MCU-USBTYPE"
+    },
+    "defaultError": "E-MCU-USBTYPE",
+    "okText": "Верно. Это mini-USB."
+   }
+  },
+  "q-ldo": {
+   "why-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   },
+   "why-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO делает 3,3 В из 5 В."
+   },
+   "esp-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. Логика ESP32 и STM32 — 3,3 В."
+   },
+   "vin-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. VIN — вход питания платы перед стабилизатором."
+   },
+   "look-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-LDO",
+    "okText": "Верно. LDO — маленькая микросхема у входа питания."
+   }
+  },
+  "q-clk": {
+   "uno-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART",
+     "o4": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO",
+     "o3": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   },
+   "uno-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. На Uno резонатор 16 МГц."
+   },
+   "bp-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц 8 МГц, ядро умножает частоту до 72 МГц."
+   },
+   "what-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-MEM"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. Кварц задаёт частоту."
+   },
+   "watch-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-CLK",
+    "okText": "Верно. 32,768 кГц — часовой кварц для RTC."
+   }
+  },
+  "q-dbg": {
+   "swd-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-DBG",
+     "o4": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-DBG",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   },
+   "swd-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. SWD — две сигнальные линии плюс питание и земля."
+   },
+   "icsp-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ICSP — внутрисхемное программирование AVR."
+   },
+   "jtag-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. JTAG — TCK, TMS, TDI, TDO (и часто TRST)."
+   },
+   "esp-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-DBG",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ESP32 прошивают по UART через USB."
+   },
+   "nucleo-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-UART",
+     "o3": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-DBG",
+    "okText": "Верно. ST-LINK встроен в плату Nucleo."
+   }
+  },
+  "q-boot": {
+   "esp-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o4": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o4": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BOOT",
+     "o4": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   },
+   "esp-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. GPIO0 в 0 при сбросе — загрузчик."
+   },
+   "stm-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. BOOT0 = 1 при сбросе."
+   },
+   "reset-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BOOT"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. RESET — перезапуск."
+   },
+   "user-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Пользовательская кнопка — вход GPIO для программы."
+   },
+   "pull-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-BOOT",
+    "okText": "Верно. Подтяжка к питанию и кнопка на землю."
+   }
+  },
+  "q-led": {
+   "uno-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-2-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-BTN",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-2-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-3-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-1-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-1-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-3-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-2-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-1-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-0-1-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-2-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-2-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-2-3": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-3-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-2-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-1-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-2-3-5": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-0-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-1-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-2-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-CLK"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-3-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-1-2": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-4-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-CLK",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   },
+   "uno-0-4-5": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o3": "E-MCU-LED"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. Светодиод L — на D13."
+   },
+   "power-1-5-6": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. ON — индикатор питания."
+   },
+   "txrx-0-3-4": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-LED",
+     "o4": "E-MCU-LDO"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. TX и RX мигают при обмене по UART."
+   },
+   "nucleo-2-4-6": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-MCU-BTN",
+     "o3": "E-MCU-CLK",
+     "o4": "E-MCU-DBG"
+    },
+    "defaultError": "E-MCU-LED",
+    "okText": "Верно. LD2 — пользовательский светодиод на выводе GPIO."
+   }
+  }
+ }
 }

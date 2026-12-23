@@ -185,8 +185,8 @@
      "tol": 0.1
     },
     "errors": {
-     "56.2": "E-GPU-FRAME",
      "56": "E-GPU-FRAME",
+     "56.2": "E-GPU-FRAME",
      "56,2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -198,9 +198,9 @@
      "tol": 0.1
     },
     "errors": {
-     "6": "E-GPU-FRAME",
      "5,5": "E-GPU-FRAME",
-     "5.5": "E-GPU-FRAME"
+     "5.5": "E-GPU-FRAME",
+     "6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 5,49 ≈ 11 МиБ."
@@ -227,9 +227,9 @@
      "3": "E-GPU-FRAME",
      "2.9": "E-GPU-FRAME",
      "2,9": "E-GPU-FRAME",
+     "1,4": "E-GPU-FRAME",
      "1": "E-GPU-FRAME",
-     "1.4": "E-GPU-FRAME",
-     "1,4": "E-GPU-FRAME"
+     "1.4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 1600 × 900 × 2 = 2 880 000 байт ≈ 2,7 МиБ."
@@ -241,8 +241,8 @@
     },
     "errors": {
      "3": "E-GPU-FRAME",
-     "2.7": "E-GPU-FRAME",
-     "2,7": "E-GPU-FRAME"
+     "2,7": "E-GPU-FRAME",
+     "2.7": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 2,75 ≈ 5,5 МиБ."
@@ -254,8 +254,8 @@
     },
     "errors": {
      "5,3": "E-GPU-FRAME",
-     "5.3": "E-GPU-FRAME",
-     "5": "E-GPU-FRAME"
+     "5": "E-GPU-FRAME",
+     "5.3": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 5,27 ≈ 10,5 МиБ."
@@ -266,8 +266,8 @@
      "tol": 0.1
     },
     "errors": {
-     "56.2": "E-GPU-FRAME",
      "56": "E-GPU-FRAME",
+     "56.2": "E-GPU-FRAME",
      "56,2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -280,8 +280,8 @@
     },
     "errors": {
      "8": "E-GPU-FRAME",
-     "7,9": "E-GPU-FRAME",
-     "7.9": "E-GPU-FRAME"
+     "7.9": "E-GPU-FRAME",
+     "7,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 7,91 ≈ 15,8 МиБ."
@@ -292,8 +292,8 @@
      "tol": 0.1
     },
     "errors": {
-     "63.3": "E-GPU-FRAME",
      "63,3": "E-GPU-FRAME",
+     "63.3": "E-GPU-FRAME",
      "63": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -305,12 +305,12 @@
      "tol": 0.1
     },
     "errors": {
-     "6,9": "E-GPU-FRAME",
      "6.9": "E-GPU-FRAME",
      "7": "E-GPU-FRAME",
-     "2": "E-GPU-FRAME",
+     "6,9": "E-GPU-FRAME",
      "2,2": "E-GPU-FRAME",
-     "2.2": "E-GPU-FRAME"
+     "2.2": "E-GPU-FRAME",
+     "2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 1920 × 1200 × 3 = 6 912 000 байт ≈ 6,6 МиБ."
@@ -322,11 +322,11 @@
     },
     "errors": {
      "9,2": "E-GPU-FRAME",
-     "9": "E-GPU-FRAME",
      "9.2": "E-GPU-FRAME",
-     "2": "E-GPU-FRAME",
+     "9": "E-GPU-FRAME",
      "2,2": "E-GPU-FRAME",
-     "2.2": "E-GPU-FRAME"
+     "2.2": "E-GPU-FRAME",
+     "2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 1920 × 1200 × 4 = 9 216 000 байт ≈ 8,8 МиБ."
@@ -338,8 +338,8 @@
     },
     "errors": {
      "3": "E-GPU-FRAME",
-     "2,6": "E-GPU-FRAME",
-     "2.6": "E-GPU-FRAME"
+     "2.6": "E-GPU-FRAME",
+     "2,6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 2,64 ≈ 5,3 МиБ."
@@ -363,12 +363,12 @@
      "tol": 0.1
     },
     "errors": {
-     "6": "E-GPU-FRAME",
      "5,5": "E-GPU-FRAME",
      "5.5": "E-GPU-FRAME",
+     "6": "E-GPU-FRAME",
      "3": "E-GPU-FRAME",
-     "2,6": "E-GPU-FRAME",
-     "2.6": "E-GPU-FRAME"
+     "2.6": "E-GPU-FRAME",
+     "2,6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2560 × 1080 × 2 = 5 529 600 байт ≈ 5,3 МиБ."
@@ -379,9 +379,9 @@
      "tol": 0.1
     },
     "errors": {
-     "4": "E-GPU-FRAME",
      "3,5": "E-GPU-FRAME",
-     "3.5": "E-GPU-FRAME"
+     "3.5": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 3,52 ≈ 7 МиБ."
@@ -416,9 +416,9 @@
      "tol": 0.1
     },
     "errors": {
+     "42,2": "E-GPU-FRAME",
      "42": "E-GPU-FRAME",
-     "42.2": "E-GPU-FRAME",
-     "42,2": "E-GPU-FRAME"
+     "42.2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 42,19 ≈ 84,4 МиБ."
@@ -429,8 +429,8 @@
      "tol": 0.1
     },
     "errors": {
-     "32": "E-GPU-FRAME",
      "31,6": "E-GPU-FRAME",
+     "32": "E-GPU-FRAME",
      "31.6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -442,9 +442,9 @@
      "tol": 0.1
     },
     "errors": {
-     "28.1": "E-GPU-FRAME",
      "28": "E-GPU-FRAME",
-     "28,1": "E-GPU-FRAME"
+     "28,1": "E-GPU-FRAME",
+     "28.1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 28,12 ≈ 84,4 МиБ."
@@ -491,11 +491,11 @@
     },
     "errors": {
      "4,6": "E-GPU-FRAME",
-     "4.6": "E-GPU-FRAME",
      "5": "E-GPU-FRAME",
-     "2": "E-GPU-FRAME",
+     "4.6": "E-GPU-FRAME",
      "2,2": "E-GPU-FRAME",
-     "2.2": "E-GPU-FRAME"
+     "2.2": "E-GPU-FRAME",
+     "2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 1920 × 1200 × 2 = 4 608 000 байт ≈ 4,4 МиБ."
@@ -517,9 +517,9 @@
      "tol": 0.1
     },
     "errors": {
-     "15,8": "E-GPU-FRAME",
+     "15.8": "E-GPU-FRAME",
      "16": "E-GPU-FRAME",
-     "15.8": "E-GPU-FRAME"
+     "15,8": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 15,82 ≈ 47,5 МиБ."
@@ -530,8 +530,8 @@
      "tol": 0.1
     },
     "errors": {
-     "63.3": "E-GPU-FRAME",
      "63,3": "E-GPU-FRAME",
+     "63.3": "E-GPU-FRAME",
      "63": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -543,9 +543,9 @@
      "tol": 0.1
     },
     "errors": {
-     "95": "E-GPU-FRAME",
      "94,9": "E-GPU-FRAME",
-     "94.9": "E-GPU-FRAME"
+     "94.9": "E-GPU-FRAME",
+     "95": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 94,92 ≈ 284,8 МиБ."
@@ -567,9 +567,9 @@
      "tol": 0.1
     },
     "errors": {
-     "6": "E-GPU-FRAME",
      "5,5": "E-GPU-FRAME",
-     "5.5": "E-GPU-FRAME"
+     "5.5": "E-GPU-FRAME",
+     "6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 5,49 ≈ 16,5 МиБ."
@@ -580,9 +580,9 @@
      "tol": 0.1
     },
     "errors": {
+     "21": "E-GPU-FRAME",
      "21.1": "E-GPU-FRAME",
-     "21,1": "E-GPU-FRAME",
-     "21": "E-GPU-FRAME"
+     "21,1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 21,09 ≈ 42,2 МиБ."
@@ -593,9 +593,9 @@
      "tol": 0.1
     },
     "errors": {
+     "126,6": "E-GPU-FRAME",
      "127": "E-GPU-FRAME",
-     "126.6": "E-GPU-FRAME",
-     "126,6": "E-GPU-FRAME"
+     "126.6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 126,56 ≈ 253,1 МиБ."
@@ -606,9 +606,9 @@
      "tol": 0.1
     },
     "errors": {
-     "28.1": "E-GPU-FRAME",
      "28": "E-GPU-FRAME",
-     "28,1": "E-GPU-FRAME"
+     "28,1": "E-GPU-FRAME",
+     "28.1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 28,12 ≈ 56,2 МиБ."
@@ -619,9 +619,9 @@
      "tol": 0.1
     },
     "errors": {
-     "4": "E-GPU-FRAME",
      "4,4": "E-GPU-FRAME",
-     "4.4": "E-GPU-FRAME"
+     "4.4": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 4,39 ≈ 13,2 МиБ."
@@ -654,11 +654,11 @@
      "tol": 0.1
     },
     "errors": {
-     "132.7": "E-GPU-FRAME",
-     "133": "E-GPU-FRAME",
      "132,7": "E-GPU-FRAME",
-     "32": "E-GPU-FRAME",
+     "133": "E-GPU-FRAME",
+     "132.7": "E-GPU-FRAME",
      "31,6": "E-GPU-FRAME",
+     "32": "E-GPU-FRAME",
      "31.6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -681,12 +681,12 @@
      "tol": 0.1
     },
     "errors": {
-     "9,9": "E-GPU-FRAME",
      "9.9": "E-GPU-FRAME",
      "10": "E-GPU-FRAME",
-     "4.7": "E-GPU-FRAME",
+     "9,9": "E-GPU-FRAME",
+     "5": "E-GPU-FRAME",
      "4,7": "E-GPU-FRAME",
-     "5": "E-GPU-FRAME"
+     "4.7": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3440 × 1440 × 2 = 9 907 200 байт ≈ 9,4 МиБ."
@@ -712,8 +712,8 @@
     },
     "errors": {
      "8": "E-GPU-FRAME",
-     "7,9": "E-GPU-FRAME",
-     "7.9": "E-GPU-FRAME"
+     "7.9": "E-GPU-FRAME",
+     "7,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 7,91 ≈ 23,7 МиБ."
@@ -725,8 +725,8 @@
     },
     "errors": {
      "8": "E-GPU-FRAME",
-     "7,9": "E-GPU-FRAME",
-     "7.9": "E-GPU-FRAME"
+     "7.9": "E-GPU-FRAME",
+     "7,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 7,91 ≈ 23,7 МиБ."
@@ -749,8 +749,8 @@
     },
     "errors": {
      "1.8": "E-GPU-FRAME",
-     "2": "E-GPU-FRAME",
-     "1,8": "E-GPU-FRAME"
+     "1,8": "E-GPU-FRAME",
+     "2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 1,76 ≈ 3,5 МиБ."
@@ -762,8 +762,8 @@
     },
     "errors": {
      "5,3": "E-GPU-FRAME",
-     "5.3": "E-GPU-FRAME",
-     "5": "E-GPU-FRAME"
+     "5": "E-GPU-FRAME",
+     "5.3": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 5,27 ≈ 15,8 МиБ."
@@ -774,8 +774,8 @@
      "tol": 0.1
     },
     "errors": {
-     "19": "E-GPU-FRAME",
      "18.9": "E-GPU-FRAME",
+     "19": "E-GPU-FRAME",
      "18,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -822,9 +822,9 @@
      "tol": 0.1
     },
     "errors": {
-     "24": "E-GPU-FRAME",
+     "23.7": "E-GPU-FRAME",
      "23,7": "E-GPU-FRAME",
-     "23.7": "E-GPU-FRAME"
+     "24": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 23,73 ≈ 47,5 МиБ."
@@ -835,8 +835,8 @@
      "tol": 0.1
     },
     "errors": {
-     "6": "E-GPU-FRAME",
      "5,9": "E-GPU-FRAME",
+     "6": "E-GPU-FRAME",
      "5.9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -861,9 +861,9 @@
      "tol": 0.1
     },
     "errors": {
-     "4": "E-GPU-FRAME",
      "4,1": "E-GPU-FRAME",
-     "4.1": "E-GPU-FRAME"
+     "4.1": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 4,12 ≈ 8,2 МиБ."
@@ -875,8 +875,8 @@
     },
     "errors": {
      "8": "E-GPU-FRAME",
-     "7,9": "E-GPU-FRAME",
-     "7.9": "E-GPU-FRAME"
+     "7.9": "E-GPU-FRAME",
+     "7,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 7,91 ≈ 15,8 МиБ."
@@ -887,9 +887,9 @@
      "tol": 0.1
     },
     "errors": {
-     "8.8": "E-GPU-FRAME",
+     "8,8": "E-GPU-FRAME",
      "9": "E-GPU-FRAME",
-     "8,8": "E-GPU-FRAME"
+     "8.8": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 8,79 ≈ 17,6 МиБ."
@@ -900,8 +900,8 @@
      "tol": 0.1
     },
     "errors": {
-     "6": "E-GPU-FRAME",
      "5,9": "E-GPU-FRAME",
+     "6": "E-GPU-FRAME",
      "5.9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -913,8 +913,8 @@
      "tol": 0.1
     },
     "errors": {
-     "0,9": "E-GPU-FRAME",
      "1": "E-GPU-FRAME",
+     "0,9": "E-GPU-FRAME",
      "0.9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -926,9 +926,9 @@
      "tol": 0.1
     },
     "errors": {
-     "29.5": "E-GPU-FRAME",
      "30": "E-GPU-FRAME",
      "29,5": "E-GPU-FRAME",
+     "29.5": "E-GPU-FRAME",
      "14": "E-GPU-FRAME",
      "14,1": "E-GPU-FRAME",
      "14.1": "E-GPU-FRAME"
@@ -942,9 +942,9 @@
      "tol": 0.1
     },
     "errors": {
-     "4": "E-GPU-FRAME",
      "4,4": "E-GPU-FRAME",
-     "4.4": "E-GPU-FRAME"
+     "4.4": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 4,39 ≈ 8,8 МиБ."
@@ -955,8 +955,8 @@
      "tol": 0.1
     },
     "errors": {
-     "32": "E-GPU-FRAME",
      "31,6": "E-GPU-FRAME",
+     "32": "E-GPU-FRAME",
      "31.6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -968,9 +968,9 @@
      "tol": 0.1
     },
     "errors": {
+     "21": "E-GPU-FRAME",
      "21.1": "E-GPU-FRAME",
-     "21,1": "E-GPU-FRAME",
-     "21": "E-GPU-FRAME"
+     "21,1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 21,09 ≈ 63,3 МиБ."
@@ -981,9 +981,9 @@
      "tol": 0.1
     },
     "errors": {
-     "4": "E-GPU-FRAME",
      "3,5": "E-GPU-FRAME",
-     "3.5": "E-GPU-FRAME"
+     "3.5": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 3,52 ≈ 10,5 МиБ."
@@ -994,9 +994,9 @@
      "tol": 0.1
     },
     "errors": {
-     "15,8": "E-GPU-FRAME",
+     "15.8": "E-GPU-FRAME",
      "16": "E-GPU-FRAME",
-     "15.8": "E-GPU-FRAME"
+     "15,8": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 15,82 ≈ 31,6 МиБ."
@@ -1018,8 +1018,8 @@
      "tol": 0.1
     },
     "errors": {
-     "19": "E-GPU-FRAME",
      "18.9": "E-GPU-FRAME",
+     "19": "E-GPU-FRAME",
      "18,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -1031,12 +1031,12 @@
      "tol": 0.1
     },
     "errors": {
-     "17": "E-GPU-FRAME",
      "16.6": "E-GPU-FRAME",
+     "17": "E-GPU-FRAME",
      "16,6": "E-GPU-FRAME",
      "8": "E-GPU-FRAME",
-     "7,9": "E-GPU-FRAME",
-     "7.9": "E-GPU-FRAME"
+     "7.9": "E-GPU-FRAME",
+     "7,9": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3840 × 2160 × 2 = 16 588 800 байт ≈ 15,8 МиБ."
@@ -1060,9 +1060,9 @@
      "tol": 0.1
     },
     "errors": {
-     "28.1": "E-GPU-FRAME",
      "28": "E-GPU-FRAME",
-     "28,1": "E-GPU-FRAME"
+     "28,1": "E-GPU-FRAME",
+     "28.1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 28,12 ≈ 84,4 МиБ."
@@ -1086,9 +1086,9 @@
      "tol": 0.1
     },
     "errors": {
+     "42,2": "E-GPU-FRAME",
      "42": "E-GPU-FRAME",
-     "42.2": "E-GPU-FRAME",
-     "42,2": "E-GPU-FRAME"
+     "42.2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 42,19 ≈ 126,6 МиБ."
@@ -1099,8 +1099,8 @@
      "tol": 0.1
     },
     "errors": {
-     "4,2": "E-GPU-FRAME",
      "4.2": "E-GPU-FRAME",
+     "4,2": "E-GPU-FRAME",
      "1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -1112,9 +1112,9 @@
      "tol": 0.1
     },
     "errors": {
-     "29.5": "E-GPU-FRAME",
      "30": "E-GPU-FRAME",
      "29,5": "E-GPU-FRAME",
+     "29.5": "E-GPU-FRAME",
      "7": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -1154,9 +1154,9 @@
     "errors": {
      "7.4": "E-GPU-FRAME",
      "7,4": "E-GPU-FRAME",
-     "4": "E-GPU-FRAME",
      "3,5": "E-GPU-FRAME",
-     "3.5": "E-GPU-FRAME"
+     "3.5": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2560 × 1440 × 2 = 7 372 800 байт ≈ 7 МиБ."
@@ -1167,9 +1167,9 @@
      "tol": 0.1
     },
     "errors": {
-     "4": "E-GPU-FRAME",
      "4,1": "E-GPU-FRAME",
-     "4.1": "E-GPU-FRAME"
+     "4.1": "E-GPU-FRAME",
+     "4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 4,12 ≈ 12,4 МиБ."
@@ -1180,9 +1180,9 @@
      "tol": 0.1
     },
     "errors": {
+     "126,6": "E-GPU-FRAME",
      "127": "E-GPU-FRAME",
-     "126.6": "E-GPU-FRAME",
-     "126,6": "E-GPU-FRAME"
+     "126.6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 126,56 ≈ 379,7 МиБ."
@@ -1219,9 +1219,9 @@
      "tol": 0.1
     },
     "errors": {
-     "8.8": "E-GPU-FRAME",
+     "8,8": "E-GPU-FRAME",
      "9": "E-GPU-FRAME",
-     "8,8": "E-GPU-FRAME"
+     "8.8": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 8,79 ≈ 26,4 МиБ."
@@ -1232,9 +1232,9 @@
      "tol": 0.1
     },
     "errors": {
-     "9,4": "E-GPU-FRAME",
+     "9.4": "E-GPU-FRAME",
      "9": "E-GPU-FRAME",
-     "9.4": "E-GPU-FRAME"
+     "9,4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 9,45 ≈ 18,9 МиБ."
@@ -1245,8 +1245,8 @@
      "tol": 0.1
     },
     "errors": {
-     "22": "E-GPU-FRAME",
      "22.1": "E-GPU-FRAME",
+     "22": "E-GPU-FRAME",
      "22,1": "E-GPU-FRAME",
      "7": "E-GPU-FRAME"
     },
@@ -1259,11 +1259,11 @@
      "tol": 0.1
     },
     "errors": {
-     "66.4": "E-GPU-FRAME",
-     "66,4": "E-GPU-FRAME",
      "66": "E-GPU-FRAME",
-     "32": "E-GPU-FRAME",
+     "66,4": "E-GPU-FRAME",
+     "66.4": "E-GPU-FRAME",
      "31,6": "E-GPU-FRAME",
+     "32": "E-GPU-FRAME",
      "31.6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
@@ -1276,8 +1276,8 @@
     },
     "errors": {
      "3": "E-GPU-FRAME",
-     "2.7": "E-GPU-FRAME",
-     "2,7": "E-GPU-FRAME"
+     "2,7": "E-GPU-FRAME",
+     "2.7": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 2,75 ≈ 8,2 МиБ."
@@ -1288,9 +1288,9 @@
      "tol": 0.1
     },
     "errors": {
-     "28.1": "E-GPU-FRAME",
      "28": "E-GPU-FRAME",
-     "28,1": "E-GPU-FRAME"
+     "28,1": "E-GPU-FRAME",
+     "28.1": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 28,12 ≈ 56,2 МиБ."
@@ -1302,8 +1302,8 @@
     },
     "errors": {
      "3": "E-GPU-FRAME",
-     "2,6": "E-GPU-FRAME",
-     "2.6": "E-GPU-FRAME"
+     "2.6": "E-GPU-FRAME",
+     "2,6": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 2,64 ≈ 7,9 МиБ."
@@ -1314,9 +1314,9 @@
      "tol": 0.1
     },
     "errors": {
-     "9,4": "E-GPU-FRAME",
+     "9.4": "E-GPU-FRAME",
      "9": "E-GPU-FRAME",
-     "9.4": "E-GPU-FRAME"
+     "9,4": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 9,45 ≈ 28,3 МиБ."
@@ -1327,9 +1327,9 @@
      "tol": 0.1
     },
     "errors": {
-     "95": "E-GPU-FRAME",
      "94,9": "E-GPU-FRAME",
-     "94.9": "E-GPU-FRAME"
+     "94.9": "E-GPU-FRAME",
+     "95": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 2 × 94,92 ≈ 189,8 МиБ."
@@ -1352,8 +1352,8 @@
     },
     "errors": {
      "1.8": "E-GPU-FRAME",
-     "2": "E-GPU-FRAME",
-     "1,8": "E-GPU-FRAME"
+     "1,8": "E-GPU-FRAME",
+     "2": "E-GPU-FRAME"
     },
     "defaultError": "E-GPU-FRAME",
     "okText": "Верно. 3 × 1,76 ≈ 5,3 МиБ."
@@ -14021,12 +14021,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "69632": "E-GPU-BW-REV"
     },
@@ -14039,11 +14039,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "122880": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14056,11 +14056,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "3024": "E-GPU-BW-REV"
     },
@@ -14073,11 +14073,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "30720": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14089,9 +14089,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "14336": "E-GPU-BW-REV"
@@ -14106,11 +14106,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "21504": "E-GPU-BW-REV"
     },
@@ -14135,13 +14135,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "2736": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14153,11 +14153,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "2592": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14170,11 +14170,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "1344": "E-GPU-BW-REV"
     },
@@ -14199,12 +14199,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "27200": "E-GPU-BW-REV"
     },
@@ -14217,11 +14217,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "7200": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14233,9 +14233,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2880": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14247,12 +14247,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "1088": "E-GPU-BW-REV"
     },
@@ -14265,9 +14265,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "87808": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14280,11 +14280,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "12096": "E-GPU-BW-REV"
     },
@@ -14298,10 +14298,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "35200": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14314,10 +14314,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "8800": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14330,11 +14330,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "8400": "E-GPU-BW-REV"
     },
@@ -14347,9 +14347,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "22400": "E-GPU-BW-REV"
@@ -14363,9 +14363,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "16128": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14389,13 +14389,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "1216": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14419,9 +14419,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "64512": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14433,9 +14433,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "46080": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14447,13 +14447,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "19456": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14465,9 +14465,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "1792": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14491,9 +14491,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "32000": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14505,12 +14505,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "2448": "E-GPU-BW-REV"
     },
@@ -14535,9 +14535,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "20480": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14549,9 +14549,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "5600": "E-GPU-BW-REV"
@@ -14565,9 +14565,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "44800": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14580,10 +14580,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "68992": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14596,11 +14596,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "86016": "E-GPU-BW-REV"
     },
@@ -14613,13 +14613,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "4864": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14643,9 +14643,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "62720": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14657,13 +14657,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "10944": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14687,9 +14687,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "28672": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14701,9 +14701,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "43904": "E-GPU-BW-REV"
@@ -14717,9 +14717,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "4032": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14744,11 +14744,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "65856": "E-GPU-BW-REV"
     },
@@ -14773,11 +14773,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "41472": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14814,11 +14814,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "5376": "E-GPU-BW-REV"
     },
@@ -14844,10 +14844,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "50688": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14860,10 +14860,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "12672": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14875,11 +14875,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "18432": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14892,11 +14892,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "48384": "E-GPU-BW-REV"
     },
@@ -14909,13 +14909,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "30400": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14927,11 +14927,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "4608": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14943,13 +14943,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "77824": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14973,9 +14973,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "7168": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -14987,11 +14987,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "69120": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15003,12 +15003,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "53312": "E-GPU-BW-REV"
     },
@@ -15021,11 +15021,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "17280": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15037,12 +15037,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "4352": "E-GPU-BW-REV"
     },
@@ -15067,11 +15067,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "10368": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15083,9 +15083,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "57344": "E-GPU-BW-REV"
@@ -15100,10 +15100,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "90112": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15115,9 +15115,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "5120": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15129,11 +15129,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "56448": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15145,11 +15145,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "1152": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15173,9 +15173,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1280": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15199,11 +15199,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "7680": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15215,11 +15215,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "73728": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15232,10 +15232,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "5632": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15247,11 +15247,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "4320": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15275,9 +15275,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "2016": "E-GPU-BW-REV"
@@ -15291,11 +15291,11 @@
      "tol": 0.05
     },
     "errors": {
-     "2.25": "E-GPU-BW-REV",
-     "2,2": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.2": "E-GPU-BW-REV",
      "2,25": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2,2": "E-GPU-BW-REV",
+     "2.25": "E-GPU-BW-REV",
+     "2.2": "E-GPU-BW-REV",
      "28800": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15308,10 +15308,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "3168": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15323,11 +15323,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "12000": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15351,11 +15351,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "48000": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15367,9 +15367,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "3584": "E-GPU-BW-REV"
@@ -15383,9 +15383,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "81920": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15398,11 +15398,11 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2.62": "E-GPU-BW-REV",
+     "2.6": "E-GPU-BW-REV",
      "2,6": "E-GPU-BW-REV",
      "2,62": "E-GPU-BW-REV",
-     "2.62": "E-GPU-BW-REV",
      "2,625": "E-GPU-BW-REV",
-     "2.6": "E-GPU-BW-REV",
      "2.625": "E-GPU-BW-REV",
      "33600": "E-GPU-BW-REV"
     },
@@ -15415,12 +15415,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "9792": "E-GPU-BW-REV"
     },
@@ -15433,9 +15433,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "8000": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15471,11 +15471,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "1920": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15487,9 +15487,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "896": "E-GPU-BW-REV"
@@ -15503,12 +15503,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "39168": "E-GPU-BW-REV"
     },
@@ -15533,9 +15533,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "114688": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15548,10 +15548,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "1408": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15563,9 +15563,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2.5": "E-GPU-BW-REV",
      "2,5": "E-GPU-BW-REV",
+     "2.5": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "11520": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15577,12 +15577,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "17408": "E-GPU-BW-REV"
     },
@@ -15607,13 +15607,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "7600": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15625,13 +15625,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "43776": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15643,13 +15643,13 @@
      "tol": 0.05
     },
     "errors": {
-     "2.375": "E-GPU-BW-REV",
-     "2.38": "E-GPU-BW-REV",
-     "2": "E-GPU-BW-REV",
-     "2.4": "E-GPU-BW-REV",
      "2,375": "E-GPU-BW-REV",
-     "2,4": "E-GPU-BW-REV",
      "2,38": "E-GPU-BW-REV",
+     "2.4": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
+     "2.38": "E-GPU-BW-REV",
+     "2.375": "E-GPU-BW-REV",
+     "2,4": "E-GPU-BW-REV",
      "59584": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15661,9 +15661,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "32256": "E-GPU-BW-REV"
@@ -15677,12 +15677,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
-     "2,1": "E-GPU-BW-REV",
      "2.1": "E-GPU-BW-REV",
      "2.12": "E-GPU-BW-REV",
+     "2,1": "E-GPU-BW-REV",
      "2,125": "E-GPU-BW-REV",
      "2,12": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "2.125": "E-GPU-BW-REV",
      "6800": "E-GPU-BW-REV"
     },
@@ -15695,9 +15695,9 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
      "3,5": "E-GPU-BW-REV",
      "3.5": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "11200": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15710,10 +15710,10 @@
     },
     "errors": {
      "3": "E-GPU-BW-REV",
+     "2,8": "E-GPU-BW-REV",
      "2,75": "E-GPU-BW-REV",
      "2.8": "E-GPU-BW-REV",
      "2.75": "E-GPU-BW-REV",
-     "2,8": "E-GPU-BW-REV",
      "22528": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",
@@ -15737,9 +15737,9 @@
      "tol": 0.05
     },
     "errors": {
-     "2": "E-GPU-BW-REV",
      "1.8": "E-GPU-BW-REV",
      "1,75": "E-GPU-BW-REV",
+     "2": "E-GPU-BW-REV",
      "1,8": "E-GPU-BW-REV",
      "1.75": "E-GPU-BW-REV",
      "8064": "E-GPU-BW-REV"
@@ -15777,11 +15777,11 @@
      "tol": 0.05
     },
     "errors": {
-     "4": "E-GPU-BW-REV",
-     "3,8": "E-GPU-BW-REV",
      "3.8": "E-GPU-BW-REV",
      "3.75": "E-GPU-BW-REV",
+     "3,8": "E-GPU-BW-REV",
      "3,75": "E-GPU-BW-REV",
+     "4": "E-GPU-BW-REV",
      "94080": "E-GPU-BW-REV"
     },
     "defaultError": "E-GPU-BW-REV",

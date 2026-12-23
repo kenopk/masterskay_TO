@@ -8,6 +8,7 @@ import type {
   ExamAttemptState, ExamResult, Fact, FlagRow, FrequentError, Grade, GradeRules, GroupTable, Lecture, LectureChapter, LectureRef, Me, Mode,
   Name, Outline, RunDone, RunState, Scope, ScopeLevel, Slot, SolvedSlot, StudentAccount, StudentPatch, StudentProfile, ChapterProfile, StudentRef,
   TaskBundle, TaskStat, TimeLimits, Timer, WorkOrderCard, WorkOrderProfile, WorkTime,
+  Access, PhotoStats, Retake, Schedule, ScheduleChange, ScheduleRule,
 } from "./types.ts";
 import { toScope } from "./types.ts";
 import type { BankChapter, BankTask, DemoBank } from "./bank.ts";
@@ -18,6 +19,8 @@ import { H, pickReturn, studentVariant } from "../core/variants.ts";
 import { taktText } from "../core/takt.ts";
 import { isGroup } from "../core/group.ts";
 import { actCanon, actCode } from "../core/actcode.ts";
+import { choosePhoto } from "../core/photos.ts";
+import { fmtMskAt } from "../core/msk.ts";
 
 export const DEMO_SALT = "demo";
 export const DEMO_CODE = "DEMO-0000";
@@ -40,6 +43,8 @@ export type Run = {
   examAttemptId?: number;
   /** §13.2: отсчёт с первого открытия под лимитом; лимит обновляется, пока run открыт; когда время вышло */
   timerStartedAt?: string | null; limitMin?: number | null; timeUpAt?: string | null;
+  /** §14.2: номер прохождения наряда (1 — первое, 2.. — «Пройти заново») */
+  pass?: number;
 };
 export type Attempt = {
   id: number; runId: number; userId: number; itemIdx: number; taskKey: string; instance: number; variant: number;
@@ -48,6 +53,8 @@ export type Attempt = {
   actions: Action[]; inspected: string[]; stored: AnswerResult | ExamAccepted | null; mode: Mode;
   /** §13.1: черновик ответа до проверки (наряд) / до сдачи (аттестация); §13.2: ответ после срока */
   draft?: Record<string, any> | null; late?: boolean;
+  /** §14.1: выдано уже виденное фото (невиденных в пуле не осталось) */
+  photoRepeat?: boolean;
 };
 export type ExamCode = { id: number; code: string; groupId: number | null; chapterId: string; closesAt: string; maxAttempts: number; minutes: number };
 export type ExamAttempt = {
@@ -58,17 +65,29 @@ export type ExamAttempt = {
 /** §13.2: лимит времени (как таблица time_limit сервера): groupId или (groupId null + teacherId) — «для всех моих групп». */
 export type LimitRow = { groupId: number | null; teacherId: number | null; kind: "wo" | "exam"; target: string; minutes: number; by: number; at: string };
 export type ActRow = { id: number; examAttemptId: number; code: string; date: string };
+/** §14.1: какие фото студент уже видел (как таблица photo_seen сервера). */
+export type SeenRow = { userId: number; photoId: string; firstAt: string; lastAt: string; times: number };
+/** §14.3: правило расписания (как таблица schedule сервера); §14.2: «Пройти заново» — сколько раз (retake_limit). */
+export type ScheduleRow = { groupId: number | null; teacherId: number | null; kind: "wo" | "exam"; target: string; state: ScheduleRule["state"];
+  opensAt: string | null; closesAt: string | null; by: number; at: string };
+export type RetakeRow = { groupId: number | null; teacherId: number | null; value: number; by: number; at: string };
+/** = server/config.py RETAKES_DEFAULT / RETAKES_MAX */
+export const RETAKES_DEFAULT = 3;
+export const RETAKES_MAX = 10;
+const isoS = (d: Date) => d.toISOString().replace(".000Z", "Z");
 export type Flag = { userId: number; kind: FlagRow["kind"]; at: string; count: number; attemptId: number | null };
 export type GradeOverride = { userId: number; chapterId: string; grade: Grade; comment: string | null; by: number; at: string };
 export type HistoryRow = { userId: number; at: string; action: string; by: number; fields?: string[] };
 export type Store = {
-  v: 4; seq: number; session: number | null; seeded: boolean;
+  v: 5; seq: number; session: number | null; seeded: boolean;
   users: User[]; groups: Group[]; runs: Run[]; attempts: Attempt[]; codes: ExamCode[];
   examAttempts: ExamAttempt[]; acts: ActRow[]; flags: Flag[]; audit: { at: string; who: number; what: string; n: number }[];
   /** §12: ручные оценки главы и история карточки студента (как audit_log сервера по user:{id}) */
   grades: GradeOverride[]; history: HistoryRow[];
   /** §13.2 */
   limits: LimitRow[];
+  /** §14 */
+  photoSeen: SeenRow[]; schedule: ScheduleRow[]; retakes: RetakeRow[];
 };
 
 /** Превышение в минутах (вверх), как timing.over_min сервера. */
@@ -77,8 +96,8 @@ export function overMin(end: Date, dl: Date): number {
 }
 
 export function emptyStore(): Store {
-  return { v: 4, seq: 100, session: null, seeded: false, users: [], groups: [], runs: [], attempts: [], codes: [], examAttempts: [], acts: [], flags: [], audit: [],
-    grades: [], history: [], limits: [] };
+  return { v: 5, seq: 100, session: null, seeded: false, users: [], groups: [], runs: [], attempts: [], codes: [], examAttempts: [], acts: [], flags: [], audit: [],
+    grades: [], history: [], limits: [], photoSeen: [], schedule: [], retakes: [] };
 }
 
 /** Правила оценивания — зеркало server/config.py (§12.3). */
@@ -220,20 +239,86 @@ export class DemoServer {
 
   woCard(u: User, ch: BankChapter, woId: string): WorkOrderCard {
     const w = ch.workOrders.find((x) => x.id === woId)!;
-    const runs = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId);
+    const runs = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
     const closed = runs.filter((r) => r.status === "closed").sort((a, z) => (a.closedAt! < z.closedAt! ? -1 : 1));
     const open = runs.find((r) => r.status === "in_progress");
     const cur = open ?? closed[closed.length - 1];
-    const st = cur ? this.runState(cur) : null;
     const first = closed[0];
+    // как progress сервера: сводка — по первому закрывшему наряд прохождению (журнал), иначе по начатому
+    const st = (first ?? cur) ? this.runState((first ?? cur)!) : null;
+    const access = this.access(u, "wo", woId);
+    const retake = this.retakeInfo(u, runs);
+    retake.available = retake.available && access.state === "open";
     return {
       id: w.id, no: w.no, title: w.title, client: w.client, request: w.request, types: w.types, taskCount: w.tasks.length,
       status: closed.length ? "closed" : open ? "in_progress" : "not_started",
       correct: st?.correct ?? 0, total: st?.total ?? w.tasks.length, returns: st?.returns ?? 0,
       firstTryPct: first ? this.runState(first).firstTryPct : (st?.firstTryPct ?? null),
       closedAt: first?.closedAt ?? null, runId: cur?.id ?? null, lectureId: w.lectureId ?? null,
-      draft: !!w.draft,
+      draft: !!w.draft, access, retake, pass: runs.length ? runs[runs.length - 1]!.pass ?? 1 : 0,
+      passes: runs.map((r) => ({ no: r.pass ?? 1, status: r.status, startedAt: r.startedAt, closedAt: r.closedAt, firstTryPct: r.status === "closed" ? this.runState(r).firstTryPct : null })),
     };
+  }
+  /** §14.2 (как retake_info сервера) */
+  retakeInfo(u: User, runs: Run[]): Retake {
+    const used = runs.filter((r) => (r.pass ?? 1) > 1).length;
+    const limit = this.retakeLimit(u.groupId);
+    const cur = runs[runs.length - 1];
+    return { used, limit, left: Math.max(0, limit - used), available: !!cur && cur.status === "closed" && used < limit };
+  }
+  retakeLimit(groupId: number | null): number {
+    if (groupId == null) return RETAKES_DEFAULT;
+    const g = this.st.retakes.find((x) => x.groupId === groupId);
+    if (g) return g.value;
+    const d = this.st.retakes.filter((x) => x.groupId == null).map((x) => x.value);
+    return d.length ? Math.min(...d) : RETAKES_DEFAULT;
+  }
+
+  // ================= §14.3 расписание =================
+  private ruleOf(x: ScheduleRow | undefined): (ScheduleRule & { setAt: string }) | null {
+    return x ? { state: x.state, opensAt: x.opensAt, closesAt: x.closesAt, setAt: x.at } : null;
+  }
+  /** «для всех моих групп»: в демо все группы — группы демо-преподавателя; из нескольких — самое строгое */
+  defaultRule(kind: "wo" | "exam", target: string): (ScheduleRule & { setAt: string }) | null {
+    const rows = this.st.schedule.filter((x) => x.groupId == null && x.kind === kind && x.target === target).map((x) => this.ruleOf(x)!);
+    if (!rows.length) return null;
+    const rank = (r: ScheduleRule) => ({ open: 0, date: 1, closed: 2 }[r.state] * 1e13 + (r.opensAt ? new Date(r.opensAt).getTime() : 0));
+    const best = { ...rows.sort((a, z) => rank(z) - rank(a))[0]! };
+    const closes = rows.filter((r) => r.closesAt && r.state !== "closed").map((r) => r.closesAt!).sort();
+    if (best.state !== "closed" && closes.length) best.closesAt = closes[0]!;
+    return best;
+  }
+  groupRule(groupId: number, kind: "wo" | "exam", target: string) {
+    return this.ruleOf(this.st.schedule.find((x) => x.groupId === groupId && x.kind === kind && x.target === target));
+  }
+  resolveRule(groupId: number | null, kind: "wo" | "exam", target: string): (ScheduleRule & { setAt: string }) | null {
+    if (groupId == null) return null;
+    return this.groupRule(groupId, kind, target) ?? this.defaultRule(kind, target);
+  }
+  statusOf(rule: (ScheduleRule & { setAt?: string }) | null, t: Date = this.now()): Access {
+    if (!rule) return { state: "open", opensAt: null, closesAt: null };
+    if (rule.state === "closed") return { state: "closed", opensAt: null, closesAt: rule.closesAt ?? rule.setAt ?? null };
+    if (rule.state === "date" && rule.opensAt && t < new Date(rule.opensAt)) return { state: "locked", opensAt: rule.opensAt, closesAt: rule.closesAt };
+    if (rule.closesAt && t >= new Date(rule.closesAt)) return { state: "closed", opensAt: null, closesAt: rule.closesAt };
+    return { state: "open", opensAt: rule.state === "date" ? rule.opensAt : null, closesAt: rule.closesAt };
+  }
+  access(u: User | undefined, kind: "wo" | "exam", target: string): Access {
+    if (!u || u.role !== "student") return this.statusOf(null);
+    return this.statusOf(this.resolveRule(u.groupId, kind, target));
+  }
+  requireAccess(u: User, kind: "wo" | "exam", target: string, label: string): void {
+    const st = this.access(u, kind, target);
+    if (st.state === "open") return;
+    const what = kind === "wo" ? `Наряд ${label}` : `Аттестация ${label}`;
+    const a = kind === "exam" ? "а" : "";
+    const msg = st.state === "locked" && st.opensAt ? `${what} ещё закрыт${a}. Откроется ${fmtMskAt(st.opensAt)} (МСК).`
+      : `${what} закрыт${a} преподавателем. Незаконченное сохранено — продолжишь, когда откроют.`;
+    throw err(403, "closed", msg, { kind, target, state: st.state, opensAt: st.opensAt, closesAt: st.closesAt });
+  }
+  private requireRunAccess(u: User, r: Run): void {
+    if (r.mode !== "train" || !r.workOrderId) return;
+    const w = this.bank.chapters.flatMap((c) => c.workOrders).find((x) => x.id === r.workOrderId);
+    this.requireAccess(u, "wo", r.workOrderId, w?.no ?? "");
   }
   private woWithTasks(ch: BankChapter) { return ch.workOrders.filter((w) => w.tasks.length > 0); }
 
@@ -259,15 +344,16 @@ export class DemoServer {
     const closed = wos.filter((w) => this.woCard(u, ch, w.id).status === "closed").length;
     const ex = this.lastExam(u, ch.id);
     const fp = this.firstPassed(u, ch.id);
+    const access = this.access(u, "exam", ch.id);
     return {
       id: ch.id, no: ch.no, title: ch.title, room: ch.room, state: this.chapterState(u, ch),
       draft: ch.draft ?? null, preview: !!ch.preview,
       progressPct: wos.length ? Math.round((100 * closed) / wos.length) : 0,
       completedAt: fp?.finishedAt ?? null,
       attestation: {
-        available: wos.length > 0 && closed === wos.length,
+        available: wos.length > 0 && closed === wos.length && access.state === "open",
         passed: ex?.result ? ex.result.passed : null, scorePct: ex?.result?.scorePct ?? null,
-        examAttemptId: ex?.id ?? null, actId: (fp ?? ex)?.actId ?? null,
+        examAttemptId: ex?.id ?? null, actId: (fp ?? ex)?.actId ?? null, access,
       },
     };
   }
@@ -311,7 +397,7 @@ export class DemoServer {
       position: r.mode === "exam" ? slots.filter((x) => x.status === "answered").length : solved.length, total: r.items.length, correct,
       returns: r.mode === "exam" ? 0 : r.items.filter((i) => i.returns > 0 && !i.solved).length,
       firstTryPct: r.mode === "exam" || !solved.length ? null : Math.round((100 * ft) / r.items.length),
-      variant: r.items[0]?.variant ?? 0, slots, timer: this.timerJson(r),
+      variant: r.items[0]?.variant ?? 0, slots, timer: this.timerJson(r), pass: r.pass ?? 1,
     };
   }
   private runAttempts(r: Run, idx: number): Attempt[] { return this.st.attempts.filter((a) => a.runId === r.id && a.itemIdx === idx); }
@@ -370,6 +456,15 @@ export class DemoServer {
       const ea = this.st.examAttempts.find((e) => e.runId === r.id);
       const dl = this.deadline(r);
       if (ea && !ea.finishedAt && dl && this.now() >= dl) await this.finishExam(ea, true);
+      else if (ea && !ea.finishedAt) {
+        // §14.3: аттестацию закрыли расписанием во время сдачи — сдаётся сама с имеющимися ответами
+        const st = this.access(this.st.users.find((x) => x.id === r.userId), "exam", r.chapterId);
+        if (st.state !== "open") {
+          const since = st.state === "closed" && st.closesAt ? new Date(st.closesAt) : this.now();
+          const start = new Date(ea.startedAt);
+          await this.finishExam(ea, true, (since > start ? since : start).toISOString());
+        }
+      }
     }
     return r;
   }
@@ -444,15 +539,85 @@ export class DemoServer {
     if (changed) this.st.audit.push({ at: this.iso(), who: t.id, what: "time_limits_set", n: changed });
     return { limits: this.limitsPayload(t, gid, ch), changed };
   }
+  // ================= §14.3 расписание в кабинете =================
+  private scheduleTargets(ch: BankChapter) { return this.limitTargets(ch); }
+  private schedulePayload(t: User, groupId: number | null, ch: BankChapter): Schedule {
+    const g = groupId != null ? this.st.groups.find((x) => x.id === groupId) : undefined;
+    const pub = (r: (ScheduleRule & { setAt?: string }) | null): ScheduleRule | null => r ? { state: r.state, opensAt: r.opensAt, closesAt: r.closesAt } : null;
+    const rows = this.scheduleTargets(ch).map((x) => {
+      if (groupId == null) {
+        const own = this.ruleOf(this.st.schedule.find((r) => r.groupId == null && r.teacherId === t.id && r.kind === x.kind && r.target === x.target));
+        return { ...x, rule: pub(own), inherited: null, source: own ? "default" as const : null, effective: this.statusOf(own) };
+      }
+      const own = this.groupRule(groupId, x.kind, x.target), inh = this.defaultRule(x.kind, x.target);
+      return { ...x, rule: pub(own), inherited: pub(inh), source: own ? "group" as const : inh ? "default" as const : null, effective: this.statusOf(own ?? inh) };
+    });
+    const ownRt = groupId == null ? this.st.retakes.find((x) => x.groupId == null && x.teacherId === t.id)?.value ?? null
+      : this.st.retakes.find((x) => x.groupId === groupId)?.value ?? null;
+    const dflt = groupId == null ? RETAKES_DEFAULT : (() => { const d = this.st.retakes.filter((x) => x.groupId == null).map((x) => x.value); return d.length ? Math.min(...d) : RETAKES_DEFAULT; })();
+    return { group: g ? { id: g.id, name: g.name } : null, chapter: { id: ch.id, no: ch.no, title: ch.title }, serverNow: isoS(this.now()),
+      timeZone: "Europe/Moscow", rows, retakes: { value: ownRt, default: dflt, effective: ownRt ?? dflt, max: RETAKES_MAX } };
+  }
+  tSchedule(group: number | "all", chapterId: string): { schedule: Schedule } {
+    const t = this.teacher();
+    return { schedule: this.schedulePayload(t, this.limitGroup(group), this.chapterOf(chapterId)) };
+  }
+  tSetSchedule(group: number | "all", chapterId: string, rows: ScheduleChange[], retakes?: number | null): { schedule: Schedule; changed: number } {
+    const t = this.teacher();
+    const gid = this.limitGroup(group);
+    const ch = this.chapterOf(chapterId);
+    if (!Array.isArray(rows) || rows.length > 50 || (!rows.length && retakes === undefined)) throw err(400, "bad_request", "rows — список до 50", { field: "rows" });
+    const allowed = new Set(this.scheduleTargets(ch).map((x) => `${x.kind}|${x.target}`));
+    const tNow = isoS(this.now());
+    const norm = (v: string | null | undefined, field: string, target: string): string | null => {
+      if (v == null || v === "") return null;
+      const d = new Date(v);
+      if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(v) || Number.isNaN(d.getTime())) throw err(400, "bad_request", "Дата и время — в формате ISO 8601 UTC", { field, target });
+      return isoS(new Date(Math.floor(d.getTime() / 1000) * 1000));
+    };
+    const same = (x: ScheduleRow, kind: string, target: string) => x.kind === kind && x.target === target && (gid == null ? x.groupId == null && x.teacherId === t.id : x.groupId === gid);
+    let changed = 0;
+    for (const it of rows) {
+      if (!allowed.has(`${it.kind}|${it.target}`)) throw err(400, "bad_request", "Нет такого наряда или аттестации в главе", { field: "rows" });
+      const old = this.st.schedule.find((x) => same(x, it.kind, it.target));
+      let next: ScheduleRule | null = null;
+      if (it.state != null) {
+        if (!["open", "date", "closed"].includes(it.state)) throw err(400, "bad_request", "state — open | date | closed | null", { field: "state", target: it.target });
+        let opens = norm(it.opensAt, "opensAt", it.target), closes = norm(it.closesAt, "closesAt", it.target);
+        if (it.state === "date" && !opens) throw err(400, "bad_request", "Укажи, когда открыть: ДД.ММ.ГГГГ ЧЧ:ММ", { field: "opensAt", target: it.target });
+        if (it.state !== "date") opens = null;
+        if (it.state === "closed") closes = old?.state === "closed" ? old.closesAt : tNow;
+        if (opens && closes && closes <= opens) throw err(400, "bad_request", "Закрыть можно только позже, чем открыть", { field: "closesAt", target: it.target });
+        next = { state: it.state, opensAt: opens, closesAt: closes };
+      }
+      const was = old ? { state: old.state, opensAt: old.opensAt, closesAt: old.closesAt } : null;
+      if (JSON.stringify(was) === JSON.stringify(next)) continue;
+      this.st.schedule = this.st.schedule.filter((x) => !same(x, it.kind, it.target));
+      if (next) this.st.schedule.push({ groupId: gid, teacherId: gid == null ? t.id : null, kind: it.kind, target: it.target, ...next, by: t.id, at: tNow });
+      changed++;
+    }
+    if (retakes !== undefined) {
+      if (retakes !== null && (!Number.isInteger(retakes) || retakes < 0 || retakes > RETAKES_MAX)) throw err(400, "bad_request", `«Пройти заново» — целое от 0 до ${RETAKES_MAX} или пусто (по умолчанию)`, { field: "retakes" });
+      const sameRt = (x: RetakeRow) => gid == null ? x.groupId == null && x.teacherId === t.id : x.groupId === gid;
+      const old = this.st.retakes.find(sameRt)?.value ?? null;
+      if (old !== retakes) {
+        this.st.retakes = this.st.retakes.filter((x) => !sameRt(x));
+        if (retakes !== null) this.st.retakes.push({ groupId: gid, teacherId: gid == null ? t.id : null, value: retakes, by: t.id, at: tNow });
+        changed++;
+      }
+    }
+    if (changed) this.st.audit.push({ at: this.iso(), who: t.id, what: "schedule_set", n: changed });
+    return { schedule: this.schedulePayload(t, gid, ch), changed };
+  }
   ownRun(runId: number): Run {
     const u = this.sessionUser();
     const r = this.st.runs.find((x) => x.id === runId && x.userId === u.id && !x.archived);
     if (!r) throw err(404, "not_found", "Нет такого прохождения");
     return r;
   }
-  private newRun(u: User, mode: Mode, chapterId: string, woId: string | null, keys: string[], v: number, round = 0): Run {
+  private newRun(u: User, mode: Mode, chapterId: string, woId: string | null, keys: string[], v: number, round = 0, pass = 1): Run {
     const r: Run = {
-      id: this.id(), userId: u.id, mode, chapterId, workOrderId: woId, status: "in_progress",
+      id: this.id(), userId: u.id, mode, chapterId, workOrderId: woId, status: "in_progress", pass,
       items: keys.map((k) => ({ taskKey: k, variant: v, shown: [], fails: 0, solved: false, firstTry: null, returns: 0 })),
       queue: keys.map((_, i) => i), current: null, startedAt: this.iso(), closedAt: null, archived: false, round,
     };
@@ -467,10 +632,36 @@ export class DemoServer {
     const w = ch.workOrders.find((x) => x.id === woId)!;
     if (!w.tasks.length) throw err(409, "conflict", "Наряд ещё готовится");
     this.requireOpen(u, ch);
-    const open = this.liveRuns(u).find((r) => r.mode === "train" && r.workOrderId === woId && r.status === "in_progress");
+    this.requireAccess(u, "wo", woId, w.no);   // §14.3
+    const mine = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
+    const open = mine.find((r) => r.status === "in_progress");
     if (open) return { run: this.runState(await this.live(open)) };
+    // §14.2: закрытый наряд — итог; новое прохождение — только «Пройти заново»
+    const last = mine.filter((r) => r.status === "closed").pop();
+    if (last) return { run: this.runState(last) };
     const v = await this.variant(u, ch.id);
     return { run: this.runState(await this.live(this.newRun(u, "train", ch.id, woId, w.tasks, v))) };
+  }
+
+  /** §14.2: POST /work-orders/{id}/retake */
+  async retakeWorkOrder(woId: string): Promise<{ run: RunState }> {
+    const u = this.sessionUser();
+    const ch = this.bank.chapters.find((c) => c.workOrders.some((w) => w.id === woId));
+    if (!ch) throw err(404, "not_found", "Нет такого наряда");
+    const w = ch.workOrders.find((x) => x.id === woId)!;
+    this.requireOpen(u, ch);
+    this.requireAccess(u, "wo", woId, w.no);
+    const runs = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
+    if (!runs.some((r) => r.status === "closed")) throw err(409, "conflict", "Сначала закрой наряд — пройти заново можно закрытый наряд");
+    const going = runs.filter((r) => r.status === "in_progress").pop();
+    if (going) return { run: this.runState(await this.live(going)) };
+    const rt = this.retakeInfo(u, runs);
+    if (rt.used >= rt.limit) throw err(409, "conflict", `Пройти заново можно ${rt.limit} ${[2, 3, 4].includes(rt.limit % 10) && ![12, 13, 14].includes(rt.limit % 100) ? "раза" : "раз"} — попытки закончились`, { retake: rt });
+    const v = await this.variant(u, ch.id);
+    const pass = Math.max(...runs.map((r) => r.pass ?? 1)) + 1;
+    const r = this.newRun(u, "train", ch.id, woId, w.tasks, v, 0, pass);
+    this.st.audit.push({ at: this.iso(), who: u.id, what: "wo_retake", n: pass });
+    return { run: this.runState(await this.live(r)) };
   }
 
   async startEndless(chapterId: string): Promise<{ run: RunState }> {
@@ -491,19 +682,40 @@ export class DemoServer {
 
   async run(runId: number): Promise<{ run: RunState }> { return { run: this.runState(await this.live(this.ownRun(runId))) }; }
 
-  private makeAttempt(r: Run, idx: number, attemptNo: number, hint: 0 | 1 | 2 | 3, instance?: number): Attempt {
+  /** §14.1: новая попытка — экземпляр с невиденным фото (core/photos.ts = server/photos.py); same — повтор того же экземпляра. */
+  private async makeAttempt(r: Run, idx: number, attemptNo: number, hint: 0 | 1 | 2 | 3, same?: Attempt): Promise<Attempt> {
     const it = r.items[idx]!;
     const t = this.task(it.taskKey);
-    const inst = instance ?? t.variantMap[it.variant - 1] ?? 0;
+    let inst: number, variant = it.variant, repeat = false;
+    if (same) inst = same.instance, variant = same.variant;
+    else {
+      const seen = new Map(this.st.photoSeen.filter((x) => x.userId === r.userId).map((x) => [x.photoId, x.lastAt] as const));
+      const pick = await choosePhoto({ key: it.taskKey, variant: it.variant, variantMap: t.variantMap, instances: t.instances.map((_, i) => i),
+        photoOf: (i) => t.instances[i]?.photo ?? null, seen });
+      inst = pick.instance; variant = pick.variant; repeat = pick.repeat;
+      this.markSeen(r.userId, t.instances[inst]?.photo ?? null);
+    }
     if (!it.shown.includes(inst)) it.shown.push(inst);
     const a: Attempt = {
-      id: this.id(), runId: r.id, userId: r.userId, itemIdx: idx, taskKey: it.taskKey, instance: inst, variant: it.variant,
+      id: this.id(), runId: r.id, userId: r.userId, itemIdx: idx, taskKey: it.taskKey, instance: inst, variant, photoRepeat: repeat,
       isReturn: it.returns > 0, attemptNo, hintLevel: hint, shownAt: this.iso(), answeredAt: null, response: null, result: null,
       errorCode: null, score: 0, actions: [], inspected: [], stored: null, mode: r.mode,
     };
     this.st.attempts.push(a);
     r.current = a.id;
     return a;
+  }
+
+  private markSeen(userId: number, photoId: string | null): void {
+    if (!photoId) return;
+    const t = this.iso();
+    const x = this.st.photoSeen.find((s) => s.userId === userId && s.photoId === photoId);
+    if (x) { x.lastAt = t; x.times++; } else this.st.photoSeen.push({ userId, photoId, firstAt: t, lastAt: t, times: 1 });
+  }
+  photoStats(u: User): PhotoStats {
+    const rep = this.st.attempts.filter((a) => a.userId === u.id && a.photoRepeat).sort((a, z) => (a.shownAt < z.shownAt ? -1 : 1));
+    return { seen: this.st.photoSeen.filter((x) => x.userId === u.id).length, repeats: rep.length, lastRepeatAt: rep[rep.length - 1]?.shownAt ?? null,
+      repeatTasks: [...new Set(rep.map((a) => a.taskKey))].sort() };
   }
 
   attemptView(a: Attempt): AttemptView {
@@ -540,7 +752,7 @@ export class DemoServer {
     return { attempt: this.attemptView(a), draft: (a.draft ?? null) as TaskBundle["draft"], prev, inspected, run: this.runState(r) };
   }
   /** Незакрытая попытка номера idx (созданная раньше) или новая — с вариантом и ступенью подсказки номера. */
-  private attemptFor(r: Run, idx: number): Attempt {
+  private async attemptFor(r: Run, idx: number): Promise<Attempt> {
     const open = this.runAttempts(r, idx).filter((a) => !a.answeredAt).sort((a, z) => z.id - a.id)[0];
     r.queue = r.queue.filter((x) => x !== idx);
     if (open) { r.current = open.id; return open; }
@@ -550,10 +762,11 @@ export class DemoServer {
   async next(runId: number): Promise<TaskBundle | RunDone> {
     const r = await this.live(this.ownRun(runId));
     if (r.status === "closed") return { done: true, run: this.runState(r) };
+    this.requireRunAccess(this.sessionUser(), r);
     if (r.mode === "exam") {
       const idx = this.slots(r).findIndex((x) => x.status === "todo");
       if (idx < 0) return { done: true, run: this.runState(r) };  // аттестацию закрывает только «Сдать» (или срок)
-      return this.bundle(this.attemptFor(r, idx));
+      return this.bundle(await this.attemptFor(r, idx));
     }
     if (r.current != null) {
       const a = this.st.attempts.find((x) => x.id === r.current);
@@ -565,13 +778,14 @@ export class DemoServer {
       r.status = "closed"; r.closedAt = this.iso();
       return { done: true, run: this.runState(r) };
     }
-    return this.bundle(this.attemptFor(r, idx));
+    return this.bundle(await this.attemptFor(r, idx));
   }
 
   /** §13.1: POST /runs/{id}/open {no} */
   async openTask(runId: number, no: number): Promise<TaskBundle | SolvedSlot | RunDone> {
     const r = await this.live(this.ownRun(runId));
     if (r.status === "closed") return { done: true, run: this.runState(r) };
+    this.requireRunAccess(this.sessionUser(), r);
     if (!Number.isInteger(no) || no < 1 || no > r.items.length) throw err(400, "bad_request", `no — номер задания 1..${r.items.length}`, { field: "no" });
     const idx = no - 1;
     const it = r.items[idx]!;
@@ -583,7 +797,7 @@ export class DemoServer {
       return { solved: { no, of: r.items.length, key: it.taskKey, title: (ok ? t.instances[ok.instance]?.title : null) ?? t.title,
         text: st?.feedback?.text ?? "Верно.", answeredAt: ok?.answeredAt ?? null, attempts: lst.length }, run: this.runState(r) };
     }
-    return this.bundle(this.attemptFor(r, idx));
+    return this.bundle(await this.attemptFor(r, idx));
   }
 
   /** §13.1: PUT /attempts/{id}/draft {response|null} */
@@ -594,6 +808,7 @@ export class DemoServer {
     const r = this.st.runs.find((x) => x.id === a.runId)!;
     if (r.archived) throw err(409, "conflict", "Прохождение сброшено преподавателем — начни заново");
     await this.live(r);
+    if (r.status !== "closed") this.requireRunAccess(u, r);
     if (r.status === "closed") throw err(409, "conflict", r.mode === "exam" ? "Время аттестации вышло — ответы сданы" : "Прохождение уже закрыто");
     if (a.answeredAt) throw err(409, "conflict", "Ответ на это задание уже проверен");
     const newer = this.runAttempts(r, a.itemIdx).some((x) => x.id > a.id);
@@ -629,6 +844,7 @@ export class DemoServer {
     if (r.archived) throw err(409, "conflict", "Прохождение сброшено преподавателем — начни заново");
     await this.live(r);
     if (r.status === "closed") throw err(409, "conflict", r.mode === "exam" ? "Время аттестации вышло — ответы сданы" : "Прохождение уже закрыто");
+    this.requireRunAccess(u, r);
     if (a.answeredAt || this.runAttempts(r, a.itemIdx).some((x) => x.id > a.id) || (r.mode !== "exam" && r.items[a.itemIdx]!.solved)) throw err(409, "conflict", "Это задание уже закрыто");
     if (r.mode === "exam") {
       // §13.1: в аттестации ответ — черновик до «Сдать аттестацию», проверка при сдаче
@@ -672,7 +888,7 @@ export class DemoServer {
       let requeued = false;
       if (r.mode === "train" && level < 3) {
         it.fails = level;
-        const na = this.makeAttempt(r, a.itemIdx, a.attemptNo + 1, level, a.instance);
+        const na = await this.makeAttempt(r, a.itemIdx, a.attemptNo + 1, level, a);
         na.draft = response;  // §13.1: прежний ответ — черновик новой попытки (можно поправить после Назад/Вперёд)
         na.inspected = [...a.inspected];
         retry = { attemptId: na.id, hintLevel: level as 1 | 2 };
@@ -709,6 +925,8 @@ export class DemoServer {
     if (!a) throw err(404, "not_found", "Нет такой попытки");
     const t = this.task(a.taskKey);
     if (t.engine !== "diag") throw err(400, "bad_request", "Осмотр есть только в диагностике");
+    const run0 = this.st.runs.find((x) => x.id === a.runId);
+    if (run0) this.requireRunAccess(u, run0);
     const inst = t.instances[a.instance]!;
     const p = (inst.payload.points as { id: string; label: string }[]).find((x) => x.id === pointId);
     if (!p) throw err(404, "not_found", "Нет такой точки");
@@ -751,6 +969,7 @@ export class DemoServer {
       const used = this.st.examAttempts.filter((e) => e.userId === u.id && e.examId === ec!.id).length;
       if (used >= ec.maxAttempts) throw err(400, "code_invalid", "По этому коду попытка уже использована.");
     }
+    this.requireAccess(u, "exam", ec.chapterId, `главы ${this.chapterOf(ec.chapterId).no}`);   // §14.3
     await this.settle([u.id]);
     const open = this.st.examAttempts.find((e) => e.userId === u.id && e.chapterId === ec!.chapterId && !e.finishedAt);
     if (open) return { exam: this.examState(open) };
@@ -796,11 +1015,11 @@ export class DemoServer {
     return { result: ea.result ?? await this.finishExam(ea, false) };
   }
   /** §13.1: сдача — все черновики проверяются; без ответа — неверно. auto — по истечении времени, дата сдачи = срок. */
-  async finishExam(ea: ExamAttempt, auto: boolean): Promise<ExamResult> {
+  async finishExam(ea: ExamAttempt, auto: boolean, at?: string): Promise<ExamResult> {
     if (ea.result) return ea.result;
     const r = this.st.runs.find((x) => x.id === ea.runId)!;
     const dl = this.deadline(r);
-    const fin = auto && dl && this.now() > dl ? dl.toISOString() : this.iso();
+    const fin = at && new Date(at) < this.now() ? at : auto && dl && this.now() > dl ? dl.toISOString() : this.iso();
     r.items.forEach((it, idx) => {
       const a = this.runAttempts(r, idx).sort((x, z) => z.id - x.id)[0];
       it.result = undefined;
@@ -1058,7 +1277,8 @@ export class DemoServer {
     const where = a.mode === "exam" ? `аттестация · ${a.itemIdx + 1}` : a.mode === "endless" ? `тест · ${a.itemIdx + 1}` : loc?.wo ? `${loc.wo.no} · задание ${t.no}` : `задание ${t.no}`;
     return { id: a.id, taskKey: a.taskKey, label: `${where} · ${t.type}`, mode: a.mode, attemptNo: a.attemptNo, isReturn: a.isReturn,
       result: a.result ?? "wrong", errorCode: a.errorCode, hintLevel: a.hintLevel, shownAt: a.shownAt, answeredAt: a.answeredAt ?? a.shownAt,
-      durationMs: a.answeredAt ? new Date(a.answeredAt).getTime() - new Date(a.shownAt).getTime() : 0, variant: a.variant, late: !!a.late };
+      durationMs: a.answeredAt ? new Date(a.answeredAt).getTime() - new Date(a.shownAt).getTime() : 0, variant: a.variant, late: !!a.late,
+      pass: this.st.runs.find((r) => r.id === a.runId)?.pass ?? 1, photoRepeat: !!a.photoRepeat };
   }
   private studentOf(userId: number): User {
     this.teacher();
@@ -1080,7 +1300,7 @@ export class DemoServer {
     const g = this.st.groups.find((x) => x.id === u.groupId);
     return { student: this.studentRef(u, ch.id), account: this.account(u), workOrders: this.woWithTasks(ch).map((w) => this.woCard(u, ch, w.id)), attempts, flags, exams,
       group: g ? { id: g.id, name: g.name } : undefined, blocked: u.blocked, lastLoginAt: u.lastLoginAt, completedAt: this.firstPassed(u, ch.id)?.finishedAt ?? null,
-      scope: this.pubScope(sc), times: this.timesOf(u, ch) };
+      scope: this.pubScope(sc), times: this.timesOf(u, ch), photos: this.photoStats(u) };
   }
   private timesOf(u: User, ch: BankChapter): Record<string, WorkTime | null> {
     const out: Record<string, WorkTime | null> = {};
@@ -1270,6 +1490,7 @@ export class DemoServer {
     this.st.flags = this.st.flags.filter((f) => !set.has(f.userId));
     this.st.grades = this.st.grades.filter((g) => !set.has(g.userId));
     this.st.history = this.st.history.filter((h) => !set.has(h.userId));
+    this.st.photoSeen = this.st.photoSeen.filter((x) => !set.has(x.userId));
     this.audit("delete-students", set.size);
     return { deleted: set.size };
   }

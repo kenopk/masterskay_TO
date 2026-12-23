@@ -7,7 +7,8 @@
 Версия схемы — PRAGMA user_version; миграции добавляются в MIGRATIONS (SQL-строка или функция).
 v1 правилась на месте до первого развёртывания (22.12.2026, §11 заказчика); v2 — первая настоящая миграция
 (23.12.2026, §12: логин уникален глобально, пароль от преподавателя, ручная оценка главы);
-v3 — черновики ответов и время на выполнение (23.12.2026, §13).
+v3 — черновики ответов и время на выполнение (23.12.2026, §13);
+v4 — без повторов фото, «Пройти наряд заново», расписание открытия работ (23.12.2026, §14).
 """
 from __future__ import annotations
 
@@ -265,7 +266,59 @@ def _exec_script(con: sqlite3.Connection, script: str) -> None:
             con.execute(body)
 
 
-MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+# ---------- v4 (23.12.2026, CONTRACT §14): без повторов фото, перепрохождение наряда, расписание открытия работ ----------
+SCHEMA_V4 = r"""
+-- какие фото студент уже видел (любое задание, любое прохождение, возвраты, аттестация), last_at — последний показ
+CREATE TABLE photo_seen (
+  user_id INTEGER NOT NULL REFERENCES user(id), photo_id TEXT NOT NULL,
+  first_at TEXT NOT NULL, last_at TEXT NOT NULL, times INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (user_id, photo_id)
+);
+CREATE INDEX photo_seen_last ON photo_seen(user_id, last_at);
+-- 1 — невиденных фото в пуле задания не осталось, выдано наименее давно показанное (отчёт преподавателю)
+ALTER TABLE attempt ADD COLUMN photo_repeat INTEGER NOT NULL DEFAULT 0;
+-- номер прохождения наряда: 1 — первое (идёт в журнал), 2.. — «Пройти заново»
+ALTER TABLE run ADD COLUMN pass_no INTEGER NOT NULL DEFAULT 1;
+-- расписание: наряд (kind 'wo', target = id наряда) или аттестация главы (kind 'exam', target = id главы).
+-- state: open — открыт сразу, date — откроется opens_at, closed — закрыт, closes_at — необязательная дата закрытия.
+-- group_id — для группы, group_id NULL + teacher_id — «для всех моих групп» (групповое главнее).
+CREATE TABLE schedule (
+  id INTEGER PRIMARY KEY,
+  group_id INTEGER REFERENCES study_group(id),
+  teacher_id INTEGER REFERENCES user(id),
+  kind TEXT NOT NULL CHECK (kind IN ('wo','exam')),
+  target TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('open','date','closed')),
+  opens_at TEXT, closes_at TEXT,
+  set_by INTEGER, set_at TEXT NOT NULL,
+  CHECK ((group_id IS NULL) = (teacher_id IS NOT NULL)),
+  CHECK (state <> 'date' OR opens_at IS NOT NULL)
+);
+CREATE UNIQUE INDEX schedule_key ON schedule(ifnull(group_id, 0), ifnull(teacher_id, 0), kind, target);
+-- сколько раз можно «Пройти наряд заново» (по умолчанию config.RETAKES_DEFAULT)
+CREATE TABLE retake_limit (
+  id INTEGER PRIMARY KEY,
+  group_id INTEGER REFERENCES study_group(id),
+  teacher_id INTEGER REFERENCES user(id),
+  value INTEGER NOT NULL CHECK (value BETWEEN 0 AND 10),
+  set_by INTEGER, set_at TEXT NOT NULL,
+  CHECK ((group_id IS NULL) = (teacher_id IS NOT NULL))
+);
+CREATE UNIQUE INDEX retake_limit_key ON retake_limit(ifnull(group_id, 0), ifnull(teacher_id, 0));
+"""
+
+
+def migrate_v4(con: sqlite3.Connection) -> None:
+    _exec_script(con, SCHEMA_V4)
+    # уже показанные фото — из прежних попыток (экземпляр → фото по таблице item той версии банка)
+    con.execute("INSERT INTO photo_seen(user_id, photo_id, first_at, last_at, times) "
+                "SELECT a.user_id, i.photo_id, MIN(a.shown_at), MAX(a.shown_at), COUNT(DISTINCT a.run_id || ':' || a.queue_pos) "
+                "FROM attempt a JOIN run r ON r.id = a.run_id JOIN item i ON i.bank_version_id = r.bank_version_id "
+                "AND i.task_key = a.task_key AND i.instance_no = a.instance_no WHERE i.photo_id IS NOT NULL "
+                "GROUP BY a.user_id, i.photo_id")
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
 
 
 def connect(path: str | Path | None = None) -> sqlite3.Connection:

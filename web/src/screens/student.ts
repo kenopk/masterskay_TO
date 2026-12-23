@@ -4,21 +4,33 @@ import type { ChapterCard, ChapterDetail, LectureChapter, WorkOrderCard } from "
 import { ApiError } from "../api/types.ts";
 import { badge, btn, field, h, icon, link, segments, toast } from "../ui/dom.ts";
 import { isStaff, prefControls } from "../ui/shell.ts";
-import { posterDigits, creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
+import { posterDigits, creditLine, CUTOUT_CREDITS, sourceLabel } from "../ui/poster.ts";
 import { block, inline, lectureHref } from "../ui/lecture.ts";
 import { worksTable } from "../ui/works.ts";
 import { bigDigits, flag, posterHead } from "../ui/sheet.ts";
 import { dayKey, pickFacts } from "../core/facts.ts";
 import { fmtDate, fullName, plural } from "../core/text.ts";
+import { fmtMskAt } from "../core/msk.ts";
+import { woOpen } from "../core/next.ts";
 import { passwordInput } from "./auth.ts";
 import type { Ctx } from "./ctx.ts";
 
 const allWo = (ch: ChapterDetail) => ch.sections.flatMap((s) => s.workOrders);
 const realWo = (ch: ChapterDetail) => allWo(ch).filter((w) => w.taskCount > 0);
 const nn2 = (n: number) => String(n).padStart(2, "0");
+/** Следующий наряд, который можно делать сейчас (§14.3: закрытые расписанием пропускаем). */
 function nextWo(ch: ChapterDetail): WorkOrderCard | null {
-  const ws = realWo(ch);
+  const ws = realWo(ch).filter(woOpen);
   return ws.find((w) => w.status === "in_progress") ?? ws.find((w) => w.status === "not_started") ?? null;
+}
+/** §14.3: первый незакрытый наряд, который ещё не открыт (или закрыт преподавателем). */
+function waitingWo(ch: ChapterDetail): WorkOrderCard | null {
+  return realWo(ch).find((w) => w.status !== "closed" && !woOpen(w)) ?? null;
+}
+/** «Откроется 25.12.2026 в 09:00» / «Закрыт преподавателем» — по Москве, независимо от браузера. */
+export function accessText(a: WorkOrderCard["access"]): string {
+  if (!a || a.state === "open") return "";
+  return a.state === "locked" && a.opensAt ? `Откроется ${fmtMskAt(a.opensAt)}` : "Закрыт преподавателем";
 }
 const draftBadge = () => badge("draft", "Черновик на проверку");
 function woSegs(w: WorkOrderCard): HTMLElement {
@@ -41,7 +53,7 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
   // «Продолжить»: наряд в работе (сначала в проверенных главах), иначе следующий наряд первой незакрытой главы
   const ordered = [...details.values()].sort((a, z) => Number(!!a.draft) - Number(!!z.draft) || a.no - z.no);
   let cont: { ch: ChapterDetail; wo: WorkOrderCard | null } | null = null;
-  for (const d of ordered) { const w = realWo(d).find((x) => x.status === "in_progress"); if (w) { cont = { ch: d, wo: w }; break; } }
+  for (const d of ordered) { const w = realWo(d).find((x) => x.status === "in_progress" && woOpen(x)); if (w) { cont = { ch: d, wo: w }; break; } }
   if (!cont) for (const d of ordered) { if (d.completedAt) continue; cont = { ch: d, wo: nextWo(d) }; break; }
 
   let card: HTMLElement | null = null;
@@ -53,6 +65,14 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
         h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · Наряд ${w.no} «${w.title}»`),
         started ? h("div", { class: "cont-prog" }, h("span", { class: "muted" }, `Задание ${Math.min(w.correct + 1, w.total)} из ${w.total}`), woSegs(w)) : h("p", { class: "muted" }, `${w.taskCount} ${plural(w.taskCount, "задание", "задания", "заданий")}`)),
       link(started ? "Продолжить" : "Начать", `#/work-order/${w.id}`, { kind: "primary", iconEnd: "arrow", cls: "cont-btn" }),
+      bigDigits(nn2(cont.ch.no), "cc-digits"));
+  } else if (cont && !staff && waitingWo(cont.ch)) {
+    // §14.3: открытых нарядов нет — следующий откроется по расписанию преподавателя
+    const w = waitingWo(cont.ch)!;
+    card = h("section", { class: "cont-card wait", "aria-labelledby": "cont-h" },
+      h("div", { class: "cont-text" }, h("p", { class: "caps" }, "Следующий наряд"), h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · Наряд ${w.no} «${w.title}»`),
+        h("p", { class: "cont-wait" }, icon("lock"), `${accessText(w.access)} (МСК)`)),
+      link("К главе", `#/chapter/${cont.ch.id}`, { kind: "secondary", iconEnd: "arrow", cls: "cont-btn" }),
       bigDigits(nn2(cont.ch.no), "cc-digits"));
   } else if (cont && !staff && cont.ch.hasAttestation) {
     card = h("section", { class: "cont-card", "aria-labelledby": "cont-h" },
@@ -138,6 +158,7 @@ export async function chapterScreen(c: Ctx): Promise<void> {
   const closed = ws.filter((w) => w.status === "closed").length;
   const nw = nextWo(ch);
   const locked = ch.state === "locked";
+  const wait = !locked && !nw && !staff ? waitingWo(ch) : null;
   const main = locked ? null
     : nw ? link(`${nw.status === "in_progress" ? "Продолжить" : "Начать"} наряд ${nw.no}`, `#/work-order/${nw.id}`, { kind: "primary", iconEnd: "arrow" })
     : ch.hasAttestation && !ch.completedAt && !staff ? link("К аттестации", `#/attestation?chapter=${ch.id}`, { kind: "primary", iconEnd: "arrow" }) : null;
@@ -147,20 +168,29 @@ export async function chapterScreen(c: Ctx): Promise<void> {
       h("p", { class: "rb-k" }, `Глава ${ch.no}`, ch.draft ? draftBadge() : null),
       h("h1", {}, ch.title),
       h("p", { class: "rb-st" }, locked ? `Закрыто до аттестации главы ${ch.no - 1}` : ws.length ? `Закрыто ${closed} из ${ws.length} ${plural(ws.length, "наряда", "нарядов", "нарядов")}` : "Наряды готовятся"),
+      wait ? h("p", { class: "rb-wait" }, icon("lock"), `Наряд ${wait.no}: ${accessText(wait.access).toLowerCase()} (МСК)`) : null,
       main ? h("div", { class: "rb-act" }, main) : null),
     posterDigits({ text: nn2(ch.no), img: { src: "public/img/cutout-dimm-up.png", alt: "", cls: "cut-dimm" }, label: `Глава ${nn2(ch.no)}`, cls: "rb-digits" }),
     h("div", { class: "rb-credit" }, creditLine(CUTOUT_CREDITS.dimm)));
 
   const woRow = (w: WorkOrderCard) => {
-    const st = w.status === "closed" ? h("span", { class: "st ok-t" }, "Закрыт", icon("check")) : w.status === "in_progress" ? h("span", { class: "st" }, `Идёт · ${w.correct} из ${w.total}`) : h("span", { class: "st muted" }, "Не начат");
+    const again = w.passes?.[w.passes.length - 1];
+    const st = again && again.no > 1 && again.status === "in_progress" ? h("span", { class: "st" }, icon("returns"), `Заново · прохождение ${again.no}`)
+      : w.status === "closed" ? h("span", { class: "st ok-t" }, "Закрыт", icon("check")) : w.status === "in_progress" ? h("span", { class: "st" }, `Идёт · ${w.correct} из ${w.total}`) : h("span", { class: "st muted" }, "Не начат");
     const inner = [h("span", { class: "lr-no mono" }, w.no), h("span", { class: "lr-body" }, h("strong", {}, w.title), h("span", { class: "muted" }, w.client)), st, icon("arrow", "lr-arrow")];
+    // §14.3: закрыт расписанием — замок и дата открытия, открыть нельзя (кроме уже закрытого наряда: итог виден)
+    if (!locked && w.taskCount && !staff && !woOpen(w) && w.status !== "closed")
+      return h("li", {}, h("div", { class: "lrow off wo-locked" }, inner.slice(0, 2), h("span", { class: "st lock-st" }, icon("lock"), accessText(w.access))));
     return h("li", {}, locked || !w.taskCount ? h("div", { class: "lrow off" }, inner.slice(0, 2), h("span", { class: "st muted" }, w.taskCount ? "Закрыт" : "Готовится")) : h("a", { class: "lrow", href: `#/work-order/${w.id}` }, inner));
   };
   const extra: HTMLElement[] = [];
   if (ch.hasEndless && !locked) extra.push(h("li", {}, h("a", { class: "lrow", href: `#/endless/${ch.id}` }, h("span", { class: "lr-no", "aria-hidden": "true" }, icon("returns")),
     h("span", { class: "lr-body" }, h("strong", {}, "Тренировка"), h("span", { class: "muted" }, "Вопросы главы без оценки")), h("span", {}), icon("arrow", "lr-arrow"))));
   if (ch.hasAttestation && !locked) {
-    const txt = ch.completedAt ? `Зачёт ${ch.attestation.scorePct ?? ""} %` : ch.attestation.available ? "По коду преподавателя на паре" : "Откроется, когда закрыты все наряды";
+    const ea = ch.attestation.access;
+    const txt = ch.completedAt ? `Зачёт ${ch.attestation.scorePct ?? ""} %`
+      : !staff && ea && ea.state !== "open" ? (ea.state === "locked" && ea.opensAt ? `Откроется ${fmtMskAt(ea.opensAt)} (МСК)` : "Закрыта преподавателем")
+      : ch.attestation.available ? "По коду преподавателя на паре" : "Откроется, когда закрыты все наряды";
     const inner = [h("span", { class: "lr-no", "aria-hidden": "true" }, icon("lock")), h("span", { class: "lr-body" }, h("strong", {}, "Аттестация"), h("span", { class: "muted" }, txt)),
       ch.attestation.actId ? h("span", { class: "st" }, "акт") : h("span", {})];
     extra.push(h("li", {}, staff ? h("div", { class: "lrow off" }, inner)
@@ -266,13 +296,13 @@ export async function creditsScreen(c: Ctx): Promise<void> {
   items.set("cut-m2", { caption: "Вырезка для итога аттестации (декор)", credit: CUTOUT_CREDITS.m2 });
   c.root.className = "page narrow";
   c.root.append(posterHead({ title: "Источники фото" }),
-    h("p", { class: "lead" }, "В заданиях — только настоящие фото со свободными лицензиями (CC0, CC BY, CC BY-SA). Цветокоррекции и фильтров на фото заданий нет."),
+    h("p", { class: "lead" }, "В заданиях — только настоящие фото: со свободными лицензиями (CC0, CC BY, CC BY-SA) и из архива преподавателя (для учебного использования). Цветокоррекции и фильтров на фото заданий нет."),
     h("div", { class: "tbl-wrap", tabindex: "0", role: "region", "aria-label": "Фото и лицензии (прокрутка)" },
       h("table", { class: "tbl" }, h("caption", { class: "sr-only" }, "Фото и лицензии"),
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Что на фото"), h("th", { scope: "col" }, "Автор"), h("th", { scope: "col" }, "Лицензия"), h("th", { scope: "col" }, "Источник"))),
         h("tbody", {}, [...items.values()].map((p) => h("tr", {}, h("td", {}, p.caption), h("td", {}, p.credit.author),
-          h("td", {}, h("a", { href: p.credit.licenseUrl, rel: "license noopener", target: "_blank" }, p.credit.license)),
-          h("td", {}, h("a", { href: p.credit.sourceUrl, rel: "noopener", target: "_blank" }, "Wikimedia Commons"))))))),
+          h("td", {}, p.credit.licenseUrl ? h("a", { href: p.credit.licenseUrl, rel: "license noopener", target: "_blank" }, p.credit.license) : p.credit.license),
+          h("td", {}, p.credit.sourceUrl ? h("a", { href: p.credit.sourceUrl, rel: "noopener", target: "_blank" }, "Wikimedia Commons") : sourceLabel(p.credit))))))),
     h("p", { class: "muted small" }, "Логотип — СПб ГБПОУ «Петровский колледж». Шрифты: Golos Text и JetBrains Mono (SIL OFL 1.1), Evolventa (LPPL 1.3c / GPLv2)."));
 }
 

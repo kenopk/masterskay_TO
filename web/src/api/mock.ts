@@ -2,7 +2,7 @@
 // Тот же интерфейс Api и тот же JSON, что у сервера. Логика — DemoServer (mock-server.ts), данные — localStorage
 // (ключ ksik-demo-v1), банк — content/bank.demo.json (С ОТВЕТАМИ: демо, не аттестация).
 import { ApiError } from "./types.ts";
-import type { Action, Api, EventKind, Grade, Me, RegisterBody, Response, Scope, StudentPatch } from "./types.ts";
+import type { Action, Api, EventKind, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
 import type { DemoBank } from "./bank.ts";
 import { DemoServer, emptyStore, sha256hex } from "./mock-server.ts";
 import type { Store } from "./mock-server.ts";
@@ -12,8 +12,9 @@ import { toCsv } from "../core/csv.ts";
 export { DEMO_CODE, DEMO_SALT } from "./mock-server.ts";
 export { DEMO_TEACHER, DEMO_STUDENT, SEED_PASSWORD } from "./mock-seed.ts";
 export const STORE_KEY = "ksik-demo-v1";
-/** версия формата Store: другая — демо-данные пересоздаются (v3 — §12: логин без группы, пароль от преподавателя, оценки; v4 — §13: черновики, лимиты времени) */
-export const STORE_VERSION = 4;
+/** версия формата Store: другая — демо-данные пересоздаются (v3 — §12: логин без группы, пароль от преподавателя, оценки; v4 — §13: черновики, лимиты времени;
+ *  v5 — §14: виденные фото, «Пройти заново», расписание) */
+export const STORE_VERSION = 5;
 
 /** Хранилище: в браузере localStorage, в тестах Node — память. */
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem?(k: string): void }
@@ -118,6 +119,7 @@ export class MockApi implements Api {
   chapters() { return this.exec((s) => s.chapters()); }
   chapter(id: string) { return this.exec((s) => s.chapter(id)); }
   startWorkOrder(woId: string) { return this.exec((s) => s.startWorkOrder(woId)); }
+  retakeWorkOrder(woId: string) { return this.exec((s) => s.retakeWorkOrder(woId)); }
   startEndless(chapterId: string) { return this.exec((s) => s.startEndless(chapterId)); }
   run(runId: number) { return this.exec((s) => s.run(runId)); }
   next(runId: number) { return this.exec((s) => s.next(runId)); }
@@ -155,6 +157,8 @@ export class MockApi implements Api {
   tStudentProfile(u: number) { return this.exec((s) => s.tStudentProfile(u)); }
   tTimeLimits(group: number | "all", chapterId: string) { return this.exec((s) => s.tTimeLimits(group, chapterId)); }
   tSetTimeLimits(group: number | "all", chapterId: string, limits: { kind: "wo" | "exam"; target: string; minutes: number | null }[]) { return this.exec((s) => s.tSetTimeLimits(group, chapterId, limits)); }
+  tSchedule(group: number | "all", chapterId: string) { return this.exec((s) => s.tSchedule(group, chapterId)); }
+  tSetSchedule(group: number | "all", chapterId: string, rows: ScheduleChange[], retakes?: number | null) { return this.exec((s) => s.tSetSchedule(group, chapterId, rows, retakes)); }
   tSetGrade(u: number, chapterId: string, grade: Grade | null, comment?: string) { return this.exec((s) => s.tSetGrade(u, chapterId, grade, comment)); }
   tDeleteStudents(ids: number[]) { return this.exec((s) => s.tDeleteStudents(ids)); }
   tBlockStudents(ids: number[], blocked: boolean) { return this.exec((s) => s.tBlockStudents(ids, blocked)); }

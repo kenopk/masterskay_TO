@@ -50,6 +50,9 @@ class Bank:
         for r in con.execute("SELECT * FROM item WHERE bank_version_id = ?", (bid,)):
             self.items[(r["task_key"], r["instance_no"])] = {
                 "photo": r["photo_id"], "public": json.loads(r["public_json"]), "answer": json.loads(r["answer_json"])}
+        self.instances: dict[str, list[int]] = {}   # §14.1: все экземпляры задания (и те, что не попали в варианты 1..100)
+        for (k, n) in sorted(self.items):
+            self.instances.setdefault(k, []).append(n)
         self.vmap: dict[str, list[int]] = {}
         for r in con.execute("SELECT task_key, variant, instance_no FROM variant_map WHERE bank_version_id = ? "
                              "ORDER BY task_key, variant", (bid,)):

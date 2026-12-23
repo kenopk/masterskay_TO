@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Добавить партию фото в общие базы: папка с PNG/JPG + JSON-описание партии → реестр content/media/photos.json.
 
-  python3 -I tools/add_photos.py <папка> <партия.json> [--content content] [--dry] [--skip-bad] [--allow-similar]
+  python3 -I tools/add_photos.py <папка> <партия.json> [--content content] [--dry] [--skip-bad] [--allow-similar] [--teacher]
 
 Формат описания — research/finder/batch-format.md (по нему работает ИСКАТЕЛЬ). Что делает:
   1) проверяет каждое фото: база и kind зон по словарю content/media/zone-kinds.json, координаты 0..1,
-     лицензия (только CC0, PD, CC BY, CC BY-SA любых версий; «собственный снимок» — своя съёмка колледжа),
+     лицензия (только CC0, PD, CC BY, CC BY-SA любых версий; «собственный снимок» — своя съёмка колледжа;
+     «предоставлено преподавателем для учебного использования» — фото, присланные преподавателем: только с
+     источником teacher — поле партии/фото "source": "teacher" или флаг --teacher),
      автор и ссылки, размер (длинная сторона ≥ 1000 px), пропорции = исходный размер (иначе доли зон сдвинутся);
   2) не даёт добавить дубль: тот же commons_file уже в реестре или в партии; перцептивный хеш (dHash 64 бит)
      ближе 6 бит к любому фото реестра (тот же снимок под другим именем);
@@ -33,7 +35,9 @@ SIMILAR_BITS = 6
 ID_RX = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)+$")
 ZONE_ID_RX = re.compile(r"^[a-z0-9_]+$")
 PREFIX = {"mb": "mb", "socket": "sock", "io": "io", "die": "die", "mcu": "mcu", "stand": "stand"}
-LICENSE_RX = re.compile(r"^(CC0|PD|CC BY(-SA)? [1-4]\.[05](?: [A-Z]{2,3})?|собственный снимок)$")
+TEACHER_LICENSE = "предоставлено преподавателем для учебного использования"
+TEACHER_AUTHOR = "прислал преподаватель"
+LICENSE_RX = re.compile(r"^(CC0|PD|CC BY(-SA)? [1-4]\.[05](?: [A-Z]{2,3})?|собственный снимок|" + TEACHER_LICENSE + r")$")
 
 
 def norm_license(s: str) -> str | None:
@@ -51,6 +55,8 @@ def norm_license(s: str) -> str | None:
         return f"CC BY{'-SA' if m.group(1) else ''} {ver}" + (f" {m.group(4)}" if m.group(4) else "")
     if (s or "").strip().lower() == "собственный снимок":
         return "собственный снимок"
+    if (s or "").strip().lower() == TEACHER_LICENSE:
+        return TEACHER_LICENSE
     return None
 
 
@@ -117,6 +123,13 @@ def check_photo(n: int, d: dict, folder: Path, kinds: dict, reg: dict, seen_comm
     from PIL import Image, ImageOps
     where = f"фото {n + 1} ({d.get('file', '?')})"
     bad = lambda msg: errs.append(f"{where}: {msg}")  # noqa: E731
+    teacher = d.get("source") == "teacher"
+    if teacher:   # фото из архива преподавателя: лицензия и автор по умолчанию, ссылок на Commons нет
+        d.setdefault("license", TEACHER_LICENSE)
+        d.setdefault("author", TEACHER_AUTHOR)
+        for k in ("commons_file", "page_url"):
+            if d.get(k):
+                bad(f"источник teacher: поле {k} не нужно (фото не с Commons)")
     base = d.get("base")
     if base not in kinds:
         bad(f"base = {', '.join(kinds)}")
@@ -130,7 +143,9 @@ def check_photo(n: int, d: dict, folder: Path, kinds: dict, reg: dict, seen_comm
         bad(f"лицензия «{d.get('license')}» не годится: только CC0, PD, CC BY, CC BY-SA (любые версии) или «собственный снимок»")
     if not (d.get("author") or "").strip():
         bad("нет автора")
-    own = lic == "собственный снимок"
+    if lic == TEACHER_LICENSE and not teacher:
+        bad("лицензия преподавателя — только с источником teacher (\"source\": \"teacher\" или --teacher)")
+    own = lic in ("собственный снимок", TEACHER_LICENSE)
     if not own:
         for k in ("commons_file", "page_url", "license_url"):
             if not (d.get(k) or "").strip():
@@ -215,7 +230,7 @@ def check_photo(n: int, d: dict, folder: Path, kinds: dict, reg: dict, seen_comm
         bad(f"id {pid!r}: латиница, цифры, дефисы (mb-p8z77-v)")
     if pid in reg["photos"]:
         bad(f"id {pid} уже есть в реестре")
-    return {"id": pid, "img": im, "lic": lic, "zones": zones, "src": d, "commons": ck, "own": own}
+    return {"id": pid, "img": im, "lic": lic, "zones": zones, "src": d, "commons": ck, "own": own, "teacher": teacher}
 
 
 def encode(im, fmt: str) -> tuple[bytes, int, int]:
@@ -233,8 +248,13 @@ def encode(im, fmt: str) -> tuple[bytes, int, int]:
     return buf.getvalue(), im.size[0], im.size[1]
 
 
-def run(folder: Path, batch_path: Path, content: Path, dry=False, skip_bad=False, allow_similar=False, fmt="jpg") -> tuple[int, list[str]]:
+def run(folder: Path, batch_path: Path, content: Path, dry=False, skip_bad=False, allow_similar=False, fmt="jpg",
+        teacher=False) -> tuple[int, list[str]]:
     batch = load(batch_path)
+    src_default = "teacher" if teacher else batch.get("source")
+    if src_default:
+        for d in batch.get("photos", []):
+            d.setdefault("source", src_default)
     reg = load(content / "media" / "photos.json")
     kinds = load(content / "media" / "zone-kinds.json")["bases"]
     credits_p = content / "photos" / "credits.json"
@@ -274,7 +294,7 @@ def run(folder: Path, batch_path: Path, content: Path, dry=False, skip_bad=False
         d = r["src"]
         data, w, h = encode(r["img"], fmt)
         fname = f"{r['id']}.{'webp' if fmt == 'webp' else 'jpg'}"
-        title = re.sub(r"^(File|Файл):", "", d.get("commons_file") or "", flags=re.I).strip() or d.get("subject")
+        title = re.sub(r"^(File|Файл):", "", d.get("commons_file") or "", flags=re.I).strip() or d.get("source_title") or d.get("subject")
         st = {z["status"] for z in r["zones"] if not z.get("background")}
         entry = {"file": fname, "width": w, "height": h, "caption": d.get("caption") or d["subject"],
                  "credit": {"title": title, "author": d["author"].strip(), "license": r["lic"],
@@ -302,7 +322,14 @@ def run(folder: Path, batch_path: Path, content: Path, dry=False, skip_bad=False
                             "originalSize": entry.get("originalSize", f"{r['img'].size[0]}x{r['img'].size[1]}"),
                             "sha1_file": hashlib.sha1(data).hexdigest(), "batch": entry["batch"],
                             "capture": d.get("capture") or "tools/add_photos.py: пережато в JPEG 85, длинная сторона ≤ 1600 px",
-                            "attribution": f"{entry['credit']['author']} · {r['lic']} · " + ("Wikimedia Commons" if not r["own"] else "Петровский колледж")}
+                            "attribution": f"{entry['credit']['author']} · {r['lic']} · " + (
+                                d.get("source_title") or "архив преподавателя" if r["teacher"]
+                                else "Wikimedia Commons" if not r["own"] else "Петровский колледж")}
+        if r["teacher"]:
+            entry["source"] = "teacher"
+            credits[r["id"]]["source"] = "teacher"
+            if d.get("source_file"):
+                credits[r["id"]]["sourceFile"] = d["source_file"]
         if not dry:
             (content / "media" / fname).write_bytes(data)
         zs = sum(1 for z in r["zones"] if not z.get("background"))
@@ -326,8 +353,10 @@ def main(argv=None) -> int:
     ap.add_argument("--skip-bad", action="store_true")
     ap.add_argument("--allow-similar", action="store_true")
     ap.add_argument("--format", choices=("jpg", "webp"), default="jpg")
+    ap.add_argument("--teacher", action="store_true",
+                    help="все фото партии — из архива преподавателя (лицензия и автор по умолчанию, без ссылок на Commons)")
     a = ap.parse_args(argv)
-    code, lines = run(Path(a.folder), Path(a.batch), Path(a.content), a.dry, a.skip_bad, a.allow_similar, a.format)
+    code, lines = run(Path(a.folder), Path(a.batch), Path(a.content), a.dry, a.skip_bad, a.allow_similar, a.format, a.teacher)
     print("\n".join(lines))
     return code
 

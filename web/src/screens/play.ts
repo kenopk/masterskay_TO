@@ -11,6 +11,7 @@ import { nextAfterWo } from "../core/next.ts";
 import { lectureHref } from "../ui/lecture.ts";
 import { bigDigits, numChip } from "../ui/sheet.ts";
 import { fmtDate, fmtDay, fmtOver, fmtSpent, plural } from "../core/text.ts";
+import { fmtMskAt } from "../core/msk.ts";
 import { errorBox } from "./ctx.ts";
 import type { Ctx } from "./ctx.ts";
 import { TaskView, lectureLink } from "./task.ts";
@@ -32,10 +33,31 @@ function watch(c: Ctx, runId: number) {
   c.onLeave(() => { document.removeEventListener("visibilitychange", vis); document.removeEventListener("copy", copy); document.removeEventListener("paste", paste); });
 }
 
+// ======================= §14.3: наряд закрыт расписанием =======================
+/** Вместо заданий — замок, дата открытия (по Москве) и одна кнопка «К главе». Незаконченное сохранено на сервере. */
+export function closedPanel(e: ApiError, chapterId: string | null, title?: string): HTMLElement {
+  const opensAt = typeof e.extra.opensAt === "string" ? e.extra.opensAt : null;
+  const exam = e.extra.kind === "exam";
+  return h("section", { class: "closed-panel", role: "status", "aria-labelledby": "cl-h" },
+    h("p", { class: "cl-lock", "aria-hidden": "true" }, icon("lock")),
+    h("h1", { id: "cl-h", tabindex: "-1" }, title ?? (opensAt ? `${exam ? "Аттестация ещё не открыта" : "Наряд ещё не открыт"}` : `${exam ? "Аттестация закрыта" : "Наряд закрыт"} преподавателем`)),
+    opensAt ? h("p", { class: "cl-when" }, `Откроется ${fmtMskAt(opensAt)}`, h("span", { class: "muted" }, " (МСК)")) : null,
+    h("p", { class: "muted" }, opensAt ? "Начатое сохранено — продолжишь с того же места." : "Начатое сохранено — продолжишь, когда преподаватель откроет."),
+    link("К главе", chapterId ? `#/chapter/${chapterId}` : "#/chapters", { kind: "primary", iconEnd: "arrow" }));
+}
+
 // ======================= старт наряда / тренировки =======================
 export async function startWoScreen(c: Ctx): Promise<void> {
-  const { run } = await c.api.startWorkOrder(c.params.id!);
-  location.replace(`#/run/${run.id}`);
+  try {
+    const { run } = await c.api.startWorkOrder(c.params.id!);
+    location.replace(`#/run/${run.id}`);
+  } catch (e) {
+    if (!(e instanceof ApiError && e.code === "closed")) throw e;
+    const { chapters } = await c.api.chapters().catch(() => ({ chapters: [] as { id: string }[] }));
+    const chId = c.params.id!.startsWith("wo-") ? `ch${c.params.id!.slice(3).split(".")[0]}` : null;
+    c.root.className = "page run";
+    c.root.append(closedPanel(e, chapters.some((x) => x.id === chId) ? chId : null));
+  }
 }
 export async function startEndlessScreen(c: Ctx): Promise<void> {
   const { run } = await c.api.startEndless(c.params.chapterId!);
@@ -81,7 +103,7 @@ export async function runScreen(c: Ctx): Promise<void> {
     const lecId = found?.w.lectureId ?? null;
     c.root.className = "page run";
     c.root.append(h("div", { class: "run-bar has-chip has-nav" }, numChip(found?.w.no ?? nn2(ch.no)),
-      h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), h("span", {}, `Наряд ${found?.w.no ?? ""} «${found?.w.title ?? ""}»`)),
+      h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), h("span", {}, `Наряд ${found?.w.no ?? ""} «${found?.w.title ?? ""}»${(run.pass ?? 1) > 1 ? ` · прохождение ${run.pass}` : ""}`)),
       nav.el, timer.el,
       lecId ? h("a", { class: "run-lec", href: lectureHref(lecId), target: "_blank", rel: "noopener" }, icon("book"), h("span", {}, "Лекция")) : h("span")), area);
   } else {
@@ -108,7 +130,12 @@ export async function runScreen(c: Ctx): Promise<void> {
     try {
       if (view) { await view.flush(); view.destroy(); view = null; }
       let res;
-      try { res = await c.api.openTask(runId, no); } catch (e) { area.replaceChildren(errorBox(e)); return; }
+      try { res = await c.api.openTask(runId, no); } catch (e) {
+        // §14.3: наряд закрыли — задания не показываем, прогресс сохранён на сервере
+        area.replaceChildren(e instanceof ApiError && e.code === "closed" ? closedPanel(e, ch.id) : errorBox(e));
+        if (e instanceof ApiError && e.code === "closed") { timer.set(null); nav.set(run.slots ?? [], null, "Закрыт"); }
+        return;
+      }
       if ("done" in res) {
         current = null; refresh(res.run);
         area.className = "task-area fin-area";
@@ -165,7 +192,9 @@ async function woDone(c: Ctx, chapterId: string, r: RunState): Promise<HTMLEleme
   const wp: WorkOrderProfile | null = prof?.profile.chapters.find((x) => x.id === ch.id)?.workOrders.find((w) => w.id === r.workOrderId) ?? null;
   const step = nextAfterWo(ch, r.workOrderId, staff);
   announce("Наряд закрыт");
-  const tasks = wp?.tasks ?? [];
+  // §14.2: перепрохождение — итоги этого прохождения (в журнале остаётся первая сдача)
+  const pass = r.pass ?? 1;
+  const tasks = pass > 1 ? [] : wp?.tasks ?? [];
   const answered = tasks.filter((t) => t.attempts > 0);
   const firstOk = tasks.filter((t) => t.firstTry === true).length;
   const errors = answered.reduce((n, t) => n + Math.max(0, t.attempts - 1), 0);
@@ -175,23 +204,37 @@ async function woDone(c: Ctx, chapterId: string, r: RunState): Promise<HTMLEleme
   const closedAt = cur?.closedAt ?? wp?.closedAt ?? null;
   const stats: FinStat[] = [
     { label: "С первой попытки", value: pct == null ? "—" : `${pct} %`, note: tasks.length ? `${firstOk} из ${tasks.length} ${plural(tasks.length, "задания", "заданий", "заданий")}` : null },
-    ...(wp ? [{ label: "Ошибок", value: String(errors), note: errors ? `в ${withErr} ${plural(withErr, "задании", "заданиях", "заданиях")}` : "без ошибок" }] : []),
-    ...(t ? [timeStat(t.spentMin, t.limitMin, t.overMin)].filter((x): x is FinStat => !!x) : []),
-    ...(closedAt ? [{ label: "Закрыт", value: fmtDay(closedAt), note: `${new Date(closedAt).getFullYear()} · ${hm(closedAt)}` }] : []),
+    ...(wp && pass === 1 ? [{ label: "Ошибок", value: String(errors), note: errors ? `в ${withErr} ${plural(withErr, "задании", "заданиях", "заданиях")}` : "без ошибок" }] : []),
+    ...(t && pass === 1 ? [timeStat(t.spentMin, t.limitMin, t.overMin)].filter((x): x is FinStat => !!x) : []),
+    ...(pass > 1 && r.timer?.finishedAt ? [timeStat(minutesBetween(r.timer.startedAt, r.timer.finishedAt), r.timer.limitMin, r.timer.overMin)].filter((x): x is FinStat => !!x) : []),
+    ...(pass > 1 && cur?.firstTryPct != null ? [{ label: "В журнале", value: `${cur.firstTryPct} %`, note: "первая сдача" }] : []),
+    ...(closedAt && pass === 1 ? [{ label: "Закрыт", value: fmtDay(closedAt), note: `${new Date(closedAt).getFullYear()} · ${hm(closedAt)}` }] : []),
   ];
+  // §14.2: «Пройти заново» — новое прохождение с другими фото; осталось N из лимита преподавателя
+  const rt = cur?.retake;
+  const again = rt?.available && !staff ? btn(`Пройти заново · ещё ${rt.left}`, { kind: "secondary", icon: "returns", attrs: { title: `Можно ${rt.limit} ${plural(rt.limit, "раз", "раза", "раз")}, осталось ${rt.left}` }, onclick: async () => {
+    try { const { run } = await c.api.retakeWorkOrder(r.workOrderId!); location.hash = `#/run/${run.id}`; }
+    catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось начать заново", "error"); }
+  } }) : null;
   const toChapter = (kind: string) => link("К главе", `#/chapter/${ch.id}`, { kind, iconEnd: kind === "primary" ? "arrow" : undefined });
   const primary = step.kind === "wo" ? link(`Дальше: наряд ${step.wo.no}`, `#/work-order/${step.wo.id}`, { kind: "primary", iconEnd: "arrow" })
     : step.kind === "exam" ? link(`Дальше: аттестация главы ${ch.no}`, `#/attestation?chapter=${ch.id}`, { kind: "primary", iconEnd: "arrow" })
     : toChapter("primary");
   const no = cur?.no ?? wp?.no ?? nn2(ch.no);
+  const waitLead = step.kind === "wait" ? (step.wo.access?.state === "locked" && step.wo.access.opensAt
+    ? `Следующий наряд ${step.wo.no} «${step.wo.title}» откроется ${fmtMskAt(step.wo.access.opensAt)} (МСК).`
+    : `Следующий наряд ${step.wo.no} «${step.wo.title}» пока закрыт преподавателем.`) : null;
+  const retakeNote = rt && !staff ? (rt.available ? ` Наряд можно пройти заново ещё ${rt.left} ${plural(rt.left, "раз", "раза", "раз")} — с другими фото; в журнале останется первая сдача.`
+    : rt.used >= rt.limit && rt.limit > 0 ? " Пройти заново больше нельзя — попытки закончились." : "") : "";
   return finale({
-    tone: "ok", digits: no, stamp: "НАРЯД ЗАКРЫТ",
-    kicker: `Глава ${ch.no} · Наряд ${no}${cur ? ` «${cur.title}»` : ""}`,
+    tone: "ok", digits: no, stamp: pass > 1 ? `ПРОХОЖДЕНИЕ ${pass} ЗАКРЫТО` : "НАРЯД ЗАКРЫТ",
+    kicker: `Глава ${ch.no} · Наряд ${no}${cur ? ` «${cur.title}»` : ""}${pass > 1 ? ` · прохождение ${pass}` : ""}`,
     title: "Все задания решены верно.",
-    lead: step.kind === "wo" ? `Следующий незакрытый наряд главы — ${step.wo.no} «${step.wo.title}».`
+    lead: ((step.kind === "wo" ? `Следующий незакрытый наряд главы — ${step.wo.no} «${step.wo.title}».`
       : step.kind === "exam" ? "Все наряды главы закрыты. Аттестация — на паре, по коду преподавателя."
-      : null,
-    stats, primary, secondary: [step.kind === "chapter" ? link("К главам", "#/chapters", { kind: "secondary" }) : toChapter("secondary")],
+      : waitLead ?? "") + retakeNote).trim() || null,
+    // одна главная кнопка; «Пройти заново» — вторичная (к главе ведёт ссылка «← Наряд …» в полосе)
+    stats, primary, secondary: again ? [again] : [step.kind === "chapter" ? link("К главам", "#/chapters", { kind: "secondary" }) : toChapter("secondary")],
   });
 }
 

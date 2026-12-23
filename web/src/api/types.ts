@@ -23,8 +23,16 @@ export type ChapterCard = {
   completedAt?: string | null;
   attestation: { available: boolean; passed: boolean | null; scorePct: number | null;
     /** последняя попытка аттестации и её акт (для «История актов» и перехода к итогу) */
-    examAttemptId?: number | null; actId?: number | null };
+    examAttemptId?: number | null; actId?: number | null;
+    /** §14.3: расписание аттестации для этой группы (по времени сервера) */
+    access?: Access };
 };
+/** §14.3: доступ к работе сейчас по расписанию преподавателя: open — открыта; locked — откроется opensAt; closed — закрыта
+ *  (closesAt — с какого момента). Время ISO UTC, людям — ДД.ММ.ГГГГ ЧЧ:ММ по Москве (core/msk.ts). */
+export type Access = { state: "open" | "locked" | "closed"; opensAt: string | null; closesAt: string | null };
+/** §14.2: «Пройти наряд заново»: использовано, лимит (по умолчанию 3, меняет преподаватель), осталось, можно ли сейчас. */
+export type Retake = { used: number; limit: number; left: number; available: boolean };
+export type WoPass = { no: number; status: "in_progress" | "closed"; startedAt: string; closedAt: string | null; firstTryPct: number | null };
 export type WorkOrderCard = {
   id: string; no: string; title: string; client: string; request: string; types: string[];
   taskCount: number; status: WoStatus; correct: number; total: number; returns: number; firstTryPct: number | null;
@@ -36,6 +44,10 @@ export type WorkOrderCard = {
   lectureId?: string | null;
   /** §12.6: в наряде есть задания-черновики */
   draft?: boolean;
+  /** §14.3: открыт / откроется / закрыт */
+  access?: Access;
+  /** §14.2: номер текущего (последнего) прохождения: 0 — не начат, 1 — первое, 2.. — «Пройти заново»; все прохождения */
+  pass?: number; retake?: Retake; passes?: WoPass[];
 };
 export type ChapterDetail = ChapterCard & {
   pk: string[];
@@ -52,6 +64,8 @@ export type RunState = {
   slots?: Slot[];
   /** §13.2: таймер (остаток по времени сервера) или null — без ограничения */
   timer?: Timer | null;
+  /** §14.2: номер прохождения наряда (1 — первое, 2.. — «Пройти заново») */
+  pass?: number;
 };
 /** §13.1: solved — решено верно (закрыто); retry — была ошибка, ответить заново; draft — ответ выбран, не проверен;
  *  answered — (аттестация) ответ есть; todo — без ответа. В аттестации верно/неверно до сдачи не раскрывается. */
@@ -171,7 +185,20 @@ export type AttemptRow = {
   shownAt: string; answeredAt: string; durationMs: number; variant: number;
   /** §13.2: ответ после срока */
   late?: boolean;
+  /** §14.2: номер прохождения наряда; §14.1: выдано уже виденное фото (невиденных в пуле не осталось) */
+  pass?: number; photoRepeat?: boolean;
 };
+/** §14.1: фото студента — сколько разных видел, сколько раз выдано уже виденное (повтор), когда последний раз, в каких заданиях. */
+export type PhotoStats = { seen: number; repeats: number; lastRepeatAt: string | null; repeatTasks: string[] };
+/** §14.3: правило расписания (state open — открыт сразу, date — откроется opensAt, closed — закрыт; closesAt — дата закрытия). */
+export type ScheduleRule = { state: "open" | "date" | "closed"; opensAt: string | null; closesAt: string | null };
+export type ScheduleRow = { kind: "wo" | "exam"; target: string; no: string; title: string;
+  /** правило на этом уровне (группа или «все мои группы»); inherited — «для всех моих групп» (у группы) */
+  rule: ScheduleRule | null; inherited: ScheduleRule | null; source: "group" | "default" | null; effective: Access };
+export type Schedule = { group: { id: number; name: string } | null; chapter: { id: string; no: number; title: string };
+  serverNow: string; timeZone: "Europe/Moscow"; rows: ScheduleRow[];
+  retakes: { value: number | null; default: number; effective: number; max: number } };
+export type ScheduleChange = { kind: "wo" | "exam"; target: string; state: ScheduleRule["state"] | null; opensAt?: string | null; closesAt?: string | null };
 export type FlagRow = { kind: "tab_hidden" | "copy" | "paste" | "too_fast" | "spray" | "same_errors" | "two_devices"; at: string; count: number; attemptId: number | null };
 export type AttemptDetail = AttemptRow & {
   task: AttemptView["task"]; photo: PhotoView | null;
@@ -242,7 +269,9 @@ export function scopeQuery(s: Scope | string): Record<string, string> {
 
 export type ErrorCode =
   | "bad_request" | "unauthorized" | "bad_credentials" | "forbidden" | "csrf" | "must_change_password"
-  | "not_found" | "conflict" | "locked" | "code_invalid" | "not_implemented" | "internal" | "network" | "blocked";
+  | "not_found" | "conflict" | "locked" | "code_invalid" | "not_implemented" | "internal" | "network" | "blocked"
+  /** §14.3: работа закрыта расписанием (extra: kind, target, state, opensAt, closesAt) */
+  | "closed";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -276,6 +305,8 @@ export interface Api {
   chapters(): Promise<{ chapters: ChapterCard[] }>;
   chapter(chapterId: string): Promise<{ chapter: ChapterDetail }>;
   startWorkOrder(woId: string): Promise<{ run: RunState }>;
+  /** §14.2: «Пройти наряд заново» — новое прохождение закрытого наряда (повтор запроса — то же начатое) */
+  retakeWorkOrder(woId: string): Promise<{ run: RunState }>;
   startEndless(chapterId: string): Promise<{ run: RunState }>;
   run(runId: number): Promise<{ run: RunState }>;
   next(runId: number): Promise<TaskBundle | RunDone>;
@@ -304,7 +335,12 @@ export interface Api {
     /** §12.2: карточка (ФИО, группа, логин, пароль от преподавателя, история) */
     account?: StudentAccount;
     /** §13.2: время по нарядам главы и аттестации (ключ — id наряда или "attestation") */
-    times?: Record<string, WorkTime | null> }>;
+    times?: Record<string, WorkTime | null>;
+    /** §14.1: счётчик «повтор фото» */
+    photos?: PhotoStats }>;
+  /** §14.3: расписание (открыть/закрыть наряды и аттестацию) и «Пройти заново» — сколько раз; group "all" — для всех моих групп */
+  tSchedule(group: number | "all", chapterId: string): Promise<{ schedule: Schedule }>;
+  tSetSchedule(group: number | "all", chapterId: string, rows: ScheduleChange[], retakes?: number | null): Promise<{ schedule: Schedule; changed: number }>;
   /** §13.2: лимиты времени (group "all" — по умолчанию для всех моих групп) */
   tTimeLimits(group: number | "all", chapterId: string): Promise<{ limits: TimeLimits }>;
   tSetTimeLimits(group: number | "all", chapterId: string, limits: { kind: "wo" | "exam"; target: string; minutes: number | null }[]): Promise<{ limits: TimeLimits; changed: number }>;

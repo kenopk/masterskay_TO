@@ -13,7 +13,7 @@ import json
 import math
 
 from . import bank as bankmod
-from . import checks, config, timing
+from . import checks, config, photos, schedule, timing
 from .auth import audit, require_user
 from .core import ApiError, Request, bad, canon, dumps, forbidden, iso, ms_between, not_found, now, parse_iso
 
@@ -97,7 +97,8 @@ def run_state(con, run) -> dict:
             "status": run["status"], "position": st["position"], "total": st["total"],
             "correct": 0 if hide else st["correct"], "returns": 0 if hide else st["returns"],
             "firstTryPct": None if hide else st["firstTryPct"], "variant": run["variant"],
-            "slots": slots_json(con, run, st["queue"]), "timer": timing.timer_json(con, run)}
+            "slots": slots_json(con, run, st["queue"]), "timer": timing.timer_json(con, run),
+            "pass": run["pass_no"]}   # §14.2: номер прохождения наряда (1 — первое, 2.. — «Пройти заново»)
 
 
 def recompute_progress(con, user_id: int, wo_id: str) -> None:
@@ -121,8 +122,27 @@ def recompute_progress(con, user_id: int, wo_id: str) -> None:
 
 
 # ---------- карточки глав и нарядов ----------
+def _train_runs(con, user_id: int, wo_id: str):
+    return con.execute("SELECT * FROM run WHERE user_id = ? AND work_order_id = ? AND mode = 'train' AND archived = 0 "
+                       "ORDER BY id", (user_id, wo_id)).fetchall()
+
+
+def retake_info(con, user, runs) -> dict:
+    """§14.2: сколько раз уже проходил заново, лимит, можно ли сейчас (наряд закрыт, нет начатого, лимит не исчерпан)."""
+    used = sum(1 for r in runs if r["pass_no"] > 1)
+    limit = schedule.retake_limit(con, user["group_id"] if user else None)
+    cur = runs[-1] if runs else None
+    return {"used": used, "limit": limit, "left": max(0, limit - used),
+            "available": bool(cur and cur["status"] == "closed" and used < limit)}
+
+
 def wo_card(con, b, user_id: int, wo: dict) -> dict:
     p = con.execute("SELECT * FROM progress WHERE user_id = ? AND work_order_id = ?", (user_id, wo["id"])).fetchone()
+    user = con.execute("SELECT id, role, group_id FROM user WHERE id = ?", (user_id,)).fetchone()
+    runs = _train_runs(con, user_id, wo["id"])
+    acc = schedule.access(con, user, "wo", wo["id"])   # §14.3: открыт / откроется / закрыт (по серверному времени)
+    rt = retake_info(con, user, runs)
+    rt["available"] = rt["available"] and acc["state"] == "open"
     return {"id": wo["id"], "no": wo["no"], "title": wo["title"], "client": wo["client"], "request": wo["request"],
             "types": wo["types"], "taskCount": len(wo["tasks"]),
             "status": p["status"] if p else "not_started", "correct": p["correct"] if p else 0,
@@ -130,7 +150,11 @@ def wo_card(con, b, user_id: int, wo: dict) -> dict:
             "firstTryPct": (round(p["first_try_pct"]) if p and p["first_try_pct"] is not None else None),
             "closedAt": p["closed_at"] if p else None,
             "lectureId": wo.get("lectureId"),   # §12.4: наряд N.M ↔ лекция N.M (кнопка «Лекция» в наряде)
-            "draft": bool(wo.get("draft"))}     # §12.6: в наряде есть задания-черновики  # §12.4: наряд N.M ↔ лекция N.M (кнопка «Лекция» в наряде)
+            "draft": bool(wo.get("draft")),     # §12.6: в наряде есть задания-черновики
+            "access": acc, "retake": rt,
+            "pass": runs[-1]["pass_no"] if runs else 0,
+            "passes": [{"no": r["pass_no"], "status": r["status"], "startedAt": r["started_at"], "closedAt": r["closed_at"],
+                        "firstTryPct": round(r["first_try_pct"]) if r["first_try_pct"] is not None else None} for r in runs]}
 
 
 def exam_summary(con, user_id: int, chapter_id: str) -> dict:
@@ -177,12 +201,13 @@ def chapter_card(con, b, user, ch: dict) -> dict:
     cards = [wo_card(con, b, user["id"], w) for w in ch["workOrders"]]
     closed = sum(1 for c in cards if c["status"] == "closed")
     ex = exam_summary(con, user["id"], ch["id"])
+    exam_acc = schedule.access(con, user, "exam", ch["id"])   # §14.3
     return {"id": ch["id"], "no": ch["no"], "title": ch["title"], "room": ch["room"],
             "state": chapter_state(con, b, user, ch),
             "draft": ch.get("draft") or None, "preview": bool(ch.get("preview")),
             "progressPct": round(100 * closed / len(cards)) if cards else 0, "completedAt": ex["completedAt"],
-            "attestation": {"available": _exam_open_for(con, user, ch["id"]), "passed": ex["passed"],
-                            "scorePct": ex["scorePct"]}}
+            "attestation": {"available": _exam_open_for(con, user, ch["id"]) and exam_acc["state"] == "open",
+                            "passed": ex["passed"], "scorePct": ex["scorePct"], "access": exam_acc}}
 
 
 def chapters(req: Request):
@@ -227,10 +252,10 @@ def _own_run(req: Request, run_id: int):
 
 
 def _new_run(con, b, user, mode: str, chapter_id: str, wo_id: str | None, variant: int, keys: list[str],
-             round_no: int = 1, item_variant=None) -> int:
+             round_no: int = 1, item_variant=None, pass_no: int = 1) -> int:
     cur = con.execute("INSERT INTO run(user_id, bank_version_id, mode, chapter_id, work_order_id, round_no, variant, "
-                      "started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                      (user["id"], b.id, mode, chapter_id, wo_id, round_no, variant, now()))
+                      "started_at, pass_no) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                      (user["id"], b.id, mode, chapter_id, wo_id, round_no, variant, now(), pass_no))
     rid = cur.lastrowid
     con.executemany("INSERT INTO queue(run_id, pos, task_key, variant, is_return) VALUES (?, ?, ?, ?, 0)",
                     [(rid, i, k, item_variant or variant) for i, k in enumerate(keys)])
@@ -246,9 +271,13 @@ def start_work_order(req: Request):
         raise not_found("Нет такого наряда")
     ch = b.wo_chapter[wo["id"]]
     _require_open(con, b, u, ch)
+    schedule.require_open(con, u, "wo", wo["id"], wo["no"])   # §14.3: закрыт / ещё не открыт → 403 closed
     r = con.execute("SELECT * FROM run WHERE user_id = ? AND work_order_id = ? AND mode = 'train' AND archived = 0 "
                     "AND status = 'in_progress' AND bank_version_id = ? ORDER BY id DESC LIMIT 1",
                     (u["id"], wo["id"], b.id)).fetchone()
+    if not r:  # §14.2: наряд уже закрыт — отдаём закрытое прохождение (итог), новое — только «Пройти заново»
+        r = con.execute("SELECT * FROM run WHERE user_id = ? AND work_order_id = ? AND mode = 'train' AND archived = 0 "
+                        "AND status = 'closed' ORDER BY id DESC LIMIT 1", (u["id"], wo["id"])).fetchone()
     if not r:
         v = bankmod.student_variant(con, u, ch["id"])
         rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, wo["tasks"])
@@ -256,6 +285,48 @@ def start_work_order(req: Request):
         recompute_progress(con, u["id"], wo["id"])
     r = _live_run(con, r)  # §13.2: отсчёт — с первого открытия наряда под лимитом
     return 200, {"run": run_state(con, r)}
+
+
+def retake_work_order(req: Request):
+    """§14.2: POST /work-orders/{woId}/retake — «Пройти наряд заново»: новое прохождение закрытого наряда.
+    Результат первого закрытия остаётся в журнале (progress), попытки нового прохождения — отдельно (run.pass_no)."""
+    u = require_user(req)
+    con = req.con
+    b = bankmod.current(con)
+    wo = b.wo.get(req.params["woId"])
+    if not wo:
+        raise not_found("Нет такого наряда")
+    ch = b.wo_chapter[wo["id"]]
+    _require_open(con, b, u, ch)
+    schedule.require_open(con, u, "wo", wo["id"], wo["no"])
+    runs = _train_runs(con, u["id"], wo["id"])
+    if not any(r["status"] == "closed" for r in runs):
+        raise ApiError(409, "conflict", "Сначала закрой наряд — пройти заново можно закрытый наряд")
+    going = [r for r in runs if r["status"] == "in_progress"]
+    if going:  # повтор запроса — то же начатое прохождение
+        return 200, {"run": run_state(con, _live_run(con, going[-1]))}
+    rt = retake_info(con, u, runs)
+    if rt["used"] >= rt["limit"]:
+        raise ApiError(409, "conflict", f"Пройти заново можно {rt['limit']} {_times(rt['limit'])} — попытки закончились",
+                       retake=rt)
+    v = bankmod.student_variant(con, u, ch["id"])
+    pass_no = max(r["pass_no"] for r in runs) + 1
+    rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, wo["tasks"], pass_no=pass_no)
+    audit(con, u["id"], "wo_retake", f"run:{rid}", {"workOrder": wo["id"], "pass": pass_no})
+    r = _live_run(con, con.execute("SELECT * FROM run WHERE id = ?", (rid,)).fetchone())
+    return 200, {"run": run_state(con, r)}
+
+
+def _times(n: int) -> str:
+    return "раза" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "раз"
+
+
+def _require_run_access(con, user, run) -> None:
+    """§14.3: наряд закрыт расписанием — задания не выдаются и ответы не принимаются (прогресс сохранён)."""
+    if run["mode"] == "train" and run["work_order_id"]:
+        b = bankmod.by_id(con, run["bank_version_id"])
+        wo = b.wo.get(run["work_order_id"])
+        schedule.require_open(con, user, "wo", run["work_order_id"], wo["no"] if wo else "")
 
 
 def start_endless(req: Request):
@@ -317,15 +388,23 @@ def attempt_view(con, b, run, att, total: int | None = None) -> dict:
             "photo": b.photo_view(item["photo"]), "payload": pub["payload"]}
 
 
-def _create_attempt(con, b, run, qrow, hint_level: int, inspected: str | None = None) -> int:
-    inst = b.instance_for(qrow["task_key"], qrow["variant"])
+def _create_attempt(con, b, run, qrow, hint_level: int, inspected: str | None = None, same=None) -> int:
+    """Новая попытка номера. same — прежняя попытка: тот же экземпляр (повтор после ошибки, не новый показ фото).
+    Иначе §14.1: экземпляр с фото, которого студент ещё не видел (photos.choose), и отметка «видел»."""
+    t = now()
+    repeat = False
+    if same is not None:
+        inst, variant = same["instance_no"], same["variant"]
+    else:
+        inst, variant, repeat = photos.choose(b, qrow["task_key"], qrow["variant"], photos.seen_map(con, run["user_id"]))
+        photos.mark_seen(con, run["user_id"], b.item(qrow["task_key"], inst)["photo"], t)
     n = con.execute("SELECT COUNT(*) FROM attempt WHERE run_id = ? AND task_key = ?",
                     (run["id"], qrow["task_key"])).fetchone()[0]
     cur = con.execute(
         "INSERT INTO attempt(run_id, user_id, queue_pos, task_key, instance_no, variant, attempt_no, is_return, "
-        "hint_level, shown_at, inspected_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (run["id"], run["user_id"], qrow["pos"], qrow["task_key"], inst, qrow["variant"], n + 1, qrow["is_return"],
-         hint_level, now(), inspected))
+        "hint_level, shown_at, inspected_json, photo_repeat) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (run["id"], run["user_id"], qrow["pos"], qrow["task_key"], inst, variant, n + 1, qrow["is_return"],
+         hint_level, t, inspected, int(repeat)))
     return cur.lastrowid
 
 
@@ -334,8 +413,15 @@ def _live_run(con, run):
     run = timing.sync_timer(con, run)
     if run["mode"] == "exam" and run["status"] == "in_progress":
         ea = _exam_attempt_of_run(con, run["id"])
-        if ea and not ea["finished_at"] and timing.is_late(con, run):
-            finish_exam(con, ea, auto=True)
+        if ea and not ea["finished_at"]:
+            if timing.is_late(con, run):
+                finish_exam(con, ea, auto=True)
+            else:  # §14.3: аттестацию закрыли расписанием во время сдачи — сдаётся сама, как при истечении времени
+                user = con.execute("SELECT id, role, group_id FROM user WHERE id = ?", (run["user_id"],)).fetchone()
+                since = schedule.closed_since(con, user, "exam", run["chapter_id"])
+                if since is not None:
+                    start = parse_iso(ea["started_at"])
+                    finish_exam(con, ea, auto=True, at=iso(max(since, start)) if start else iso(since))
             run = con.execute("SELECT * FROM run WHERE id = ?", (run["id"],)).fetchone()
     return run
 
@@ -373,7 +459,9 @@ def _attempt_for_row(con, b, run, qrow):
     if not att:
         wrong = con.execute("SELECT COUNT(*) FROM attempt WHERE run_id = ? AND queue_pos = ? AND answered_at IS NOT NULL",
                             (run["id"], qrow["pos"])).fetchone()[0]
-        aid = _create_attempt(con, b, run, qrow, min(wrong, 2) if run["mode"] == "train" else 0)
+        prev = con.execute("SELECT * FROM attempt WHERE run_id = ? AND queue_pos = ? ORDER BY id DESC LIMIT 1",
+                           (run["id"], qrow["pos"])).fetchone()
+        aid = _create_attempt(con, b, run, qrow, min(wrong, 2) if run["mode"] == "train" else 0, same=prev)
         att = con.execute("SELECT * FROM attempt WHERE id = ?", (aid,)).fetchone()
     return att
 
@@ -384,11 +472,13 @@ def _check_run_open(run) -> None:
 
 
 def next_task(req: Request):
-    require_user(req)
+    u = require_user(req)
     con = req.con
     run = _own_run(req, req.int_param("runId"))
     _check_run_open(run)
     run = _live_run(con, run)
+    if run["status"] != "closed":
+        _require_run_access(con, u, run)
     if run["status"] == "closed":
         return 200, {"done": True, "run": run_state(con, run)}
     b = bankmod.by_id(con, run["bank_version_id"])
@@ -405,11 +495,13 @@ def next_task(req: Request):
 
 def open_task(req: Request):
     """§13.1: POST /runs/{runId}/open {no} — открыть задание по номеру (Назад/Вперёд, клик по сегменту)."""
-    require_user(req)
+    u = require_user(req)
     con = req.con
     run = _own_run(req, req.int_param("runId"))
     _check_run_open(run)
     run = _live_run(con, run)
+    if run["status"] != "closed":
+        _require_run_access(con, u, run)
     if run["status"] == "closed":
         return 200, {"done": True, "run": run_state(con, run)}
     no = req.json().get("no")
@@ -452,12 +544,14 @@ def validate_draft(engine: str, payload: dict, resp) -> dict:
 
 def save_draft(req: Request):
     """§13.1: PUT /attempts/{id}/draft {response|null} — запомнить выбранный ответ до проверки/сдачи (null — стереть)."""
-    require_user(req)
+    u = require_user(req)
     con = req.con
     att = _own_attempt(req, req.int_param("attemptId"))
     run = con.execute("SELECT * FROM run WHERE id = ?", (att["run_id"],)).fetchone()
     _check_run_open(run)
     run = _live_run(con, run)
+    if run["status"] != "closed":
+        _require_run_access(con, u, run)
     if run["status"] == "closed":
         raise ApiError(409, "conflict", "Время аттестации вышло — ответы сданы" if run["mode"] == "exam" else "Прохождение уже закрыто")
     if att["answered_at"]:
@@ -642,7 +736,7 @@ def _own_attempt(req: Request, aid: int):
 
 
 def answer(req: Request):
-    require_user(req)
+    u = require_user(req)
     con = req.con
     att = _own_attempt(req, req.int_param("attemptId"))
     run = con.execute("SELECT * FROM run WHERE id = ?", (att["run_id"],)).fetchone()
@@ -667,6 +761,7 @@ def answer(req: Request):
     if run["status"] == "closed":
         raise ApiError(409, "conflict", "Время аттестации вышло — ответы сданы" if run["mode"] == "exam"
                        else "Прохождение уже закрыто")
+    _require_run_access(con, u, run)
     qrow = con.execute("SELECT * FROM queue WHERE run_id = ? AND pos = ?", (run["id"], att["queue_pos"])).fetchone()
     newer = con.execute("SELECT 1 FROM attempt WHERE run_id = ? AND queue_pos = ? AND id > ?",
                         (run["id"], att["queue_pos"], att["id"])).fetchone()
@@ -756,7 +851,7 @@ def answer(req: Request):
         retry = level
     save(result_obj)  # retry в сохранённом виде — null: при повторе берётся из следующей попытки
     if retry is not None:  # новая попытка того же экземпляра со следующей ступенью подсказки
-        aid = _create_attempt(con, b, run, qrow, retry, att["inspected_json"])
+        aid = _create_attempt(con, b, run, qrow, retry, att["inspected_json"], same=att)
         # §13.1: прежний ответ остаётся черновиком новой попытки — после «Назад/Вперёд» его можно поправить
         con.execute("INSERT INTO answer_draft(attempt_id, response_json, saved_at) VALUES (?, ?, ?)", (aid, canon(resp), t_now))
         result_obj = {**result_obj, "retry": {"attemptId": aid, "hintLevel": retry}}
@@ -769,7 +864,7 @@ def answer(req: Request):
 
 
 def inspect(req: Request):
-    require_user(req)
+    u = require_user(req)
     con = req.con
     att = _own_attempt(req, req.int_param("attemptId"))
     if att["answered_at"]:
@@ -777,6 +872,7 @@ def inspect(req: Request):
     run = con.execute("SELECT * FROM run WHERE id = ?", (att["run_id"],)).fetchone()
     if run["archived"] or run["status"] == "closed":
         raise ApiError(409, "conflict", "Прохождение закрыто")
+    _require_run_access(con, u, run)
     b = bankmod.by_id(con, run["bank_version_id"])
     task = b.task(att["task_key"])
     if task["engine"] != "diag":
@@ -854,6 +950,8 @@ def attestation_join(req: Request):
                     (code_hash(code), t, t)).fetchone()
     if not e or u["group_id"] != e["group_id"]:
         raise ApiError(400, "code_invalid", "Неверный или просроченный код")
+    b0 = bankmod.current(con)
+    schedule.require_open(con, u, "exam", e["chapter_id"], f"главы {b0.chapter(e['chapter_id'])['no']}")  # §14.3
     ea = con.execute("SELECT * FROM exam_attempt WHERE exam_id = ? AND user_id = ? AND finished_at IS NULL",
                      (e["id"], u["id"])).fetchone()
     if not ea:
@@ -916,16 +1014,19 @@ def _own_exam_attempt(req: Request, eid: int):
     return ea
 
 
-def finish_exam(con, ea, auto: bool = False):
+def finish_exam(con, ea, auto: bool = False, at: str | None = None):
     """Сдача аттестации (§13.1): все черновики проверяются на сервере; без ответа — неверно. После сдачи менять нельзя.
-    auto — сдана сервером по истечении времени: дата сдачи = срок (ответы те, что были к сроку)."""
+    auto — сдана сервером по истечении времени: дата сдачи = срок (ответы те, что были к сроку);
+    at — момент закрытия аттестации расписанием (§14.3)."""
     if ea["finished_at"]:
         return ea
     run = con.execute("SELECT * FROM run WHERE id = ?", (ea["run_id"],)).fetchone()
     b = bankmod.by_id(con, run["bank_version_id"])
     q = _queue(con, run["id"])
     t = now()
-    if auto:
+    if at and parse_iso(at) and parse_iso(at) < parse_iso(t):
+        t = at
+    elif auto:
         dl = timing.deadline(con, run)
         t = iso(dl) if dl and parse_iso(t) > dl else t
     for qrow in q:

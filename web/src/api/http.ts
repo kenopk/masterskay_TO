@@ -63,6 +63,7 @@ export class HttpApi implements Api {
   chapters() { return this.req<Awaited<ReturnType<Api["chapters"]>>>("GET", "/chapters"); }
   chapter(id: string) { return this.req<Awaited<ReturnType<Api["chapter"]>>>("GET", `/chapters/${encodeURIComponent(id)}`); }
   startWorkOrder(woId: string) { return this.req<Awaited<ReturnType<Api["startWorkOrder"]>>>("POST", `/work-orders/${encodeURIComponent(woId)}/run`); }
+  retakeWorkOrder(woId: string) { return this.req<Awaited<ReturnType<Api["retakeWorkOrder"]>>>("POST", `/work-orders/${encodeURIComponent(woId)}/retake`); }
   startEndless(chapterId: string) { return this.req<Awaited<ReturnType<Api["startEndless"]>>>("POST", `/chapters/${encodeURIComponent(chapterId)}/endless`); }
   run(runId: number) { return this.req<Awaited<ReturnType<Api["run"]>>>("GET", `/runs/${runId}`); }
   next(runId: number) { return this.req<Awaited<ReturnType<Api["next"]>>>("POST", `/runs/${runId}/next`); }
@@ -99,6 +100,10 @@ export class HttpApi implements Api {
   tSetVariant(u: number, chapterId: string, variant: number) { return this.req<{ ok: true }>("PUT", `/t/students/${u}/variant`, { chapterId, variant }); }
   tTimeLimits(group: number | "all", chapterId: string) { return this.req<Awaited<ReturnType<Api["tTimeLimits"]>>>("GET", "/t/time-limits" + this.q({ group: String(group), chapter: chapterId })); }
   tSetTimeLimits(group: number | "all", chapterId: string, limits: Parameters<Api["tSetTimeLimits"]>[2]) { return this.req<Awaited<ReturnType<Api["tSetTimeLimits"]>>>("PUT", "/t/time-limits", { group, chapter: chapterId, limits }); }
+  tSchedule(group: number | "all", chapterId: string) { return this.req<Awaited<ReturnType<Api["tSchedule"]>>>("GET", "/t/schedule" + this.q({ group: String(group), chapter: chapterId })); }
+  tSetSchedule(group: number | "all", chapterId: string, rows: Parameters<Api["tSetSchedule"]>[2], retakes?: number | null) {
+    return this.req<Awaited<ReturnType<Api["tSetSchedule"]>>>("PUT", "/t/schedule", retakes === undefined ? { group, chapter: chapterId, rows } : { group, chapter: chapterId, rows, retakes });
+  }
   tUpdateStudent(u: number, patch: StudentPatch) { return this.req<Awaited<ReturnType<Api["tUpdateStudent"]>>>("PATCH", `/t/students/${u}`, patch); }
   tSetPassword(u: number, password?: string) { return this.req<Awaited<ReturnType<Api["tSetPassword"]>>>("POST", `/t/students/${u}/password`, password ? { password } : {}); }
   tStudentProfile(u: number) { return this.req<Awaited<ReturnType<Api["tStudentProfile"]>>>("GET", `/t/students/${u}/profile`); }

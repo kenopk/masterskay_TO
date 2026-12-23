@@ -6,6 +6,7 @@ import type { Store, User } from "./mock-server.ts";
 import type { DemoBank } from "./bank.ts";
 import type { Action, AttemptView } from "./types.ts";
 import { rng, solve } from "../core/solve.ts";
+import { addDays, mskTomorrowAt } from "../core/msk.ts";
 
 export const DEMO_TEACHER = { login: "teacher", password: "ksik-demo" };
 /** §12.1: вход без группы (group оставлен для старого экрана входа и подсказки «твоя группа 53-55») */
@@ -106,6 +107,15 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       clock += 86400_000 * (0.3 + rnd());
       u.lastLoginAt = new Date(Math.min(clock, realNow.getTime() - 3600_000)).toISOString();
     }
+    // §14.2: самые сильные прошли наряды 1.1 и 1.2 заново — в карточке видны перепрохождения (и «повтор фото», где фото мало)
+    if (level === 6) {
+      // первый из них прошёл 1.1 заново все 3 раза: у задания 1 фото кристаллов меньше 4 — в карточке «повтор фото»
+      for (const w of i === 6 ? [wos[0]!, wos[0]!, wos[0]!, ...wos.slice(1, 2)] : wos.slice(0, 2)) {
+        clock += 3600_000;
+        const { run } = await srv.retakeWorkOrder(w.id);
+        await play(u, run.id, 0.9);
+      }
+    }
     if (level >= 5 && wos.length) {
       const { exam } = await srv.attestationJoin(DEMO_CODE);
       await play(u, exam.runId, level === 6 ? 0.95 : 0.6);
@@ -153,6 +163,12 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
 
   const blocked = students[students.length - 2];
   if (blocked) blocked.blocked = true;
+  // §14.3: расписание группы 53-55 — наряды 1.5–1.8 откроются по одному в 2 дня, с завтрашнего дня в 9:00 по Москве
+  const first = mskTomorrowAt(realNow, 9);
+  ["wo-1.5", "wo-1.6", "wo-1.7", "wo-1.8"].filter((id) => wos.some((w) => w.id === id)).forEach((id, k) => {
+    st.schedule.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: id, state: "date", opensAt: addDays(first, 2 * k), closesAt: null,
+      by: teacher.id, at: realNow.toISOString().replace(".000Z", "Z").replace(/\.\d+Z$/, "Z") });
+  });
   st.session = null;
   st.seeded = true;
 }

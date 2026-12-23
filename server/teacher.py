@@ -21,7 +21,7 @@ from .auth import (audit, create_student, end_sessions, login_conflict, login_ta
                    require_staff, require_student_of_mine, teacher_group_ids, ONLINE_MIN)
 from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, check_login, forbidden, id_list, iso,
                    local_str, ms_between, not_found, now, now_dt, opt_str, req_str, search_norm)
-from . import timing
+from . import photos, timing
 from .play import (CROCKFORD, act_code, act_json, code_hash, exam_result, exam_summary, norm_code,
                    recompute_progress, settle_exams, wo_card)
 
@@ -398,7 +398,9 @@ def _attempt_row(b, a, mode: str) -> dict:
             "attemptNo": a["attempt_no"], "isReturn": bool(a["is_return"]), "result": a["result"],
             "errorCode": a["error_code"], "hintLevel": a["hint_level"], "shownAt": a["shown_at"],
             "answeredAt": a["answered_at"], "durationMs": ms_between(a["shown_at"], a["answered_at"]),
-            "variant": a["variant"], "late": bool(a["after_deadline"])}   # §13.2: ответ после срока
+            "variant": a["variant"], "late": bool(a["after_deadline"]),   # §13.2: ответ после срока
+            "pass": a["pass_no"] if "pass_no" in a.keys() else 1,         # §14.2: номер прохождения наряда
+            "photoRepeat": bool(a["photo_repeat"])}                       # §14.1: выдано уже виденное фото
 
 
 def student(req: Request):
@@ -412,7 +414,7 @@ def student(req: Request):
     sc = _scope(req, b, ch)
     sql_s, args_s = _scope_sql(sc)
     attempts = []
-    for a in con.execute(f"SELECT a.*, r.mode, r.bank_version_id FROM attempt a JOIN run r ON r.id = a.run_id "
+    for a in con.execute(f"SELECT a.*, r.mode, r.bank_version_id, r.pass_no FROM attempt a JOIN run r ON r.id = a.run_id "
                          f"WHERE a.user_id = ? AND a.answered_at IS NOT NULL{sql_s} ORDER BY a.id",
                          [s["id"]] + args_s):
         attempts.append(_attempt_row(bankmod.by_id(con, a["bank_version_id"]), a, a["mode"]))
@@ -427,6 +429,7 @@ def student(req: Request):
                  "workOrders": [wo_card(con, b, s["id"], w) for w in ch["workOrders"]],
                  "attempts": attempts, "flags": flags, "exams": [exam_result(con, r) for r in ex["rows"]],
                  "times": {k[1]: v for k, v in work_times(con, [s["id"]], ch).items()},   # §13.2
+                 "photos": photos.stats(con, s["id"]),                                   # §14.1: счётчик «повтор фото»
                  "scope": _public_scope(sc)}
 
 
@@ -434,7 +437,7 @@ def attempt(req: Request):
     from .play import _zones_for
     require_staff(req)
     con = req.con
-    a = con.execute("SELECT a.*, r.mode, r.bank_version_id FROM attempt a JOIN run r ON r.id = a.run_id WHERE a.id = ?",
+    a = con.execute("SELECT a.*, r.mode, r.bank_version_id, r.pass_no FROM attempt a JOIN run r ON r.id = a.run_id WHERE a.id = ?",
                     (req.int_param("attemptId"),)).fetchone()
     if not a:
         raise not_found("Нет такой попытки")
@@ -838,7 +841,7 @@ def delete_students(req: Request):
     con.execute(f"DELETE FROM attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM exam_attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM queue WHERE run_id IN {runs}", ids)
-    for t in ("run", "progress", "variant_assignment", "session", "enrollment", "grade_override"):
+    for t in ("run", "progress", "variant_assignment", "session", "enrollment", "grade_override", "photo_seen"):
         con.execute(f"DELETE FROM {t} WHERE user_id IN {ph}", ids)
     cur = con.execute(f"DELETE FROM user WHERE id IN {ph}", ids)
     con.execute(f"DELETE FROM purge_user WHERE user_id IN {ph}", ids)

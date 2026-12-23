@@ -1,6 +1,6 @@
 // Кабинет преподавателя: 10 таблица группы (§11: фильтр по группе, поиск, сортировки, «Пройдено», массовые действия),
 // 11 разбор студента (клики на фото, даты), аттестация (код на пару, проверка акта, защита), частые ошибки, выгрузка.
-import type { Act, Api, AttemptDetail, AttemptRow, Cell, Grade, GroupTable, Outline, StudentPatch } from "../api/types.ts";
+import type { Access, Act, Api, AttemptDetail, AttemptRow, Cell, Grade, GroupTable, Outline, Schedule, ScheduleChange, ScheduleRow, ScheduleRule, StudentPatch } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, btn, css, field, h, icon, link, modal, nn, pad3, rowMenu, s, toast } from "../ui/dom.ts";
 import type { Kid } from "../ui/dom.ts";
@@ -9,6 +9,7 @@ import { groupField } from "../ui/group-field.ts";
 import { timeCell, worksTable } from "../ui/works.ts";
 import type { WorksTarget } from "../ui/works.ts";
 import { fmtDate, fmtOver, fullName, matchStudent, plural, ruCollator, shortName, workTimeText } from "../core/text.ts";
+import { addDays, fmtMsk, fmtMskAt, parseMsk } from "../core/msk.ts";
 import { caps, errorBox } from "./ctx.ts";
 import { apiScope, cabinetFrame, normalizeScope, readScope, scopeHref, taskOf, woOf } from "./teacher-scope.ts";
 import type { TScope } from "./teacher-scope.ts";
@@ -70,6 +71,192 @@ async function codeDialog(c: Ctx, groups: Group[], g: number | "all", ch: string
         btn("На весь экран (проектор)", { icon: "full", onclick: () => void big.requestFullscreen?.().catch(() => undefined) })),
       actions: [{ label: "Готово", value: "cancel", kind: "primary" }] });
   } catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось создать код", "error"); }
+}
+
+/** §14.3: «Сейчас» словами — по Москве, ДД.ММ.ГГГГ ЧЧ:ММ независимо от браузера. */
+function accessLine(a: Access): string {
+  if (a.state === "locked") return `Откроется ${fmtMskAt(a.opensAt)}`;
+  if (a.state === "closed") return a.closesAt ? `Закрыт с ${fmtMsk(a.closesAt)}` : "Закрыт";
+  return a.closesAt ? `Открыт · закроется ${fmtMskAt(a.closesAt)}` : "Открыт";
+}
+function ruleLine(r: ScheduleRule | null): string {
+  if (!r) return "открыт";
+  if (r.state === "closed") return "закрыт";
+  const close = r.closesAt ? `, закроется ${fmtMsk(r.closesAt)}` : "";
+  return r.state === "date" ? `откроется ${fmtMsk(r.opensAt)}${close}` : `открыт${close}`;
+}
+
+/** §14.3: «Расписание» — для группы (или «для всех моих групп», групповое главнее) по каждому наряду и аттестации:
+ *  открыт сразу / откроется дата-время / закрыт, необязательная дата закрытия; «Открыть сейчас», «Закрыть сейчас»;
+ *  «Открывать по одному наряду в N дней»; «Пройти заново — до N раз». Время московское, по часам сервера. */
+async function scheduleDialog(c: Ctx, groups: Group[], outline: Outline, g: number | "all", chId: string) {
+  let scope: number | "all" = g;
+  let chapter = chId;
+  const groupSel = h("select", { id: "sch-g" }, h("option", { value: "all", selected: g === "all" }, "Все мои группы (по умолчанию)"),
+    groups.map((x) => h("option", { value: String(x.id), selected: x.id === g }, `Группа ${x.name}`))) as HTMLSelectElement;
+  const chSel = h("select", { id: "sch-ch" }, outline.chapters.map((x) => h("option", { value: x.id, selected: x.id === chId }, `Глава ${x.no}`))) as HTMLSelectElement;
+  const box = h("div", { class: "sch-box" }, h("p", { class: "muted" }, "Загрузка…"));
+  const err = h("p", { class: "field-err", role: "alert", hidden: true });
+  const nowLine = h("p", { class: "muted small sch-now" });
+  type RowUi = { row: ScheduleRow; sel: HTMLSelectElement; opens: HTMLInputElement; closes: HTMLInputElement; status: HTMLElement; el: HTMLElement };
+  let rows: RowUi[] = [];
+  let sched: Schedule | null = null;
+  const rtInp = h("input", { id: "sch-rt", type: "text", inputmode: "numeric", class: "tl-min mono", maxlength: 2, autocomplete: "off" }) as HTMLInputElement;
+  const rtNote = h("span", { class: "muted small" });
+  // «Открывать по одному наряду в N дней»
+  const serFrom = h("select", { id: "sch-ser-wo" }) as HTMLSelectElement;
+  const serStart = h("input", { id: "sch-ser-start", type: "text", class: "mono sch-dt", placeholder: "ДД.ММ.ГГГГ ЧЧ:ММ", autocomplete: "off", spellcheck: "false" }) as HTMLInputElement;
+  const serStep = h("input", { id: "sch-ser-step", type: "text", inputmode: "numeric", class: "tl-min mono", value: "2", maxlength: 2, autocomplete: "off" }) as HTMLInputElement;
+
+  const fail = (msg: string, el?: HTMLElement): false => { err.textContent = msg; err.hidden = false; el?.focus(); el?.setAttribute("aria-invalid", "true"); return false; };
+  const syncInputs = (u: RowUi) => {
+    const st = u.sel.value;
+    u.opens.disabled = st !== "date";
+    u.closes.disabled = st === "closed" || st === "";
+    u.el.dataset.state = st || "inherit";
+  };
+  const paint = (u: RowUi, r: ScheduleRow) => {
+    u.row = r;
+    u.sel.value = r.rule?.state ?? "";
+    u.opens.value = r.rule?.state === "date" && r.rule.opensAt ? fmtMsk(r.rule.opensAt) : "";
+    u.closes.value = r.rule && r.rule.state !== "closed" && r.rule.closesAt ? fmtMsk(r.rule.closesAt) : "";
+    u.status.replaceChildren(...nn(r.effective.state === "open" ? h("span", { class: "dot-ok", "aria-hidden": "true" }) : icon("lock"), accessLine(r.effective),
+      r.source === "default" && scope !== "all" ? h("span", { class: "muted sch-src" }, ` · как для всех групп (${ruleLine(r.inherited)})`) : null));
+    u.status.className = `sch-st st-${r.effective.state}`;
+    syncInputs(u);
+  };
+  const change = (u: RowUi): ScheduleChange | null | false => {
+    const st = (u.sel.value || null) as ScheduleRule["state"] | null;
+    u.opens.removeAttribute("aria-invalid"); u.closes.removeAttribute("aria-invalid");
+    const title = u.row.kind === "exam" ? u.row.title : `наряда ${u.row.no}`;
+    let opensAt: string | null = null, closesAt: string | null = null;
+    if (st === "date") {
+      opensAt = parseMsk(u.opens.value);
+      if (!opensAt) return fail(`Когда открыть ${title}: дата и время в виде ДД.ММ.ГГГГ ЧЧ:ММ, например 25.12.2026 09:00.`, u.opens);
+    }
+    if (st === "date" || st === "open") {
+      if (u.closes.value.trim()) {
+        closesAt = parseMsk(u.closes.value);
+        if (!closesAt) return fail(`Когда закрыть ${title}: ДД.ММ.ГГГГ ЧЧ:ММ или пусто (не закрывать).`, u.closes);
+        if (opensAt && closesAt <= opensAt) return fail(`Закрыть ${title} можно только позже, чем открыть.`, u.closes);
+      }
+    }
+    const was = u.row.rule;
+    const same = st === null ? was === null : was !== null && was.state === st
+      && (st === "closed" || (was.opensAt ?? null) === opensAt && (was.closesAt ?? null) === closesAt);
+    return same ? null : { kind: u.row.kind, target: u.row.target, state: st, opensAt, closesAt };
+  };
+  const quick = async (u: RowUi, state: "open" | "closed") => {
+    err.hidden = true;
+    const keep = state === "open" && u.row.rule?.closesAt && u.row.rule.state !== "closed" && sched && u.row.rule.closesAt > sched.serverNow ? u.row.rule.closesAt : null;
+    try {
+      const r = await c.api.tSetSchedule(scope, chapter, [{ kind: u.row.kind, target: u.row.target, state, opensAt: null, closesAt: keep }]);
+      sched = r.schedule;
+      const fresh = r.schedule.rows.find((x) => x.kind === u.row.kind && x.target === u.row.target);
+      if (fresh) paint(u, fresh);
+      toast(state === "open" ? `${u.row.kind === "exam" ? "Аттестация открыта" : `Наряд ${u.row.no} открыт`}` : `${u.row.kind === "exam" ? "Аттестация закрыта" : `Наряд ${u.row.no} закрыт`}`);
+    } catch (e) { fail(e instanceof ApiError ? e.message : "Не удалось сохранить"); }
+  };
+  const load = async () => {
+    err.hidden = true;
+    try {
+      const { schedule } = await c.api.tSchedule(scope, chapter);
+      sched = schedule;
+      nowLine.textContent = `Время московское, по часам сервера: сейчас ${fmtMsk(schedule.serverNow)}.`;
+      const inherit = scope === "all" ? "Открыт (без правила)" : "Как для всех групп";
+      rows = schedule.rows.map((r) => {
+        const sel = h("select", { "aria-label": `${r.kind === "exam" ? r.title : `Наряд ${r.no}`}: режим` },
+          h("option", { value: "" }, inherit),
+          h("option", { value: "open" }, "Открыт сразу"), h("option", { value: "date" }, "Откроется по дате"), h("option", { value: "closed" }, "Закрыт")) as HTMLSelectElement;
+        const dt = (lbl: string) => h("input", { type: "text", class: "mono sch-dt", placeholder: "ДД.ММ.ГГГГ ЧЧ:ММ", autocomplete: "off", spellcheck: "false",
+          "aria-label": `${r.kind === "exam" ? r.title : `Наряд ${r.no}`}: ${lbl}` }) as HTMLInputElement;
+        const u: RowUi = { row: r, sel, opens: dt("когда открыть"), closes: dt("когда закрыть (необязательно)"), status: h("p", {}), el: h("li", {}) };
+        sel.addEventListener("change", () => { syncInputs(u); if (sel.value === "date" && !u.opens.value) u.opens.focus(); });
+        u.el.className = `sch-row ${r.kind === "exam" ? "sch-exam" : ""}`.trim();
+        u.el.append(
+          h("div", { class: "sch-what" }, h("span", { class: "mono tl-no" }, r.kind === "exam" ? "А" : r.no), h("span", { class: "sch-title" }, r.title), u.status,
+            h("span", { class: "sch-quick" },
+              btn("Открыть сейчас", { kind: "link", cls: "sm", onclick: () => void quick(u, "open") }),
+              btn("Закрыть сейчас", { kind: "link", cls: "sm", onclick: () => void quick(u, "closed") }))),
+          h("label", { class: "sch-f" }, h("span", { class: "sch-l" }, "Режим"), sel),
+          h("label", { class: "sch-f" }, h("span", { class: "sch-l" }, "Открыть"), u.opens),
+          h("label", { class: "sch-f" }, h("span", { class: "sch-l" }, "Закрыть"), u.closes));
+        paint(u, r);
+        return u;
+      });
+      const wos = rows.filter((u) => u.row.kind === "wo");
+      serFrom.replaceChildren(...wos.map((u) => h("option", { value: u.row.target }, `с наряда ${u.row.no}`)));
+      const firstLocked = wos.find((u) => u.row.effective.state !== "open") ?? wos[0];
+      if (firstLocked) serFrom.value = firstLocked.row.target;
+      if (!serStart.value) serStart.value = fmtMsk(addDays(schedule.serverNow, 1)).slice(0, 11) + "09:00";
+      const rt = schedule.retakes;
+      rtInp.value = rt.value != null ? String(rt.value) : "";
+      rtInp.placeholder = String(rt.default);
+      rtNote.textContent = rt.value == null ? `по умолчанию ${rt.default}` : "";
+      box.replaceChildren(h("ul", { class: "sch-list", role: "list" }, rows.map((u) => u.el)));
+    } catch (e) { box.replaceChildren(errorBox(e)); }
+  };
+  groupSel.addEventListener("change", () => { scope = groupSel.value === "all" ? "all" : Number(groupSel.value); void load(); });
+  chSel.addEventListener("change", () => { chapter = chSel.value; void load(); });
+  void load();
+  const fillSeries = () => {
+    err.hidden = true;
+    const start = parseMsk(serStart.value);
+    const step = /^\d{1,2}$/.test(serStep.value.trim()) ? Number(serStep.value.trim()) : NaN;
+    if (!start) { fail("Первый наряд: дата и время в виде ДД.ММ.ГГГГ ЧЧ:ММ.", serStart); return; }
+    if (!Number.isInteger(step) || step < 1 || step > 30) { fail("Шаг — от 1 до 30 дней.", serStep); return; }
+    const wos = rows.filter((u) => u.row.kind === "wo");
+    const from = wos.findIndex((u) => u.row.target === serFrom.value);
+    wos.slice(Math.max(0, from)).forEach((u, k) => {
+      u.sel.value = "date"; u.opens.value = fmtMsk(addDays(start, k * step)); syncInputs(u);
+    });
+    toast(`Заполнено: ${wos.length - Math.max(0, from)} ${plural(wos.length - Math.max(0, from), "наряд", "наряда", "нарядов")} — проверь и нажми «Сохранить».`);
+  };
+  const save = async (): Promise<boolean> => {
+    err.hidden = true;
+    const items: ScheduleChange[] = [];
+    for (const u of rows) {
+      const ch = change(u);
+      if (ch === false) return false;
+      if (ch) items.push(ch);
+    }
+    const raw = rtInp.value.trim();
+    const rt = raw === "" ? null : /^\d{1,2}$/.test(raw) ? Number(raw) : NaN;
+    const max = sched?.retakes.max ?? 10;
+    if (rt !== null && (!Number.isInteger(rt) || rt < 0 || rt > max)) return fail(`«Пройти заново» — от 0 до ${max} раз или пусто (по умолчанию).`, rtInp);
+    const rtChanged = sched != null && rt !== sched.retakes.value;
+    if (!items.length && !rtChanged) return true;
+    try {
+      const r = await c.api.tSetSchedule(scope, chapter, items, rtChanged ? rt : undefined);
+      toast(r.changed ? "Расписание сохранено" : "Без изменений");
+      return true;
+    } catch (e) {
+      const t = e instanceof ApiError ? String((e.extra as { target?: string }).target ?? "") : "";
+      const u = rows.find((x) => x.row.target === t);
+      return fail(e instanceof ApiError ? e.message : "Не удалось сохранить", u ? ((e as ApiError).extra.field === "closesAt" ? u.closes : u.opens) : undefined);
+    }
+  };
+  await modal({ title: "Расписание работ", cls: "tl-modal sch-modal",
+    body: h("div", { class: "form-stack" },
+      h("div", { class: "row tl-scope" }, field("Для кого", groupSel), field("Глава", chSel)),
+      nowLine, box,
+      h("fieldset", { class: "sch-series" }, h("legend", {}, "Открывать по одному наряду"),
+        h("div", { class: "sch-ser-row" }, serFrom,
+          h("label", { class: "sch-f" }, h("span", { class: "sch-l" }, "первый"), serStart),
+          h("label", { class: "sch-f sch-step" }, h("span", { class: "sch-l" }, "каждые"), h("span", { class: "tl-cell" }, serStep, h("span", { class: "muted small" }, "дн."))),
+          btn("Заполнить", { kind: "secondary", cls: "sm", onclick: fillSeries }))),
+      h("div", { class: "sch-rt" }, h("label", { for: "sch-rt" }, "«Пройти наряд заново» — до"), h("span", { class: "tl-cell" }, rtInp, h("span", { class: "muted small" }, "раз")), rtNote),
+      err,
+      h("p", { class: "muted small" }, "Закрытый наряд студент видит с замком и датой открытия, начатое сохраняется. Идущая аттестация при закрытии сдаётся сама с имеющимися ответами. Правило группы главнее «для всех групп».")),
+    actions: [{ label: "Отмена", value: "cancel" }, { label: "Сохранить", value: "ok", kind: "primary" }],
+    onOpen: (d) => {
+      d.addEventListener("click", (e) => {
+        const b = (e.target as Element | null)?.closest('[data-value="ok"]');
+        if (!b) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        void save().then((ok) => { if (ok) d.close("ok"); });
+      }, true);
+    } });
 }
 
 /** §13.2: «Время на выполнение» — лимиты группы (или «для всех моих групп») на наряды главы и аттестацию, в минутах.
@@ -266,8 +453,10 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
     h("div", { class: "search grow" }, icon("search"), search), stSel,
     h("div", { class: "act-right" },
       btn("Код аттестации", { kind: "primary", icon: "key", onclick: () => void codeDialog(c, groups, sc.g, sc.ch) }),
-      h("details", { class: "more" }, h("summary", { class: "btn secondary" }, h("span", { class: "btn-label" }, "Ещё"), h("span", { "aria-hidden": "true" }, "▾")),
+      h("details", { class: "more", onclick: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if ((e.target as Element).closest(".menu-item")) d.open = false; } },
+        h("summary", { class: "btn secondary" }, h("span", { class: "btn-label" }, "Ещё"), h("span", { "aria-hidden": "true" }, "▾")),
         h("div", { class: "menu" },
+          h("button", { type: "button", class: "menu-item", onclick: () => void scheduleDialog(c, groups, outline, sc.g, sc.ch) }, icon("lock"), "Расписание: открыть и закрыть работы…"),
           h("button", { type: "button", class: "menu-item", onclick: () => void timeLimitsDialog(c, groups, outline, sc.g, sc.ch) }, icon("clock"), "Время на выполнение…"),
           h("button", { type: "button", class: "menu-item", onclick: () => void newGroup() }, icon("plus"), "Новая группа"),
           h("button", { type: "button", class: "menu-item", onclick: () => void download(c.api, sc, "grades") }, icon("download"), "Выгрузить в журнал (CSV)")))));
@@ -462,7 +651,18 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
     try { await c.api.tDeleteStudents([uid]); toast("Профиль удалён"); location.hash = scopeHref("t", backSc); }
     catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось удалить", "error"); }
   } });
-  const left = h("aside", { class: "sc-left" }, h("section", { class: "sc-box", "aria-labelledby": "sd-h" }, h("h2", { id: "sd-h" }, "Данные студента"), form), pwBlock, accessBlock, del);
+  // §14.1–14.2: фото без повторов и перепрохождения нарядов
+  const ph = data.photos;
+  const again = data.workOrders.filter((w) => (w.passes?.length ?? 0) > 1);
+  const shortKey = (k: string) => { const m = /wo-(\d+\.\d+)\/t(\d+)$/.exec(k); return m ? `${m[1]} №${m[2]}` : k.split("/").slice(-2).join(" "); };
+  const photoBlock = ph ? h("section", { class: "sc-box sc-photos", "aria-labelledby": "sph-h" }, h("h2", { id: "sph-h" }, "Фото и перепрохождения"),
+    h("dl", { class: "sc-kv" },
+      h("div", {}, h("dt", {}, "Разных фото видел"), h("dd", { class: "mono" }, String(ph.seen))),
+      h("div", { class: ph.repeats ? "warn" : "" }, h("dt", {}, "Повтор фото"), h("dd", { class: "mono" }, ph.repeats ? [icon("returns"), ` ${ph.repeats}`] : "0")),
+      h("div", {}, h("dt", {}, "Прошёл заново"), h("dd", {}, again.length ? again.map((w) => `${w.no} — ${w.passes!.length - 1} ${plural(w.passes!.length - 1, "раз", "раза", "раз")}`).join(", ") : "—"))),
+    ph.repeats ? h("p", { class: "small" }, `Фото в базе не хватило: ${ph.repeatTasks.map(shortKey).join(", ")} · последний раз ${fmtDate(ph.lastRepeatAt, true)}. Студенту выдано наименее давно показанное фото.`)
+      : h("p", { class: "muted small" }, "Ни одно фото не повторилось.")) : null;
+  const left = h("aside", { class: "sc-left" }, h("section", { class: "sc-box", "aria-labelledby": "sd-h" }, h("h2", { id: "sd-h" }, "Данные студента"), form), pwBlock, accessBlock, photoBlock, del);
 
   // ---------- правая колонка: ФИО, вкладки «Работы» | «Ошибки» ----------
   const exam = data.exams[data.exams.length - 1];
@@ -597,7 +797,8 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
     h("div", {}, h("dt", {}, "Время"), h("dd", {}, `показ ${fmtDate(d.shownAt, true)}`, h("br"), `${firstAct != null ? `первое действие ${Math.round(firstAct / 1000)} с · ` : ""}ответ ${Math.round(d.durationMs / 1000)} с`,
       d.late ? [h("br"), h("span", { class: "over-pill" }, icon("clock"), "ответ после срока")] : null)),
     h("div", {}, h("dt", {}, "Масштаб"), h("dd", {}, `${Math.round((Math.max(1, ...d.actions.map((a) => a.zoom ?? 1))) * 100)} % (макс.)`)),
-    h("div", {}, h("dt", {}, "Вариант"), h("dd", { class: "mono" }, `${pad3(d.variant)}${d.isReturn ? " · возврат" : ""}`)));
+    h("div", {}, h("dt", {}, "Вариант"), h("dd", { class: "mono" }, `${pad3(d.variant)}${d.isReturn ? " · возврат" : ""}${(d.pass ?? 1) > 1 ? ` · прохождение ${d.pass}` : ""}`,
+      d.photoRepeat ? [h("br"), h("span", { class: "over-pill" }, icon("returns"), "повтор фото: новых в базе не осталось")] : null)));
   const nav = h("div", { class: "row between" }, h("span", {}),
     h("div", { class: "row" }, d.neighbors.prevId ? link("предыдущая", aHref(d.neighbors.prevId), { kind: "link", icon: "back" }) : null,
       d.neighbors.nextId ? link("следующая", aHref(d.neighbors.nextId), { kind: "link", iconEnd: "arrow" }) : null));

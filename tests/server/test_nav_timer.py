@@ -291,7 +291,7 @@ class MigrationV3(unittest.TestCase):
             con.execute("INSERT INTO run(id, user_id, bank_version_id, mode, chapter_id, work_order_id, variant, started_at) "
                         "VALUES (1, 1, 1, 'train', 'ch1', 'wo-1.3', 7, '2026-12-22T10:00:00Z')")
             con.commit()
-            self.assertEqual(db.migrate(con), 3)
+            self.assertEqual(db.migrate(con), len(db.MIGRATIONS))
             r = con.execute("SELECT * FROM run WHERE id = 1").fetchone()
             self.assertEqual((r["variant"], r["timer_started_at"], r["limit_min"], r["time_up_at"]), (7, None, None, None))
             cols = {x[1] for x in con.execute("PRAGMA table_info(attempt)")}
@@ -305,7 +305,7 @@ class MigrationV3(unittest.TestCase):
             con.execute("INSERT INTO time_limit(group_id, kind, target, minutes, set_at) VALUES (1, 'wo', 'wo-1.3', 5, 'x')")
             with self.assertRaises(sqlite3.IntegrityError):  # одно значение на группу и наряд
                 con.execute("INSERT INTO time_limit(group_id, kind, target, minutes, set_at) VALUES (1, 'wo', 'wo-1.3', 6, 'x')")
-            self.assertEqual(db.migrate(con), 3)  # повторный запуск — ничего не делает
+            self.assertEqual(db.migrate(con), len(db.MIGRATIONS))  # повторный запуск — ничего не делает
             con.close()
 
 

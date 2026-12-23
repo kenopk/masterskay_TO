@@ -29,7 +29,15 @@ export function creditLine(c: { title?: string; author: string; license: string;
   const title = (caption ?? c.title ?? "").replace(/^File:/, "").replace(/\.(jpe?g|png)$/i, "");
   return h("p", { class: "credit mono" }, "ФОТО · ", title ? `${title} — ` : "", c.author, ", ",
     c.licenseUrl ? h("a", { href: c.licenseUrl, rel: "noopener license", target: "_blank" }, c.license) : c.license, ", ",
-    c.sourceUrl ? h("a", { href: c.sourceUrl, rel: "noopener", target: "_blank" }, "Wikimedia Commons") : "Wikimedia Commons");
+    c.sourceUrl ? h("a", { href: c.sourceUrl, rel: "noopener", target: "_blank" }, "Wikimedia Commons") : sourceLabel(c));
+}
+
+/** Источник фото без ссылки: своя съёмка колледжа, архив преподавателя или (по умолчанию) Commons. */
+export function sourceLabel(c: { license: string; sourceUrl?: string }): string {
+  if (c.sourceUrl) return "Wikimedia Commons";
+  if (c.license === "собственный снимок") return "Петровский колледж";
+  if (c.license.startsWith("предоставлено преподавателем")) return "архив преподавателя";
+  return "Wikimedia Commons";
 }
 
 /** Кредиты декоративных вырезок (обложки): из design/photos/credits.json. */

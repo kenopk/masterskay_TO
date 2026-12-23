@@ -329,7 +329,10 @@ class Student(Base):
         chs = self.s_ok(c, "GET", "/api/chapters")["chapters"]
         self.assertEqual(chs[0]["progressPct"], 100)
         # diag: без осмотра — E-DIAG-NOINSPECT; осмотр открывает факт и пишется действием
-        run = self.s_ok(c, "POST", "/api/work-orders/wo-1.2/run", {})["run"]
+        # (§14.2: закрытый наряд — новое прохождение только через «Пройти заново»)
+        self.assertEqual(self.s_ok(c, "POST", "/api/work-orders/wo-1.2/run", {})["run"]["status"], "closed")
+        run = self.s_ok(c, "POST", "/api/work-orders/wo-1.2/retake", {})["run"]
+        self.assertEqual(run["pass"], 2)
         att = self.s_ok(c, "POST", f"/api/runs/{run['id']}/next", {})["attempt"]
         self.assertEqual(att["task"]["engine"], "diag")
         r = self.s_ok(c, "POST", f"/api/attempts/{att['id']}/answer",

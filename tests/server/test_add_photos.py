@@ -118,6 +118,31 @@ class AddPhotos(unittest.TestCase):
         for msg in ("нет автора", "kind 'no_kind'", "внутри кадра", "мелко: 800×600", "пропорции файла"):
             self.assertIn(msg, out)
 
+    def test_teacher_source(self):
+        """Фото из архива преподавателя: --teacher → лицензия и автор по умолчанию, без ссылок на Commons."""
+        zones = [{"kind": "dimm", "rect": [0.6, 0.1, 0.03, 0.4], "status": "checked"}]
+        t = {"file": "good.png", "id": "mb-teach", "base": "mb", "subject": "Материнская плата (архив)", "zones": zones,
+             "source_title": "архив преподавателя фотобаза.zip", "source_file": "мат плата/x.jpg"}
+        code, out = self.run_batch([dict(t)])           # без источника teacher — нет лицензии и ссылок
+        self.assertEqual(code, 1, out)
+        self.assertIn("лицензия «None» не годится", out)
+        code, out = self.run_batch([dict(t, license=add_photos.TEACHER_LICENSE, author="A")])
+        self.assertEqual(code, 1, out)
+        self.assertIn("только с источником teacher", out)
+        code, out = self.run_batch([dict(t, commons_file="File:X.jpg")], "--teacher")
+        self.assertEqual(code, 1, out)
+        self.assertIn("поле commons_file не нужно", out)
+        code, out = self.run_batch([dict(t)], "--teacher")
+        self.assertEqual(code, 0, out)
+        g = self.reg()["mb-teach"]
+        self.assertEqual(g["credit"], {"title": "архив преподавателя фотобаза.zip", "author": "прислал преподаватель",
+                                       "license": add_photos.TEACHER_LICENSE, "licenseUrl": "", "sourceUrl": ""})
+        self.assertEqual(g["source"], "teacher")
+        self.assertNotIn("commonsFile", g)
+        cr = json.loads((self.c / "photos" / "credits.json").read_text(encoding="utf-8"))["mb-teach"]
+        self.assertEqual(cr["attribution"], f"прислал преподаватель · {add_photos.TEACHER_LICENSE} · архив преподавателя фотобаза.zip")
+        self.assertEqual((cr["source"], cr["sourceFile"]), ("teacher", "мат плата/x.jpg"))
+
     def test_licenses(self):
         n = add_photos.norm_license
         self.assertEqual(n("CC-BY-SA-3.0"), "CC BY-SA 3.0")

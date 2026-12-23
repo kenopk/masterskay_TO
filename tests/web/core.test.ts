@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { groupDigits, joinGroup, splitGroup, isGroup } from "../../web/src/core/group.ts";
-import { matchName, normName, plural } from "../../web/src/core/text.ts";
+import { digitsOnly, isGroupQuery, matchName, matchStudent, normName, plural } from "../../web/src/core/text.ts";
 import { toCsv } from "../../web/src/core/csv.ts";
 import { actCode, crockford50 } from "../../web/src/core/actcode.ts";
 import { taktText } from "../../web/src/core/takt.ts";
@@ -71,4 +71,34 @@ test("факты: не показываем подсказки к наряду, 
   assert.equal(pickFacts(all, new Set(["wo-1.3", "wo-1.1"]), "2026-12-23", 9).at(-1)!.id, "d");
   assert.deepEqual(pickFacts([], new Set(), "x", 3), []);
   assert.equal(dayKey(new Date(2026, 11, 3)), "2026-12-03");
+});
+
+test("одно поле поиска: буквы — ФИО/логин, цифры — группа (§11.2, правка 23.12)", () => {
+  const a = { name: { last: "Ковалёва", first: "Екатерина", middle: "Олеговна" }, login: "kovaleva.e", group: "52-55" };
+  const b = { name: { last: "Смирнов", first: "Кирилл", middle: null }, login: "smirnov.k", group: "53-55" };
+  const hit = (q: string) => [a, b].filter((s) => matchStudent(q, s)).map((s) => s.name.last);
+  // пусто — без фильтра
+  assert.deepEqual(hit(""), ["Ковалёва", "Смирнов"]);
+  assert.deepEqual(hit("   "), ["Ковалёва", "Смирнов"]);
+  // буквы: фамилия, имя, отчество, без регистра, ё = е, логин
+  assert.deepEqual(hit("ковалева"), ["Ковалёва"]);
+  assert.deepEqual(hit("КОВАЛЁ"), ["Ковалёва"]);
+  assert.deepEqual(hit("кирилл"), ["Смирнов"]);
+  assert.deepEqual(hit("олеговна"), ["Ковалёва"]);
+  assert.deepEqual(hit("smirnov"), ["Смирнов"]);
+  assert.deepEqual(hit("нет такого"), []);
+  // цифры: префикс группы по цифрам
+  assert.deepEqual(hit("5"), ["Ковалёва", "Смирнов"]);
+  assert.deepEqual(hit("52"), ["Ковалёва"]);
+  assert.deepEqual(hit("52-"), ["Ковалёва"]);
+  assert.deepEqual(hit("52-5"), ["Ковалёва"]);
+  assert.deepEqual(hit("52-55"), ["Ковалёва"]);
+  assert.deepEqual(hit("525"), ["Ковалёва"]);
+  assert.deepEqual(hit("5255"), ["Ковалёва"]);
+  assert.deepEqual(hit("  53"), ["Смирнов"]);
+  assert.deepEqual(hit("55"), []);          // префикс, а не «где-то внутри»
+  assert.deepEqual(hit("52-56"), []);
+  assert.ok(!matchStudent("52", { name: a.name }));  // нет группы — нет совпадения
+  assert.ok(isGroupQuery(" 5") && !isGroupQuery("к5") && !isGroupQuery(""));
+  assert.equal(digitsOnly("52-55"), "5255");
 });

@@ -567,6 +567,15 @@ class Teacher(Base):
         self.assertEqual(q(quote("семен")), ["yakovlev.s"])
         self.assertEqual(q("zhukov"), ["zhukov.p"])
         self.assertEqual(q(quote("нет такого")), [])
+        # §11.2, правка 23.12: с цифры — префикс номера группы по цифрам
+        by_group = lambda s: sorted({r["group"]["name"] for r in t.ok("GET", f"/api/t/groups/all/table?q={quote(s)}")["rows"]})
+        self.assertEqual(by_group("5"), ["52-55", "53-55"])
+        for s_ in ("52", "52-", "52-5", "52-55", "525", "5255", " 52"):
+            self.assertEqual(by_group(s_), ["52-55"], s_)
+        self.assertEqual(by_group("53-5"), ["53-55"])
+        self.assertEqual(by_group("55"), [])
+        self.assertEqual(by_group("52-56"), [])
+        self.assertEqual(len(t.ok("GET", "/api/t/groups/all/table?q=%20%20")["rows"]), 5)  # пробелы — без фильтра
         # фильтр по группе
         g2 = t.ok("GET", f"/api/t/groups/{self.w.g2}/table")
         self.assertEqual([r["group"]["name"] for r in g2["rows"]], ["53-55"])

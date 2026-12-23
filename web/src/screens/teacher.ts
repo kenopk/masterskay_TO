@@ -8,7 +8,7 @@ import { PhotoStage } from "../ui/photo.ts";
 import { groupField } from "../ui/group-field.ts";
 import { worksTable } from "../ui/works.ts";
 import type { WorksTarget } from "../ui/works.ts";
-import { fmtDate, fullName, matchName, plural, ruCollator, shortName } from "../core/text.ts";
+import { fmtDate, fullName, matchStudent, plural, ruCollator, shortName } from "../core/text.ts";
 import { caps, errorBox } from "./ctx.ts";
 import { apiScope, cabinetFrame, normalizeScope, readScope, scopeHref, taskOf, woOf } from "./teacher-scope.ts";
 import type { TScope } from "./teacher-scope.ts";
@@ -136,12 +136,12 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
   if (!stOpts.some(([v]) => v === state.st)) state.st = "all";
   const stSel = h("select", { id: "f-st", "aria-label": "Статус", onchange: () => { state.st = stSel.value; state.page = 1; draw(); } },
     stOpts.map(([v, t]) => h("option", { value: v, selected: state.st === v }, t))) as HTMLSelectElement;
-  const search = h("input", { id: "f-q", type: "search", placeholder: "Поиск по ФИО", value: state.q, autocomplete: "off", "aria-label": "Поиск по ФИО",
+  const search = h("input", { id: "f-q", type: "search", placeholder: "Поиск по ФИО или группе", value: state.q, autocomplete: "off", "aria-label": "Поиск по ФИО или группе",
     oninput: () => { state.q = search.value; state.page = 1; draw(); } }) as HTMLInputElement;
   const taskCols = () => data.columns.filter((x) => x.kind === "task");
 
   const filtered = (): Row[] => {
-    let rows = data.rows.filter((r) => matchName(state.q, r.student.name));
+    let rows = data.rows.filter((r) => matchStudent(state.q, { name: r.student.name, login: r.student.login, group: r.group?.name }));
     const att = (r: Row) => r.cells.attestation?.status;
     const cs = (r: Row) => taskCols().map((x) => r.cells[x.id]);
     switch (state.st) {

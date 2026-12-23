@@ -302,9 +302,13 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
 
 
 def _sort_filter(rows: list[dict], q: str, sort: str, direction: str, flt: str) -> list[dict]:
-    if q:
-        nq = search_norm(q)
-        rows = [r for r in rows if nq in r["_search"]]
+    if search_norm(q):
+        if re.match(r"[0-9]", q.lstrip()):  # §11.2: с цифры — префикс номера группы по цифрам («52-5», «5255»)
+            d = re.sub(r"[^0-9]", "", q)
+            rows = [r for r in rows if re.sub(r"[^0-9]", "", r["group"]["name"]).startswith(d)]
+        else:
+            nq = search_norm(q)
+            rows = [r for r in rows if nq in r["_search"]]
     if flt == "blocked":
         rows = [r for r in rows if r["blocked"]]
     elif flt == "active":

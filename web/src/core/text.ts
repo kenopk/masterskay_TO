@@ -13,6 +13,27 @@ export function matchName(q: string, name: { last: string; first: string; middle
   return full.includes(nq) || rev.includes(nq);
 }
 
+/** Только цифры ASCII: «52-55» → «5255». */
+export function digitsOnly(s: string | null | undefined): string {
+  return (s ?? "").replace(/[^0-9]/g, "");
+}
+
+/** Запрос по группе — первый непробельный символ цифра (CONTRACT.md §11.2). */
+export function isGroupQuery(q: string | null | undefined): boolean {
+  return /^[0-9]/.test((q ?? "").trimStart());
+}
+
+/**
+ * Одно поле поиска в кабинете (CONTRACT.md §11.2), как на сервере (teacher._sort_filter):
+ * начинается с цифры — префикс номера группы по цифрам («5», «52-», «52-5», «5255»);
+ * иначе — часть фамилии/имени/отчества или логина (без регистра, ё = е). Пустой запрос — да.
+ */
+export function matchStudent(q: string, s: { name: { last: string; first: string; middle?: string | null }; login?: string; group?: string | null }): boolean {
+  if (!normName(q)) return true;
+  if (isGroupQuery(q)) return !!s.group && digitsOnly(s.group).startsWith(digitsOnly(q));
+  return matchName(q, s.name) || (!!s.login && normName(s.login).includes(normName(q)));
+}
+
 export const ruCollator = new Intl.Collator("ru", { sensitivity: "base", numeric: true });
 
 /** «Смирнов К.» */

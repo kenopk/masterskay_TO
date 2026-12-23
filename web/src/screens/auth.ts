@@ -4,17 +4,39 @@ import type { Me } from "../api/types.ts";
 import { btn, field, h, icon } from "../ui/dom.ts";
 import { groupField } from "../ui/group-field.ts";
 import { homeOf, logo } from "../ui/shell.ts";
+import { flag } from "../ui/sheet.ts";
+import { creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
 import type { Ctx } from "./ctx.ts";
 
 export function afterLogin(user: Me): void {
   location.hash = homeOf(user);
 }
 
+/** Декоративный фон синей панели (aria-hidden, правка 23.12): сетка чертежа/платы с координатами A–L / 01–08. */
+function posterBg(): HTMLElement {
+  const cols = "ABCDEFGHIJKL".split(""), rows = ["01", "02", "03", "04", "05", "06", "07", "08"];
+  return h("div", { class: "lp-bg", "aria-hidden": "true" },
+    h("div", { class: "lp-grid-cols" }, ...cols.map((c) => h("span", {}, c))),
+    h("div", { class: "lp-grid-rows" }, ...rows.map((r) => h("span", {}, r))));
+}
+
+/** Мотив постеров 320-летия СПб: цифры глав 01 · 02 · 03 лесенкой, внахлёст и за край, ч/б вырезка
+ *  SSD M.2 между слоями цифр (02 за деталью, 03 перед ней). Декор, aria-hidden. */
+function posterDigits320(): HTMLElement {
+  return h("div", { class: "deco lp-digits", "aria-hidden": "true" },
+    h("span", { class: "lpd d1" }, "01"), h("span", { class: "lpd d2" }, "02"),
+    h("img", { class: "lpd-img", src: "public/img/cutout-m2-up.png", alt: "" }),
+    h("span", { class: "lpd d3" }, "03"));
+}
+
 /** Плакат слева: «Мастерская КСиК» и одна фраза. */
 function poster(): HTMLElement {
   return h("section", { class: "login-poster", "aria-label": "О Мастерской" },
+    posterBg(), posterDigits320(),
+    flag(["МАСТЕРСКАЯ КСиК", "ПЕТРОВСКИЙ КОЛЛЕДЖ · САНКТ-ПЕТЕРБУРГ"], "lp-flag"),
     h("p", { class: "lp-title", role: "heading", "aria-level": "2" }, "Мастерская", h("br"), "КСиК"),
-    h("p", { class: "lp-lead" }, "Задания на настоящих фото плат и кристаллов. Ошибся — попробуй ещё, пока не будет 100 %."));
+    h("p", { class: "lp-lead" }, "Задания на настоящих фото плат и кристаллов. Ошибся — попробуй ещё, пока не будет 100 %."),
+    h("div", { class: "lp-credit" }, creditLine(CUTOUT_CREDITS.m2)));
 }
 
 export function passwordInput(id: string, ac: string, placeholder = ""): { wrap: HTMLElement; input: HTMLInputElement } {

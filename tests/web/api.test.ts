@@ -429,6 +429,14 @@ test("§12.4 лекции: список по главам, текст блока
   await registerStudent(api);
   const { chapters } = await api.lectures();
   assert.deepEqual(chapters, bank.lectureChapters ?? []);
+  // факты «Из лекций» (content/chapter-1/facts.json): каждый ведёт на существующий пункт лекции
+  const facts = chapters.find((c) => c.id === "ch1")?.lectureFacts ?? [];
+  assert.ok(facts.length >= 3, "у главы 1 есть факты");
+  for (const f of facts) {
+    assert.ok(bank.lectures?.[f.lectureId]?.sections.some((s) => s.id === f.anchor), `${f.id}: пункт ${f.anchor}`);
+    assert.ok(f.text.length > 0 && f.text.length <= 320);
+    assert.ok(!("answers" in f) && !("correct" in f));
+  }
   const first = chapters[0]?.lectures[0];
   if (!first) return; // лекций ещё нет в content/
   const { lecture } = await api.lecture(first.id);

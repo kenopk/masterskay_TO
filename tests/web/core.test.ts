@@ -53,3 +53,22 @@ test("ТАКТ: ступени не раскрывают ответ", () => {
   const ch = taktText({ ...base, engine: "choice", level: 1, payload: { multiple: false, options: [{ id: "a", text: "AM5" }] }, response: { selected: ["a"] }, marks: undefined });
   assert.match(ch, /AM5/);
 });
+
+// ---- «Из лекций» на экране «Главы» (правка 23.12) ----
+import { pickFacts, dayKey } from "../../web/src/core/facts.ts";
+import type { LectureFact } from "../../web/src/api/types.ts";
+
+const fact = (id: string, avoid: string[] = [], draft = false): LectureFact =>
+  ({ id, text: id, lectureId: "1.1", anchor: "1.1-p5", label: "Лекция 1.1, п. 5", section: "", draft, avoid });
+
+test("факты: не показываем подсказки к наряду, в котором студент; черновые — последними; набор стабилен за день", () => {
+  const all = [fact("a", ["wo-1.3"]), fact("b"), fact("c", ["wo-1.1"]), fact("d", [], true), fact("e")];
+  const got = pickFacts(all, new Set(["wo-1.3"]), "2026-12-23", 3);
+  assert.equal(got.length, 3);
+  assert.ok(got.every((f) => f.id !== "a"));
+  assert.ok(got.every((f) => !f.draft), "черновой факт не нужен, пока хватает проверенных");
+  assert.deepEqual(pickFacts(all, new Set(["wo-1.3"]), "2026-12-23", 3).map((f) => f.id), got.map((f) => f.id));
+  assert.equal(pickFacts(all, new Set(["wo-1.3", "wo-1.1"]), "2026-12-23", 9).at(-1)!.id, "d");
+  assert.deepEqual(pickFacts([], new Set(), "x", 3), []);
+  assert.equal(dayKey(new Date(2026, 11, 3)), "2026-12-03");
+});

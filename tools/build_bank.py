@@ -497,8 +497,56 @@ class Build:
                               "questionCount": len(lec["questions"])})
             if cards:
                 p = plan.get(no, {})
-                out.append({"id": cid, "no": no, "title": ch["title"] if ch else p.get("title", f"Глава {no}"),
-                            "state": "open" if ch else p.get("state", "soon"), "lectures": cards})
+                entry = {"id": cid, "no": no, "title": ch["title"] if ch else p.get("title", f"Глава {no}"),
+                         "state": "open" if ch else p.get("state", "soon"), "lectures": cards}
+                facts = self.build_facts(d.parent, wo_ids)
+                if facts:
+                    entry["lectureFacts"] = facts
+                out.append(entry)
+        return out
+
+    def build_facts(self, ch_dir: Path, wo_ids: set) -> list[dict]:
+        """chapter-N/facts.json → факты для колонки «Из лекций» на экране «Главы» (правка 23.12, SCHEMA.md §9.1).
+        Каждый факт ссылается на пункт уже собранной лекции; ответов к заданиям здесь нет (публичная часть банка)."""
+        f = ch_dir / "facts.json"
+        if not f.is_file():
+            return []
+        rel = f"{ch_dir.name}/facts.json"
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as e:
+            self.err(rel, f"не читается: {e}")
+            return []
+        out, seen = [], set()
+        for i, x in enumerate(data.get("facts", [])):
+            where = f"{rel}#{x.get('id', i)}"
+            fid, text, lid, sec = x.get("id"), (x.get("text") or "").strip(), x.get("lecture"), str(x.get("section", ""))
+            if not fid or fid in seen:
+                self.err(where, "нет id или повтор id")
+                continue
+            seen.add(fid)
+            lec = self.lectures.get(lid)
+            if not lec:
+                self.err(where, f"нет лекции {lid}")
+                continue
+            s = next((y for y in lec["sections"] if y["no"] == sec), None)
+            if not s:
+                self.err(where, f"в лекции {lid} нет пункта {sec}")
+                continue
+            if not text or len(text) > 320:
+                self.err(where, "текст факта пустой или длиннее 320 знаков")
+                continue
+            for rx, msg in _FORBIDDEN_MD:
+                if rx.search(text):
+                    self.err(where, msg)
+            avoid = [w for w in x.get("avoid", []) if isinstance(w, str)]
+            for w in avoid:
+                if w not in wo_ids:
+                    self.warn(where, f"avoid: нет наряда {w} в главе")
+            out.append({"id": fid, "text": text, "lectureId": lid, "anchor": s["id"],
+                        "label": f"Лекция {lid}, п. {sec}", "section": s["title"],
+                        "draft": bool(lec.get("status") and lec["status"].lower().startswith("черновик")),
+                        "avoid": avoid})
         return out
 
     def lecture_ref(self, ref):

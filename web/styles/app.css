@@ -277,6 +277,19 @@
   .login-poster { background: var(--poster-field); color: var(--poster-ink); padding: 56px 48px; display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; overflow: hidden; }
   .lp-title { font-weight: 900; font-size: clamp(3.4rem, 1.5rem + 6vw, 7.4rem); line-height: .86; letter-spacing: -0.045em; }
   .lp-lead { font-size: 1.25rem; max-width: 28em; font-weight: 600; }
+  /* декоративный фон синей панели (правка 23.12): только тон светлее поля (#80C1EA / белый с прозрачностью) —
+     фон под заголовком лишь светлеет, контраст чернил не падает. Размеры в cqi — «Крупный текст» фон не раздувает. */
+  .login-poster { position: relative; isolation: isolate; container-type: inline-size; }
+  .login-poster > :not(.lp-bg) { position: relative; z-index: 1; }
+  .lp-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; --lp-tone: color-mix(in srgb, var(--brand-oit-light) 55%, transparent); --lp-line: color-mix(in srgb, #FFFFFF 22%, transparent); --lp-label: color-mix(in srgb, var(--brand-oit-light) 90%, #FFFFFF);
+    background-image: linear-gradient(to right, var(--lp-line) 1px, transparent 1px), linear-gradient(to bottom, var(--lp-line) 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in srgb, #FFFFFF 9%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, #FFFFFF 9%, transparent) 1px, transparent 1px);
+    background-size: 8.333cqi 8.333cqi, 8.333cqi 8.333cqi, 2.083cqi 2.083cqi, 2.083cqi 2.083cqi; background-position: -1px -1px; }
+  /* сетка чертежа/платы с координатами A–L / 01–08 (как шелкография); без анимации */
+  .lp-grid-cols { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(12, 8.333cqi); }
+  .lp-grid-rows { position: absolute; top: 0; left: 0; display: grid; grid-template-rows: repeat(8, 8.333cqi); }
+  .lp-grid-cols span, .lp-grid-rows span { font-family: var(--font-mono); font-size: max(10px, 1cqi); font-weight: 700; color: var(--lp-label); padding: .6cqi .7cqi; }
+  .lp-grid-rows span:first-child { visibility: hidden; }
   .login-form { padding: 40px clamp(20px, 4vw, 64px); display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
   .lf-brand .logo { height: 48px; }
   .login-form h1 { font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); font-weight: 900; letter-spacing: -0.03em; margin-top: 12px; }
@@ -295,7 +308,9 @@
   }
 
   /* ===== Главы (spec п. 3) ===== */
-  .chapters { display: grid; grid-template-columns: minmax(0, 852px) minmax(280px, 310px); justify-content: space-between; gap: 40px; align-items: start; }
+  /* правка 23.12: справа колонка «Из лекций» шире и ближе — при 1920 поле больше не пустое */
+  .chapters { display: grid; grid-template-columns: minmax(0, 940px) minmax(320px, 680px); justify-content: start; column-gap: clamp(40px, 4.5vw, 96px); row-gap: 0; align-items: start; }
+  .ch-aside { display: grid; gap: 28px; align-content: start; padding-top: clamp(64px, 3.2rem + 2.4vw, 84px); min-width: 0; }
   .ch-main { display: grid; gap: 22px; min-width: 0; }
   .cont-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 2px solid var(--border-strong); border-left: 6px solid var(--accent-fill); padding: 22px 24px; background: var(--surface-default); }
   .cont-text { display: grid; gap: 6px; min-width: 0; }
@@ -316,13 +331,13 @@
   .ch-st .ic { width: 16px; height: 16px; }
   .ch-arrow { width: 24px; height: 24px; }
   .ch-soon { font-size: .95rem; }
-  .howto { background: var(--bg-subtle); padding: 22px 24px; display: grid; gap: 14px; align-self: start; margin-top: 84px; }
+  .howto { background: var(--bg-subtle); padding: 22px 24px; display: grid; gap: 14px; align-self: start; }
   .howto h2 { font-size: 1.2rem; font-weight: 800; }
   .howto ol { display: grid; gap: 10px; }
   .howto li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; font-size: .95rem; }
   .howto .n { font-weight: 900; font-size: 1.25rem; color: var(--brand-oit-deep); line-height: 1.1; }
   .howto .btn { width: fit-content; }
-  @media (max-width: 1100px) { .chapters { grid-template-columns: 1fr; } .howto { margin-top: 0; } .ch-aside { display: none; } }
+  @media (max-width: 1100px) { .chapters { grid-template-columns: 1fr; } .ch-aside { padding-top: 36px; } }
   @media (max-width: 720px) {
     .cont-card { flex-direction: column; align-items: stretch; padding: 16px; }
     .cont-btn { min-width: 0; width: 100%; }
@@ -926,4 +941,204 @@
     .act-page { display: block; background: #fff; padding: 0; }
     .act-paper { margin: 0; box-shadow: none; width: 100%; min-height: 190mm; break-inside: avoid; }
   }
+}
+
+/* ======================================================================================================
+   СТИЛЬ «ПЛАКАТ» (выбран заказчиком 23.12, «второй 100%»): основа Swiss v0.2 + мотив постеров 320-летия СПб.
+   — сетка чертежа только тонким фоном (на рабочих экранах — ещё тише, в кабинете преподавателя — нет);
+   — крупные плакатные цифры номера главы / наряда / лекции как акцент в заголовках, обрезаны краем (.big-digits, .num-chip);
+   — голубые плакатные блоки для главного действия (.poster-block, .cont-card, .ch-ribbon, шапка карточки аттестации).
+   Декор — .deco, aria-hidden, pointer-events: none. Текст на голубом — только чернила (#0D0D1E на #00B2EF ≈ 8,9:1),
+   ссылки #005C83 на белом 7,4:1; белого текста на голубом нет (кроме кнопки: белый на чернилах).
+   ====================================================================================================== */
+@layer base {
+  :root {
+    --grid-line: color-mix(in srgb, var(--text-primary) 3.5%, transparent);
+    --grid-line-quiet: color-mix(in srgb, var(--text-primary) 2.2%, transparent);
+  }
+}
+
+@layer components {
+  .deco { pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .flag { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 4px solid currentColor; font-family: var(--font-brand); font-weight: 700; letter-spacing: .06em; font-size: .75rem; line-height: 1.35; }
+  .big-digits { display: block; font-family: var(--font-text); font-weight: 900; line-height: .78; letter-spacing: -0.065em; white-space: nowrap; }
+
+  /* --- колонка «Из лекций»: крупные голубые номера, планка-флажок как на постере --- */
+  .facts { display: grid; gap: 18px; }
+  .fx-head { display: grid; gap: 2px; }
+  .fx-head h2 { font-size: clamp(1.9rem, 1.3rem + 1.4vw, 2.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+  .fx-kicker { font-family: var(--font-brand); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: var(--text-secondary); order: 2; margin-top: 6px; }
+  .fx-list { display: grid; gap: 0; border-top: 3px solid var(--border-strong); }
+  .fx { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 18px 0 20px; border-bottom: 1px solid var(--border-default); }
+  .fx-n { font-weight: 900; font-size: 4.4rem; line-height: .74; letter-spacing: -0.07em; color: var(--brand-oit-sky); }
+  .fx-body { display: grid; gap: 8px; min-width: 0; }
+  .fx-text { font-size: 1.08rem; font-weight: 500; line-height: 1.5; max-width: 60ch; }
+  .fx-ref { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; width: fit-content; font-size: .875rem; font-weight: 600; color: var(--text-link); text-decoration: none; }
+  .fx-ref .fx-label { text-decoration: underline; text-underline-offset: 3px; }
+  .fx-ref .fx-sec { color: var(--text-secondary); font-weight: 500; }
+  .fx-ref .ic { width: 16px; height: 16px; }
+  .fx-ref:hover .fx-label { color: var(--accent-strong); text-decoration-thickness: 2px; }
+  .fx-flag { color: var(--text-primary); border-left-color: var(--brand-oit-sky); }
+  @media (max-width: 720px) {
+    .fx:nth-child(n+3) { display: none; } .fx:nth-child(2) { border-bottom: 0; }
+    .fx { grid-template-columns: 52px minmax(0, 1fr); } .fx-n { font-size: 3rem; } .fx-text { font-size: .98rem; } .fx-ref .fx-sec { display: none; }
+  }
+
+  /* --- плакатный заголовок страницы: надзаголовок + крупный h1, цифры номера за правым краем (обрезаны сверху) --- */
+  .poster-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: end; position: relative; overflow: hidden; }
+  .poster-head > :not(.ph-digits) { grid-column: 1 / -1; }
+  .poster-head.has-digits > .back, .poster-head.has-digits > .ph-kicker { grid-column: 1; }
+  .poster-head .page-title { font-size: clamp(2.6rem, 1.6rem + 3vw, 4.2rem); letter-spacing: -0.05em; line-height: .92; padding-top: 4px; }
+  .ph-kicker { margin: 6px 0 4px; }
+  .ph-digits { grid-column: 2; grid-row: 1 / span 2; align-self: start; font-size: 7.5rem; margin: -.1em -.05em 0 0; color: var(--brand-oit-sky); }
+  @media (max-width: 720px) { .ph-digits { font-size: 4.6rem; } }
+
+  /* --- плакатный номер в полосе рабочего экрана: голубая плашка у левого края, цифры срезаны её низом --- */
+  .num-chip { display: flex; align-items: flex-end; align-self: stretch; overflow: hidden; background: var(--poster-field); color: var(--poster-ink);
+    margin-block: calc(-1 * var(--rb-py, 6px)); margin-left: calc(-1 * var(--pad)); padding: 0 6px 0 calc(var(--pad) - 4px); min-width: 64px; }
+  .num-chip > span { font-family: var(--font-text); font-weight: 900; font-size: 3.1rem; line-height: .74; letter-spacing: -0.07em; white-space: nowrap; margin-bottom: -.05em; }
+
+  /* --- голубой плакатный блок главного действия --- */
+  .poster-block { background: var(--poster-field); color: var(--poster-ink); border: 0; position: relative; overflow: hidden; isolation: isolate; }
+  .poster-block > :not(.big-digits) { position: relative; z-index: 1; }
+  .poster-block .muted, .poster-block .caps, .poster-block a:not(.btn), .poster-block .back { color: var(--poster-ink); }
+  .poster-block .pb-digits { position: absolute; z-index: 0; right: -.04em; bottom: -.22em; font-size: 15rem; color: var(--poster-ink); }
+  .poster-block .btn.primary, .cont-card .btn.primary, .rb-act .btn.primary { background: var(--poster-ink); border-color: var(--poster-ink); color: #FFFFFF; }
+  .poster-block .btn.primary:hover, .cont-card .btn.primary:hover, .rb-act .btn.primary:hover { background: #26263A; border-color: #26263A; color: #FFFFFF; }
+  .poster-block .btn:not(.primary) { border-color: var(--poster-ink); color: var(--poster-ink); }
+  .poster-block .btn:not(.primary):hover { background: color-mix(in srgb, #FFFFFF 22%, transparent); }
+
+  .sec-title { font-size: clamp(1.5rem, 1.2rem + .8vw, 1.9rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
+  .modal-title { font-weight: 900; letter-spacing: -0.03em; }
+}
+
+@layer screens {
+  /* сетка чертежа — только фоном. Рабочие экраны — тише; кабинет преподавателя и акт — без сетки */
+  main.page, main.login-page { background-color: var(--bg-canvas);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 96px 96px; background-position: -1px -1px; }
+  main.run { --grid-line: var(--grid-line-quiet); }
+  main.teacher, main.teacher-student, main.act-page { background-image: none; }
+
+  /* ===== вход и регистрация: цифры глав 01 · 02 · 03 лесенкой за край, ч/б вырезка M.2 между слоями ===== */
+  .lp-bg { --lp-line: color-mix(in srgb, #FFFFFF 16%, transparent); }
+  .login-poster > .lp-digits { position: absolute; z-index: 0; inset: 0; overflow: hidden; font-family: var(--font-text); font-weight: 900; line-height: .78; letter-spacing: -0.065em; color: var(--poster-ink); font-size: min(25cqi, 34dvh); }
+  .lpd { position: absolute; white-space: nowrap; }
+  .lpd.d1 { top: -.12em; right: 1.32em; z-index: 1; }
+  .lpd.d2 { top: .58em; right: .62em; z-index: 3; }
+  .lpd.d3 { top: 1.28em; right: -.18em; z-index: 3; }
+  /* вырезка перед «01» и за «02»: видна над и под «02», как деталь на постере за цифрами */
+  .lpd-img { position: absolute; z-index: 2; height: 1.9em; width: auto; top: .18em; right: 1.02em; transform: rotate(-12deg); filter: grayscale(1) contrast(1.12); }
+  .lp-flag { color: var(--poster-ink); margin: 5cqi 0 auto 0; }
+  .login-poster > .lp-credit { position: absolute; right: 18px; bottom: 6px; z-index: 1; max-width: 60%; }
+  .lp-credit .credit { margin: 0; font-size: .62rem; color: var(--poster-ink); text-align: right; }
+  .lp-credit .credit a { color: var(--poster-ink); }
+  .login-form h1 { font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem); letter-spacing: -0.045em; }
+  @media (max-width: 900px) {
+    .login-poster > .lp-digits { font-size: 15cqi; }
+    .lpd-img, .login-poster > .lp-credit { display: none; }
+    .login-poster { padding-top: calc(15cqi * 2.05 + 8px); }
+  }
+  @media (max-width: 720px) { .lp-flag { display: none; } .lp-grid-rows { display: none; } }
+
+  /* ===== Главы: крупный заголовок, «Продолжить» — плакат с гигантской цифрой главы за край ===== */
+  .chapters .page-title { font-size: clamp(3rem, 1.6rem + 4vw, 5.6rem); letter-spacing: -0.05em; line-height: .9; }
+  .cont-card { background: var(--poster-field); color: var(--poster-ink); border: 0; position: relative; overflow: hidden; isolation: isolate; flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 32px 30px; min-height: 240px; container-type: inline-size; }
+  .cont-card > :not(.cc-digits) { position: relative; z-index: 1; }
+  .cont-card .caps, .cont-card .muted { color: var(--poster-ink); }
+  .cont-card .cont-text { max-width: calc(100% - 400px); }
+  .cont-card h2 { font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .cont-card .cont-btn { min-width: 300px; }
+  .cc-digits { position: absolute; right: .04em; top: -.16em; font-size: 18rem; color: var(--poster-ink); z-index: 0; }
+  .ch-list { border-top-width: 3px; }
+  .ch-no { font-size: 3.4rem; letter-spacing: -0.06em; }
+  .ch-row { grid-template-columns: 104px minmax(0, 1fr) 28px; min-height: 104px; }
+  .ch-body h2 { font-size: 1.35rem; font-weight: 800; }
+  /* узкая карточка (телефон, «Крупный текст» при двух колонках): цифра главы — внизу справа, рядом с кнопкой,
+     кнопка не на всю ширину — текст цифра не перекрывает. Размер карточки — container query (MDN: CSS container queries). */
+  @container (max-width: 600px) {
+    .cont-card .cont-text { max-width: none; }
+    /* в px, а не rem: «Крупный текст» увеличивает кнопку, но не цифру — место под кнопку остаётся */
+    .cc-digits { font-size: 120px; top: auto; bottom: -.26em; right: -.04em; }
+    .cont-card .cont-btn { width: fit-content; min-width: min(200px, calc(100% - 116px)); max-width: calc(100% - 116px); padding-inline: 16px; }
+  }
+  @media (max-width: 720px) {
+    .cont-card { padding: 20px 16px; min-height: 0; align-items: stretch; }
+    .ch-no { font-size: 2.2rem; }
+    .ch-row { grid-template-columns: 62px minmax(0, 1fr) 20px; min-height: 84px; }
+  }
+
+  /* ===== Глава: голубая лента уже плакат; наряды и лекции — плакатные номера ===== */
+  .chapter .sec-title { margin-top: 36px; }
+  .chapter .lrows { border-top-width: 3px; }
+  .lrow { grid-template-columns: 76px minmax(0, 1fr) auto 24px; }
+  .lrow.off { grid-template-columns: 76px minmax(0, 1fr) auto; }
+  .lrow .lr-no.mono { font-family: var(--font-text); font-weight: 900; font-size: 1.9rem; letter-spacing: -0.06em; line-height: 1; }
+  .lrow .lr-no .ic { width: 26px; height: 26px; }
+  .ch-ribbon h1 { font-size: clamp(2.4rem, 1.4rem + 3vw, 3.6rem); letter-spacing: -0.045em; }
+  .rb-k { font-family: var(--font-brand); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  @media (max-width: 720px) {
+    /* кредит фото — обычной строкой под кнопкой, а не поверх неё */
+    .ch-ribbon { padding-bottom: 14px; }
+    .rb-credit { position: static; margin-top: 14px; }
+    .lrow, .lrow.off { grid-template-columns: 52px minmax(0, 1fr) 20px; }
+    .lrow .lr-no.mono { font-size: 1.4rem; }
+  }
+
+  /* ===== Лекция ===== */
+  .lec-head { margin-bottom: 4px; }
+  .poster-head .page-title.lec-title { font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.05; }
+
+  /* ===== Профиль / источники / доступность ===== */
+  .poster-head .page-title.name { font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem); letter-spacing: -0.045em; }
+  .tw-ch th { font-weight: 900; }
+
+  /* ===== задание, тренировка, аттестация: номер-плашка в полосе ===== */
+  .run-bar.has-chip { grid-template-columns: auto minmax(0, 1fr) minmax(260px, 760px) auto; }
+  .end-bar { --rb-py: 14px; }
+  .end-bar.has-chip { grid-template-columns: auto minmax(0, 1fr) minmax(260px, 520px); }
+  .end-bar .num-chip > span { font-size: 4.6rem; }
+  .end-title h1 { font-size: 2.2rem; letter-spacing: -0.04em; }
+  .exam .run-bar.has-chip { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .lay-q { background: transparent; }
+
+  /* наряд / раунд закрыт, «Все задания отвечены» — голубой плакат с номером за край */
+  .done-card.poster-block { justify-items: start; text-align: left; padding: 32px min(40%, 360px) 34px 36px; min-height: 260px; border: 0; }
+  .done-card.poster-block .stamp-big { color: var(--poster-ink); border-color: var(--poster-ink); }
+  .done-card.poster-block:not(:has(.pb-digits)) { padding-right: 36px; min-height: 0; }
+
+  /* вход в аттестацию: шапка карточки — голубой плакат с номером главы */
+  .code-card { border-top: 0; padding-top: 0; overflow: hidden; }
+  .cc-head { position: relative; overflow: hidden; isolation: isolate; margin: 0 -32px 4px; padding: 20px 32px 24px; background: var(--poster-field); color: var(--poster-ink); display: grid; gap: 8px; }
+  .cc-head > :not(.cc-head-digits) { position: relative; z-index: 1; max-width: calc(100% - 130px); }
+  .cc-head .back { color: var(--poster-ink); }
+  .cc-head h1 { line-height: 1.02; text-wrap: balance; }
+  .cc-head-digits { position: absolute; z-index: 0; right: -.04em; bottom: -.1em; font-size: 8rem; color: var(--poster-ink); }
+
+  @media (max-width: 720px) {
+    .run-bar.has-chip { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .run-bar.has-chip .num-chip { grid-row: 1 / span 2; }
+    .run-bar.has-chip .run-prog { grid-column: 2 / -1; grid-row: 2; }
+    .num-chip { min-width: 52px; }
+    .num-chip > span { font-size: 2.5rem; }
+    .end-bar.has-chip { grid-template-columns: auto minmax(0, 1fr); }
+    .end-bar .num-chip > span { font-size: 3.4rem; }
+    .end-title h1 { font-size: 1.7rem; }
+    .exam .run-bar.has-chip { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+    .exam .run-bar.has-chip .run-prog { grid-column: 2 / -1; grid-row: 2; }
+    .run-bar.has-chip .run-prog { grid-template-columns: auto minmax(0, 1fr); }
+    .run-bar.has-chip .seg-box { min-width: 0; }
+    .run-bar.has-chip .segs { gap: 2px; min-width: 0; }
+    .run-bar.has-chip .seg { min-width: 3px; }
+    .brand-game { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .done-card.poster-block { padding: 22px 16px 104px; margin: 20px var(--pad); min-height: 0; }
+    .done-card.poster-block:not(:has(.pb-digits)) { padding-bottom: 22px; }
+    .poster-block .pb-digits { font-size: 7.5rem; bottom: -.26em; }
+    .cc-head { margin: 0 -16px 4px; padding: 16px 16px 20px; }
+    .cc-head > :not(.cc-head-digits) { max-width: calc(100% - 96px); }
+    .cc-head-digits { font-size: 6rem; }
+  }
+
+  /* ===== кабинет преподавателя: декор только в заголовке (плакатный вес), таблица плотная ===== */
+  .teacher h1.display-s, .teacher-student .sc-name { font-weight: 900; letter-spacing: -0.045em; }
 }

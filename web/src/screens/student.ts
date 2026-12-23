@@ -1,12 +1,14 @@
 // Студент (design/lead/simplify-spec.md): «Главы» с карточкой «Продолжить» (п. 3), глава одним экраном (п. 4),
 // читалка лекций (п. 4.4, CONTRACT.md §12.4), профиль «Мои работы» (п. 11, §12.3), источники фото, доступность.
-import type { ChapterCard, ChapterDetail, WorkOrderCard } from "../api/types.ts";
+import type { ChapterCard, ChapterDetail, LectureChapter, WorkOrderCard } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { badge, btn, field, h, icon, link, segments, toast } from "../ui/dom.ts";
 import { isStaff, prefControls } from "../ui/shell.ts";
 import { posterDigits, creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
 import { block, inline, lectureHref } from "../ui/lecture.ts";
 import { worksTable } from "../ui/works.ts";
+import { bigDigits, flag, posterHead } from "../ui/sheet.ts";
+import { dayKey, pickFacts } from "../core/facts.ts";
 import { fmtDate, fullName, plural } from "../core/text.ts";
 import { passwordInput } from "./auth.ts";
 import type { Ctx } from "./ctx.ts";
@@ -30,7 +32,7 @@ function bar(pct: number, label: string): HTMLElement {
 
 // ======================= Главы (п. 3) =======================
 export async function chaptersScreen(c: Ctx): Promise<void> {
-  const { chapters } = await c.api.chapters();
+  const [{ chapters }, lec] = await Promise.all([c.api.chapters(), c.api.lectures().catch(() => ({ chapters: [] as LectureChapter[] }))]);
   const real = chapters.filter((x) => !x.id.startsWith("plan-"));
   const open = real.filter((x) => x.state === "open");
   const details = new Map((await Promise.all(open.map((x) => c.api.chapter(x.id).then((r) => r.chapter)))).map((d) => [d.id, d]));
@@ -50,7 +52,8 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
         h("p", { class: "caps" }, started ? "Продолжить" : "Начать"),
         h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · Наряд ${w.no} «${w.title}»`),
         started ? h("div", { class: "cont-prog" }, h("span", { class: "muted" }, `Задание ${Math.min(w.correct + 1, w.total)} из ${w.total}`), woSegs(w)) : h("p", { class: "muted" }, `${w.taskCount} ${plural(w.taskCount, "задание", "задания", "заданий")}`)),
-      link(started ? "Продолжить" : "Начать", `#/work-order/${w.id}`, { kind: "primary", iconEnd: "arrow", cls: "cont-btn" }));
+      link(started ? "Продолжить" : "Начать", `#/work-order/${w.id}`, { kind: "primary", iconEnd: "arrow", cls: "cont-btn" }),
+      bigDigits(nn2(cont.ch.no), "cc-digits"));
   } else if (cont && !staff && cont.ch.hasAttestation) {
     card = h("section", { class: "cont-card", "aria-labelledby": "cont-h" },
       h("div", { class: "cont-text" }, h("p", { class: "caps" }, "Все наряды закрыты"), h("h2", { id: "cont-h" }, `Аттестация главы ${cont.ch.no}`),
@@ -79,11 +82,36 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
     h("span", {}, "Пароль тебе задал преподаватель. Можно сменить его на свой — ", h("a", { href: "#/profile?password=1" }, "в профиле"), "."),
     h("button", { type: "button", class: "x-btn", "aria-label": "Скрыть подсказку", onclick: (e: Event) => { sessionStorage.setItem(pwKey, "1"); (e.currentTarget as HTMLElement).parentElement?.remove(); } }, icon("cross"))) : null;
 
+  // «Из лекций» (правка 23.12): факты главы, в которой студент сейчас; подсказки к текущему наряду не берём
+  const factCh = cont?.ch ?? ordered[0] ?? null;
+  const busy = new Set<string>(factCh ? realWo(factCh).filter((w) => w.status === "in_progress").map((w) => w.id) : []);
+  if (cont?.wo) busy.add(cont.wo.id);
+  const lc = factCh ? lec.chapters.find((x) => x.id === factCh.id) : undefined;
+  const facts = lc ? factsBlock(lc, busy) : null;
+
   c.root.className = "page chapters";
   c.root.append(
-    h("div", { class: "ch-main" }, h("h1", { class: "page-title" }, "Главы"), pwHint, card,
+    h("div", { class: "ch-main" },
+      h("h1", { class: "page-title" }, "Главы"), pwHint, card,
       h("ul", { class: "ch-list", role: "list" }, rows), soonLine),
-    how ?? h("div", { class: "ch-aside" }));
+    h("div", { class: "ch-aside" }, how, facts));
+}
+
+/** Колонка «Из лекций»: 3 факта (на телефоне 2 — лишние скрывает CSS), у каждого ссылка на пункт лекции. */
+function factsBlock(lc: LectureChapter, busy: ReadonlySet<string>): HTMLElement | null {
+  const list = pickFacts(lc.lectureFacts ?? [], busy, dayKey(), 3);
+  if (!list.length) return null;
+  return h("section", { class: "facts", "aria-labelledby": "facts-h" },
+    h("div", { class: "fx-head" },
+      h("p", { class: "fx-kicker mono" }, `Глава ${lc.no} · меняются каждый день`),
+      h("h2", { id: "facts-h" }, "Из лекций")),
+    h("ol", { class: "fx-list", role: "list" }, list.map((f, i) => h("li", { class: "fx" },
+      h("span", { class: "fx-n", "aria-hidden": "true" }, String(i + 1)),
+      h("div", { class: "fx-body" },
+        h("p", { class: "fx-text" }, f.text),
+        h("a", { class: "fx-ref", href: lectureHref(f.lectureId, f.anchor) },
+          h("span", { class: "fx-label" }, f.label), h("span", { class: "fx-sec" }, ` · ${f.section}`), icon("arrow")))))),
+    flag([`ЛЕКЦИИ ГЛАВЫ ${lc.no}`, "ПЕТРОВСКИЙ КОЛЛЕДЖ · САНКТ-ПЕТЕРБУРГ"], "fx-flag"));
 }
 
 function chapterRow(ch: ChapterCard, d: ChapterDetail | null): HTMLElement {
@@ -151,7 +179,8 @@ export async function chapterScreen(c: Ctx): Promise<void> {
 
 /** В списке — только начало пометки («черновик на проверку»); полный текст — на странице лекции. */
 function shortStatus(t: string): string {
-  const first = t.split(/[.;]/)[0]!.split(",")[0]!.trim();
+  // «пп. 10–23 восстановлены…» — точка после сокращения не конец фразы
+  const first = t.split(/;|,|\.(?=\s+[А-ЯЁA-Z])|\.$/)[0]!.trim();
   return first.length > 60 ? first.slice(0, 59) + "…" : first;
 }
 
@@ -164,9 +193,8 @@ export async function lectureScreen(c: Ctx): Promise<void> {
   const toc = l.sections.length > 2 ? h("nav", { class: "lec-toc", "aria-label": "Пункты лекции" }, h("p", { class: "caps" }, "Пункты"),
     h("ol", { role: "list" }, l.sections.map((s) => h("li", {}, h("a", { href: lectureHref(l.id, s.id), class: s.id === target ? "on" : "" }, s.no ? h("span", { class: "mono" }, s.no) : null, s.title))))) : null;
   const art = h("article", { class: "lec" },
-    h("a", { class: "back", href: `#/chapter/${l.chapterId}` }, icon("back"), `Глава ${chNo}`),
-    h("p", { class: "caps" }, `Лекция ${l.no}`),
-    h("h1", {}, l.title),
+    posterHead({ back: h("a", { class: "back", href: `#/chapter/${l.chapterId}` }, icon("back"), `Глава ${chNo}`),
+      kicker: `Лекция ${l.no}`, title: l.title, titleCls: "lec-title", digits: l.no, cls: "lec-head" }),
     l.status ? h("p", { class: "lec-status" }, l.status) : null,
     l.intro.map(block),
     l.sections.map((s) => h("section", { id: s.id, class: `lec-sec ${s.id === target ? "target" : ""}`, tabindex: "-1", "aria-labelledby": `${s.id}-h` },
@@ -189,7 +217,7 @@ export async function profileScreen(c: Ctx): Promise<void> {
   const side = h("aside", { class: "pf-side" }, passwordBlock(c), h("section", { class: "pf-box", "aria-labelledby": "set-h" }, h("h2", { id: "set-h" }, "Настройки"), prefControls()));
   if (staff) {
     c.root.className = "page profile";
-    c.root.append(h("div", { class: "pf-main" }, h("h1", { class: "page-title name" }, fullName(me.name)),
+    c.root.append(h("div", { class: "pf-main" }, posterHead({ title: fullName(me.name), titleCls: "name" }),
       h("p", { class: "mono muted" }, `${me.role === "admin" ? "администратор" : "преподаватель"} · логин ${me.login}`),
       h("p", { class: "pf-note" }, "Работы студентов — в ", h("a", { href: "#/t" }, "кабинете"), ".")), side);
     return;
@@ -198,7 +226,7 @@ export async function profileScreen(c: Ctx): Promise<void> {
   const drafts = new Set(chapters.filter((x) => x.draft).map((x) => x.id));
   c.root.className = "page profile";
   c.root.append(h("div", { class: "pf-main" },
-    h("h1", { class: "page-title name" }, fullName(me.name)),
+    posterHead({ title: fullName(me.name), titleCls: "name" }),
     h("p", { class: "mono muted" }, `группа ${me.group?.name ?? "—"} · логин ${me.login}`),
     h("h2", { class: "sec-title" }, "Мои работы"),
     worksTable(profile, { caption: "Мои работы: наряды, задания и аттестация с оценками", drafts })), side);
@@ -237,7 +265,7 @@ export async function creditsScreen(c: Ctx): Promise<void> {
   items.set("cut-dimm", { caption: "Вырезка для обложки главы (декор)", credit: CUTOUT_CREDITS.dimm });
   items.set("cut-m2", { caption: "Вырезка для итога аттестации (декор)", credit: CUTOUT_CREDITS.m2 });
   c.root.className = "page narrow";
-  c.root.append(h("h1", {}, "Источники фото"),
+  c.root.append(posterHead({ title: "Источники фото" }),
     h("p", { class: "lead" }, "В заданиях — только настоящие фото со свободными лицензиями (CC0, CC BY, CC BY-SA). Цветокоррекции и фильтров на фото заданий нет."),
     h("div", { class: "tbl-wrap", tabindex: "0", role: "region", "aria-label": "Фото и лицензии (прокрутка)" },
       h("table", { class: "tbl" }, h("caption", { class: "sr-only" }, "Фото и лицензии"),
@@ -250,7 +278,7 @@ export async function creditsScreen(c: Ctx): Promise<void> {
 
 export function accessibilityScreen(c: Ctx): void {
   c.root.className = "page narrow";
-  c.root.append(h("h1", {}, "Доступность"),
+  c.root.append(posterHead({ title: "Доступность" }),
     h("ul", { class: "prose" },
       h("li", {}, "Всё управляется с клавиатуры: Tab — по элементам, на фото — стрелки двигают прицел, Enter или пробел ставит отметку, плюс и минус меняют масштаб, 0 — вписать."),
       h("li", {}, "«Крупный текст» увеличивает шрифт на 25 %, «Анимация: выкл» останавливает движение (учитывается и системная настройка «уменьшить движение»)."),

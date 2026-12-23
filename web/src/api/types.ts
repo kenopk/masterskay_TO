@@ -191,7 +191,10 @@ export type LectureCard = { id: string; no: string; title: string; status: strin
   sections: { id: string; no: string | null; title: string }[]; questionCount: number };
 export type Lecture = { id: string; chapterId: string; no: string; title: string; status: string | null; workOrderId: string | null;
   intro: LectureBlock[]; sections: { id: string; no: string | null; title: string; blocks: LectureBlock[] }[]; questions: Inline[][] };
-export type LectureChapter = { id: string; no: number; title: string; state: "open" | "locked" | "soon"; lectures: LectureCard[] };
+/** Факт из лекции для колонки «Из лекций» на экране «Главы» (content/chapter-N/facts.json, SCHEMA.md §9.1).
+ *  avoid — наряды, где факт подсказал бы ответ: клиент не показывает его, пока студент в этом наряде. */
+export type LectureFact = { id: string; text: string; lectureId: string; anchor: string; label: string; section: string; draft: boolean; avoid: string[] };
+export type LectureChapter = { id: string; no: number; title: string; state: "open" | "locked" | "soon"; lectures: LectureCard[]; lectureFacts?: LectureFact[] };
 
 export type RegisterBody = { group: string; last: string; first: string; middle: string | null; login: string; password: string };
 export type FrequentError = { taskKey: string; label: string; wrongStudents: number; totalStudents: number; top: { label: string; count: number }[] };

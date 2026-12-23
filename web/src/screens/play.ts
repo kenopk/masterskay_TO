@@ -5,11 +5,13 @@ import { announce, btn, h, icon, link, modal, pad3, segments, toast } from "../u
 import { isStaff, logo } from "../ui/shell.ts";
 import { posterDigits, creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
 import { lectureHref } from "../ui/lecture.ts";
+import { bigDigits, numChip } from "../ui/sheet.ts";
 import { fmtDate } from "../core/text.ts";
 import { errorBox } from "./ctx.ts";
 import type { Ctx } from "./ctx.ts";
 import { TaskView, lectureLink } from "./task.ts";
 
+const nn2 = (n: number | string) => String(n).padStart(2, "0");
 const woOf = (ch: ChapterDetail, id: string | null) => {
   for (const s of ch.sections) { const w = s.workOrders.find((x) => x.id === id); if (w) return { w, s }; }
   return null;
@@ -66,13 +68,13 @@ export async function runScreen(c: Ctx): Promise<void> {
     // полоса наряда (spec п. 5): ← Наряд 1.3 «…» · Задание 4 из 9 + сегменты · Лекция
     const lecId = found?.w.lectureId ?? null;
     c.root.className = "page run";
-    c.root.append(h("div", { class: "run-bar" },
+    c.root.append(h("div", { class: "run-bar has-chip" }, numChip(found?.w.no ?? nn2(ch.no)),
       h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), h("span", {}, `Наряд ${found?.w.no ?? ""} «${found?.w.title ?? ""}»`)),
       h("div", { class: "run-prog" }, taskNo, segBox),
       lecId ? h("a", { class: "run-lec", href: lectureHref(lecId), target: "_blank", rel: "noopener" }, icon("book"), h("span", {}, "Лекция")) : h("span")), area);
   } else {
     c.root.className = "page run endless";
-    c.root.append(h("div", { class: "run-bar end-bar" },
+    c.root.append(h("div", { class: "run-bar end-bar has-chip" }, numChip(nn2(ch.no)),
       h("div", { class: "end-title" }, h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), `Глава ${ch.no}`),
         h("h1", {}, "Тренировка"), h("p", { class: "muted small" }, "Без оценки. Ошибка вернётся позже в другом варианте.")),
       h("div", { class: "run-prog" }, score, segBox)), area);
@@ -103,7 +105,7 @@ function woDone(ch: ChapterDetail, r: RunState): HTMLElement {
   const i = ws.findIndex((w) => w.id === r.workOrderId);
   const next = ws.slice(i + 1).find((w) => w.status !== "closed") ?? ws.find((w) => w.status !== "closed" && w.id !== r.workOrderId);
   announce("Наряд закрыт");
-  return h("section", { class: "done-card" },
+  return h("section", { class: "done-card poster-block" }, bigDigits(ws[i]?.no ?? nn2(ch.no), "pb-digits"),
     h("p", { class: "stamp-big", role: "img", "aria-label": "Наряд закрыт" }, icon("check"), "НАРЯД ЗАКРЫТ"),
     h("h2", {}, "Все задания решены верно."),
     h("p", { class: "muted" }, `С первой попытки: ${r.firstTryPct ?? "—"} %`),
@@ -112,7 +114,7 @@ function woDone(ch: ChapterDetail, r: RunState): HTMLElement {
 }
 
 function roundDone(c: Ctx, ch: ChapterDetail, r: RunState): HTMLElement {
-  return h("section", { class: "done-card" },
+  return h("section", { class: "done-card poster-block" }, bigDigits(nn2(ch.no), "pb-digits"),
     h("p", { class: "stamp-big" }, icon("check"), "РАУНД ЗАКРЫТ"),
     h("p", { class: "muted" }, `Верно ${r.correct} из ${r.total}`),
     btn("Ещё раунд", { kind: "primary", iconEnd: "arrow", onclick: async () => { try { const { run } = await c.api.startEndless(ch.id); location.hash = `#/run/${run.id}`; } catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось", "error"); } } }),
@@ -170,9 +172,11 @@ export async function attestationCodeScreen(c: Ctx): Promise<void> {
   const showCells = allClosed || demo;
   c.root.className = "page attest";
   c.root.append(h("section", { class: "code-card", "aria-labelledby": "code-h" },
-    h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), `Глава ${ch.no}`),
-    h("h1", { id: "code-h" }, `Аттестация · Глава ${ch.no}`),
-    h("p", { class: "muted" }, "40 минут · подсказок нет · нужно 80 %"),
+    h("div", { class: "cc-head" },
+      h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), `Глава ${ch.no}`),
+      h("h1", { id: "code-h" }, `Аттестация\u00a0· Глава\u00a0${ch.no}`),
+      h("p", {}, "40 минут · подсказок нет · нужно 80 %"),
+      bigDigits(nn2(ch.no), "cc-head-digits")),
     !allClosed ? h("p", { class: "soft-note" }, icon("lock"), h("span", {}, `Сначала закрой все наряды: ${closed} из ${ws.length}. `, h("a", { href: `#/chapter/${ch.id}` }, "К нарядам"))) : null,
     showCells ? [h("p", { class: "field-label", id: "code-l" }, "Код с доски"),
       h("div", { class: "code-cells", role: "group", "aria-labelledby": "code-l" }, cells.slice(0, 4), h("span", { class: "dash", "aria-hidden": "true" }, "–"), cells.slice(4)),
@@ -218,7 +222,7 @@ export async function examScreen(c: Ctx): Promise<void> {
   };
   upd();
   c.root.className = "page run exam";
-  c.root.append(h("div", { class: "run-bar" },
+  c.root.append(h("div", { class: "run-bar has-chip" }, numChip(nn2(st.exam.chapterId.replace(/\D/g, "") || "1")),
     h("div", { class: "run-prog" }, counter, segBox),
     timer,
     btn("Сдать", { kind: "secondary", onclick: async () => {
@@ -234,7 +238,7 @@ export async function examScreen(c: Ctx): Promise<void> {
     const nx = await c.api.next(st.exam.runId).catch((e) => { area.replaceChildren(errorBox(e)); return null; });
     if (!nx) return;
     if ("done" in nx) {
-      area.replaceChildren(h("section", { class: "done-card" }, h("h2", {}, "Все задания отвечены"), h("p", {}, "Нажми «Сдать», чтобы увидеть результат."), btn("Сдать", { kind: "primary", iconEnd: "arrow", onclick: () => void finish() })));
+      area.replaceChildren(h("section", { class: "done-card poster-block" }, h("h2", {}, "Все задания отвечены"), h("p", {}, "Нажми «Сдать», чтобы увидеть результат."), btn("Сдать", { kind: "primary", iconEnd: "arrow", onclick: () => void finish() })));
       return;
     }
     view = new TaskView({ api: c.api, attempt: nx.attempt, container: area, lecture: null,

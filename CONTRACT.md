@@ -357,10 +357,11 @@ ChapterProfile = { id, no, title,
 Источник — `content/chapter-N/lectures/N.M.md` (МЕТОДИСТЫ), формат — content/SCHEMA.md §9; `build_bank.py` разбирает Markdown в JSON-блоки (и для сервера, и для демо).
 | Метод, путь | Ответ 200 |
 |---|---|
-| `GET /lectures` | `{chapters: LectureChapter[]}` — главы с лекциями по `no`, в т. ч. будущие (`state` из плана) |
+| `GET /lectures` | `{chapters: LectureChapter[]}` — главы с лекциями по `no`, в т. ч. будущие (`state` из плана); у главы может быть `lectureFacts: LectureFact[]` (факты из лекций для экрана «Главы», content/SCHEMA.md §9.1, изменение 23.12 — сервер отдаёт как есть из банка) |
 | `GET /lectures/{id}` (`1.3`) | `{lecture: Lecture}` или 404 |
 ```ts
-LectureChapter = { id: "ch1", no, title, state: "open"|"locked"|"soon", lectures: LectureCard[] }
+LectureChapter = { id: "ch1", no, title, state: "open"|"locked"|"soon", lectures: LectureCard[], lectureFacts?: LectureFact[] }
+LectureFact = { id, text, lectureId: "1.3", anchor: "1.3-p9", label: "Лекция 1.3, п. 9", section, draft: boolean, avoid: ["wo-1.3"] }
 LectureCard = { id: "1.3", no: "1.3", title, status: string|null, workOrderId: "wo-1.3"|null, sections: {id, no, title}[], questionCount }
 Lecture = { id, chapterId, no, title, status, workOrderId, intro: Block[], sections: { id: "1.3-p4", no: "4"|null, title, blocks: Block[] }[],
             questions: Inline[][] }

@@ -1,0 +1,2657 @@
+{
+ "chapter-1/wo-1.1/t1": {
+  "base": "die",
+  "minStatus": "checked",
+  "skipFlags": [
+   "not-att"
+  ],
+  "asks": [
+   {
+    "id": "label",
+    "labels": {
+     "core": [
+      "core",
+      "Ядро"
+     ],
+     "l3": [
+      "l3",
+      "Кэш L3 (общий)"
+     ],
+     "gpu": [
+      "gpu",
+      "Встроенное графическое ядро"
+     ],
+     "sa": [
+      "sa",
+      "Системный агент"
+     ],
+     "phy_ddr": [
+      "phy",
+      "Интерфейс памяти DDR (PHY)"
+     ],
+     "fabric": [
+      "fabric",
+      "Infinity Fabric: связь с I/O-кристаллом и служебная логика"
+     ],
+     "pads": [
+      "pads",
+      "Контактные площадки"
+     ],
+     "rf": [
+      "rf",
+      "Радиочасть Wi-Fi/Bluetooth"
+     ],
+     "digital": [
+      "digital",
+      "Цифровая часть: ядра, ОЗУ, периферия"
+     ],
+     "logic": [
+      "logic",
+      "Цифровая логика (стандартные ячейки)"
+     ],
+     "otp": [
+      "otp",
+      "Память программ OTP"
+     ],
+     "flash": [
+      "flash",
+      "Флеш-память программ"
+     ],
+     "mem": [
+      "mem",
+      "Массив памяти"
+     ],
+     "analog": [
+      "analog",
+      "Аналоговые блоки"
+     ]
+    },
+    "ignore": [
+     "l2"
+    ],
+    "extra": [
+     [
+      "l1",
+      "Кэш L1",
+      "E-DIE-L1"
+     ],
+     [
+      "l2",
+      "Кэш L2",
+      "E-DIE-L2L3"
+     ],
+     [
+      "sb",
+      "Южный мост",
+      "E-DIE-SB"
+     ],
+     [
+      "nb",
+      "Северный мост",
+      "E-DIE-NB"
+     ],
+     [
+      "eeprom",
+      "EEPROM",
+      "E-DIE-MCU"
+     ],
+     [
+      "sata",
+      "Контроллер SATA",
+      "E-DIE-SB"
+     ],
+     [
+      "usb",
+      "Контроллер USB",
+      "E-DIE-IOD"
+     ],
+     [
+      "pcie",
+      "Контроллер PCIe",
+      "E-DIE-IOD"
+     ],
+     [
+      "hdmi",
+      "Контроллер HDMI",
+      "E-DIE-MCU"
+     ],
+     [
+      "adc",
+      "АЦП",
+      "E-DIE-MCU"
+     ],
+     [
+      "gpu",
+      "Встроенное графическое ядро",
+      "E-DIE-GPU"
+     ],
+     [
+      "rf",
+      "Радиочасть Wi-Fi",
+      "E-DIE-MCU"
+     ],
+     [
+      "flash",
+      "Флеш-память",
+      "E-DIE-MCU"
+     ],
+     [
+      "l3",
+      "Кэш L3 (общий)",
+      "E-DIE-MCU"
+     ]
+    ],
+    "perPhoto": 16,
+    "okText": "Верно. Все зоны кристалла подписаны.",
+    "defaultError": "E-LABEL-WRONG"
+   }
+  ]
+ },
+ "chapter-1/wo-1.1/t2": {
+  "base": "die",
+  "minStatus": "checked",
+  "mode": "single",
+  "skipFlags": [
+   "not-att"
+  ],
+  "asks": [
+   {
+    "id": "core",
+    "anyOf": [
+     "core"
+    ],
+    "title": "{subject}. Найди одно ядро процессора (любое).",
+    "okText": "Верно. Это одно из ядер.",
+    "errors": {
+     "l3": "E-DIE-CORE",
+     "gpu": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE"
+   },
+   {
+    "id": "l3",
+    "anyOf": [
+     "l3"
+    ],
+    "title": "{subject}. Найди кэш L3 (любой блок).",
+    "okText": "Верно. Это общий кэш L3.",
+    "errors": {
+     "core": "E-DIE-L3",
+     "fabric": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3"
+   },
+   {
+    "id": "gpu",
+    "anyOf": [
+     "gpu"
+    ],
+    "title": "{subject}. Найди встроенное графическое ядро.",
+    "okText": "Верно. Это встроенная графика.",
+    "errors": {
+     "sa": "E-DIE-GPU",
+     "core": "E-DIE-GPU"
+    },
+    "defaultError": "E-DIE-GPU"
+   },
+   {
+    "id": "sa",
+    "anyOf": [
+     "sa"
+    ],
+    "title": "{subject}. Найди системный агент.",
+    "okText": "Верно. В системном агенте контроллер памяти, линии PCIe, контроллер дисплея.",
+    "errors": {
+     "gpu": "E-DIE-SA"
+    },
+    "defaultError": "E-DIE-SA"
+   },
+   {
+    "id": "phy_ddr",
+    "anyOf": [
+     "phy_ddr"
+    ],
+    "title": "{subject}. Найди физический интерфейс памяти DDR (PHY).",
+    "okText": "Верно. Через этот PHY идут сигналы к модулям памяти.",
+    "errors": {
+     "phy_pcie": "E-DIE-PHYIO",
+     "soc": "E-DIE-PHYIO"
+    },
+    "defaultError": "E-DIE-PHY"
+   },
+   {
+    "id": "phy_pcie",
+    "anyOf": [
+     "phy_pcie"
+    ],
+    "title": "{subject}. Найди физический интерфейс PCIe (PHY).",
+    "okText": "Верно. Через этот PHY идут линии PCIe.",
+    "errors": {
+     "phy_ddr": "E-DIE-PHYIO",
+     "soc": "E-DIE-PHYIO"
+    },
+    "defaultError": "E-DIE-PHYIO"
+   },
+   {
+    "id": "fabric",
+    "anyOf": [
+     "fabric"
+    ],
+    "title": "{subject}. Найди полосу Infinity Fabric и служебной логики.",
+    "okText": "Верно. Это Infinity Fabric.",
+    "errors": {
+     "l3": "E-DIE-FABRIC"
+    },
+    "defaultError": "E-DIE-FABRIC"
+   },
+   {
+    "id": "soc",
+    "anyOf": [
+     "soc"
+    ],
+    "title": "{subject}. Найди центральную логику: Data Fabric и контроллеры.",
+    "okText": "Верно. Это Data Fabric и контроллеры.",
+    "errors": {
+     "phy_ddr": "E-DIE-LOGIC",
+     "phy_pcie": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC"
+   },
+   {
+    "id": "rf",
+    "anyOf": [
+     "rf"
+    ],
+    "title": "{subject}. Найди радиочасть Wi-Fi/Bluetooth.",
+    "okText": "Верно. Радиочасть видно по спиральным катушкам.",
+    "errors": {
+     "digital": "E-DIE-RF"
+    },
+    "defaultError": "E-DIE-RF"
+   },
+   {
+    "id": "digital",
+    "anyOf": [
+     "digital"
+    ],
+    "title": "{subject}. Найди цифровую часть (ядра, ОЗУ, периферия).",
+    "okText": "Верно. Это цифровая часть.",
+    "errors": {
+     "rf": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC"
+   },
+   {
+    "id": "logic",
+    "anyOf": [
+     "logic"
+    ],
+    "title": "{subject}. Найди цифровую логику (стандартные ячейки).",
+    "okText": "Верно. Это цифровая логика.",
+    "errors": {
+     "otp": "E-DIE-LOGIC",
+     "mem": "E-DIE-LOGIC",
+     "flash": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC"
+   },
+   {
+    "id": "otp",
+    "anyOf": [
+     "otp"
+    ],
+    "title": "{subject}. Найди память программ OTP (ровный массив).",
+    "okText": "Верно. Это массив памяти программ OTP.",
+    "errors": {
+     "logic": "E-DIE-MEM"
+    },
+    "defaultError": "E-DIE-MEM"
+   },
+   {
+    "id": "flash",
+    "anyOf": [
+     "flash"
+    ],
+    "title": "{subject}. Найди флеш-память программ (регулярный массив).",
+    "okText": "Верно. Это массив флеш-памяти.",
+    "errors": {
+     "logic": "E-DIE-MEM"
+    },
+    "defaultError": "E-DIE-MEM"
+   },
+   {
+    "id": "mem",
+    "anyOf": [
+     "mem"
+    ],
+    "title": "{subject}. Найди массив памяти (ровная повторяющаяся структура).",
+    "okText": "Верно. Это массив памяти.",
+    "errors": {
+     "logic": "E-DIE-MEM"
+    },
+    "defaultError": "E-DIE-MEM"
+   },
+   {
+    "id": "pads",
+    "anyOf": [
+     "pads"
+    ],
+    "title": "{subject}. Найди контактные площадки (любые).",
+    "okText": "Верно. Это контактные площадки.",
+    "errors": {
+     "digital": "E-DIE-PADS",
+     "rf": "E-DIE-PADS",
+     "logic": "E-DIE-PADS",
+     "otp": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS"
+   }
+  ]
+ },
+ "chapter-1/wo-1.1/t3": {
+  "minStatus": "checked",
+  "mode": "all",
+  "asks": [
+   {
+    "id": "cores",
+    "base": "die",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "core"
+    ],
+    "minCount": 2,
+    "title": "{subject}. Отметь все ядра.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-DIE-ALL",
+    "defaultError": "E-DIE-ALL",
+    "skipFlags": [
+     "not-att"
+    ]
+   },
+   {
+    "id": "l3",
+    "base": "die",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "l3"
+    ],
+    "minCount": 2,
+    "title": "{subject}. Отметь все блоки кэша L3.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-DIE-ALL",
+    "defaultError": "E-DIE-ALL",
+    "skipFlags": [
+     "not-att"
+    ]
+   },
+   {
+    "id": "phy",
+    "base": "die",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "phy_ddr",
+     "phy_pcie",
+     "phy_gddr",
+     "phy_misc"
+    ],
+    "minCount": 2,
+    "title": "{subject}. Отметь все физические интерфейсы (PHY).",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-DIE-ALL",
+    "defaultError": "E-DIE-ALL",
+    "skipFlags": [
+     "not-att"
+    ]
+   },
+   {
+    "id": "pads",
+    "base": "die",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "pads"
+    ],
+    "minCount": 2,
+    "title": "{subject}. Отметь все контактные площадки по краям.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-DIE-ALL",
+    "defaultError": "E-DIE-ALL",
+    "skipFlags": [
+     "not-att"
+    ]
+   },
+   {
+    "id": "mcu-btn",
+    "idFormat": "{short}-btn-all",
+    "base": "mcu",
+    "anyOf": [
+     "btn_boot",
+     "btn_reset",
+     "btn_user",
+     "btn_other"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все кнопки.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL",
+    "strict": [
+     "btn_boot",
+     "btn_reset",
+     "btn_user",
+     "btn_other"
+    ]
+   },
+   {
+    "id": "mcu-hdr",
+    "idFormat": "{short}-hdr-all",
+    "base": "mcu",
+    "anyOf": [
+     "pins",
+     "hdr_digital",
+     "hdr_analog",
+     "hdr_power",
+     "arduino",
+     "morpho"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все ряды выводов и разъёмы для проводов (по краям платы).",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL",
+    "skipPhotos": [
+     "mcu-bluepill"
+    ]
+   },
+   {
+    "id": "mcu-mcu",
+    "idFormat": "{short}-mcu-all",
+    "base": "mcu",
+    "anyOf": [
+     "mcu",
+     "stlink_mcu"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все микроконтроллеры (их больше одного).",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL"
+   },
+   {
+    "id": "mcu-icsp",
+    "idFormat": "{short}-icsp-all",
+    "base": "mcu",
+    "anyOf": [
+     "icsp"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все разъёмы ICSP.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL"
+   },
+   {
+    "id": "mcu-usb",
+    "idFormat": "{short}-usb-all",
+    "base": "mcu",
+    "anyOf": [
+     "usb"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все разъёмы USB.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL"
+   },
+   {
+    "id": "mcu-leds",
+    "idFormat": "{short}-leds-all",
+    "base": "mcu",
+    "anyOf": [
+     "leds"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все группы светодиодов.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL"
+   },
+   {
+    "id": "mcu-arduino",
+    "idFormat": "{short}-arduino-all",
+    "base": "mcu",
+    "anyOf": [
+     "arduino"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все гнёзда, совместимые с Arduino Uno.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL"
+   },
+   {
+    "id": "mcu-morpho",
+    "idFormat": "{short}-morpho-all",
+    "base": "mcu",
+    "anyOf": [
+     "morpho"
+    ],
+    "minCount": 2,
+    "title": "Плата {subject}. Отметь все разъёмы ST morpho.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-MCU-ALL",
+    "defaultError": "E-MCU-ALL"
+   }
+  ]
+ },
+ "chapter-1/wo-1.1/t9": {
+  "base": "mcu",
+  "minStatus": "checked",
+  "mode": "single",
+  "asks": [
+   {
+    "id": "mcu-target",
+    "needZones": [
+     "mcu",
+     "stlink_mcu"
+    ],
+    "title": "Плата {subject}. Найди целевой микроконтроллер платы (не программатор ST-LINK).",
+    "okText": "Верно. Это микроконтроллер.",
+    "errors": {
+     "uart": "E-MCU-PART",
+     "stlink_mcu": "E-MCU-PART",
+     "ldo": "E-MCU-PART",
+     "crystal": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "notZones": [],
+    "idFormat": "{short}-mcu",
+    "targets": [
+     "mcu"
+    ]
+   },
+   {
+    "id": "mcu",
+    "needZones": [
+     "mcu"
+    ],
+    "title": "Плата {subject}. Найди микроконтроллер.",
+    "okText": "Верно. Это микроконтроллер.",
+    "errors": {
+     "uart": "E-MCU-PART",
+     "stlink_mcu": "E-MCU-PART",
+     "ldo": "E-MCU-PART",
+     "crystal": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "notZones": [
+     "stlink_mcu"
+    ]
+   },
+   {
+    "id": "stlink_mcu",
+    "needZones": [
+     "stlink_mcu"
+    ],
+    "title": "Плата {subject}. Найди микроконтроллер встроенного программатора ST-LINK.",
+    "okText": "Верно. Это МК программатора ST-LINK (STM32F103).",
+    "errors": {
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "module",
+    "needZones": [
+     "module"
+    ],
+    "title": "Плата {subject}. Найди модуль с микроконтроллером под металлическим экраном.",
+    "okText": "Верно. Это модуль: под экраном МК и флеш-память.",
+    "errors": {
+     "uart": "E-MCU-PART",
+     "antenna": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "antenna",
+    "needZones": [
+     "antenna"
+    ],
+    "title": "Плата {subject}. Найди антенну Wi-Fi/Bluetooth.",
+    "okText": "Верно. Это антенна на плате модуля.",
+    "errors": {
+     "module": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "uart",
+    "needZones": [
+     "uart"
+    ],
+    "title": "Плата {subject}. Найди мост USB-UART (микросхему преобразователя USB в UART).",
+    "okText": "Верно. Это мост USB-UART.",
+    "errors": {
+     "mcu": "E-MCU-UART",
+     "module": "E-MCU-UART",
+     "ldo": "E-MCU-UART"
+    },
+    "defaultError": "E-MCU-UART"
+   },
+   {
+    "id": "ldo",
+    "needZones": [
+     "ldo"
+    ],
+    "title": "Плата {subject}. Найди стабилизатор напряжения (LDO).",
+    "okText": "Верно. Это линейный стабилизатор.",
+    "errors": {
+     "uart": "E-MCU-PART",
+     "crystal": "E-MCU-PART",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "crystal",
+    "needZones": [
+     "crystal"
+    ],
+    "title": "Плата {subject}. Найди резонатор, который задаёт тактовую частоту МК.",
+    "okText": "Верно. Это резонатор.",
+    "errors": {
+     "ldo": "E-MCU-PART",
+     "mcu": "E-MCU-PART"
+    },
+    "defaultError": "E-MCU-PART",
+    "skipPhotos": [
+     "mcu-nucleo-f401",
+     "mcu-nucleo-f411"
+    ]
+   },
+   {
+    "id": "usb",
+    "needZones": [
+     "usb"
+    ],
+    "title": "Плата {subject}. Найди разъём USB.",
+    "okText": "Верно. Это разъём USB: через него питание и прошивка.",
+    "errors": {},
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "btn_boot",
+    "needZones": [
+     "btn_boot"
+    ],
+    "title": "Плата {subject}. Найди кнопку BOOT (вход в режим прошивки).",
+    "okText": "Верно. BOOT: удерживают при сбросе, чтобы войти в загрузчик.",
+    "errors": {
+     "btn_reset": "E-MCU-BTN",
+     "btn_user": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "strict": [
+     "btn_boot",
+     "btn_reset",
+     "btn_user",
+     "btn_other"
+    ]
+   },
+   {
+    "id": "btn_reset",
+    "needZones": [
+     "btn_reset"
+    ],
+    "title": "Плата {subject}. Найди кнопку сброса (RESET, EN или RST).",
+    "okText": "Верно. Это кнопка сброса.",
+    "errors": {
+     "btn_boot": "E-MCU-BTN",
+     "btn_user": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "strict": [
+     "btn_boot",
+     "btn_reset",
+     "btn_user",
+     "btn_other"
+    ]
+   },
+   {
+    "id": "btn_user",
+    "needZones": [
+     "btn_user"
+    ],
+    "title": "Плата {subject}. Найди пользовательскую кнопку USER (B1).",
+    "okText": "Верно. USER: кнопка для своей программы.",
+    "errors": {
+     "btn_reset": "E-MCU-BTN",
+     "btn_boot": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN",
+    "strict": [
+     "btn_boot",
+     "btn_reset",
+     "btn_user",
+     "btn_other"
+    ]
+   },
+   {
+    "id": "swd",
+    "needZones": [
+     "swd"
+    ],
+    "title": "Плата {subject}. Найди разъём программирования и отладки SWD.",
+    "okText": "Верно. Это разъём SWD.",
+    "errors": {
+     "pins": "E-MCU-PROG",
+     "jp_stlink": "E-MCU-PROG",
+     "morpho": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "icsp",
+    "needZones": [
+     "icsp"
+    ],
+    "title": "Плата {subject}. Найди разъём внутрисхемного программирования ICSP.",
+    "okText": "Верно. Это разъём ICSP.",
+    "errors": {
+     "pins": "E-MCU-PROG",
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "boot_jp",
+    "needZones": [
+     "boot_jp"
+    ],
+    "title": "Плата {subject}. Найди перемычки BOOT0/BOOT1.",
+    "okText": "Верно. Перемычки BOOT0/BOOT1 выбирают, откуда загружаться.",
+    "errors": {
+     "btn_reset": "E-MCU-BTN"
+    },
+    "defaultError": "E-MCU-BTN"
+   },
+   {
+    "id": "jp_stlink",
+    "needZones": [
+     "jp_stlink"
+    ],
+    "title": "Плата {subject}. Найди перемычки ST-LINK/NUCLEO (CN2).",
+    "okText": "Верно. Перемычки CN2 подключают ST-LINK к целевому МК.",
+    "errors": {
+     "swd": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "dc_jack",
+    "needZones": [
+     "dc_jack"
+    ],
+    "title": "Плата {subject}. Найди гнездо внешнего питания (DC-jack).",
+    "okText": "Верно. Это гнездо питания.",
+    "errors": {},
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "uext",
+    "needZones": [
+     "uext"
+    ],
+    "title": "Плата {subject}. Найди разъём UEXT (10 выводов).",
+    "okText": "Верно. UEXT: UART, I²C и SPI на одном разъёме Olimex.",
+    "errors": {},
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "battery",
+    "needZones": [
+     "battery"
+    ],
+    "title": "Плата {subject}. Найди разъём для Li-Po аккумулятора.",
+    "okText": "Верно. Это разъём аккумулятора.",
+    "errors": {},
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "leds",
+    "needZones": [
+     "leds"
+    ],
+    "title": "Плата {subject}. Найди светодиоды индикации (RX, TX, L, питание).",
+    "okText": "Верно. Это светодиоды индикации.",
+    "errors": {},
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "rgb_led",
+    "needZones": [
+     "rgb_led"
+    ],
+    "title": "Плата {subject}. Найди адресуемый RGB-светодиод.",
+    "okText": "Верно. Это RGB-светодиод.",
+    "errors": {},
+    "defaultError": "E-MCU-PART"
+   },
+   {
+    "id": "hdr_digital",
+    "needZones": [
+     "hdr_digital"
+    ],
+    "title": "Плата {subject}. Найди разъёмы цифровых выводов DIGITAL (D0–D13).",
+    "okText": "Верно. Это разъёмы DIGITAL.",
+    "errors": {
+     "hdr_analog": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "hdr_analog",
+    "needZones": [
+     "hdr_analog"
+    ],
+    "title": "Плата {subject}. Найди разъёмы аналоговых входов ANALOG IN (A0–A5).",
+    "okText": "Верно. Это разъёмы ANALOG IN.",
+    "errors": {
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_power": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "hdr_power",
+    "needZones": [
+     "hdr_power"
+    ],
+    "title": "Плата {subject}. Найди разъёмы питания POWER (3,3 В, 5 В, GND, Vin).",
+    "okText": "Верно. Это разъёмы POWER.",
+    "errors": {
+     "hdr_digital": "E-MCU-PROG",
+     "hdr_analog": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "arduino",
+    "needZones": [
+     "arduino"
+    ],
+    "title": "Плата {subject}. Найди гнёзда, совместимые с Arduino Uno (любые).",
+    "okText": "Верно. Это гнёзда Arduino.",
+    "errors": {
+     "morpho": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "morpho",
+    "needZones": [
+     "morpho"
+    ],
+    "title": "Плата {subject}. Найди штыревые разъёмы ST morpho (любые).",
+    "okText": "Верно. Это разъёмы ST morpho.",
+    "errors": {
+     "arduino": "E-MCU-PROG"
+    },
+    "defaultError": "E-MCU-PROG"
+   },
+   {
+    "id": "pins",
+    "needZones": [
+     "pins"
+    ],
+    "title": "Плата {subject}. Найди ряд выводов платы (любой).",
+    "okText": "Верно. Это ряд выводов.",
+    "errors": {},
+    "defaultError": "E-MCU-PROG"
+   }
+  ]
+ },
+ "chapter-1/wo-1.2/t10": {
+  "base": "io",
+  "minStatus": "checked",
+  "mode": "all",
+  "skipFlags": [
+   "digits"
+  ],
+  "asks": [
+   {
+    "id": "usb",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "usb2",
+     "usb3",
+     "usb",
+     "usbc"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все порты USB (любые: Type-A и Type-C).",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL",
+    "sub": "Пара портов, стоящих вплотную, на этом фото считается одним объектом: одна отметка на пару."
+   },
+   {
+    "id": "audio",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "a_lineout",
+     "a_mic",
+     "a_linein",
+     "a_csub",
+     "a_rear",
+     "a_side",
+     "audio"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все аудиогнёзда.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL"
+   },
+   {
+    "id": "ps2",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "ps2",
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все порты PS/2.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL"
+   },
+   {
+    "id": "video",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "vga",
+     "dvi",
+     "hdmi",
+     "dp"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все видеовыходы (VGA, DVI, HDMI, DisplayPort).",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL"
+   },
+   {
+    "id": "rj45",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "rj45"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все сетевые порты RJ-45.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL"
+   },
+   {
+    "id": "com",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "com"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все последовательные порты COM.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL"
+   },
+   {
+    "id": "antenna",
+    "idFormat": "{short}-{id}-all",
+    "anyOf": [
+     "antenna"
+    ],
+    "minCount": 2,
+    "title": "Отметь на задней панели все разъёмы антенн Wi-Fi.",
+    "okText": "Верно. Отмечено всё: {count}.",
+    "errorsOther": "E-IO-ALL",
+    "defaultError": "E-IO-ALL"
+   }
+  ]
+ },
+ "chapter-1/wo-1.2/t9": {
+  "base": "io",
+  "minStatus": "checked",
+  "mode": "single",
+  "asks": [
+   {
+    "id": "ps2-ms",
+    "needZones": [
+     "ps2_ms"
+    ],
+    "title": "Найди на задней панели порт PS/2 для мыши.",
+    "okText": "Верно. Зелёный PS/2: мышь.",
+    "errors": {
+     "ps2": "E-IO-PS2",
+     "ps2_ms": "E-IO-PS2",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "ps2-kb",
+    "needZones": [
+     "ps2_kb"
+    ],
+    "title": "Найди на задней панели порт PS/2 для клавиатуры.",
+    "okText": "Верно. Фиолетовый PS/2: клавиатура.",
+    "errors": {
+     "ps2": "E-IO-PS2",
+     "ps2_ms": "E-IO-PS2",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "ps2",
+    "needZones": [
+     "ps2"
+    ],
+    "notZones": [
+     "ps2_ms",
+     "ps2_kb"
+    ],
+    "title": "Найди на задней панели порт PS/2.",
+    "okText": "Верно. Это порт PS/2.",
+    "errors": {
+     "ps2": "E-IO-PS2",
+     "ps2_ms": "E-IO-PS2",
+     "ps2_kb": "E-IO-PS2"
+    },
+    "defaultError": "E-IO-PS2",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "usb-any",
+    "anyOf": [
+     "usb2",
+     "usb3",
+     "usb"
+    ],
+    "title": "Найди на задней панели порт USB Type-A (любой).",
+    "okText": "Верно. Это порт USB Type-A.",
+    "errors": {
+     "usb2": "E-IO-USB",
+     "usb3": "E-IO-USB",
+     "usb": "E-IO-USB",
+     "usbc": "E-IO-USB",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "usb-usb3",
+    "needZones": [
+     "usb3",
+     "usb2"
+    ],
+    "targets": [
+     "usb3"
+    ],
+    "notZones": [
+     "usb"
+    ],
+    "title": "Найди на задней панели порт USB 3.x Type-A (любой).",
+    "okText": "Верно. Это порт USB 3.x.",
+    "errors": {
+     "usb2": "E-IO-USB",
+     "usb3": "E-IO-USB",
+     "usb": "E-IO-USB",
+     "usbc": "E-IO-USB",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "usb-usb2",
+    "needZones": [
+     "usb2",
+     "usb3"
+    ],
+    "targets": [
+     "usb2"
+    ],
+    "notZones": [
+     "usb"
+    ],
+    "title": "Найди на задней панели порт USB 2.0 (любой).",
+    "okText": "Верно. Это порт USB 2.0.",
+    "errors": {
+     "usb2": "E-IO-USB",
+     "usb3": "E-IO-USB",
+     "usb": "E-IO-USB",
+     "usbc": "E-IO-USB",
+     "rj45": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "usbc",
+    "needZones": [
+     "usbc"
+    ],
+    "title": "Найди на задней панели порт USB Type-C (любой).",
+    "okText": "Верно. Это порт USB Type-C.",
+    "errors": {
+     "usb2": "E-IO-USB",
+     "usb3": "E-IO-USB",
+     "usb": "E-IO-USB"
+    },
+    "defaultError": "E-IO-USB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "rj45",
+    "needZones": [
+     "rj45"
+    ],
+    "title": "Найди на задней панели сетевой порт RJ-45 (любой).",
+    "okText": "Верно. Это сетевой порт RJ-45.",
+    "errors": {
+     "usb2": "E-IO-NET",
+     "usb3": "E-IO-NET",
+     "usb": "E-IO-NET"
+    },
+    "defaultError": "E-IO-NET",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "vga",
+    "needZones": [
+     "vga"
+    ],
+    "title": "Найди на задней панели видеовыход VGA (D-Sub).",
+    "okText": "Верно. Это VGA.",
+    "errors": {
+     "dvi": "E-IO-VIDEO",
+     "hdmi": "E-IO-VIDEO",
+     "dp": "E-IO-VIDEO",
+     "com": "E-IO-VIDEO",
+     "game": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "dvi",
+    "needZones": [
+     "dvi"
+    ],
+    "title": "Найди на задней панели видеовыход DVI.",
+    "okText": "Верно. Это DVI.",
+    "errors": {
+     "vga": "E-IO-VIDEO",
+     "hdmi": "E-IO-VIDEO",
+     "dp": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "hdmi",
+    "needZones": [
+     "hdmi"
+    ],
+    "title": "Найди на задней панели видеовыход HDMI.",
+    "okText": "Верно. Это HDMI.",
+    "errors": {
+     "dp": "E-IO-VIDEO",
+     "dvi": "E-IO-VIDEO",
+     "vga": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "dp",
+    "needZones": [
+     "dp"
+    ],
+    "title": "Найди на задней панели видеовыход DisplayPort.",
+    "okText": "Верно. Это DisplayPort.",
+    "errors": {
+     "hdmi": "E-IO-VIDEO",
+     "dvi": "E-IO-VIDEO"
+    },
+    "defaultError": "E-IO-VIDEO",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "com",
+    "needZones": [
+     "com"
+    ],
+    "title": "Найди на задней панели последовательный порт COM (RS-232, любой).",
+    "okText": "Верно. Это порт COM (RS-232).",
+    "errors": {
+     "vga": "E-IO-DSUB",
+     "lpt": "E-IO-DSUB",
+     "game": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "lpt",
+    "needZones": [
+     "lpt"
+    ],
+    "title": "Найди на задней панели параллельный порт LPT (принтерный).",
+    "okText": "Верно. Это LPT.",
+    "errors": {
+     "com": "E-IO-DSUB",
+     "game": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "game",
+    "needZones": [
+     "game"
+    ],
+    "title": "Найди на задней панели игровой порт / MIDI.",
+    "okText": "Верно. Это игровой порт.",
+    "errors": {
+     "com": "E-IO-DSUB",
+     "vga": "E-IO-DSUB",
+     "lpt": "E-IO-DSUB"
+    },
+    "defaultError": "E-IO-DSUB",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "firewire",
+    "needZones": [
+     "firewire"
+    ],
+    "title": "Найди на задней панели порт FireWire (IEEE 1394).",
+    "okText": "Верно. Это FireWire.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "antenna",
+    "needZones": [
+     "antenna"
+    ],
+    "title": "Найди на задней панели разъём антенны Wi-Fi (любой).",
+    "okText": "Верно. Это разъём антенны.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "dc_in",
+    "needZones": [
+     "dc_in"
+    ],
+    "title": "Найди на задней панели гнездо питания DC-In.",
+    "okText": "Верно. Это гнездо питания.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "audio-lineout",
+    "needZones": [
+     "a_lineout"
+    ],
+    "title": "Найди на задней панели аудиогнездо линейного выхода (колонки, наушники).",
+    "okText": "Верно. Это линейный выход.",
+    "errors": {
+     "a_lineout": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_csub": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_side": "E-IO-AUDIO",
+     "audio": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "audio-mic",
+    "needZones": [
+     "a_mic"
+    ],
+    "title": "Найди на задней панели аудиогнездо микрофона.",
+    "okText": "Верно. Это вход микрофона.",
+    "errors": {
+     "a_lineout": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_csub": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_side": "E-IO-AUDIO",
+     "audio": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "audio-linein",
+    "needZones": [
+     "a_linein"
+    ],
+    "title": "Найди на задней панели аудиогнездо линейного входа.",
+    "okText": "Верно. Это линейный вход.",
+    "errors": {
+     "a_lineout": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_csub": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_side": "E-IO-AUDIO",
+     "audio": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "audio-csub",
+    "needZones": [
+     "a_csub"
+    ],
+    "title": "Найди на задней панели аудиогнездо центра и сабвуфера.",
+    "okText": "Верно. Это выход центр/сабвуфер.",
+    "errors": {
+     "a_lineout": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_csub": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_side": "E-IO-AUDIO",
+     "audio": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "audio-rear",
+    "needZones": [
+     "a_rear"
+    ],
+    "title": "Найди на задней панели аудиогнездо тыловых колонок.",
+    "okText": "Верно. Это выход тыловых колонок.",
+    "errors": {
+     "a_lineout": "E-IO-AUDIO",
+     "a_mic": "E-IO-AUDIO",
+     "a_linein": "E-IO-AUDIO",
+     "a_csub": "E-IO-AUDIO",
+     "a_rear": "E-IO-AUDIO",
+     "a_side": "E-IO-AUDIO",
+     "audio": "E-IO-AUDIO"
+    },
+    "defaultError": "E-IO-AUDIO",
+    "skipFlags": [
+     "digits",
+     "no-color"
+    ]
+   },
+   {
+    "id": "spdif-spdif",
+    "needZones": [
+     "spdif_opt"
+    ],
+    "title": "Найди на задней панели оптический выход S/PDIF.",
+    "okText": "Верно. Это оптический S/PDIF.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "spdif-coax",
+    "needZones": [
+     "spdif_coax"
+    ],
+    "title": "Найди на задней панели коаксиальный выход S/PDIF.",
+    "okText": "Верно. Это коаксиальный S/PDIF.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "btn-btn_cmos",
+    "needZones": [
+     "btn_cmos"
+    ],
+    "title": "Найди на задней панели кнопку Clear CMOS.",
+    "okText": "Верно. Это кнопка сброса настроек BIOS.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "btn-btn_flash",
+    "needZones": [
+     "btn_flash"
+    ],
+    "title": "Найди на задней панели кнопку прошивки BIOS (Flash BIOS).",
+    "okText": "Верно. Это кнопка Flash BIOS.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   },
+   {
+    "id": "btn-btn_flashback",
+    "needZones": [
+     "btn_flashback"
+    ],
+    "title": "Найди на задней панели кнопку BIOS FlashBack.",
+    "okText": "Верно. Это кнопка BIOS FlashBack.",
+    "errors": {},
+    "defaultError": "E-IO-OTHER",
+    "skipFlags": [
+     "digits"
+    ]
+   }
+  ]
+ },
+ "chapter-1/wo-1.3/t1": {
+  "base": "mb",
+  "minStatus": "checked",
+  "mode": "single",
+  "asks": [
+   {
+    "id": "dimm",
+    "needZones": [
+     "dimm"
+    ],
+    "title": "Найди на плате слот памяти DIMM (любой).",
+    "okText": "Верно. Это слот памяти DIMM.",
+    "errors": {},
+    "defaultError": "E-MB-DIMM"
+   },
+   {
+    "id": "pcie16",
+    "needZones": [
+     "pcie16"
+    ],
+    "title": "Найди на плате слот PCIe длиной x16 (любой, если их несколько).",
+    "okText": "Верно. Это слот PCIe x16.",
+    "errors": {
+     "pcie1": "E-MB-PCIE",
+     "pci": "E-MB-PCI",
+     "agp": "E-MB-AGP",
+     "m2": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-PCIE",
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "pcie1",
+    "needZones": [
+     "pcie1"
+    ],
+    "title": "Найди на плате короткий слот PCIe x1 (любой).",
+    "okText": "Верно. Это слот PCIe x1.",
+    "errors": {
+     "pcie16": "E-MB-PCIE",
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCIE",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "pci",
+    "needZones": [
+     "pci"
+    ],
+    "title": "Найди на плате слот шины PCI (не PCIe, любой).",
+    "okText": "Верно. Это слот PCI.",
+    "errors": {
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI",
+     "agp": "E-MB-AGP",
+     "isa": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "agp",
+    "needZones": [
+     "agp"
+    ],
+    "title": "Найди на плате слот AGP для видеокарты.",
+    "okText": "Верно. Это слот AGP.",
+    "errors": {
+     "pci": "E-MB-AGP",
+     "pcie16": "E-MB-AGP"
+    },
+    "defaultError": "E-MB-AGP",
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "isa",
+    "needZones": [
+     "isa"
+    ],
+    "title": "Найди на плате слот шины ISA (любой).",
+    "okText": "Верно. Это слот ISA.",
+    "errors": {
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-PCI",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "eps",
+    "needZones": [
+     "eps"
+    ],
+    "title": "Найди на плате разъём питания процессора ATX12V/EPS12V.",
+    "okText": "Верно. Это разъём питания процессора.",
+    "errors": {
+     "atx24": "E-MB-EPS",
+     "atx20": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-EPS"
+   },
+   {
+    "id": "sata",
+    "needZones": [
+     "sata"
+    ],
+    "title": "Найди на плате разъёмы SATA.",
+    "okText": "Верно. Это разъёмы SATA.",
+    "errors": {
+     "ide": "E-MB-IDE",
+     "m2": "E-MB-M2-SATA",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-SATA",
+    "skipPhotos": [
+     "mb-p5n32-e"
+    ]
+   },
+   {
+    "id": "ide",
+    "needZones": [
+     "ide"
+    ],
+    "title": "Найди на плате разъём IDE (40 контактов, любой).",
+    "okText": "Верно. Это разъём IDE.",
+    "errors": {
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE"
+   },
+   {
+    "id": "fdd",
+    "needZones": [
+     "fdd"
+    ],
+    "title": "Найди на плате разъём дисковода FDD.",
+    "okText": "Верно. Это разъём FDD.",
+    "errors": {
+     "ide": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-IDE"
+   },
+   {
+    "id": "cmos",
+    "needZones": [
+     "cmos"
+    ],
+    "title": "Найди на плате батарейку CMOS (CR2032).",
+    "okText": "Верно. Это батарейка CMOS.",
+    "errors": {},
+    "defaultError": "E-MB-CMOS"
+   },
+   {
+    "id": "chipset",
+    "needZones": [
+     "chipset"
+    ],
+    "title": "Найди на плате чипсет (или его радиатор).",
+    "okText": "Верно. Это чипсет.",
+    "errors": {
+     "m2": "E-CHIPSET",
+     "sio": "E-CHIPSET",
+     "vrm": "E-CHIPSET"
+    },
+    "defaultError": "E-CHIPSET"
+   },
+   {
+    "id": "nb",
+    "needZones": [
+     "nb"
+    ],
+    "title": "Найди на плате северный мост (или его радиатор).",
+    "okText": "Верно. Это северный мост.",
+    "errors": {
+     "sb": "E-MB-BRIDGE",
+     "vrm": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE"
+   },
+   {
+    "id": "sb",
+    "needZones": [
+     "sb"
+    ],
+    "title": "Найди на плате южный мост (или его радиатор).",
+    "okText": "Верно. Это южный мост.",
+    "errors": {
+     "nb": "E-MB-BRIDGE",
+     "bios": "E-MB-BRIDGE"
+    },
+    "defaultError": "E-MB-BRIDGE"
+   },
+   {
+    "id": "vrm",
+    "needZones": [
+     "vrm"
+    ],
+    "title": "Найди на плате преобразователь питания процессора VRM (или его радиатор).",
+    "okText": "Верно. Это VRM.",
+    "errors": {
+     "chipset": "E-MB-VRM",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-VRM"
+   },
+   {
+    "id": "bios",
+    "needZones": [
+     "bios"
+    ],
+    "title": "Найди на плате микросхему BIOS.",
+    "okText": "Верно. Это микросхема BIOS.",
+    "errors": {
+     "sio": "E-MB-BIOS",
+     "sb": "E-MB-BIOS",
+     "cmos": "E-MB-BIOS"
+    },
+    "defaultError": "E-MB-BIOS",
+    "skipPhotos": [
+     "mb-sniper-m5"
+    ]
+   },
+   {
+    "id": "sio",
+    "needZones": [
+     "sio"
+    ],
+    "title": "Найди на плате микросхему Super I/O.",
+    "okText": "Верно. Это Super I/O.",
+    "errors": {},
+    "defaultError": "E-CHIPSET"
+   },
+   {
+    "id": "usb_hdr",
+    "needZones": [
+     "usb_hdr"
+    ],
+    "title": "Найди на плате колодку USB 2.0 для передней панели (9 контактов).",
+    "okText": "Верно. Это колодка USB 2.0.",
+    "errors": {
+     "usb3_hdr": "E-MB-HDR",
+     "f_panel": "E-MB-HDR",
+     "audio_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR"
+   },
+   {
+    "id": "usb3_hdr",
+    "needZones": [
+     "usb3_hdr"
+    ],
+    "title": "Найди на плате колодку USB 3.x для передней панели (19 контактов).",
+    "okText": "Верно. Это колодка USB 3.x.",
+    "errors": {
+     "usb_hdr": "E-MB-HDR",
+     "atx24": "E-MB-HDR",
+     "atx20": "E-MB-HDR",
+     "sata": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR"
+   },
+   {
+    "id": "f_panel",
+    "needZones": [
+     "f_panel"
+    ],
+    "title": "Найди на плате колодку передней панели F_PANEL.",
+    "okText": "Верно. Это F_PANEL.",
+    "errors": {
+     "usb_hdr": "E-MB-HDR",
+     "usb3_hdr": "E-MB-HDR",
+     "audio_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR"
+   },
+   {
+    "id": "cpu_fan",
+    "needZones": [
+     "cpu_fan"
+    ],
+    "title": "Найди на плате колодку вентилятора процессора CPU_FAN.",
+    "okText": "Верно. Это CPU_FAN.",
+    "errors": {
+     "eps": "E-MB-HDR",
+     "usb_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR"
+   },
+   {
+    "id": "audio_hdr",
+    "needZones": [
+     "audio_hdr"
+    ],
+    "title": "Найди на плате колодку передней аудиопанели HD Audio.",
+    "okText": "Верно. Это колодка HD Audio.",
+    "errors": {
+     "usb_hdr": "E-MB-HDR",
+     "f_panel": "E-MB-HDR"
+    },
+    "defaultError": "E-MB-HDR"
+   },
+   {
+    "id": "m2",
+    "needZones": [
+     "m2"
+    ],
+    "title": "Найди на плате слот M.2 (или его радиатор).",
+    "okText": "Верно. Это слот M.2.",
+    "errors": {
+     "sata": "E-MB-M2-SATA",
+     "pcie16": "E-MB-M2-PCIE",
+     "chipset": "E-MB-M2"
+    },
+    "defaultError": "E-MB-M2"
+   },
+   {
+    "id": "io",
+    "needZones": [
+     "io"
+    ],
+    "title": "Найди на плате блок разъёмов задней панели (I/O).",
+    "okText": "Верно. Это задняя панель.",
+    "errors": {},
+    "defaultError": "E-MB-IO"
+   },
+   {
+    "id": "post_led",
+    "needZones": [
+     "post_led"
+    ],
+    "title": "Найди на плате индикатор POST-кодов.",
+    "okText": "Верно. Это индикатор POST-кодов.",
+    "errors": {},
+    "defaultError": "E-FIND-WRONG"
+   },
+   {
+    "id": "btn_pwr",
+    "needZones": [
+     "btn_pwr"
+    ],
+    "title": "Найди на плате кнопку включения на плате.",
+    "okText": "Верно. Это кнопка включения.",
+    "errors": {},
+    "defaultError": "E-FIND-WRONG"
+   },
+   {
+    "id": "atx24",
+    "idFormat": "{short}-atx",
+    "needZones": [
+     "atx24"
+    ],
+    "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+    "okText": "Верно. Это основной разъём питания ATX.",
+    "errors": {
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX"
+   },
+   {
+    "id": "atx20",
+    "idFormat": "{short}-atx",
+    "needZones": [
+     "atx20"
+    ],
+    "title": "Найди на плате основной разъём питания платы ATX (20 контактов).",
+    "okText": "Верно. Это основной разъём питания ATX.",
+    "errors": {
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-MB-ATX"
+   }
+  ]
+ },
+ "chapter-1/wo-1.3/t2": {
+  "base": "mb",
+  "minStatus": "checked",
+  "mode": "all",
+  "skipFlags": [
+   "not-att"
+  ],
+  "asks": [
+   {
+    "id": "dimm",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "dimm"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все слоты памяти DIMM.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {},
+    "defaultError": "E-MB-ALL"
+   },
+   {
+    "id": "pcie16",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "pcie16"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все слоты PCIe длиной x16.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "pcie1": "E-MB-PCIE",
+     "pci": "E-MB-PCI",
+     "agp": "E-MB-AGP",
+     "m2": "E-MB-PCIE-M2",
+     "sata": "E-MB-PCIE-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "pcie1",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "pcie1"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все короткие слоты PCIe x1.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "pcie16": "E-MB-PCIE",
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "pci",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "pci"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все слоты шины PCI (не PCIe).",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "pcie16": "E-MB-PCI",
+     "pcie1": "E-MB-PCI",
+     "agp": "E-MB-AGP",
+     "isa": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "isa",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "isa"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все слоты шины ISA.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "pci": "E-MB-PCI"
+    },
+    "defaultError": "E-MB-ALL",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d"
+    ]
+   },
+   {
+    "id": "eps",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "eps"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все разъёмы питания процессора ATX12V/EPS12V.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "atx24": "E-MB-EPS",
+     "atx20": "E-MB-EPS",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-MB-ALL"
+   },
+   {
+    "id": "sata",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "sata"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все разъёмы SATA (все группы).",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "ide": "E-MB-IDE",
+     "m2": "E-MB-M2-SATA",
+     "usb3_hdr": "E-MB-SATA"
+    },
+    "defaultError": "E-MB-ALL",
+    "skipPhotos": [
+     "mb-p5n32-e"
+    ]
+   },
+   {
+    "id": "ide",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "ide"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все разъёмы IDE.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "fdd": "E-MB-IDE",
+     "sata": "E-MB-IDE",
+     "atx24": "E-MB-IDE",
+     "atx20": "E-MB-IDE"
+    },
+    "defaultError": "E-MB-ALL"
+   },
+   {
+    "id": "vrm",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "vrm"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все радиаторы VRM.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "chipset": "E-MB-VRM",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-MB-ALL"
+   },
+   {
+    "id": "bios",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "bios"
+    ],
+    "minCount": 2,
+    "title": "Отметь на плате все микросхемы BIOS.",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "sio": "E-MB-BIOS",
+     "sb": "E-MB-BIOS",
+     "cmos": "E-MB-BIOS"
+    },
+    "defaultError": "E-MB-ALL"
+   },
+   {
+    "id": "m2",
+    "idFormat": "{short}-{id}-all",
+    "needZones": [
+     "m2"
+    ],
+    "minCount": 1,
+    "title": "Отметь на плате все слоты M.2 (они могут быть под радиаторами).",
+    "okText": "Верно. Отмечено всё: {count} шт.",
+    "errors": {
+     "sata": "E-MB-M2-SATA",
+     "pcie16": "E-MB-M2-PCIE",
+     "chipset": "E-MB-M2"
+    },
+    "defaultError": "E-MB-ALL",
+    "photos": [
+     "board-atx",
+     "mb-z490-i",
+     "mb-b450-tuf",
+     "mb-ab350m"
+    ]
+   }
+  ]
+ },
+ "chapter-1/wo-1.3/t3": {
+  "base": "mb",
+  "minStatus": "checked",
+  "skipFlags": [
+   "not-att"
+  ],
+  "asks": [
+   {
+    "id": "dimm",
+    "needZones": [
+     "dimm"
+    ],
+    "minCount": 2,
+    "title": "Сколько слотов памяти DIMM на этой плате? Введи число.",
+    "okText": "Верно. На этой плате {count}.",
+    "defaultError": "E-MB-COUNT"
+   },
+   {
+    "id": "pcie16",
+    "needZones": [
+     "pcie16"
+    ],
+    "minCount": 2,
+    "title": "Сколько слотов PCIe длиной x16 на этой плате? Введи число.",
+    "okText": "Верно. На этой плате {count}.",
+    "defaultError": "E-MB-COUNT",
+    "skipPhotos": [
+     "mb-dsbv-d",
+     "board-atx"
+    ]
+   },
+   {
+    "id": "pci",
+    "needZones": [
+     "pci"
+    ],
+    "minCount": 2,
+    "title": "Сколько слотов шины PCI (не PCIe) на этой плате? Введи число.",
+    "okText": "Верно. На этой плате {count}.",
+    "defaultError": "E-MB-COUNT",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d",
+     "board-atx"
+    ]
+   },
+   {
+    "id": "pcie1",
+    "needZones": [
+     "pcie1"
+    ],
+    "minCount": 2,
+    "title": "Сколько коротких слотов PCIe x1 на этой плате? Введи число.",
+    "okText": "Верно. На этой плате {count}.",
+    "defaultError": "E-MB-COUNT",
+    "notZones": [
+     "slot_unknown"
+    ],
+    "skipPhotos": [
+     "mb-dsbv-d",
+     "board-atx"
+    ]
+   }
+  ]
+ },
+ "chapter-1/wo-1.3/t4": {
+  "minStatus": "checked",
+  "asks": [
+   {
+    "id": "cpu",
+    "base": "socket",
+    "attr": "socket",
+    "table": {
+     "Socket 7": "Intel Pentium (P54C, MMX), AMD K5 и K6",
+     "Socket A": "AMD Athlon, Athlon XP, Duron",
+     "Socket 370": "Intel Pentium III и Celeron (Coppermine, Tualatin)",
+     "Socket 478": "Intel Pentium 4 и Celeron (Northwood, Prescott)",
+     "LGA775": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad",
+     "LGA771": "Intel Xeon 5000, 5100, 5300 и 5400",
+     "LGA1156": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)",
+     "LGA1150": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)",
+     "AM2": "AMD Athlon 64, Athlon 64 X2, Sempron",
+     "AM3": "AMD Phenom II и Athlon II",
+     "AM3+": "AMD FX",
+     "FM1": "AMD A4, A6, A8 первого поколения (Llano)",
+     "AM4": "AMD Ryzen 1000–5000",
+     "LGA1200": "Intel Core 10 и 11 поколения",
+     "LGA1700": "Intel Core 12, 13 и 14 поколения",
+     "LGA1851": "Intel Core Ultra 200S",
+     "AM5": "AMD Ryzen 7000, 8000 и 9000"
+    },
+    "title": "На фото сокет {socket}. Какие процессоры в него ставят?",
+    "okText": "Верно. {socket}: {right}.",
+    "wrongError": "E-SOCK-GEN",
+    "errorsIf": [
+     {
+      "when": {
+       "socket": "LGA1700"
+      },
+      "text": "Ultra",
+      "code": "E-SOCK-ARL"
+     }
+    ]
+   },
+   {
+    "id": "mem",
+    "base": "socket",
+    "attr": "socket",
+    "table": {
+     "AM4": "DDR4",
+     "AM5": "только DDR5",
+     "LGA1200": "DDR4",
+     "LGA1700": "DDR4 или DDR5, в зависимости от модели платы",
+     "LGA1851": "только DDR5"
+    },
+    "wrong": [
+     "DDR4",
+     "только DDR5",
+     "DDR4 или DDR5, в зависимости от модели платы",
+     "DDR3"
+    ],
+    "title": "На фото сокет {socket}. Какую память поддерживает эта платформа?",
+    "okText": "Верно. {socket}: {right}.",
+    "wrongError": "E-SOCK-MEM"
+   },
+   {
+    "id": "type",
+    "base": "socket",
+    "attr": "socket",
+    "table": {
+     "Socket 7": "ножки у процессора, в сокете отверстия",
+     "Socket A": "ножки у процессора, в сокете отверстия",
+     "Socket 370": "ножки у процессора, в сокете отверстия",
+     "Socket 478": "ножки у процессора, в сокете отверстия",
+     "LGA775": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA771": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1156": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1150": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "AM2": "ножки у процессора, в сокете отверстия",
+     "AM3": "ножки у процессора, в сокете отверстия",
+     "AM3+": "ножки у процессора, в сокете отверстия",
+     "FM1": "ножки у процессора, в сокете отверстия",
+     "AM4": "ножки у процессора, в сокете отверстия",
+     "LGA1200": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1700": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1851": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "AM5": "подпружиненные контакты в сокете, у процессора плоские площадки"
+    },
+    "wrong": [
+     "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "ножки у процессора, в сокете отверстия",
+     "процессор припаян к плате шариками",
+     "контакты на краю процессора, как у слота"
+    ],
+    "vars": {
+     "contacts": {
+      "Socket 7": "PGA",
+      "Socket A": "PGA",
+      "Socket 370": "PGA",
+      "Socket 478": "PGA",
+      "LGA775": "LGA",
+      "LGA771": "LGA",
+      "LGA1156": "LGA",
+      "LGA1150": "LGA",
+      "AM2": "PGA",
+      "AM3": "PGA",
+      "AM3+": "PGA",
+      "FM1": "PGA",
+      "AM4": "PGA",
+      "LGA1200": "LGA",
+      "LGA1700": "LGA",
+      "LGA1851": "LGA",
+      "AM5": "LGA"
+     }
+    },
+    "title": "На фото сокет {socket}. Где у этой платформы контакты?",
+    "okText": "Верно. {socket}: сокет {contacts}.",
+    "errorsByText": {
+     "подпружиненные контакты в сокете, у процессора плоские площадки": "E-SOCK-TYPE",
+     "ножки у процессора, в сокете отверстия": "E-SOCK-TYPE"
+    }
+   },
+   {
+    "id": "mb-cpu",
+    "idFormat": "{short}-cpu",
+    "base": "mb",
+    "attr": "socket",
+    "table": {
+     "Socket 7": "Intel Pentium (P54C, MMX), AMD K5 и K6",
+     "Socket A": "AMD Athlon, Athlon XP, Duron",
+     "Socket 370": "Intel Pentium III и Celeron (Coppermine, Tualatin)",
+     "Socket 478": "Intel Pentium 4 и Celeron (Northwood, Prescott)",
+     "LGA775": "Intel Pentium 4, Pentium D, Core 2 Duo и Core 2 Quad",
+     "LGA771": "Intel Xeon 5000, 5100, 5300 и 5400",
+     "LGA1156": "Intel Core i3, i5, i7 первого поколения (Lynnfield, Clarkdale)",
+     "LGA1150": "Intel Core 4-го и 5-го поколения (Haswell, Broadwell)",
+     "AM2": "AMD Athlon 64, Athlon 64 X2, Sempron",
+     "AM3": "AMD Phenom II и Athlon II",
+     "AM3+": "AMD FX",
+     "FM1": "AMD A4, A6, A8 первого поколения (Llano)",
+     "AM4": "AMD Ryzen 1000–5000",
+     "LGA1200": "Intel Core 10 и 11 поколения",
+     "LGA1700": "Intel Core 12, 13 и 14 поколения",
+     "LGA1851": "Intel Core Ultra 200S",
+     "AM5": "AMD Ryzen 7000, 8000 и 9000"
+    },
+    "title": "На этой плате сокет {socket}. Какие процессоры в него ставят?",
+    "okText": "Верно. {socket}: {right}.",
+    "wrongError": "E-SOCK-GEN"
+   },
+   {
+    "id": "mb-type",
+    "idFormat": "{short}-type",
+    "base": "mb",
+    "attr": "socket",
+    "table": {
+     "Socket 7": "ножки у процессора, в сокете отверстия",
+     "Socket A": "ножки у процессора, в сокете отверстия",
+     "Socket 370": "ножки у процессора, в сокете отверстия",
+     "Socket 478": "ножки у процессора, в сокете отверстия",
+     "LGA775": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA771": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1156": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1150": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "AM2": "ножки у процессора, в сокете отверстия",
+     "AM3": "ножки у процессора, в сокете отверстия",
+     "AM3+": "ножки у процессора, в сокете отверстия",
+     "FM1": "ножки у процессора, в сокете отверстия",
+     "AM4": "ножки у процессора, в сокете отверстия",
+     "LGA1200": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1700": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "LGA1851": "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "AM5": "подпружиненные контакты в сокете, у процессора плоские площадки"
+    },
+    "wrong": [
+     "подпружиненные контакты в сокете, у процессора плоские площадки",
+     "ножки у процессора, в сокете отверстия",
+     "процессор припаян к плате шариками"
+    ],
+    "k": 3,
+    "needZones": [
+     "socket"
+    ],
+    "vars": {
+     "contacts": {
+      "Socket 7": "PGA",
+      "Socket A": "PGA",
+      "Socket 370": "PGA",
+      "Socket 478": "PGA",
+      "LGA775": "LGA",
+      "LGA771": "LGA",
+      "LGA1156": "LGA",
+      "LGA1150": "LGA",
+      "AM2": "PGA",
+      "AM3": "PGA",
+      "AM3+": "PGA",
+      "FM1": "PGA",
+      "AM4": "PGA",
+      "LGA1200": "LGA",
+      "LGA1700": "LGA",
+      "LGA1851": "LGA",
+      "AM5": "LGA"
+     }
+    },
+    "title": "На этой плате сокет {socket}. Где у этой платформы контакты?",
+    "okText": "Верно. {socket}: сокет {contacts}.",
+    "errorsByText": {
+     "подпружиненные контакты в сокете, у процессора плоские площадки": "E-SOCK-TYPE",
+     "ножки у процессора, в сокете отверстия": "E-SOCK-TYPE"
+    }
+   }
+  ]
+ },
+ "chapter-1/wo-1.3/t9": {
+  "minStatus": "checked",
+  "mode": "single",
+  "asks": [
+   {
+    "id": "contacts",
+    "base": "socket",
+    "needZones": [
+     "contacts"
+    ],
+    "title": "Сокет {socket}. Найди контактное поле сокета (подпружиненные контакты LGA).",
+    "okText": "Верно. Это контактное поле LGA.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "holes",
+    "base": "socket",
+    "needZones": [
+     "holes"
+    ],
+    "title": "Сокет {socket}. Найди поле гнёзд под ножки процессора (PGA).",
+    "okText": "Верно. Это поле гнёзд PGA: ножки у процессора.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "lever",
+    "base": "socket",
+    "needZones": [
+     "lever"
+    ],
+    "title": "Сокет {socket}. Найди рычаг фиксации процессора.",
+    "okText": "Верно. Это рычаг.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "frame",
+    "base": "socket",
+    "needZones": [
+     "frame"
+    ],
+    "title": "Сокет {socket}. Найди прижимную рамку сокета.",
+    "okText": "Верно. Это прижимная рамка.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "load_plate",
+    "base": "socket",
+    "needZones": [
+     "load_plate"
+    ],
+    "title": "Сокет {socket}. Найди прижимную пластину (она поднята).",
+    "okText": "Верно. Это прижимная пластина.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "cavity",
+    "base": "socket",
+    "needZones": [
+     "cavity"
+    ],
+    "title": "Сокет {socket}. Найди центральную нишу сокета с SMD-конденсаторами.",
+    "okText": "Верно. Это центральная ниша.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "label",
+    "base": "socket",
+    "needZones": [
+     "label"
+    ],
+    "title": "Сокет {socket}. Найди надпись с названием сокета.",
+    "okText": "Верно. Это надпись с названием сокета.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "silk",
+    "base": "socket",
+    "needZones": [
+     "silk"
+    ],
+    "title": "Сокет {socket}. Найди надпись с названием сокета на плате.",
+    "okText": "Верно. Это надпись с названием сокета.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "housing",
+    "base": "socket",
+    "needZones": [
+     "housing"
+    ],
+    "title": "Сокет {socket}. Найди пластиковый корпус сокета.",
+    "okText": "Верно. Это корпус сокета.",
+    "errorsOther": "E-SOCK-PART",
+    "defaultError": "E-SOCK-PART"
+   },
+   {
+    "id": "socket",
+    "base": "mb",
+    "needZones": [
+     "socket"
+    ],
+    "title": "Найди на плате процессорный сокет.",
+    "okText": "Верно. Это процессорный сокет.",
+    "errors": {
+     "nb": "E-MB-SOCKET",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET"
+   },
+   {
+    "id": "cooler",
+    "base": "mb",
+    "needZones": [
+     "cooler"
+    ],
+    "title": "Найди на плате место установки процессора (сокет закрыт кулером).",
+    "okText": "Верно. Процессор и сокет под этим кулером.",
+    "errors": {
+     "nb": "E-MB-SOCKET",
+     "chipset": "E-MB-SOCKET"
+    },
+    "defaultError": "E-MB-SOCKET"
+   }
+  ]
+ },
+ "chapter-2/wo-2.11/t4": {
+  "base": "mb",
+  "minStatus": "checked",
+  "mode": "single",
+  "skipPhotos": [
+   "mb-cuv4x-c"
+  ],
+  "asks": [
+   {
+    "id": "atx",
+    "idFormat": "{id}-{short}",
+    "anyOf": [
+     "atx24",
+     "atx20"
+    ],
+    "title": "Найди разъём, в который вставляют основной кабель питания платы ATX 24-pin.",
+    "okText": "Верно. Это основной разъём питания платы ATX.",
+    "errors": {
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG"
+   }
+  ]
+ },
+ "chapter-2/wo-2.12/t5": {
+  "base": "mb",
+  "minStatus": "checked",
+  "mode": "single",
+  "skipPhotos": [
+   "mb-cuv4x-c"
+  ],
+  "asks": [
+   {
+    "id": "fan",
+    "idFormat": "{id}-{short}",
+    "needZones": [
+     "cpu_fan"
+    ],
+    "title": "Найди колодку вентилятора процессора CPU_FAN.",
+    "okText": "Верно. К CPU_FAN подключают вентилятор кулера процессора.",
+    "errors": {
+     "eps": "E-MB-HDR",
+     "usb_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-FIND-WRONG"
+   }
+  ]
+ },
+ "chapter-2/wo-2.8/t1": {
+  "base": "mb",
+  "minStatus": "checked",
+  "mode": "single",
+  "skipPhotos": [
+   "mb-cuv4x-c"
+  ],
+  "asks": [
+   {
+    "id": "eps",
+    "idFormat": "{id}-{short}",
+    "needZones": [
+     "eps"
+    ],
+    "title": "Найди разъём питания процессора (EPS12V / ATX12V).",
+    "okText": "Верно. От этого разъёма питается цепь VRM процессора.",
+    "errors": {
+     "atx24": "E-MB-ATX",
+     "atx20": "E-MB-ATX",
+     "cpu_fan": "E-MB-EPS"
+    },
+    "defaultError": "E-FIND-WRONG"
+   },
+   {
+    "id": "vrm",
+    "idFormat": "{id}-{short}",
+    "needZones": [
+     "vrm"
+    ],
+    "title": "Найди цепь питания процессора VRM (или её радиатор).",
+    "okText": "Верно. VRM стоит вокруг сокета и превращает +12 В в напряжение ядра.",
+    "errors": {
+     "chipset": "E-MB-VRM",
+     "nb": "E-MB-VRM"
+    },
+    "defaultError": "E-FIND-WRONG"
+   },
+   {
+    "id": "chip",
+    "idFormat": "{id}-{short}",
+    "anyOf": [
+     "chipset",
+     "sb"
+    ],
+    "title": "Найди чипсет (южный мост) или его радиатор.",
+    "okText": "Верно. Через чипсет работают SATA, часть M.2, USB, звук и сеть.",
+    "errors": {
+     "vrm": "E-CHIPSET",
+     "sio": "E-CHIPSET",
+     "m2": "E-CHIPSET"
+    },
+    "defaultError": "E-FIND-WRONG"
+   }
+  ]
+ }
+}

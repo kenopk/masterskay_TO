@@ -56,7 +56,7 @@ content/chapter-1/attestation.json (+ .answers.json)   аттестация: п�
 ```
 - Координаты — **доли 0..1 исходного снимка** (x вправо, y вниз), полигон ≥ 3 точек. Миниатюра и оригинал дают одинаковые доли, если пропорции те же.
 - **Размечаем всё значимое** на снимке, у каждой зоны имя («Ты отметил: <имя>»). Зона `background` — подпись промаха.
-- `zonesStatus`: `none` → `draft` (условно, с макетов) → `verified` (проверено по оригиналу и руководству платы). Сейчас все — `draft`.
+- `zonesStatus` — сводка по зонам фото (худший статус зоны): `none` (зон нет) · `draft` · `checked` · `verified`. Статус каждой зоны и её `kind` — §10.
 - Лицензии — только CC0 / PD / CC BY / CC BY-SA; автор обязателен (схема не пропустит другое).
 
 ## 6. Варианты и «100 вариантов»
@@ -108,3 +108,70 @@ content/chapter-1/attestation.json (+ .answers.json)   аттестация: п�
 `text` — дословно или близко к тексту пункта лекции, до 320 знаков, без разметки и без новых цифр. `section` — номер `## N.` в лекции. `avoid` — наряды, где факт подсказал бы ответ (клиент прячет факт, пока студент в этом наряде); пункты, на которых стоят задания нарядов и аттестации, в факты не берём.
 Сборка (ошибка: нет лекции/пункта, повтор id, пустой или длинный текст; предупреждение: нет наряда из `avoid`) кладёт их в `lectureChapters[].lectureFacts: [{id, text, lectureId, anchor, label: "Лекция 1.3, п. 9", section, draft, avoid}]` (`draft` — лекция со статусом «черновик», такие факты идут последними). Ответов к заданиям в фактах нет. Поле названо `lectureFacts`, а не `facts`: `"facts"` — ключ ответов движка диагностики, тест test_bank проверяет, что его нет в публичном банке.
 
+
+## 10. Общие базы фото и словарь зон — ПРОГРАММИСТ, 23.12.2026 (план ИСКАТЕЛЯ research/finder/photo-plan-100.md §3)
+Фото больше не принадлежат заданию. Каждое фото лежит в одной **базе** (по предмету), на нём размечены **все видимые зоны**
+по единому словарю, а задание берёт из базы все фото, где есть нужные зоны (§11).
+
+**Реестр** — по-прежнему `content/media/photos.json` (одна запись на фото); у записи новые поля:
+```json
+"mb-ab350m": { "file": "mb-ab350m.jpg", "width": 1280, "height": 960, "caption": "…", "credit": {…},
+  "base": "mb", "subject": "Материнская плата mATX ASRock AB350M Pro4 (AM4, 2017)", "attrs": {"socket": "AM4"}, "flags": [],
+  "zonesStatus": "checked", "phash": "c3e1…", "batch": "mb-2026-12-24-a", "commonsFile": "ASRock AB350M Pro4.jpg",
+  "zones": [ {"id": "dimm1", "kind": "dimm", "status": "checked", "name": "слот DIMM (DDR4)", "poly": [[…]]},
+             {"id": "background", "kind": "background", "name": "текстолит, здесь ничего нет", "background": true} ] }
+```
+- `base`: `mb` Б-МП · `socket` Б-СОК · `io` Б-IO · `die` Б-КР · `mcu` Б-МК · `stand` Б-СТ. Отдельных файлов баз нет: база — это фильтр реестра по `base`.
+- `subject` — как называть снимок в формулировке (`{subject}`); `attrs` — свойства снимка для вопросов по атрибуту (`socket`); `flags`: `digits` (на снимке цифры автора — не для «найди»), `no-color` (порты без цвета), `not-att` (размыто, не для аттестации).
+- **Зона**: `id` — уникален на фото (`dimm1`, `dimm2` — это две зоны одного вида); `kind` — **единый id вида из словаря** базы; `status`:
+  `draft` — размечено → `checked` — проверено вторым агентом → `verified` — подтвердил заказчик. В игру идут зоны со статусом ≥ `minStatus` задания (по умолчанию `checked`).
+  Перевод 23.12: все 1015 прежних зон получили `kind` (синонимы сведены) и `status: checked`; 195 зон — `draft`: 176 помечены разметчиком
+  `confidence: low` (`chapter-1/zones/*.json`) и все зоны `board-atx` (прямоугольники «на глаз»). Скрипт перевода — `tools/migrate_photo_bases.py` (повторяемый).
+- **Словарь** — `content/media/zone-kinds.json` (база → `kinds` → `{name}`; там же код базы и цель по числу фото). Сборка проверяет: у фото с `base` каждая зона имеет `kind` из словаря базы и `status`. Нового вида зоны нет в словаре — попроси ПРОГРАММИСТА добавить (одна строка JSON).
+- Фото с длинной стороной < 1000 px в pool не берутся. Новые фото добавляет только `tools/add_photos.py` (формат партии — `research/finder/batch-format.md`).
+
+| База | Что на фото | Цель | kind (единый id зоны) | Старые id → kind |
+|---|---|---|---|---|
+| **Б-МП** `mb` | Материнские платы целиком, вид сверху (ATX, mATX, ITX, AT, серверные) | 300 | `socket`, `cooler`, `cooler_mount`, `dimm`, `pcie16`, `pcie1`, `pci`, `agp`, `isa`, `slot_unknown`, `atx24`, `atx20`, `eps`, `molex`, `sata`, `ide`, `fdd`, `m2`, `cmos`, `clr_cmos`, `chipset`, `nb`, `sb`, `vrm`, `vrm_fan`, `bios`, `sio`, `gpu_chip`, `usb_hdr`, `usb3_hdr`, `f_panel`, `cpu_fan`, `cha_fan`, `aio_pump`, `audio_hdr`, `rgb_hdr`, `com_hdr`, `game_hdr`, `io`, `post_led`, `btn_pwr`, `btn_reset`, `btn_memok`, `antenna`, `background` | socket1/2→socket; dimm1…6, dimm_a1…b2→dimm; pcie16_N→pcie16; pcie1_N→pcie1; pci_N→pci; isa_N→isa; eps1/eps2/eps8/eps_1/eps_2→eps; sata_*→sata; ide1/ide2→ide; vrm1…3, vrm_left/top→vrm; bios_m/bios_b→bios; m2_N, m2_heatsink→m2; io_cover→io; btn_start→btn_pwr; btn_rst→btn_reset; com→com_hdr; rgb→rgb_hdr; vga (видеочип)→gpu_chip; slot*, left_conn→slot_unknown |
+| **Б-СОК** `socket` | Процессорные сокеты крупным планом | 150 | `contacts`, `holes`, `lever`, `frame`, `load_plate`, `cavity`, `label`, `silk`, `housing`, `caps`, `dimm`, `dimm_label`, `background` | id зон = kind |
+| **Б-IO** `io` | Задние панели ПК фронтально | 100 | `ps2_ms`, `ps2_kb`, `ps2`, `usb2`, `usb3`, `usb`, `usbc`, `rj45`, `vga`, `dvi`, `hdmi`, `dp`, `com`, `lpt`, `game`, `firewire`, `esata`, `spdif_opt`, `spdif_coax`, `antenna`, `dc_in`, `btn_cmos`, `btn_flash`, `btn_flashback`, `a_lineout`, `a_mic`, `a_linein`, `a_csub`, `a_rear`, `a_side`, `audio`, `background` | a_* — по названию зоны (линейный выход/микрофон/линейный вход/центр/тыл/боковые); usb* — по названию (3.x/красный → usb3, 2.0 → usb2, иначе usb); usbc_* → usbc; com1/com2 → com; rj45_* → rj45; spdif, optical → spdif_opt; coax → spdif_coax; ant1/ant2 → antenna |
+| **Б-КР** `die` | Кристаллы микросхем (ЦП, GPU, МК) | 150 | `core`, `cpu_cluster`, `l2`, `l3`, `gpu`, `sa`, `phy_ddr`, `phy_pcie`, `phy_gddr`, `phy_misc`, `fabric`, `ifop`, `soc`, `umc`, `io_block`, `io_cells`, `pads`, `logic`, `digital`, `rf`, `analog`, `adc`, `dac`, `mem`, `flash`, `otp`, `rom`, `ram`, `mem_aux`, `other`, `background` | core1…4, core1a…2d, core_tl/tr/bl/br, core_l1…r4→core; l2_*→l2; l3, l3_1/2, l3a…c→l3; gpu_a/b→gpu; phy, ddr_phy→phy_ddr; pcie_phy→phy_pcie; gddr_top/bot→phy_gddr; pads_*→pads; analog*, osc, mixed→analog; ram, sram→ram; io, io_right→io_block; io_cells, io_left→io_cells; apu_rest→other |
+| **Б-МК** `mcu` | Платы микроконтроллеров (Arduino, ESP32, STM32, отечественные) | 150 | `mcu`, `stlink_mcu`, `module`, `antenna`, `uart`, `ldo`, `crystal`, `crystal_stlink`, `usb`, `btn_boot`, `btn_reset`, `btn_user`, `btn_other`, `swd`, `icsp`, `boot_jp`, `jp_stlink`, `dc_jack`, `uext`, `battery`, `leds`, `rgb_led`, `led_misc`, `hdr_digital`, `hdr_analog`, `hdr_power`, `arduino`, `morpho`, `pins`, `marking`, `loose_header`, `background` | mcu_a/b→mcu; usb_a/b, usbc→usb; btn_reset/rst/en/a/b→btn_reset; btn_left/right→btn_other; icsp_a/b→icsp; leds_a/b→leds; arduino_l/r→arduino; morpho_l/r→morpho; pins_*→pins; led_*, ld1/ld2→led_misc; label, logo, logo_st→marking |
+| **Б-СТ** `stand` | Стенд UART: ошибки проводки (своя съёмка) | 100 | `board`, `module`, `usb_uart`, `pin_rx`, `pin_tx`, `pin_gnd`, `pin_vcc`, `wire_rx`, `wire_tx`, `wire_gnd`, `wire_vcc`, `background` | зон пока нет (своя съёмка) |
+
+
+## 11. Поле `pool` в задании — ПРОГРАММИСТ, 23.12.2026
+Вместо (или вместе с) ручного `instances`. Сборка разворачивает pool детерминированно: **каждая формулировка × каждое фото базы, где есть нужные зоны со статусом ≥ minStatus** → экземпляр. Ответы (зоны, верные варианты) — только в `bank.answers.json`, как раньше. Задания без pool работают как прежде.
+```json
+"pool": { "base": "mb", "minStatus": "checked", "mode": "single", "limit": 300,
+  "asks": [ { "id": "atx24", "idFormat": "{short}-atx", "needZones": ["atx24"],
+              "title": "Найди на плате основной разъём питания платы ATX (24 контакта).",
+              "okText": "Верно. Это основной разъём питания ATX.",
+              "errors": {"eps": "E-MB-ATX", "usb3_hdr": "E-MB-ATX", "ide": "E-MB-ATX"}, "defaultError": "E-MB-ATX" } ] }
+```
+Короткая форма (одна формулировка) — поля прямо в pool: `{"base": "mb", "needZones": ["cpu_fan"], "minStatus": "checked", "title": …}`. Поля pool наследуются формулировками (у формулировки можно переопределить `base`, — например, в 1.3/t4 вопросы по сокетам на платах `mb` и на крупных планах `socket`).
+
+| Поле формулировки | Что |
+|---|---|
+| `id` | уникален в задании; id экземпляра = `idFormat` (по умолчанию `{short}-{id}`, `short` — id фото без префикса: `ab350m`) |
+| `needZones` | все эти kind должны быть на фото со статусом ≥ minStatus; по умолчанию они же — ответ |
+| `anyOf` | хотя бы один из kind; ответ — все зоны всех найденных kind |
+| `targets` | какие kind — ответ, если не совпадает с needZones (USB 3.x: needZones `[usb3, usb2]`, targets `[usb3]`) |
+| `notZones` | фото с такими kind не берём (любой статус): слот неясного типа → не спрашиваем PCI/PCIe x1 |
+| `strict` | все зоны этих kind должны быть ≥ minStatus (неуверенная кнопка → о кнопках на плате не спрашиваем) |
+| `minCount` / `maxCount` | число зон-ответов («отметь все» — от 2) |
+| `photos` / `skipPhotos` / `skipFlags` | белый / чёрный список фото, пропуск по `flags` |
+| `mode` | find: `single` (любая из целей) / `all` (все цели) |
+| `title`, `sub`, `okText` | шаблоны; подстановки `{subject}`, `{name}` (имя первой зоны-ответа), `{count}`, `{right}` (верный вариант), любой ключ `attrs` (`{socket}`), `vars` |
+| `errors` | kind промаха → код ТАКТ; `errorsOther` — код для всех прочих зон («отметь все»); промах мимо зон → `E-FIND-MISS` сам; `defaultError` |
+| input | ответ — число зон-ответов на фото (`Сколько слотов DIMM?`) |
+| choice | `attr` + `table` (значение атрибута фото → верный текст), `wrong` (пул неверных, по умолчанию все значения table), `k` (вариантов, 4), `wrongError` / `errorsByText` / `errorsIf` |
+| label | `labels` (kind → [id подписи, текст]), `ignore` (kind без подписи, например `l2` внутри ядер), `extra` (лишние подписи [id, текст, код]), `perPhoto` (наборов лишних на фото, 16). Фото берётся, только если **каждая** зона на нём подписывается или в `ignore` |
+
+**Правила отбора** (перенесены из генераторов МЕТОДИСТОВ, чтобы старые экземпляры совпали дословно): зона-цель со статусом ниже minStatus → фото не берём (студент мог бы честно попасть в неуверенную зону); центр каждой цели должен попадать в неё же (проверка сервера `zone_at`), для `single` первой ставится годная цель; фото < 1000 px не берём; для choice статус зон не важен (зону не кликают).
+**Порядок и объём:** ручные экземпляры идут первыми и важнее: сгенерированный с тем же смыслом (то же фото и ответ) отбрасывается. Затем отбор до `limit` (по умолчанию 300: в варианты 1..100 всё равно попадает ≤ 100) — по кругу по фото, и раскладка: соседние номера вариантов получают разные фото (перенос `arrange` из gen_ch1.py). Сборка предупреждает: `wo-1.3/t1: 28 фото из 100`.
+**Отчёт о покрытии** — `python3 -I tools/photo_coverage.py` → `research/finder/coverage.md` (задание → фото verified/checked/draft → до 100; базы; старые экземпляры на месте). Перезапускать после каждой партии.
+
+**Что переведено 23.12** (`tools/migrate_pool.py --init`): 14 заданий — 1.1/t1, t2, t3, t9 · 1.2/t9, t10 · 1.3/t1, t2, t3, t4, t9 · 2.8/t1 · 2.11/t4 · 2.12/t5. Ручной экземпляр удалён, только если pool даёт эквивалент не хуже (те же фото, ответ, тексты; коды ошибок ⊇ прежних): 865 из 963. Остались ручными 98 — с текстом под конкретный снимок (кристаллы: «У Core i7-6700 четыре ядра»), особые цели (верхний/нижний CCX, DIMM_A2, резервная B_BIOS) и все экземпляры на `board-atx` (зоны стали draft). Проверка: для всех 963 прежних экземпляров есть эквивалент (отчёт покрытия, раздел «Старые экземпляры»; снимок — `tests/fixtures/pool-legacy.json`).
+**Не переведены** (смысл держится на одном снимке): 1.2/t1 diag «Нет связи» — точки осмотра и факты описывают конкретную неисправность, база Б-СТ пуста (после своей съёмки: атрибут фото `fault` + таблица сценариев); endless/q89 match — цифры 1–9 нанёс автор на сам снимок io-legacy, на других фото цифр нет.
+**Генераторы МЕТОДИСТОВ** (`research/metodist*/tools/gen_*.py`) перезаписывают наряды целиком и pool не знают. После их перезапуска: `python3 -I tools/migrate_pool.py --restore` (вернёт pool из `content/pools.snapshot.json`) и затем без ключей (уберёт ручные дубли).

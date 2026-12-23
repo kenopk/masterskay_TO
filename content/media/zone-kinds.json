@@ -1,0 +1,547 @@
+{
+ "$comment": "Словарь зон по базам фото (content/SCHEMA.md §10). kind зоны в photos.json — ключ отсюда. Новые kind добавляет ПРОГРАММИСТ по просьбе РАЗМЕТЧИКА.",
+ "statuses": [
+  "draft",
+  "checked",
+  "verified"
+ ],
+ "bases": {
+  "mb": {
+   "code": "Б-МП",
+   "title": "Материнские платы целиком, вид сверху (ATX, mATX, ITX, AT, серверные)",
+   "goal": 300,
+   "kinds": {
+    "socket": {
+     "name": "процессорный сокет"
+    },
+    "cooler": {
+     "name": "кулер процессора (сокет под ним)"
+    },
+    "cooler_mount": {
+     "name": "крепление кулера"
+    },
+    "dimm": {
+     "name": "слот памяти DIMM"
+    },
+    "pcie16": {
+     "name": "слот PCIe длиной x16"
+    },
+    "pcie1": {
+     "name": "слот PCIe x1"
+    },
+    "pci": {
+     "name": "слот PCI"
+    },
+    "agp": {
+     "name": "слот AGP"
+    },
+    "isa": {
+     "name": "слот ISA"
+    },
+    "slot_unknown": {
+     "name": "слот расширения неясного типа"
+    },
+    "atx24": {
+     "name": "разъём питания ATX 24-pin"
+    },
+    "atx20": {
+     "name": "разъём питания ATX 20-pin"
+    },
+    "eps": {
+     "name": "разъём питания процессора ATX12V/EPS12V"
+    },
+    "molex": {
+     "name": "разъём питания Molex"
+    },
+    "sata": {
+     "name": "разъёмы SATA"
+    },
+    "ide": {
+     "name": "разъём IDE (PATA)"
+    },
+    "fdd": {
+     "name": "разъём дисковода FDD"
+    },
+    "m2": {
+     "name": "слот M.2 (или его радиатор)"
+    },
+    "cmos": {
+     "name": "батарейка CMOS"
+    },
+    "clr_cmos": {
+     "name": "перемычка очистки CMOS"
+    },
+    "chipset": {
+     "name": "чипсет / PCH (или радиатор)"
+    },
+    "nb": {
+     "name": "северный мост (или радиатор)"
+    },
+    "sb": {
+     "name": "южный мост (или радиатор)"
+    },
+    "vrm": {
+     "name": "VRM — питание процессора (или радиатор)"
+    },
+    "vrm_fan": {
+     "name": "вентилятор на радиаторе VRM"
+    },
+    "bios": {
+     "name": "микросхема BIOS"
+    },
+    "sio": {
+     "name": "микросхема Super I/O"
+    },
+    "gpu_chip": {
+     "name": "встроенный видеочип"
+    },
+    "usb_hdr": {
+     "name": "колодка USB 2.0"
+    },
+    "usb3_hdr": {
+     "name": "колодка USB 3.x"
+    },
+    "f_panel": {
+     "name": "колодка передней панели F_PANEL"
+    },
+    "cpu_fan": {
+     "name": "колодка CPU_FAN"
+    },
+    "cha_fan": {
+     "name": "колодка CHA_FAN"
+    },
+    "aio_pump": {
+     "name": "колодка AIO_PUMP"
+    },
+    "audio_hdr": {
+     "name": "колодка HD Audio"
+    },
+    "rgb_hdr": {
+     "name": "колодка RGB"
+    },
+    "com_hdr": {
+     "name": "колодка COM"
+    },
+    "game_hdr": {
+     "name": "колодка GAME/MIDI"
+    },
+    "io": {
+     "name": "блок разъёмов задней панели"
+    },
+    "post_led": {
+     "name": "индикатор POST-кодов"
+    },
+    "btn_pwr": {
+     "name": "кнопка включения"
+    },
+    "btn_reset": {
+     "name": "кнопка сброса"
+    },
+    "btn_memok": {
+     "name": "кнопка MemOK!"
+    },
+    "antenna": {
+     "name": "разъём антенны"
+    },
+    "background": {
+     "name": "текстолит, ничего нет"
+    }
+   }
+  },
+  "socket": {
+   "code": "Б-СОК",
+   "title": "Процессорные сокеты крупным планом",
+   "goal": 150,
+   "kinds": {
+    "contacts": {
+     "name": "контактное поле LGA"
+    },
+    "holes": {
+     "name": "поле гнёзд PGA"
+    },
+    "lever": {
+     "name": "рычаг фиксации"
+    },
+    "frame": {
+     "name": "прижимная рамка"
+    },
+    "load_plate": {
+     "name": "прижимная пластина"
+    },
+    "cavity": {
+     "name": "центральная ниша с SMD-конденсаторами"
+    },
+    "label": {
+     "name": "надпись на корпусе сокета"
+    },
+    "silk": {
+     "name": "надпись на плате у сокета"
+    },
+    "housing": {
+     "name": "пластиковый корпус сокета"
+    },
+    "caps": {
+     "name": "конденсаторы цепи питания"
+    },
+    "dimm": {
+     "name": "слоты памяти"
+    },
+    "dimm_label": {
+     "name": "подписи слотов DIMM"
+    },
+    "background": {
+     "name": "плата вокруг, ничего нет"
+    }
+   }
+  },
+  "io": {
+   "code": "Б-IO",
+   "title": "Задние панели ПК фронтально",
+   "goal": 100,
+   "kinds": {
+    "ps2_ms": {
+     "name": "PS/2 мыши (зелёный)"
+    },
+    "ps2_kb": {
+     "name": "PS/2 клавиатуры (фиолетовый)"
+    },
+    "ps2": {
+     "name": "PS/2 комбинированный"
+    },
+    "usb2": {
+     "name": "USB 2.0 Type-A"
+    },
+    "usb3": {
+     "name": "USB 3.x Type-A"
+    },
+    "usb": {
+     "name": "USB Type-A (версия неясна)"
+    },
+    "usbc": {
+     "name": "USB Type-C"
+    },
+    "rj45": {
+     "name": "сетевой порт RJ-45"
+    },
+    "vga": {
+     "name": "VGA (D-Sub)"
+    },
+    "dvi": {
+     "name": "DVI"
+    },
+    "hdmi": {
+     "name": "HDMI"
+    },
+    "dp": {
+     "name": "DisplayPort"
+    },
+    "com": {
+     "name": "COM (RS-232, DB-9)"
+    },
+    "lpt": {
+     "name": "LPT (DB-25)"
+    },
+    "game": {
+     "name": "игровой порт / MIDI (DA-15)"
+    },
+    "firewire": {
+     "name": "FireWire (IEEE 1394)"
+    },
+    "esata": {
+     "name": "eSATA"
+    },
+    "spdif_opt": {
+     "name": "оптический S/PDIF"
+    },
+    "spdif_coax": {
+     "name": "коаксиальный S/PDIF"
+    },
+    "antenna": {
+     "name": "разъём антенны Wi-Fi"
+    },
+    "dc_in": {
+     "name": "гнездо питания DC-In"
+    },
+    "btn_cmos": {
+     "name": "кнопка Clear CMOS"
+    },
+    "btn_flash": {
+     "name": "кнопка Flash BIOS"
+    },
+    "btn_flashback": {
+     "name": "кнопка BIOS FlashBack"
+    },
+    "a_lineout": {
+     "name": "аудио: линейный выход (зелёное)"
+    },
+    "a_mic": {
+     "name": "аудио: микрофон (розовое)"
+    },
+    "a_linein": {
+     "name": "аудио: линейный вход (голубое)"
+    },
+    "a_csub": {
+     "name": "аудио: центр/сабвуфер (оранжевое)"
+    },
+    "a_rear": {
+     "name": "аудио: тыловые колонки (чёрное)"
+    },
+    "a_side": {
+     "name": "аудио: боковые колонки (серое)"
+    },
+    "audio": {
+     "name": "аудиогнездо (назначение неясно)"
+    },
+    "background": {
+     "name": "металл заглушки, ничего нет"
+    }
+   }
+  },
+  "die": {
+   "code": "Б-КР",
+   "title": "Кристаллы микросхем (ЦП, GPU, МК)",
+   "goal": 150,
+   "kinds": {
+    "core": {
+     "name": "ядро"
+    },
+    "cpu_cluster": {
+     "name": "комплекс ядер целиком"
+    },
+    "l2": {
+     "name": "кэш L2"
+    },
+    "l3": {
+     "name": "кэш L3"
+    },
+    "gpu": {
+     "name": "встроенная графика"
+    },
+    "sa": {
+     "name": "системный агент"
+    },
+    "phy_ddr": {
+     "name": "PHY памяти DDR"
+    },
+    "phy_pcie": {
+     "name": "PHY PCIe"
+    },
+    "phy_gddr": {
+     "name": "PHY GDDR"
+    },
+    "phy_misc": {
+     "name": "прочие PHY"
+    },
+    "fabric": {
+     "name": "Infinity Fabric / служебная логика"
+    },
+    "ifop": {
+     "name": "интерфейс к кристаллам CCD (IFOP)"
+    },
+    "soc": {
+     "name": "Data Fabric и контроллеры"
+    },
+    "umc": {
+     "name": "контроллеры памяти"
+    },
+    "io_block": {
+     "name": "ввод-вывод (USB, SATA, дисплей)"
+    },
+    "io_cells": {
+     "name": "ячейки ввода-вывода"
+    },
+    "pads": {
+     "name": "контактные площадки"
+    },
+    "logic": {
+     "name": "цифровая логика (стандартные ячейки)"
+    },
+    "digital": {
+     "name": "цифровая часть МК целиком"
+    },
+    "rf": {
+     "name": "радиочасть"
+    },
+    "analog": {
+     "name": "аналоговые блоки"
+    },
+    "adc": {
+     "name": "АЦП"
+    },
+    "dac": {
+     "name": "ЦАП"
+    },
+    "mem": {
+     "name": "массив памяти"
+    },
+    "flash": {
+     "name": "флеш-память"
+    },
+    "otp": {
+     "name": "память OTP"
+    },
+    "rom": {
+     "name": "ПЗУ"
+    },
+    "ram": {
+     "name": "ОЗУ / регистры"
+    },
+    "mem_aux": {
+     "name": "дешифраторы и схемы записи памяти"
+    },
+    "other": {
+     "name": "прочие блоки"
+    },
+    "background": {
+     "name": "край кристалла / фон"
+    }
+   }
+  },
+  "mcu": {
+   "code": "Б-МК",
+   "title": "Платы микроконтроллеров (Arduino, ESP32, STM32, отечественные)",
+   "goal": 150,
+   "kinds": {
+    "mcu": {
+     "name": "микроконтроллер"
+    },
+    "stlink_mcu": {
+     "name": "МК программатора ST-LINK"
+    },
+    "module": {
+     "name": "модуль под экраном"
+    },
+    "antenna": {
+     "name": "антенна"
+    },
+    "uart": {
+     "name": "мост USB-UART"
+    },
+    "ldo": {
+     "name": "стабилизатор напряжения"
+    },
+    "crystal": {
+     "name": "кварцевый резонатор МК"
+    },
+    "crystal_stlink": {
+     "name": "кварц программатора ST-LINK"
+    },
+    "usb": {
+     "name": "разъём USB"
+    },
+    "btn_boot": {
+     "name": "кнопка BOOT"
+    },
+    "btn_reset": {
+     "name": "кнопка сброса"
+    },
+    "btn_user": {
+     "name": "кнопка USER"
+    },
+    "btn_other": {
+     "name": "кнопка (назначение неясно)"
+    },
+    "swd": {
+     "name": "разъём SWD"
+    },
+    "icsp": {
+     "name": "разъём ICSP"
+    },
+    "boot_jp": {
+     "name": "перемычки BOOT0/BOOT1"
+    },
+    "jp_stlink": {
+     "name": "перемычки ST-LINK (CN2)"
+    },
+    "dc_jack": {
+     "name": "гнездо питания"
+    },
+    "uext": {
+     "name": "разъём UEXT"
+    },
+    "battery": {
+     "name": "разъём Li-Po"
+    },
+    "leds": {
+     "name": "светодиоды индикации"
+    },
+    "rgb_led": {
+     "name": "RGB-светодиод"
+    },
+    "led_misc": {
+     "name": "отдельный светодиод"
+    },
+    "hdr_digital": {
+     "name": "разъёмы DIGITAL"
+    },
+    "hdr_analog": {
+     "name": "разъёмы ANALOG IN"
+    },
+    "hdr_power": {
+     "name": "разъёмы POWER"
+    },
+    "arduino": {
+     "name": "гнёзда Arduino"
+    },
+    "morpho": {
+     "name": "разъёмы ST morpho"
+    },
+    "pins": {
+     "name": "ряд выводов"
+    },
+    "marking": {
+     "name": "надпись, логотип"
+    },
+    "loose_header": {
+     "name": "отдельная штыревая планка"
+    },
+    "background": {
+     "name": "текстолит, ничего нет"
+    }
+   }
+  },
+  "stand": {
+   "code": "Б-СТ",
+   "title": "Стенд UART: ошибки проводки (своя съёмка)",
+   "goal": 100,
+   "kinds": {
+    "board": {
+     "name": "плата Arduino Uno"
+    },
+    "module": {
+     "name": "модуль на проводах"
+    },
+    "usb_uart": {
+     "name": "адаптер USB-UART"
+    },
+    "pin_rx": {
+     "name": "вывод RX (D0)"
+    },
+    "pin_tx": {
+     "name": "вывод TX (D1)"
+    },
+    "pin_gnd": {
+     "name": "вывод GND"
+    },
+    "pin_vcc": {
+     "name": "вывод питания"
+    },
+    "wire_rx": {
+     "name": "провод к RX"
+    },
+    "wire_tx": {
+     "name": "провод к TX"
+    },
+    "wire_gnd": {
+     "name": "провод GND"
+    },
+    "wire_vcc": {
+     "name": "провод питания"
+    },
+    "background": {
+     "name": "стол, ничего нет"
+    }
+   }
+  }
+ }
+}

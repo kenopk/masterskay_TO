@@ -54,7 +54,7 @@ class LiveDraftChapters(unittest.TestCase):
             self.assertTrue(any(w["draft"] for w in chs[cid]["workOrders"]), cid)
         self.assertFalse(any(p["no"] in (2, 3) for p in self.pub["plan"]))
         keys = [k for k in self.pub["tasks"] if k.startswith(("ch2/", "ch3/"))]
-        self.assertEqual(len(keys), 40)
+        self.assertGreaterEqual(len(keys), 40)  # МЕТОДИСТ, раунд 2: число заданий растёт (было 8 × 5, стало 10–12 на наряд)
         self.assertTrue(all(self.pub["tasks"][k]["draft"] for k in keys))
 
 

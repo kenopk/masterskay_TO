@@ -3,47 +3,209 @@
  "$id": "photos.schema.json",
  "title": "Реестр фото: атрибуция и зоны-полигоны",
  "type": "object",
- "required": ["photos"],
+ "required": [
+  "photos"
+ ],
  "properties": {
-  "$schema": {"type": "string"},
-  "photos": {"type": "object", "additionalProperties": {"$ref": "#/$defs/photo"}}
+  "$schema": {
+   "type": "string"
+  },
+  "photos": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/photo"
+   }
+  }
  },
  "additionalProperties": false,
  "$defs": {
-  "point": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}], "items": false, "minItems": 2, "description": "[x, y] в долях исходного снимка"},
+  "point": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   ],
+   "items": false,
+   "minItems": 2,
+   "description": "[x, y] в долях исходного снимка"
+  },
   "photo": {
    "type": "object",
-   "required": ["file", "width", "height", "caption", "credit", "zones"],
+   "required": [
+    "file",
+    "width",
+    "height",
+    "caption",
+    "credit",
+    "zones"
+   ],
    "properties": {
-    "file": {"type": "string", "pattern": "^[a-z0-9-]+\\.(jpg|jpeg|png|webp)$"},
-    "width": {"type": "integer", "minimum": 1},
-    "height": {"type": "integer", "minimum": 1},
-    "caption": {"type": "string", "minLength": 1},
+    "file": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+\\.(jpg|jpeg|png|webp)$"
+    },
+    "width": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "caption": {
+     "type": "string",
+     "minLength": 1
+    },
     "credit": {
      "type": "object",
-     "required": ["title", "author", "license", "licenseUrl", "sourceUrl"],
+     "required": [
+      "title",
+      "author",
+      "license",
+      "licenseUrl",
+      "sourceUrl"
+     ],
      "properties": {
-      "title": {"type": "string"}, "author": {"type": "string", "minLength": 1},
-      "license": {"enum": ["CC0", "PD", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "собственный снимок"]},
-      "licenseUrl": {"type": "string"}, "sourceUrl": {"type": "string"}
+      "title": {
+       "type": "string"
+      },
+      "author": {
+       "type": "string",
+       "minLength": 1
+      },
+      "license": {
+       "type": "string",
+       "pattern": "^(CC0|PD|CC BY(-SA)? [1-4]\\.[05]( [A-Z]{2,3})?|собственный снимок)$",
+       "description": "Только CC0, PD, CC BY, CC BY-SA любых версий (портированные — с кодом страны) или своя съёмка колледжа"
+      },
+      "licenseUrl": {
+       "type": "string"
+      },
+      "sourceUrl": {
+       "type": "string"
+      }
      },
      "additionalProperties": false
     },
-    "zonesStatus": {"enum": ["none", "draft", "verified"], "description": "draft — координаты условные, в аттестацию не брать"},
-    "zonesNote": {"type": "string"},
+    "zonesStatus": {
+     "enum": [
+      "none",
+      "draft",
+      "checked",
+      "verified"
+     ],
+     "description": "Сводка по зонам (худший статус): draft — есть черновые зоны; checked — все проверены вторым агентом; verified — все подтвердил заказчик"
+    },
+    "zonesNote": {
+     "type": "string"
+    },
     "zones": {
      "type": "array",
      "items": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": [
+       "id",
+       "name"
+      ],
       "properties": {
-       "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-       "name": {"type": "string", "minLength": 1, "description": "Что это (показывается студенту при ошибке: «Ты отметил …»)"},
-       "poly": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 3},
-       "background": {"const": true, "description": "Фон: всё, что вне других зон. Полигон не нужен"}
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Что это (показывается студенту при ошибке: «Ты отметил …»)"
+       },
+       "poly": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/point"
+        },
+        "minItems": 3
+       },
+       "background": {
+        "const": true,
+        "description": "Фон: всё, что вне других зон. Полигон не нужен"
+       },
+       "kind": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$",
+        "description": "Единый id из словаря базы content/media/zone-kinds.json (dimm, atx24, usb3, core, pads…)"
+       },
+       "status": {
+        "enum": [
+         "draft",
+         "checked",
+         "verified"
+        ],
+        "description": "draft — размечено; checked — проверено вторым агентом; verified — подтвердил заказчик. В игру идут ≥ minStatus задания (по умолчанию checked)"
+       },
+       "note": {
+        "type": "string"
+       }
       },
       "additionalProperties": false
      }
+    },
+    "base": {
+     "enum": [
+      "mb",
+      "socket",
+      "io",
+      "die",
+      "mcu",
+      "stand"
+     ],
+     "description": "Общая база фото (SCHEMA.md §10): Б-МП, Б-СОК, Б-IO, Б-КР, Б-МК, Б-СТ"
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Как называть снимок в формулировке ({subject}): «Плата Arduino Nano (клон)», «Кристалл Intel Core i7-6700»"
+    },
+    "attrs": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Свойства снимка для заданий по атрибуту: {\"socket\": \"AM4\"}"
+    },
+    "flags": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "digits",
+       "no-color",
+       "not-att"
+      ]
+     },
+     "description": "digits — на снимке цифры/подписи автора (не для «найди»); no-color — порты без цвета; not-att — размыто, не для аттестации"
+    },
+    "phash": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{16}$",
+     "description": "Перцептивный хеш (dHash 64 бит), считает tools/add_photos.py"
+    },
+    "batch": {
+     "type": "string",
+     "description": "Партия tools/add_photos.py"
+    },
+    "originalSize": {
+     "type": "string",
+     "pattern": "^[0-9]+x[0-9]+$"
+    },
+    "commonsFile": {
+     "type": "string",
+     "description": "Имя файла на Commons (без File:)"
     }
    },
    "additionalProperties": false

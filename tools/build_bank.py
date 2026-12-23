@@ -8,7 +8,7 @@
   dist/bank/media/*            — фото
 
 Что делает: проверяет ссылки (фото, зоны, варианты ответов, ключ на каждый экземпляр),
-разворачивает генераторы в экземпляры, перемешивает варианты ответа и заменяет их id на
+разворачивает генераторы и pool (общие базы фото, tools/pool.py) в экземпляры, перемешивает варианты ответа и заменяет их id на
 непрозрачные, строит таблицу «вариант 1..100 → экземпляр». Только стандартная библиотека.
 Запуск: python3 -I tools/build_bank.py [--content content] [--out dist/bank]
 Код возврата 1 — есть ошибки (печатаются), предупреждения сборку не останавливают.
@@ -26,6 +26,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import pool as poolmod  # noqa: E402  задания на общих базах фото (поле pool)
 VARIANTS = 100
 MIN_INSTANCES_GOAL = 25
 ENGINES_BY_TYPE = {
@@ -256,6 +259,8 @@ class Build:
         self.error_codes: dict[str, dict] = {}  # chapter-N/errors.json (МЕТОДИСТ): код → {what, takt{1,2,3}, lecture}
         self.oral: dict[str, dict] = {}         # chapter-N/oral.json: глава → {pick, questions[{id, task, text}]}
         self.lectures: dict[str, dict] = {}     # chapter-N/lectures/N.M.md (МЕТОДИСТЫ): id → лекция JSON-блоками
+        self.pool_info: dict[str, dict] = {}    # задание с pool → сколько ручных / сгенерированных / фото
+        self.kinds: dict[str, dict] = {}        # media/zone-kinds.json: база → словарь зон
 
     def err(self, where: str, msg: str) -> None:
         self.errors.append(f"ОШИБКА {where}: {msg}")
@@ -286,10 +291,10 @@ class Build:
             src_instances, src_answers = self.expand_generator(task["generator"], where)
         else:
             src_instances = task.get("instances") or []
-            if not src_instances:
-                self.err(where, "нет instances и generator")
+            if not src_instances and "pool" not in task:
+                self.err(where, "нет instances, generator или pool")
                 return
-            if not isinstance(ans_for_task, dict):
+            if src_instances and not isinstance(ans_for_task, dict):
                 self.err(where, "нет ключей ответов (файл *.answers.json)")
                 return
             src_answers = []
@@ -304,6 +309,11 @@ class Build:
                     src_answers.append({})
                 else:
                     src_answers.append(ans_for_task[iid])
+            if "pool" in task:
+                src_instances, src_answers = self.merge_pool(key, task, src_instances, src_answers, where)
+                if not src_instances:
+                    self.err(where, "pool не дал ни одного экземпляра, а ручных нет")
+                    return
         pub_instances, priv_answers = [], []
         for inst, ans in zip(src_instances, src_answers):
             w = f"{where}#{inst.get('id')}"
@@ -325,6 +335,45 @@ class Build:
             "variantMap": [H(f"instance|{key}|{v}") % n for v in range(1, VARIANTS + 1)],
         }
         self.answers[key] = priv_answers
+
+    def merge_pool(self, key: str, task: dict, insts: list, answers: list, where: str):
+        """Ручные экземпляры + развёрнутый pool (content/SCHEMA.md §11). Ручной важнее: сгенерированный
+        с тем же смыслом (фото + ответ, pool.signature) отбрасывается. Затем отбор до limit и раскладка."""
+        errs: list[str] = []
+        poolmod.check_pool(key, task["pool"], task["engine"], self.kinds, errs)
+        if errs:
+            for e in errs:
+                self.err(where, e)
+            return insts, answers
+        gen = poolmod.expand(key, task, self.photos, errs)
+        for e in errs:
+            self.err(where, e)
+        explicit = list(zip(insts, answers))
+        have = {poolmod.signature(task["engine"], i, a) for i, a in explicit}
+        ids = {i.get("id") for i in insts}
+        fresh = []
+        for i, a in gen:
+            sig = poolmod.signature(task["engine"], i, a)
+            if sig in have:
+                continue
+            have.add(sig)
+            i = {k: v for k, v in i.items() if k != "_ask"}
+            base, n = i["id"], 2
+            while i["id"] in ids:
+                i["id"] = f"{base}~{n}"
+                n += 1
+            ids.add(i["id"])
+            fresh.append((i, a))
+        limit = int(task["pool"].get("limit", poolmod.POOL_LIMIT))
+        chosen = poolmod.select(key, explicit, fresh, limit)
+        chosen, note = poolmod.arrange(key, chosen, VARIANTS)
+        photos = {i.get("photo") for i, _ in chosen if i.get("photo")}
+        self.pool_info[key] = {"explicit": len(explicit), "generated": len(fresh),
+                               "used": len(chosen), "photos": len(photos), "arrange": note}
+        if len(photos) < poolmod.POOL_PHOTO_GOAL:
+            short_key = key.split("/", 1)[1] if "/" in key else key
+            self.warn(where, f"{short_key}: {len(photos)} фото из {poolmod.POOL_PHOTO_GOAL}")
+        return [i for i, _ in chosen], [copy.deepcopy(a) for _, a in chosen]
 
     def expand_generator(self, gen: dict, where: str):
         if gen.get("kind") != "uart-byte":
@@ -582,12 +631,34 @@ class Build:
             for w in ch["workOrders"]:
                 w["lectureId"] = w["no"] if w["no"] in self.lectures else None
 
+    def check_photo_zones(self, pid: str, ph: dict) -> None:
+        """Фото общей базы (поле base): у каждой зоны kind из словаря базы и статус draft|checked|verified."""
+        base = ph.get("base")
+        if base is None:
+            return
+        where = f"photos.json#{pid}"
+        if base not in self.kinds:
+            self.err(where, f"нет базы {base} в media/zone-kinds.json")
+            return
+        ids = set()
+        for z in ph.get("zones", []):
+            if z.get("id") in ids:
+                self.err(where, f"повтор id зоны {z.get('id')}")
+            ids.add(z.get("id"))
+            if z.get("kind") not in self.kinds[base]["kinds"]:
+                self.err(where, f"зона {z.get('id')}: kind {z.get('kind')!r} нет в словаре базы {base}")
+            if not z.get("background") and z.get("status") not in poolmod.STATUS_RANK:
+                self.err(where, f"зона {z.get('id')}: status = draft | checked | verified")
+
     def run(self) -> dict:
         bank = self.load("bank.json")
         self.photos = self.load("media/photos.json").get("photos", {})
+        if (self.content / "media" / "zone-kinds.json").is_file():
+            self.kinds = self.load("media/zone-kinds.json").get("bases", {})
         for pid, ph in self.photos.items():
             if not (self.content / "media" / ph.get("file", "")).is_file():
                 self.err(f"photos.json#{pid}", f"нет файла media/{ph.get('file')}")
+            self.check_photo_zones(pid, ph)
         chapters = []
         for ch_dir in bank.get("chapters", []):
             ch = self.load(f"{ch_dir}/chapter.json")
@@ -677,7 +748,8 @@ class Build:
         public_photos = {pid: {"id": pid, "src": f"media/{ph['file']}", "width": ph["width"],
                                "height": ph["height"], "caption": ph["caption"], "credit": ph["credit"]}
                          for pid, ph in self.photos.items() if pid in self.used_photos}
-        zones = {pid: self.photos[pid].get("zones", []) for pid in self.used_photos}
+        zones = {pid: [{k: z[k] for k in ("id", "name", "poly", "background") if k in z}
+                       for z in self.photos[pid].get("zones", [])] for pid in self.used_photos}
         return {
             "public": {"bankVersion": bank.get("bankVersion", "?"),
                        "builtAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

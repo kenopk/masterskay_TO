@@ -34,9 +34,10 @@ def trim(task, ans, n):
     if "generator" in task:
         task = {**task, "generator": {**task["generator"], "chars": "AB0"}}
         return task, ans
-    inst = task["instances"][:n] if n else task["instances"]
+    inst = task.get("instances", [])[:n] if n else task.get("instances", [])
     ids = {i["id"] for i in inst}
-    return {**task, "instances": inst}, {k: v for k, v in ans.items() if k in ids}
+    # pool (общие базы фото) в мини-банк не берём: он заморожен на ручных экземплярах
+    return {**{k: v for k, v in task.items() if k != "pool"}, "instances": inst}, {k: v for k, v in ans.items() if k in ids}
 
 
 def main():

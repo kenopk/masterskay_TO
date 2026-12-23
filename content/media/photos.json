@@ -36,7 +36,9 @@
        0.096,
        0.561
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "draft"
     },
     {
      "id": "m2_2",
@@ -58,7 +60,9 @@
        0.329,
        0.783
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "draft"
     },
     {
      "id": "m2_34",
@@ -80,7 +84,9 @@
        0.185,
        0.849
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -102,7 +108,9 @@
        0.873,
        0.741
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "draft"
     },
     {
      "id": "pcie16_1",
@@ -124,7 +132,9 @@
        0.246,
        0.602
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "draft"
     },
     {
      "id": "eps_1",
@@ -146,7 +156,9 @@
        0.24,
        0.104
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "draft"
     },
     {
      "id": "eps_2",
@@ -168,7 +180,9 @@
        0.307,
        0.104
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "draft"
     },
     {
      "id": "socket",
@@ -190,7 +204,9 @@
        0.467,
        0.419
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "draft"
     },
     {
      "id": "dimm_a1",
@@ -212,7 +228,9 @@
        0.718,
        0.519
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm_a2",
@@ -234,7 +252,9 @@
        0.75,
        0.519
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm_b1",
@@ -256,7 +276,9 @@
        0.783,
        0.519
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm_b2",
@@ -278,7 +300,9 @@
        0.817,
        0.519
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -300,7 +324,9 @@
        0.887,
        0.374
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "draft"
     },
     {
      "id": "usb3_hdr",
@@ -322,7 +348,9 @@
        0.888,
        0.519
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -344,7 +372,9 @@
        0.227,
        0.689
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "draft"
     },
     {
      "id": "pcie1_1",
@@ -366,7 +396,9 @@
        0.246,
        0.768
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "draft"
     },
     {
      "id": "pcie16_2",
@@ -388,7 +420,9 @@
        0.237,
        0.886
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "draft"
     },
     {
      "id": "chipset",
@@ -414,7 +448,9 @@
        0.535,
        0.7
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "draft"
     },
     {
      "id": "f_panel",
@@ -436,14 +472,22 @@
        0.833,
        0.924
       ]
-     ]
+     ],
+     "kind": "f_panel",
+     "status": "draft"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX, вид сверху",
+   "attrs": {
+    "socket": "LGA1700"
+   }
   },
   "die-skylake": {
    "file": "die-skylake.jpg",
@@ -457,7 +501,7 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel@14nm@Skylake@Skylake-S@Core_i7-6700@SR2BT_Stack-DSC02930-DSC02972_-_ZS-retouched--_(29775795330).jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "По макету 05 (сверено ГЛАВНЫМ ДИЗАЙНЕРОМ со снимком). «Вероятно»: деление L3 по ядрам, назначение полосы PHY.",
    "zones": [
     {
@@ -488,7 +532,9 @@
        0.0033,
        0.9914
       ]
-     ]
+     ],
+     "kind": "gpu",
+     "status": "checked"
     },
     {
      "id": "l3a",
@@ -510,7 +556,9 @@
        0.3817,
        0.9914
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "core1",
@@ -532,7 +580,9 @@
        0.41,
        0.4774
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core2",
@@ -554,7 +604,9 @@
        0.41,
        0.9914
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "l3b",
@@ -576,7 +628,9 @@
        0.575,
        0.9914
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "core3",
@@ -598,7 +652,9 @@
        0.625,
        0.4774
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core4",
@@ -620,7 +676,9 @@
        0.625,
        0.9914
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "l3c",
@@ -642,7 +700,9 @@
        0.7875,
        0.9914
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "sa",
@@ -664,7 +724,9 @@
        0.8183,
        0.9914
       ]
-     ]
+     ],
+     "kind": "sa",
+     "status": "checked"
     },
     {
      "id": "phy",
@@ -686,9 +748,13 @@
        0.265,
        0.0759
       ]
-     ]
+     ],
+     "kind": "phy_ddr",
+     "status": "checked"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл Intel Core i7-6700"
   },
   "stand-uart": {
    "file": "stand-uart.jpg",
@@ -702,9 +768,11 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arduino_uno_dht11.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "none",
    "zonesNote": "УСЛОВНО: точки осмотра примерно по макету 06. На снимке DHT11 на D7, D0/D1 свободны — нужен свой снимок стенда (замечание ГЛАВНОГО ДИЗАЙНЕРА).",
-   "zones": []
+   "zones": [],
+   "base": "stand",
+   "subject": "Arduino Uno с модулем на проводах"
   },
   "socket-am5": {
    "file": "socket-am5.jpg",
@@ -719,7 +787,12 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD_AM5_Socket.png"
    },
    "zonesStatus": "none",
-   "zones": []
+   "zones": [],
+   "base": "socket",
+   "subject": "Сокет AM5",
+   "attrs": {
+    "socket": "AM5"
+   }
   },
   "socket-lga1700": {
    "file": "socket-lga1700.jpg",
@@ -734,7 +807,12 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Podstawka_LGA_1700.jpg"
    },
    "zonesStatus": "none",
-   "zones": []
+   "zones": [],
+   "base": "socket",
+   "subject": "Сокет LGA1700",
+   "attrs": {
+    "socket": "LGA1700"
+   }
   },
   "mb-abit-kt7": {
    "file": "mb-abit-kt7.jpg",
@@ -771,7 +849,9 @@
        0.65,
        0.3
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -793,7 +873,9 @@
        0.585,
        0.655
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -815,7 +897,9 @@
        0.708,
        0.655
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "bios",
@@ -837,7 +921,9 @@
        0.76,
        0.8
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "draft"
     },
     {
      "id": "pci_4",
@@ -859,7 +945,9 @@
        0.77,
        0.66
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_5",
@@ -881,7 +969,9 @@
        0.83,
        0.66
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -903,7 +993,9 @@
        0.645,
        0.655
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "agp",
@@ -925,7 +1017,9 @@
        0.521,
        0.61
       ]
-     ]
+     ],
+     "kind": "agp",
+     "status": "checked"
     },
     {
      "id": "pci_6",
@@ -947,7 +1041,9 @@
        0.89,
        0.66
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -969,7 +1065,9 @@
        0.393,
        0.13
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "draft"
     },
     {
      "id": "dimm1",
@@ -991,7 +1089,9 @@
        0.195,
        0.17
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm3",
@@ -1013,7 +1113,9 @@
        0.185,
        0.275
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm2",
@@ -1035,7 +1137,9 @@
        0.19,
        0.225
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "isa",
@@ -1057,7 +1161,9 @@
        0.958,
        0.79
       ]
-     ]
+     ],
+     "kind": "isa",
+     "status": "draft"
     },
     {
      "id": "nb",
@@ -1079,7 +1185,9 @@
        0.32,
        0.45
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -1101,7 +1209,9 @@
        0.12,
        0.65
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -1123,14 +1233,22 @@
        0.01,
        0.96
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX Abit KT7 (Socket A, ~2000 г.)",
+   "attrs": {
+    "socket": "Socket A"
+   }
   },
   "mb-ga-ma790xt": {
    "file": "mb-ga-ma790xt.jpg",
@@ -1167,7 +1285,9 @@
        0.275,
        0.802
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "draft"
     },
     {
      "id": "bios_m",
@@ -1189,7 +1309,9 @@
        0.214,
        0.808
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "draft"
     },
     {
      "id": "pcie1_3",
@@ -1211,7 +1333,9 @@
        0.454,
        0.262
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "draft"
     },
     {
      "id": "pcie1_1",
@@ -1233,7 +1357,9 @@
        0.279,
        0.333
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -1255,7 +1381,9 @@
        0.339,
        0.324
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -1277,7 +1405,9 @@
        0.275,
        0.505
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -1299,7 +1429,9 @@
        0.025,
        0.7
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "checked"
     },
     {
      "id": "sata_purple",
@@ -1321,7 +1453,9 @@
        0.071,
        0.995
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -1343,7 +1477,9 @@
        0.16,
        0.535
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -1365,7 +1501,9 @@
        0.232,
        0.59
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -1387,7 +1525,9 @@
        0.462,
        0.56
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -1409,7 +1549,9 @@
        0.085,
        0.56
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -1431,7 +1573,9 @@
        0.635,
        0.6
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -1453,7 +1597,9 @@
        0.875,
        0.81
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "draft"
     },
     {
      "id": "dimm3",
@@ -1475,7 +1621,9 @@
        0.648,
        0.688
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -1497,7 +1645,9 @@
        0.65,
        0.73
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -1519,7 +1669,9 @@
        0.64,
        0.645
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -1541,7 +1693,9 @@
        0.632,
        0.882
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -1563,7 +1717,9 @@
        0.62,
        0.176
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -1585,7 +1741,9 @@
        0.321,
        0.83
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -1607,7 +1765,9 @@
        0.49,
        0.48
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -1629,7 +1789,9 @@
        0.7,
        0.478
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "sata_blue",
@@ -1651,7 +1813,9 @@
        0.254,
        0.995
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -1681,14 +1845,22 @@
        0.46,
        0.14
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX Gigabyte GA-MA790XT-UD4P (AM3, 2009)",
+   "attrs": {
+    "socket": "AM3"
+   }
   },
   "mb-p7p55d-e": {
    "file": "mb-p7p55d-e.jpg",
@@ -1725,7 +1897,9 @@
        0.735,
        0.942
       ]
-     ]
+     ],
+     "kind": "btn_memok",
+     "status": "checked"
     },
     {
      "id": "btn_pwr",
@@ -1747,7 +1921,9 @@
        0.817,
        0.942
       ]
-     ]
+     ],
+     "kind": "btn_pwr",
+     "status": "checked"
     },
     {
      "id": "btn_rst",
@@ -1769,7 +1945,9 @@
        0.77,
        0.942
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "cpu_fan",
@@ -1791,7 +1969,9 @@
        0.507,
        0.381
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "eps8",
@@ -1813,7 +1993,9 @@
        0.902,
        0.44
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "draft"
     },
     {
      "id": "slot_cream",
@@ -1835,7 +2017,9 @@
        0.339,
        0.333
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "pcie1_2",
@@ -1857,7 +2041,9 @@
        0.107,
        0.329
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_1",
@@ -1879,7 +2065,9 @@
        0.454,
        0.338
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -1901,7 +2089,9 @@
        0.309,
        0.405
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sata_l",
@@ -1923,7 +2113,9 @@
        0.053,
        0.752
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "sata_12",
@@ -1945,7 +2137,9 @@
        0.483,
        0.935
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -1967,7 +2161,9 @@
        0.271,
        0.948
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "sata_b",
@@ -1989,7 +2185,9 @@
        0.098,
        0.948
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -2011,7 +2209,9 @@
        0.546,
        0.94
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -2033,7 +2233,9 @@
        0.277,
        0.545
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -2055,7 +2257,9 @@
        0.51,
        0.818
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -2077,7 +2281,9 @@
        0.51,
        0.734
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -2099,7 +2305,9 @@
        0.51,
        0.702
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_3",
@@ -2121,7 +2329,9 @@
        0.155,
        0.515
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -2143,7 +2353,9 @@
        0.51,
        0.787
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -2165,7 +2377,9 @@
        0.39,
        0.598
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -2187,7 +2401,9 @@
        0.207,
        0.6
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -2209,7 +2425,9 @@
        0.55,
        0.3
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -2231,7 +2449,9 @@
        0.586,
        0.582
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -2253,7 +2473,9 @@
        0.154,
        0.857
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -2275,14 +2497,22 @@
        0.48,
        0.19
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS P7P55D-E EVO (LGA1156, 2010)",
+   "attrs": {
+    "socket": "LGA1156"
+   }
   },
   "mb-p5n32-e": {
    "file": "mb-p5n32-e.jpg",
@@ -2319,7 +2549,9 @@
        0.861,
        0.281
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1_1",
@@ -2341,7 +2573,9 @@
        0.446,
        0.286
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -2363,7 +2597,9 @@
        0.332,
        0.295
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -2385,7 +2621,9 @@
        0.211,
        0.571
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -2407,7 +2645,9 @@
        0.646,
        0.957
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "sio",
@@ -2429,7 +2669,9 @@
        0.8,
        0.94
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "left_conn",
@@ -2451,7 +2693,9 @@
        0.068,
        0.667
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "ide",
@@ -2473,7 +2717,9 @@
        0.446,
        0.91
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -2495,7 +2741,9 @@
        0.471,
        0.957
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -2517,7 +2765,9 @@
        0.386,
        0.543
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -2539,7 +2789,9 @@
        0.271,
        0.538
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -2561,7 +2813,9 @@
        0.157,
        0.938
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -2583,7 +2837,9 @@
        0.214,
        0.495
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -2605,7 +2861,9 @@
        0.414,
        0.728
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -2627,7 +2885,9 @@
        0.414,
        0.829
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -2649,7 +2909,9 @@
        0.107,
        0.495
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -2671,7 +2933,9 @@
        0.164,
        0.533
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -2693,7 +2957,9 @@
        0.414,
        0.772
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -2715,7 +2981,9 @@
        0.414,
        0.872
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "vrm1",
@@ -2737,7 +3005,9 @@
        0.643,
        0.238
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "vrm2",
@@ -2759,7 +3029,9 @@
        0.839,
        0.562
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -2781,7 +3053,9 @@
        0.45,
        0.562
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -2803,7 +3077,9 @@
        0.636,
        0.543
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -2825,14 +3101,22 @@
        0.48,
        0.14
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS P5N32-E SLI (LGA775, 2008)",
+   "attrs": {
+    "socket": "LGA775"
+   }
   },
   "mb-m5a87": {
    "file": "mb-m5a87.jpg",
@@ -2869,7 +3153,9 @@
        0.929,
        0.681
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -2891,7 +3177,9 @@
        0.868,
        0.362
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "draft"
     },
     {
      "id": "f_panel",
@@ -2913,7 +3201,9 @@
        0.057,
        0.914
       ]
-     ]
+     ],
+     "kind": "f_panel",
+     "status": "draft"
     },
     {
      "id": "pcie1_1",
@@ -2935,7 +3225,9 @@
        0.4,
        0.357
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -2957,7 +3249,9 @@
        0.279,
        0.357
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -2979,7 +3273,9 @@
        0.257,
        0.914
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -3001,7 +3297,9 @@
        0.368,
        0.952
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -3023,7 +3321,9 @@
        0.521,
        0.771
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -3045,7 +3345,9 @@
        0.521,
        0.852
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -3067,7 +3369,9 @@
        0.521,
        0.805
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -3089,7 +3393,9 @@
        0.05,
        0.762
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "pcie16",
@@ -3111,7 +3417,9 @@
        0.339,
        0.667
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -3133,7 +3441,9 @@
        0.521,
        0.89
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -3155,7 +3465,9 @@
        0.127,
        0.92
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -3177,7 +3489,9 @@
        0.207,
        0.576
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -3199,7 +3513,9 @@
        0.086,
        0.576
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -3221,7 +3537,9 @@
        0.146,
        0.576
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -3243,7 +3561,9 @@
        0.211,
        0.8
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -3265,7 +3585,9 @@
        0.421,
        0.648
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -3287,7 +3609,9 @@
        0.65,
        0.686
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -3309,14 +3633,22 @@
        0.49,
        0.2
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS M5A87 (AM3+, 2011)",
+   "attrs": {
+    "socket": "AM3+"
+   }
   },
   "mb-m4a78t-e": {
    "file": "mb-m4a78t-e.jpg",
@@ -3353,7 +3685,9 @@
        0.096,
        0.26
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -3375,7 +3709,9 @@
        0.104,
        0.805
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -3397,7 +3733,9 @@
        0.557,
        0.765
       ]
-     ]
+     ],
+     "kind": "com_hdr",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -3419,7 +3757,9 @@
        0.721,
        0.77
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_1",
@@ -3441,7 +3781,9 @@
        0.661,
        0.775
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -3463,7 +3805,9 @@
        0.814,
        0.306
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -3485,7 +3829,9 @@
        0.725,
        0.907
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -3507,7 +3853,9 @@
        0.629,
        0.061
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -3529,7 +3877,9 @@
        0.925,
        0.795
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -3551,7 +3901,9 @@
        0.836,
        0.209
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -3573,7 +3925,9 @@
        0.361,
        0.092
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -3595,7 +3949,9 @@
        0.893,
        0.408
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "dimm1",
@@ -3617,7 +3973,9 @@
        0.125,
        0.125
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -3639,7 +3997,9 @@
        0.125,
        0.2
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -3661,7 +4021,9 @@
        0.125,
        0.163
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -3683,7 +4045,9 @@
        0.6,
        0.77
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -3705,7 +4069,9 @@
        0.125,
        0.24
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -3727,7 +4093,9 @@
        0.675,
        0.28
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -3749,7 +4117,9 @@
        0.821,
        0.795
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -3771,7 +4141,9 @@
        0.882,
        0.795
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -3793,7 +4165,9 @@
        0.768,
        0.754
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -3815,7 +4189,9 @@
        0.454,
        0.632
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -3837,7 +4213,9 @@
        0.107,
        0.765
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "cooler",
@@ -3859,7 +4237,9 @@
        0.146,
        0.612
       ]
-     ]
+     ],
+     "kind": "cooler",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -3881,14 +4261,22 @@
        0.054,
        1.0
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS M4A78T-E (AM3, 2009)",
+   "attrs": {
+    "socket": "AM3"
+   }
   },
   "mb-m5ala": {
    "file": "mb-m5ala.jpg",
@@ -3925,7 +4313,9 @@
        0.804,
        0.877
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "ide2",
@@ -3947,7 +4337,9 @@
        0.3,
        0.166
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "atx20",
@@ -3969,7 +4361,9 @@
        0.107,
        0.249
       ]
-     ]
+     ],
+     "kind": "atx20",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -3991,7 +4385,9 @@
        0.3,
        0.125
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "ide1",
@@ -4013,7 +4409,9 @@
        0.3,
        0.083
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "bios",
@@ -4035,7 +4433,9 @@
        0.821,
        0.618
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "draft"
     },
     {
      "id": "sb",
@@ -4057,7 +4457,9 @@
        0.739,
        0.312
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "agp",
@@ -4079,7 +4481,9 @@
        0.518,
        0.649
       ]
-     ]
+     ],
+     "kind": "agp",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -4101,7 +4505,9 @@
        0.646,
        0.774
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_4",
@@ -4123,7 +4529,9 @@
        0.775,
        0.774
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -4145,7 +4553,9 @@
        0.057,
        0.291
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -4167,7 +4577,9 @@
        0.057,
        0.374
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -4189,7 +4601,9 @@
        0.582,
        0.774
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -4211,7 +4625,9 @@
        0.711,
        0.774
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -4233,7 +4649,9 @@
        0.057,
        0.332
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -4255,7 +4673,9 @@
        0.375,
        0.597
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "isa_2",
@@ -4277,7 +4697,9 @@
        0.943,
        0.841
       ]
-     ]
+     ],
+     "kind": "isa",
+     "status": "checked"
     },
     {
      "id": "isa_1",
@@ -4299,7 +4721,9 @@
        0.882,
        0.841
       ]
-     ]
+     ],
+     "kind": "isa",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -4321,7 +4745,9 @@
        0.075,
        0.774
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -4343,14 +4769,22 @@
        0.029,
        1.0
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX Biostar M5ALA (Socket 7, ~1998)",
+   "attrs": {
+    "socket": "Socket 7"
+   }
   },
   "mb-crosshair-iv": {
    "file": "mb-crosshair-iv.jpg",
@@ -4387,7 +4821,9 @@
        0.95,
        0.581
       ]
-     ]
+     ],
+     "kind": "btn_pwr",
+     "status": "checked"
     },
     {
      "id": "btn_reset",
@@ -4409,7 +4845,9 @@
        0.95,
        0.525
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "draft"
     },
     {
      "id": "sio",
@@ -4431,7 +4869,9 @@
        0.075,
        0.121
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -4453,7 +4893,9 @@
        0.757,
        0.44
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -4475,7 +4917,9 @@
        0.35,
        0.086
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "draft"
     },
     {
      "id": "slot_black1",
@@ -4497,7 +4941,9 @@
        0.65,
        0.805
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "dimm2",
@@ -4519,7 +4965,9 @@
        0.071,
        0.193
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -4541,7 +4989,9 @@
        0.071,
        0.166
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "slot_black2",
@@ -4563,7 +5013,9 @@
        0.775,
        0.805
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -4585,7 +5037,9 @@
        0.586,
        0.082
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -4607,7 +5061,9 @@
        0.586,
        0.788
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -4629,7 +5085,9 @@
        0.071,
        0.229
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -4651,7 +5109,9 @@
        0.071,
        0.272
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -4673,7 +5133,9 @@
        0.714,
        0.788
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_3",
@@ -4695,7 +5157,9 @@
        0.843,
        0.788
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_4",
@@ -4717,7 +5181,9 @@
        0.907,
        0.788
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -4739,7 +5205,9 @@
        0.207,
        0.543
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -4761,7 +5229,9 @@
        0.05,
        0.75
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -4783,7 +5253,9 @@
        0.607,
        0.345
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -4805,14 +5277,22 @@
        0.0,
        0.97
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS Crosshair IV Formula (AM3, 2010)",
+   "attrs": {
+    "socket": "AM3"
+   }
   },
   "mb-m5a99x": {
    "file": "mb-m5a99x.jpg",
@@ -4849,7 +5329,9 @@
        0.021,
        0.672
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "cpu_fan",
@@ -4871,7 +5353,9 @@
        0.018,
        0.445
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "pcie1_1",
@@ -4893,7 +5377,9 @@
        0.65,
        0.785
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "usb3_hdr",
@@ -4915,7 +5401,9 @@
        0.514,
        0.135
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -4937,7 +5425,9 @@
        0.711,
        0.785
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -4959,7 +5449,9 @@
        0.7,
        0.47
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -4981,7 +5473,9 @@
        0.85,
        0.34
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "usb_hdr",
@@ -5003,7 +5497,9 @@
        0.954,
        0.553
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -5025,7 +5521,9 @@
        0.293,
        0.065
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -5047,7 +5545,9 @@
        0.064,
        0.145
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -5069,7 +5569,9 @@
        0.064,
        0.22
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -5091,7 +5593,9 @@
        0.586,
        0.785
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -5113,7 +5617,9 @@
        0.064,
        0.258
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -5135,7 +5641,9 @@
        0.064,
        0.18
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_3",
@@ -5157,7 +5665,9 @@
        0.9,
        0.785
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -5179,7 +5689,9 @@
        0.836,
        0.805
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -5201,7 +5713,9 @@
        0.771,
        0.785
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -5223,7 +5737,9 @@
        0.668,
        0.096
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -5245,7 +5761,9 @@
        0.65,
        0.338
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -5267,7 +5785,9 @@
        0.414,
        0.808
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -5289,7 +5809,9 @@
        0.2,
        0.55
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -5311,7 +5833,9 @@
        0.043,
        0.81
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -5333,14 +5857,22 @@
        0.0,
        0.99
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS M5A99X EVO (AM3+, 2011)",
+   "attrs": {
+    "socket": "AM3+"
+   }
   },
   "mb-k7vt4a": {
    "file": "mb-k7vt4a.jpg",
@@ -5377,7 +5909,9 @@
        0.196,
        0.221
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "draft"
     },
     {
      "id": "sio",
@@ -5399,7 +5933,9 @@
        0.261,
        0.212
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "usb_hdr",
@@ -5421,7 +5957,9 @@
        0.068,
        0.84
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -5443,7 +5981,9 @@
        0.104,
        0.274
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "ide2",
@@ -5465,7 +6005,9 @@
        0.507,
        0.838
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -5487,7 +6029,9 @@
        0.118,
        0.848
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "checked"
     },
     {
      "id": "atx20",
@@ -5509,7 +6053,9 @@
        0.757,
        0.824
       ]
-     ]
+     ],
+     "kind": "atx20",
+     "status": "checked"
     },
     {
      "id": "ide1",
@@ -5531,7 +6077,9 @@
        0.507,
        0.8
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -5553,7 +6101,9 @@
        0.168,
        0.786
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -5575,7 +6125,9 @@
        0.286,
        0.626
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -5597,7 +6149,9 @@
        0.35,
        0.626
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -5619,7 +6173,9 @@
        0.221,
        0.626
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -5641,7 +6197,9 @@
        0.493,
        0.728
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -5663,7 +6221,9 @@
        0.493,
        0.686
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "agp",
@@ -5685,7 +6245,9 @@
        0.411,
        0.745
       ]
-     ]
+     ],
+     "kind": "agp",
+     "status": "checked"
     },
     {
      "id": "pci_4",
@@ -5707,7 +6269,9 @@
        0.157,
        0.626
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_5",
@@ -5729,7 +6293,9 @@
        0.093,
        0.626
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -5751,7 +6317,9 @@
        0.5,
        0.545
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -5773,7 +6341,9 @@
        0.511,
        0.205
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "cooler",
@@ -5795,14 +6365,22 @@
        0.679,
        0.6
       ]
-     ]
+     ],
+     "kind": "cooler",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASRock K7VT4A+ (Socket A, ~2004)",
+   "attrs": {
+    "socket": "Socket A"
+   }
   },
   "mb-ta990fxe": {
    "file": "mb-ta990fxe.jpg",
@@ -5839,7 +6417,9 @@
        0.318,
        0.58
       ]
-     ]
+     ],
+     "kind": "molex",
+     "status": "draft"
     },
     {
      "id": "pcie1",
@@ -5861,7 +6441,9 @@
        0.311,
        0.703
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "usb3_hdr",
@@ -5883,7 +6465,9 @@
        0.586,
        0.99
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -5905,7 +6489,9 @@
        0.25,
        0.15
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -5927,7 +6513,9 @@
        0.704,
        0.623
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -5949,7 +6537,9 @@
        0.661,
        0.89
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -5971,7 +6561,9 @@
        0.732,
        0.83
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -5993,7 +6585,9 @@
        0.75,
        0.535
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -6015,7 +6609,9 @@
        0.629,
        0.745
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -6037,7 +6633,9 @@
        0.3,
        0.893
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -6059,7 +6657,9 @@
        0.3,
        0.948
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -6081,7 +6681,9 @@
        0.311,
        0.768
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_3",
@@ -6103,7 +6705,9 @@
        0.311,
        0.83
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -6125,7 +6729,9 @@
        0.311,
        0.64
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -6147,7 +6753,9 @@
        0.725,
        0.535
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -6169,7 +6777,9 @@
        0.671,
        0.535
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -6191,7 +6801,9 @@
        0.7,
        0.535
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -6213,7 +6825,9 @@
        0.646,
        0.535
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -6235,7 +6849,9 @@
        0.411,
        0.59
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -6257,7 +6873,9 @@
        0.321,
        0.415
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -6279,7 +6897,9 @@
        0.443,
        0.35
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -6301,14 +6921,22 @@
        0.17,
        0.55
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX Biostar TA990FXE (AM3+, 2011)",
+   "attrs": {
+    "socket": "AM3+"
+   }
   },
   "mb-p5wd2": {
    "file": "mb-p5wd2.jpg",
@@ -6345,7 +6973,9 @@
        0.712,
        0.095
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "sata_l",
@@ -6367,7 +6997,9 @@
        0.21,
        0.43
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -6389,7 +7021,9 @@
        0.207,
        0.105
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1",
@@ -6411,7 +7045,9 @@
        0.214,
        0.882
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "molex",
@@ -6433,7 +7069,9 @@
        0.943,
        0.39
       ]
-     ]
+     ],
+     "kind": "molex",
+     "status": "draft"
     },
     {
      "id": "sio",
@@ -6455,7 +7093,9 @@
        0.582,
        0.9
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "sata_black",
@@ -6477,7 +7117,9 @@
        0.835,
        0.745
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -6499,7 +7141,9 @@
        0.835,
        0.785
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -6521,7 +7165,9 @@
        0.955,
        0.3
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -6543,7 +7189,9 @@
        0.325,
        0.88
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -6565,7 +7213,9 @@
        0.916,
        0.575
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -6587,7 +7237,9 @@
        0.193,
        0.68
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -6609,7 +7261,9 @@
        0.193,
        0.745
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -6631,7 +7285,9 @@
        0.214,
        0.81
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -6653,7 +7309,9 @@
        0.22,
        0.615
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -6675,7 +7333,9 @@
        0.712,
        0.548
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -6697,7 +7357,9 @@
        0.81,
        0.548
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -6719,7 +7381,9 @@
        0.75,
        0.548
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -6741,7 +7405,9 @@
        0.847,
        0.548
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -6763,7 +7429,9 @@
        0.143,
        0.25
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -6785,7 +7453,9 @@
        0.186,
        0.957
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -6807,7 +7477,9 @@
        0.712,
        0.935
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -6829,7 +7501,9 @@
        0.675,
        0.85
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -6851,7 +7525,9 @@
        0.453,
        0.53
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -6873,7 +7549,9 @@
        0.355,
        0.315
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -6895,14 +7573,22 @@
        0.0,
        0.51
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS P5WD2 Premium (LGA775, 2005)",
+   "attrs": {
+    "socket": "LGA775"
+   }
   },
   "mb-g31mg": {
    "file": "mb-g31mg.jpg",
@@ -6939,7 +7625,9 @@
        0.814,
        0.229
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1",
@@ -6961,7 +7649,9 @@
        0.296,
        0.348
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -6983,7 +7673,9 @@
        0.111,
        0.75
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "sio",
@@ -7005,7 +7697,9 @@
        0.796,
        0.935
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -7027,7 +7721,9 @@
        0.286,
        0.448
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -7049,7 +7745,9 @@
        0.107,
        0.605
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -7071,7 +7769,9 @@
        0.389,
        0.897
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -7093,7 +7793,9 @@
        0.175,
        0.962
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -7115,7 +7817,9 @@
        0.382,
        0.968
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "pcie16",
@@ -7137,7 +7841,9 @@
        0.364,
        0.64
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -7159,7 +7865,9 @@
        0.225,
        0.598
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -7181,7 +7889,9 @@
        0.154,
        0.598
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -7203,7 +7913,9 @@
        0.393,
        0.78
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -7225,7 +7937,9 @@
        0.204,
        0.802
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -7247,7 +7961,9 @@
        0.4,
        0.848
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -7269,7 +7985,9 @@
        0.429,
        0.633
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -7291,7 +8009,9 @@
        0.668,
        0.59
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -7313,14 +8033,22 @@
        0.4,
        0.15
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX Foxconn G31MG (LGA775, 2008)",
+   "attrs": {
+    "socket": "LGA775"
+   }
   },
   "mb-n68c-s": {
    "file": "mb-n68c-s.jpg",
@@ -7357,7 +8085,9 @@
        0.82,
        0.255
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1",
@@ -7379,7 +8109,9 @@
        0.375,
        0.34
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -7401,7 +8133,9 @@
        0.125,
        0.42
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -7423,7 +8157,9 @@
        0.2,
        0.645
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -7445,7 +8181,9 @@
        0.095,
        0.905
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -7467,7 +8205,9 @@
        0.636,
        0.925
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -7489,7 +8229,9 @@
        0.226,
        0.55
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pcie16",
@@ -7511,7 +8253,9 @@
        0.296,
        0.62
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -7533,7 +8277,9 @@
        0.153,
        0.55
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -7555,7 +8301,9 @@
        0.392,
        0.928
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -7577,7 +8325,9 @@
        0.31,
        0.908
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -7599,7 +8349,9 @@
        0.438,
        0.79
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -7621,7 +8373,9 @@
        0.43,
        0.693
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -7643,7 +8397,9 @@
        0.435,
        0.742
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -7665,7 +8421,9 @@
        0.44,
        0.84
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -7687,7 +8445,9 @@
        0.35,
        0.58
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -7709,7 +8469,9 @@
        0.596,
        0.505
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -7731,14 +8493,22 @@
        0.44,
        0.19
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASRock N68C-S UCC (AM3, 2010)",
+   "attrs": {
+    "socket": "AM2+/AM3"
+   }
   },
   "mb-f1a75-m": {
    "file": "mb-f1a75-m.jpg",
@@ -7775,7 +8545,9 @@
        0.05,
        0.385
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "com",
@@ -7797,7 +8569,9 @@
        0.95,
        0.81
       ]
-     ]
+     ],
+     "kind": "com_hdr",
+     "status": "draft"
     },
     {
      "id": "usb3_hdr",
@@ -7819,7 +8593,9 @@
        0.95,
        0.4
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "draft"
     },
     {
      "id": "pcie1",
@@ -7841,7 +8617,9 @@
        0.72,
        0.79
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "eps",
@@ -7863,7 +8641,9 @@
        0.033,
        0.67
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -7885,7 +8665,9 @@
        0.545,
        0.665
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -7907,7 +8689,9 @@
        0.745,
        0.9
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -7929,7 +8713,9 @@
        0.372,
        0.065
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -7951,7 +8737,9 @@
        0.95,
        0.712
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -7973,7 +8761,9 @@
        0.068,
        0.145
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -7995,7 +8785,9 @@
        0.068,
        0.22
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -8017,7 +8809,9 @@
        0.745,
        0.085
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -8039,7 +8833,9 @@
        0.803,
        0.81
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -8061,7 +8857,9 @@
        0.068,
        0.18
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pci",
@@ -8083,7 +8881,9 @@
        0.888,
        0.79
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -8105,7 +8905,9 @@
        0.068,
        0.258
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -8127,7 +8929,9 @@
        0.634,
        0.785
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -8149,7 +8953,9 @@
        0.715,
        0.33
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -8171,7 +8977,9 @@
        0.1,
        0.745
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -8193,7 +9001,9 @@
        0.235,
        0.545
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -8215,14 +9025,22 @@
        0.0,
        1.0
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASUS F1A75-M PRO (FM1, 2011)",
+   "attrs": {
+    "socket": "FM1"
+   }
   },
   "mb-cuv4x-c": {
    "file": "mb-cuv4x-c.jpg",
@@ -8259,7 +9077,9 @@
        0.75,
        0.795
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "draft"
     },
     {
      "id": "atx20",
@@ -8281,7 +9101,9 @@
        0.235,
        0.415
       ]
-     ]
+     ],
+     "kind": "atx20",
+     "status": "checked"
     },
     {
      "id": "agp",
@@ -8303,7 +9125,9 @@
        0.395,
        0.55
       ]
-     ]
+     ],
+     "kind": "agp",
+     "status": "draft"
     },
     {
      "id": "ide",
@@ -8325,7 +9149,9 @@
        0.8,
        0.5
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "draft"
     },
     {
      "id": "dimm1",
@@ -8347,7 +9173,9 @@
        0.655,
        0.49
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm2",
@@ -8369,7 +9197,9 @@
        0.695,
        0.49
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "dimm3",
@@ -8391,7 +9221,9 @@
        0.735,
        0.49
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "pci_1",
@@ -8413,7 +9245,9 @@
        0.3,
        0.63
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -8435,7 +9269,9 @@
        0.3,
        0.69
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -8457,7 +9293,9 @@
        0.3,
        0.75
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_4",
@@ -8479,7 +9317,9 @@
        0.3,
        0.815
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_5",
@@ -8501,7 +9341,9 @@
        0.3,
        0.885
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -8523,7 +9365,9 @@
        0.4,
        0.48
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "draft"
     },
     {
      "id": "socket",
@@ -8545,7 +9389,9 @@
        0.33,
        0.3
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -8567,13 +9413,24 @@
        0.08,
        0.37
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "draft"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ASUS CUV4X-C (Socket 370, ~2000), снимок в корпусе",
+   "attrs": {
+    "socket": "Socket 370"
+   },
+   "flags": [
+    "not-att"
    ]
   },
   "mb-dsbv-d": {
@@ -8611,7 +9468,9 @@
        0.375,
        0.09
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "draft"
     },
     {
      "id": "eps1",
@@ -8633,7 +9492,9 @@
        0.51,
        0.09
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -8655,7 +9516,9 @@
        0.405,
        0.64
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -8677,7 +9540,9 @@
        0.08,
        0.665
       ]
-     ]
+     ],
+     "kind": "gpu_chip",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -8699,7 +9564,9 @@
        0.265,
        0.915
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "ide",
@@ -8721,7 +9588,9 @@
        0.695,
        0.915
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "slot2",
@@ -8743,7 +9612,9 @@
        0.188,
        0.635
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -8765,7 +9636,9 @@
        0.2,
        0.09
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "slot1",
@@ -8787,7 +9660,9 @@
        0.188,
        0.578
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "slot3",
@@ -8809,7 +9684,9 @@
        0.17,
        0.69
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -8831,7 +9708,9 @@
        0.85,
        0.865
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "dimm6",
@@ -8853,7 +9732,9 @@
        0.11,
        0.36
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -8875,7 +9756,9 @@
        0.11,
        0.26
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "slot4",
@@ -8897,7 +9780,9 @@
        0.17,
        0.745
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "vrm",
@@ -8919,7 +9804,9 @@
        0.665,
        0.61
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -8941,7 +9828,9 @@
        0.11,
        0.195
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -8963,7 +9852,9 @@
        0.11,
        0.295
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "slot5",
@@ -8985,7 +9876,9 @@
        0.17,
        0.805
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "slot6",
@@ -9007,7 +9900,9 @@
        0.17,
        0.865
       ]
-     ]
+     ],
+     "kind": "slot_unknown",
+     "status": "draft"
     },
     {
      "id": "dimm2",
@@ -9029,7 +9924,9 @@
        0.11,
        0.23
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm5",
@@ -9051,7 +9948,9 @@
        0.11,
        0.33
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -9073,7 +9972,9 @@
        0.43,
        0.505
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -9095,7 +9996,9 @@
        0.64,
        0.875
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -9117,7 +10020,9 @@
        0.045,
        0.47
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "socket2",
@@ -9139,7 +10044,9 @@
        0.7,
        0.5
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "socket1",
@@ -9161,14 +10068,22 @@
        0.7,
        0.265
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Серверная плата ASUS DSBV-D (2× LGA771)",
+   "attrs": {
+    "socket": "LGA771"
+   }
   },
   "mb-p4i65g": {
    "file": "mb-p4i65g.jpg",
@@ -9205,7 +10120,9 @@
        0.925,
        0.665
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "checked"
     },
     {
      "id": "eps",
@@ -9227,7 +10144,9 @@
        0.718,
        0.225
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -9249,7 +10168,9 @@
        0.11,
        0.965
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "bios",
@@ -9271,7 +10192,9 @@
        0.035,
        0.15
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "checked"
     },
     {
      "id": "game_hdr",
@@ -9293,7 +10216,9 @@
        0.023,
        0.4
       ]
-     ]
+     ],
+     "kind": "game_hdr",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -9315,7 +10240,9 @@
        0.215,
        0.96
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "ide1",
@@ -9337,7 +10264,9 @@
        0.38,
        0.965
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "atx20",
@@ -9359,7 +10288,9 @@
        0.765,
        0.96
       ]
-     ]
+     ],
+     "kind": "atx20",
+     "status": "checked"
     },
     {
      "id": "ide2",
@@ -9381,7 +10312,9 @@
        0.38,
        0.92
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -9403,7 +10336,9 @@
        0.028,
        0.81
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "pci_2",
@@ -9425,7 +10360,9 @@
        0.163,
        0.64
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -9447,7 +10384,9 @@
        0.08,
        0.64
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -9469,7 +10408,9 @@
        0.245,
        0.64
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -9491,7 +10432,9 @@
        0.375,
        0.815
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "agp",
@@ -9513,7 +10456,9 @@
        0.325,
        0.78
       ]
-     ]
+     ],
+     "kind": "agp",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -9535,7 +10480,9 @@
        0.375,
        0.86
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -9557,7 +10504,9 @@
        0.15,
        0.825
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -9579,7 +10528,9 @@
        0.69,
        0.64
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -9601,7 +10552,9 @@
        0.4,
        0.705
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -9623,14 +10576,22 @@
        0.375,
        0.16
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASRock P4i65G (Socket 478, 2004)",
+   "attrs": {
+    "socket": "Socket 478"
+   }
   },
   "mb-sniper-m5": {
    "file": "mb-sniper-m5.jpg",
@@ -9667,7 +10628,9 @@
        0.62,
        0.115
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "checked"
     },
     {
      "id": "btn_rst",
@@ -9689,7 +10652,9 @@
        0.87,
        0.125
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -9711,7 +10676,9 @@
        0.22,
        0.105
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "bios_m",
@@ -9733,7 +10700,9 @@
        0.495,
        0.8
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "checked"
     },
     {
      "id": "bios_b",
@@ -9755,7 +10724,9 @@
        0.438,
        0.8
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "checked"
     },
     {
      "id": "btn_pwr",
@@ -9777,7 +10748,9 @@
        0.845,
        0.18
       ]
-     ]
+     ],
+     "kind": "btn_pwr",
+     "status": "checked"
     },
     {
      "id": "pcie1",
@@ -9799,7 +10772,9 @@
        0.24,
        0.755
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "draft"
     },
     {
      "id": "usb3_hdr",
@@ -9821,7 +10796,9 @@
        0.865,
        0.63
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "draft"
     },
     {
      "id": "post_led",
@@ -9843,7 +10820,9 @@
        0.845,
        0.485
       ]
-     ]
+     ],
+     "kind": "post_led",
+     "status": "checked"
     },
     {
      "id": "f_panel",
@@ -9865,7 +10844,9 @@
        0.77,
        0.94
       ]
-     ]
+     ],
+     "kind": "f_panel",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -9887,7 +10868,9 @@
        0.38,
        0.63
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -9909,7 +10892,9 @@
        0.915,
        0.915
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -9931,7 +10916,9 @@
        0.905,
        0.555
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -9953,7 +10940,9 @@
        0.235,
        0.835
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_3",
@@ -9975,7 +10964,9 @@
        0.235,
        0.91
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -9997,7 +10988,9 @@
        0.232,
        0.69
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -10019,7 +11012,9 @@
        0.822,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -10041,7 +11036,9 @@
        0.75,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -10063,7 +11060,9 @@
        0.785,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -10085,7 +11084,9 @@
        0.71,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "vrm2",
@@ -10107,7 +11108,9 @@
        0.3,
        0.175
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -10129,7 +11132,9 @@
        0.415,
        0.51
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "vrm1",
@@ -10151,7 +11156,9 @@
        0.18,
        0.59
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -10173,7 +11180,9 @@
        0.64,
        0.895
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -10195,14 +11204,22 @@
        0.02,
        0.665
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX Gigabyte G1.Sniper M5 (LGA1150, 2013)",
+   "attrs": {
+    "socket": "LGA1150"
+   }
   },
   "mb-p5n7a-vm": {
    "file": "mb-p5n7a-vm.jpg",
@@ -10239,7 +11256,9 @@
        0.815,
        0.26
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1",
@@ -10261,7 +11280,9 @@
        0.38,
        0.32
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "com_hdr",
@@ -10283,7 +11304,9 @@
        0.83,
        0.935
       ]
-     ]
+     ],
+     "kind": "com_hdr",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -10305,7 +11328,9 @@
        0.36,
        0.455
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -10327,7 +11352,9 @@
        0.655,
        0.945
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "sata",
@@ -10349,7 +11376,9 @@
        0.175,
        0.815
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -10371,7 +11400,9 @@
        0.178,
        0.54
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "ide",
@@ -10393,7 +11424,9 @@
        0.205,
        0.955
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -10415,7 +11448,9 @@
        0.38,
        0.95
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pcie16",
@@ -10437,7 +11472,9 @@
        0.327,
        0.57
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -10459,7 +11496,9 @@
        0.265,
        0.535
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -10481,7 +11520,9 @@
        0.205,
        0.535
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -10503,7 +11544,9 @@
        0.34,
        0.835
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -10525,7 +11568,9 @@
        0.34,
        0.795
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -10547,7 +11592,9 @@
        0.34,
        0.88
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -10569,7 +11616,9 @@
        0.34,
        0.75
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -10591,7 +11640,9 @@
        0.425,
        0.65
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -10613,7 +11664,9 @@
        0.4,
        0.15
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "cooler",
@@ -10635,14 +11688,22 @@
        0.58,
        0.66
       ]
-     ]
+     ],
+     "kind": "cooler",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASUS P5N7A-VM (LGA775, 2009)",
+   "attrs": {
+    "socket": "LGA775"
+   }
   },
   "mb-m2n68-la": {
    "file": "mb-m2n68-la.jpg",
@@ -10679,7 +11740,9 @@
        0.85,
        0.065
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -10701,7 +11764,9 @@
        0.26,
        0.435
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1_1",
@@ -10723,7 +11788,9 @@
        0.21,
        0.76
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -10745,7 +11812,9 @@
        0.21,
        0.845
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -10767,7 +11836,9 @@
        0.885,
        0.19
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -10789,7 +11860,9 @@
        0.925,
        0.635
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -10811,7 +11884,9 @@
        0.88,
        0.915
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -10833,7 +11908,9 @@
        0.405,
        0.785
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -10855,7 +11932,9 @@
        0.8,
        0.83
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "ide",
@@ -10877,7 +11956,9 @@
        0.92,
        0.4
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "pcie16",
@@ -10899,7 +11980,9 @@
        0.205,
        0.685
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pci",
@@ -10921,7 +12004,9 @@
        0.195,
        0.935
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -10943,7 +12028,9 @@
        0.738,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -10965,7 +12052,9 @@
        0.772,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -10987,7 +12076,9 @@
        0.805,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -11009,7 +12100,9 @@
        0.7,
        0.64
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -11031,7 +12124,9 @@
        0.6,
        0.905
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -11053,7 +12148,9 @@
        0.405,
        0.345
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -11075,14 +12172,22 @@
        0.02,
        0.64
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASUS M2N68-LA (AM2, OEM)",
+   "attrs": {
+    "socket": "AM2"
+   }
   },
   "mb-k9mm-v": {
    "file": "mb-k9mm-v.jpg",
@@ -11119,7 +12224,9 @@
        0.49,
        0.65
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -11141,7 +12248,9 @@
        0.77,
        0.13
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "bios",
@@ -11163,7 +12272,9 @@
        0.735,
        0.84
       ]
-     ]
+     ],
+     "kind": "bios",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -11185,7 +12296,9 @@
        0.668,
        0.18
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "fdd",
@@ -11207,7 +12320,9 @@
        0.415,
        0.085
       ]
-     ]
+     ],
+     "kind": "fdd",
+     "status": "draft"
     },
     {
      "id": "ide",
@@ -11229,7 +12344,9 @@
        0.58,
        0.085
       ]
-     ]
+     ],
+     "kind": "ide",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -11251,7 +12368,9 @@
        0.24,
        0.095
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "sb",
@@ -11273,7 +12392,9 @@
        0.725,
        0.31
       ]
-     ]
+     ],
+     "kind": "sb",
+     "status": "checked"
     },
     {
      "id": "agp",
@@ -11295,7 +12416,9 @@
        0.63,
        0.6
       ]
-     ]
+     ],
+     "kind": "agp",
+     "status": "draft"
     },
     {
      "id": "dimm1",
@@ -11317,7 +12440,9 @@
        0.14,
        0.13
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pci_2",
@@ -11339,7 +12464,9 @@
        0.78,
        0.73
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_1",
@@ -11361,7 +12488,9 @@
        0.705,
        0.73
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "pci_3",
@@ -11383,7 +12512,9 @@
        0.85,
        0.73
       ]
-     ]
+     ],
+     "kind": "pci",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -11413,7 +12544,9 @@
        0.14,
        0.156
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "nb",
@@ -11435,7 +12568,9 @@
        0.475,
        0.575
       ]
-     ]
+     ],
+     "kind": "nb",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -11457,7 +12592,9 @@
        0.045,
        0.96
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "cooler",
@@ -11479,14 +12616,22 @@
        0.1,
        0.59
       ]
-     ]
+     ],
+     "kind": "cooler",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX MSI K9MM-V (AM2, 2007)",
+   "attrs": {
+    "socket": "AM2"
+   }
   },
   "mb-ab350m": {
    "file": "mb-ab350m.jpg",
@@ -11523,7 +12668,9 @@
        0.54,
        0.13
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "draft"
     },
     {
      "id": "m2_2",
@@ -11545,7 +12692,9 @@
        0.77,
        0.15
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "draft"
     },
     {
      "id": "pcie1",
@@ -11567,7 +12716,9 @@
        0.642,
        0.715
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "eps",
@@ -11589,7 +12740,9 @@
        0.11,
        0.7
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -11611,7 +12764,9 @@
        0.77,
        0.585
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "cmos",
@@ -11633,7 +12788,9 @@
        0.745,
        0.435
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -11655,7 +12812,9 @@
        0.18,
        0.195
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -11677,7 +12836,9 @@
        0.65,
        0.15
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -11699,7 +12860,9 @@
        0.18,
        0.222
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -11721,7 +12884,9 @@
        0.87,
        0.7
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -11743,7 +12908,9 @@
        0.18,
        0.255
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -11765,7 +12932,9 @@
        0.31,
        0.15
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -11787,7 +12956,9 @@
        0.715,
        0.7
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -11809,7 +12980,9 @@
        0.18,
        0.29
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -11831,7 +13004,9 @@
        0.655,
        0.29
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "m2_1",
@@ -11853,7 +13028,9 @@
        0.62,
        0.59
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -11875,7 +13052,9 @@
        0.3,
        0.505
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "vrm1",
@@ -11897,7 +13076,9 @@
        0.055,
        0.555
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "vrm2",
@@ -11919,7 +13100,9 @@
        0.17,
        0.72
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -11941,14 +13124,22 @@
        0.0,
        0.92
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASRock AB350M Pro4 (AM4, 2017)",
+   "attrs": {
+    "socket": "AM4"
+   }
   },
   "mb-a320m-dvs": {
    "file": "mb-a320m-dvs.jpg",
@@ -11985,7 +13176,9 @@
        0.262,
        0.888
       ]
-     ]
+     ],
+     "kind": "clr_cmos",
+     "status": "draft"
     },
     {
      "id": "cpu_fan",
@@ -12007,7 +13200,9 @@
        0.695,
        0.13
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "checked"
     },
     {
      "id": "f_panel",
@@ -12029,7 +13224,9 @@
        0.825,
        0.89
       ]
-     ]
+     ],
+     "kind": "f_panel",
+     "status": "checked"
     },
     {
      "id": "cha_fan",
@@ -12051,7 +13248,9 @@
        0.262,
        0.64
       ]
-     ]
+     ],
+     "kind": "cha_fan",
+     "status": "draft"
     },
     {
      "id": "audio_hdr",
@@ -12073,7 +13272,9 @@
        0.15,
        0.89
       ]
-     ]
+     ],
+     "kind": "audio_hdr",
+     "status": "checked"
     },
     {
      "id": "com_hdr",
@@ -12095,7 +13296,9 @@
        0.455,
        0.89
       ]
-     ]
+     ],
+     "kind": "com_hdr",
+     "status": "draft"
     },
     {
      "id": "sio",
@@ -12117,7 +13320,9 @@
        0.38,
        0.835
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "draft"
     },
     {
      "id": "eps",
@@ -12139,7 +13344,9 @@
        0.24,
        0.18
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1",
@@ -12161,7 +13368,9 @@
        0.288,
        0.69
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "usb3_hdr",
@@ -12183,7 +13392,9 @@
        0.858,
        0.655
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "checked"
     },
     {
      "id": "usb_hdr",
@@ -12205,7 +13416,9 @@
        0.83,
        0.72
       ]
-     ]
+     ],
+     "kind": "usb_hdr",
+     "status": "draft"
     },
     {
      "id": "atx24",
@@ -12227,7 +13440,9 @@
        0.858,
        0.455
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -12249,7 +13464,9 @@
        0.268,
        0.58
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -12271,7 +13488,9 @@
        0.838,
        0.86
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -12293,7 +13512,9 @@
        0.605,
        0.88
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "pcie16",
@@ -12315,7 +13536,9 @@
        0.288,
        0.755
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -12337,7 +13560,9 @@
        0.792,
        0.65
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -12359,7 +13584,9 @@
        0.75,
        0.65
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "cooler_mount",
@@ -12381,7 +13608,9 @@
        0.42,
        0.29
       ]
-     ]
+     ],
+     "kind": "cooler_mount",
+     "status": "draft"
     },
     {
      "id": "socket",
@@ -12403,7 +13632,9 @@
        0.462,
        0.475
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -12425,14 +13656,22 @@
        0.095,
        0.645
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата mATX ASRock A320M-DVS (AM4)",
+   "attrs": {
+    "socket": "AM4"
+   }
   },
   "mb-z490-i": {
    "file": "mb-z490-i.jpg",
@@ -12469,7 +13708,9 @@
        0.7,
        0.14
       ]
-     ]
+     ],
+     "kind": "aio_pump",
+     "status": "draft"
     },
     {
      "id": "antenna",
@@ -12491,7 +13732,9 @@
        0.055,
        0.655
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "cpu_fan",
@@ -12513,7 +13756,9 @@
        0.645,
        0.14
       ]
-     ]
+     ],
+     "kind": "cpu_fan",
+     "status": "checked"
     },
     {
      "id": "rgb",
@@ -12535,7 +13780,9 @@
        0.56,
        0.14
       ]
-     ]
+     ],
+     "kind": "rgb_hdr",
+     "status": "draft"
     },
     {
      "id": "f_panel",
@@ -12557,7 +13804,9 @@
        0.905,
        0.495
       ]
-     ]
+     ],
+     "kind": "f_panel",
+     "status": "draft"
     },
     {
      "id": "usb3_hdr",
@@ -12579,7 +13828,9 @@
        0.905,
        0.575
       ]
-     ]
+     ],
+     "kind": "usb3_hdr",
+     "status": "checked"
     },
     {
      "id": "eps",
@@ -12601,7 +13852,9 @@
        0.32,
        0.165
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "sio",
@@ -12623,7 +13876,9 @@
        0.22,
        0.915
       ]
-     ]
+     ],
+     "kind": "sio",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -12645,7 +13900,9 @@
        0.89,
        0.425
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -12667,7 +13924,9 @@
        0.86,
        0.87
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -12689,7 +13948,9 @@
        0.838,
        0.86
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -12711,7 +13972,9 @@
        0.79,
        0.86
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16",
@@ -12733,7 +13996,9 @@
        0.32,
        0.928
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "vrm_left",
@@ -12755,7 +14020,9 @@
        0.29,
        0.67
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "vrm_top",
@@ -12777,7 +14044,9 @@
        0.3,
        0.24
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "m2_heatsink",
@@ -12799,7 +14068,9 @@
        0.3,
        0.83
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -12821,7 +14092,9 @@
        0.435,
        0.64
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io_cover",
@@ -12843,14 +14116,22 @@
        0.075,
        0.9
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата Mini-ITX ASUS ROG STRIX Z490-I (LGA1200, 2020)",
+   "attrs": {
+    "socket": "LGA1200"
+   }
   },
   "mb-sniper-5": {
    "file": "mb-sniper-5.jpg",
@@ -12887,7 +14168,9 @@
        0.86,
        0.2
       ]
-     ]
+     ],
+     "kind": "btn_pwr",
+     "status": "checked"
     },
     {
      "id": "post_led",
@@ -12909,7 +14192,9 @@
        0.89,
        0.325
       ]
-     ]
+     ],
+     "kind": "post_led",
+     "status": "checked"
     },
     {
      "id": "pcie1_1",
@@ -12931,7 +14216,9 @@
        0.2,
        0.6
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_3",
@@ -12953,7 +14240,9 @@
        0.2,
        0.8
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "draft"
     },
     {
      "id": "pcie1_2",
@@ -12975,7 +14264,9 @@
        0.2,
        0.7
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -12997,7 +14288,9 @@
        0.81,
        0.715
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -13019,7 +14312,9 @@
        0.905,
        0.49
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -13041,7 +14336,9 @@
        0.808,
        0.5
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -13063,7 +14360,9 @@
        0.74,
        0.5
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -13085,7 +14384,9 @@
        0.775,
        0.5
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "pcie16_4",
@@ -13107,7 +14408,9 @@
        0.2,
        0.855
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_3",
@@ -13129,7 +14432,9 @@
        0.2,
        0.755
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -13151,7 +14456,9 @@
        0.2,
        0.555
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -13173,7 +14480,9 @@
        0.2,
        0.655
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -13195,7 +14504,9 @@
        0.7,
        0.5
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "vrm3",
@@ -13217,7 +14528,9 @@
        0.295,
        0.52
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "vrm_fan",
@@ -13239,7 +14552,9 @@
        0.11,
        0.27
       ]
-     ]
+     ],
+     "kind": "vrm_fan",
+     "status": "checked"
     },
     {
      "id": "vrm2",
@@ -13261,7 +14576,9 @@
        0.345,
        0.2
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -13283,7 +14600,9 @@
        0.88,
        0.85
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "draft"
     },
     {
      "id": "vrm1",
@@ -13305,7 +14624,9 @@
        0.255,
        0.44
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -13327,7 +14648,9 @@
        0.445,
        0.445
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "io",
@@ -13349,7 +14672,9 @@
        0.02,
        0.525
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -13371,14 +14696,22 @@
        0.585,
        0.815
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата E-ATX Gigabyte G1.Sniper 5 (LGA1155, 2013)",
+   "attrs": {
+    "socket": "LGA1150"
+   }
   },
   "mb-b450-tuf": {
    "file": "mb-b450-tuf.jpg",
@@ -13415,7 +14748,9 @@
        0.755,
        0.97
       ]
-     ]
+     ],
+     "kind": "rgb_hdr",
+     "status": "draft"
     },
     {
      "id": "m2",
@@ -13437,7 +14772,9 @@
        0.407,
        0.637
       ]
-     ]
+     ],
+     "kind": "m2",
+     "status": "checked"
     },
     {
      "id": "eps",
@@ -13459,7 +14796,9 @@
        0.935,
        0.285
       ]
-     ]
+     ],
+     "kind": "eps",
+     "status": "checked"
     },
     {
      "id": "pcie1_3",
@@ -13481,7 +14820,9 @@
        0.055,
        0.32
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_2",
@@ -13503,7 +14844,9 @@
        0.12,
        0.32
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "pcie1_1",
@@ -13525,7 +14868,9 @@
        0.243,
        0.32
       ]
-     ]
+     ],
+     "kind": "pcie1",
+     "status": "checked"
     },
     {
      "id": "sata",
@@ -13547,7 +14892,9 @@
        0.283,
        0.96
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "cmos",
@@ -13569,7 +14916,9 @@
        0.225,
        0.505
       ]
-     ]
+     ],
+     "kind": "cmos",
+     "status": "checked"
     },
     {
      "id": "atx24",
@@ -13591,7 +14940,9 @@
        0.55,
        0.95
       ]
-     ]
+     ],
+     "kind": "atx24",
+     "status": "checked"
     },
     {
      "id": "pcie16_2",
@@ -13613,7 +14964,9 @@
        0.179,
        0.59
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "dimm1",
@@ -13635,7 +14988,9 @@
        0.455,
        0.775
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm2",
@@ -13657,7 +15012,9 @@
        0.455,
        0.805
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "vrm2",
@@ -13679,7 +15036,9 @@
        0.9,
        0.5
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "pcie16_1",
@@ -13701,7 +15060,9 @@
        0.363,
        0.548
       ]
-     ]
+     ],
+     "kind": "pcie16",
+     "status": "checked"
     },
     {
      "id": "sata_l",
@@ -13723,7 +15084,9 @@
        0.0,
        0.94
       ]
-     ]
+     ],
+     "kind": "sata",
+     "status": "checked"
     },
     {
      "id": "dimm4",
@@ -13745,7 +15108,9 @@
        0.455,
        0.88
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "dimm3",
@@ -13767,7 +15132,9 @@
        0.455,
        0.835
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "checked"
     },
     {
      "id": "vrm",
@@ -13789,7 +15156,9 @@
        0.62,
        0.3
       ]
-     ]
+     ],
+     "kind": "vrm",
+     "status": "checked"
     },
     {
      "id": "socket",
@@ -13811,7 +15180,9 @@
        0.6,
        0.66
       ]
-     ]
+     ],
+     "kind": "socket",
+     "status": "checked"
     },
     {
      "id": "chipset",
@@ -13833,7 +15204,9 @@
        0.15,
        0.81
       ]
-     ]
+     ],
+     "kind": "chipset",
+     "status": "checked"
     },
     {
      "id": "io_cover",
@@ -13855,14 +15228,22 @@
        0.45,
        0.205
       ]
-     ]
+     ],
+     "kind": "io",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mb",
+   "subject": "Материнская плата ATX ASUS TUF B450-PLUS GAMING (AM4, 2018)",
+   "attrs": {
+    "socket": "AM4"
+   }
   },
   "io-p5q-em": {
    "file": "io-p5q-em.jpg",
@@ -13899,7 +15280,9 @@
        0.62,
        0.46
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_black",
@@ -13921,7 +15304,9 @@
        0.563,
        0.63
       ]
-     ]
+     ],
+     "kind": "a_rear",
+     "status": "checked"
     },
     {
      "id": "a_green",
@@ -13943,7 +15328,9 @@
        0.62,
        0.63
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "a_orange",
@@ -13965,7 +15352,9 @@
        0.563,
        0.46
       ]
-     ]
+     ],
+     "kind": "a_csub",
+     "status": "checked"
     },
     {
      "id": "a_grey",
@@ -13987,7 +15376,9 @@
        0.563,
        0.82
       ]
-     ]
+     ],
+     "kind": "a_side",
+     "status": "draft"
     },
     {
      "id": "a_pink",
@@ -14009,7 +15400,9 @@
        0.62,
        0.82
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "ps2",
@@ -14031,7 +15424,9 @@
        0.045,
        0.55
       ]
-     ]
+     ],
+     "kind": "ps2",
+     "status": "checked"
     },
     {
      "id": "hdmi",
@@ -14053,7 +15448,9 @@
        0.145,
        0.86
       ]
-     ]
+     ],
+     "kind": "hdmi",
+     "status": "checked"
     },
     {
      "id": "spdif",
@@ -14075,7 +15472,9 @@
        0.225,
        0.58
       ]
-     ]
+     ],
+     "kind": "spdif_opt",
+     "status": "checked"
     },
     {
      "id": "usb_1",
@@ -14097,7 +15496,9 @@
        0.04,
        0.86
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -14119,7 +15520,9 @@
        0.465,
        0.6
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb_2",
@@ -14141,7 +15544,9 @@
        0.225,
        0.86
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_3",
@@ -14163,7 +15568,9 @@
        0.465,
        0.86
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -14185,7 +15592,9 @@
        0.31,
        0.6
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "dvi",
@@ -14207,14 +15616,19 @@
        0.3,
        0.88
       ]
-     ]
+     ],
+     "kind": "dvi",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл заглушки / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O ASUS P5Q-EM"
   },
   "io-b550-tomahawk": {
    "file": "io-b550-tomahawk.jpg",
@@ -14228,7 +15642,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_Slotblende_19358.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Заглушка I/O (вид снаружи), подписи портов напечатаны на ней.",
    "zones": [
     {
@@ -14251,7 +15665,9 @@
        0.09,
        0.86
       ]
-     ]
+     ],
+     "kind": "btn_flash",
+     "status": "checked"
     },
     {
      "id": "usbc",
@@ -14273,7 +15689,9 @@
        0.595,
        0.84
       ]
-     ]
+     ],
+     "kind": "usbc",
+     "status": "checked"
     },
     {
      "id": "a_linein",
@@ -14295,7 +15713,9 @@
        0.875,
        0.36
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_mic",
@@ -14317,7 +15737,9 @@
        0.875,
        0.77
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_rsout",
@@ -14339,7 +15761,9 @@
        0.8,
        0.56
       ]
-     ]
+     ],
+     "kind": "a_rear",
+     "status": "checked"
     },
     {
      "id": "a_csout",
@@ -14361,7 +15785,9 @@
        0.8,
        0.36
       ]
-     ]
+     ],
+     "kind": "a_csub",
+     "status": "checked"
     },
     {
      "id": "a_lout",
@@ -14383,7 +15809,9 @@
        0.865,
        0.56
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "spdif",
@@ -14405,7 +15833,9 @@
        0.795,
        0.77
       ]
-     ]
+     ],
+     "kind": "spdif_opt",
+     "status": "checked"
     },
     {
      "id": "usb3_red",
@@ -14427,7 +15857,9 @@
        0.585,
        0.67
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb2_1",
@@ -14449,7 +15881,9 @@
        0.16,
        0.67
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb3_1",
@@ -14471,7 +15905,9 @@
        0.445,
        0.67
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb3_2",
@@ -14493,7 +15929,9 @@
        0.445,
        0.84
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb2_2",
@@ -14515,7 +15953,9 @@
        0.155,
        0.85
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "hdmi",
@@ -14537,7 +15977,9 @@
        0.3,
        0.85
       ]
-     ]
+     ],
+     "kind": "hdmi",
+     "status": "checked"
     },
     {
      "id": "dp",
@@ -14559,7 +16001,9 @@
        0.295,
        0.65
       ]
-     ]
+     ],
+     "kind": "dp",
+     "status": "checked"
     },
     {
      "id": "ps2",
@@ -14581,7 +16025,9 @@
        0.16,
        0.48
       ]
-     ]
+     ],
+     "kind": "ps2",
+     "status": "checked"
     },
     {
      "id": "rj45_1g",
@@ -14603,7 +16049,9 @@
        0.585,
        0.5
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "rj45_25g",
@@ -14625,14 +16073,19 @@
        0.445,
        0.5
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл заглушки / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Заглушка I/O MSI MAG B550 Tomahawk"
   },
   "io-rog-strix": {
    "file": "io-rog-strix.jpg",
@@ -14646,7 +16099,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Белая заглушка I/O ASUS ROG, подписи напечатаны.",
    "zones": [
     {
@@ -14669,7 +16122,9 @@
        0.258,
        0.75
       ]
-     ]
+     ],
+     "kind": "btn_cmos",
+     "status": "checked"
     },
     {
      "id": "btn_flashback",
@@ -14691,7 +16146,9 @@
        0.302,
        0.75
       ]
-     ]
+     ],
+     "kind": "btn_flashback",
+     "status": "checked"
     },
     {
      "id": "a_csub",
@@ -14713,7 +16170,9 @@
        0.782,
        0.4
       ]
-     ]
+     ],
+     "kind": "a_csub",
+     "status": "checked"
     },
     {
      "id": "a_linein",
@@ -14735,7 +16194,9 @@
        0.848,
        0.4
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_mic",
@@ -14757,7 +16218,9 @@
        0.848,
        0.7
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_rear",
@@ -14779,7 +16242,9 @@
        0.782,
        0.55
       ]
-     ]
+     ],
+     "kind": "a_rear",
+     "status": "checked"
     },
     {
      "id": "a_lineout",
@@ -14801,7 +16266,9 @@
        0.848,
        0.55
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "usbc_10g",
@@ -14823,7 +16290,9 @@
        0.775,
        0.73
       ]
-     ]
+     ],
+     "kind": "usbc",
+     "status": "checked"
     },
     {
      "id": "usbc_20g",
@@ -14845,7 +16314,9 @@
        0.478,
        0.73
       ]
-     ]
+     ],
+     "kind": "usbc",
+     "status": "checked"
     },
     {
      "id": "usb3_3",
@@ -14867,7 +16338,9 @@
        0.375,
        0.61
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "ant2",
@@ -14889,7 +16362,9 @@
        0.685,
        0.7
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "ant1",
@@ -14911,7 +16386,9 @@
        0.685,
        0.38
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "usb_red1",
@@ -14933,7 +16410,9 @@
        0.583,
        0.61
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb3_4",
@@ -14955,7 +16434,9 @@
        0.375,
        0.73
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb3_1",
@@ -14977,7 +16458,9 @@
        0.375,
        0.39
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb3_2",
@@ -14999,7 +16482,9 @@
        0.375,
        0.5
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb_red2",
@@ -15021,7 +16506,9 @@
        0.583,
        0.72
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb2",
@@ -15043,7 +16530,9 @@
        0.26,
        0.46
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_flashback",
@@ -15065,7 +16554,9 @@
        0.26,
        0.58
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "hdmi",
@@ -15087,7 +16578,9 @@
        0.13,
        0.75
       ]
-     ]
+     ],
+     "kind": "hdmi",
+     "status": "checked"
     },
     {
      "id": "dp",
@@ -15109,7 +16602,9 @@
        0.125,
        0.55
       ]
-     ]
+     ],
+     "kind": "dp",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -15131,14 +16626,19 @@
        0.58,
        0.5
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл заглушки / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Заглушка I/O платы ASUS ROG (белая)"
   },
   "io-legacy": {
    "file": "io-legacy.jpg",
@@ -15152,7 +16652,7 @@
     "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motherboard_external_connections.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Старая задняя панель. ВНИМАНИЕ: на самом снимке автор поставил цифры 1–9 у портов — годится для задания «сопоставь номер и порт», для «найди» цифры подсказывают.",
    "zones": [
     {
@@ -15175,7 +16675,9 @@
        0.915,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_1",
@@ -15197,7 +16699,9 @@
        0.775,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_2",
@@ -15219,7 +16723,9 @@
        0.845,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -15241,7 +16747,9 @@
        0.05,
        0.85
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -15263,7 +16771,9 @@
        0.05,
        0.45
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -15285,7 +16795,9 @@
        0.16,
        0.42
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -15307,7 +16819,9 @@
        0.16,
        0.9
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -15329,7 +16843,9 @@
        0.57,
        0.88
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -15351,7 +16867,9 @@
        0.32,
        0.88
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "game",
@@ -15373,7 +16891,9 @@
        0.79,
        0.3
       ]
-     ]
+     ],
+     "kind": "game",
+     "status": "checked"
     },
     {
      "id": "lpt",
@@ -15395,13 +16915,21 @@
        0.37,
        0.36
       ]
-     ]
+     ],
+     "kind": "lpt",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл заглушки / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O старой платы (цифры 1–9 есть на самом снимке)",
+   "flags": [
+    "digits"
    ]
   },
   "io-m925lr": {
@@ -15416,7 +16944,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_Panel_Connectors_PCChips_M925LR_Motherboard.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Задняя панель старой платы PCChips (без заглушки).",
    "zones": [
     {
@@ -15439,7 +16967,9 @@
        0.855,
        0.8
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_1",
@@ -15461,7 +16991,9 @@
        0.7,
        0.8
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_2",
@@ -15483,7 +17015,9 @@
        0.775,
        0.8
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -15505,7 +17039,9 @@
        0.03,
        0.48
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -15527,7 +17063,9 @@
        0.03,
        0.82
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -15549,7 +17087,9 @@
        0.12,
        0.42
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -15571,7 +17111,9 @@
        0.12,
        0.82
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -15593,7 +17135,9 @@
        0.24,
        0.84
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -15615,7 +17159,9 @@
        0.455,
        0.84
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "game",
@@ -15637,7 +17183,9 @@
        0.675,
        0.32
       ]
-     ]
+     ],
+     "kind": "game",
+     "status": "checked"
     },
     {
      "id": "lpt",
@@ -15659,14 +17207,19 @@
        0.27,
        0.42
       ]
-     ]
+     ],
+     "kind": "lpt",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл заглушки / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O PCChips M925LR"
   },
   "io-b85-plus": {
    "file": "io-b85-plus.jpg",
@@ -15680,7 +17233,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asus_B85_Plus_Anschlussleiste_19388.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Задняя панель ASUS B85-PLUS (без заглушки), фон размыт.",
    "zones": [
     {
@@ -15703,7 +17256,9 @@
        0.87,
        0.6
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "a_pink",
@@ -15725,7 +17280,9 @@
        0.87,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_blue",
@@ -15747,7 +17304,9 @@
        0.87,
        0.4
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -15769,7 +17328,9 @@
        0.04,
        0.5
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -15791,7 +17352,9 @@
        0.04,
        0.86
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -15813,7 +17376,9 @@
        0.75,
        0.5
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb_lan",
@@ -15835,7 +17400,9 @@
        0.75,
        0.88
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "usb3",
@@ -15857,7 +17424,9 @@
        0.61,
        0.88
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb2",
@@ -15879,7 +17448,9 @@
        0.505,
        0.9
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -15901,7 +17472,9 @@
        0.27,
        0.42
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "dvi",
@@ -15923,14 +17496,19 @@
        0.255,
        0.92
       ]
-     ]
+     ],
+     "kind": "dvi",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл заглушки / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O ASUS B85-PLUS"
   },
   "io-fm2a75m": {
    "file": "io-fm2a75m.jpg",
@@ -15944,7 +17522,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_FM2A75M-DGS_I_O_ports_%2832199311305%29.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Задняя панель ASRock FM2A75M-DGS (без заглушки), плата видна за ней.",
    "zones": [
     {
@@ -15967,7 +17545,9 @@
        0.09,
        0.64
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "a_pink",
@@ -15989,7 +17569,9 @@
        0.76,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_green",
@@ -16011,7 +17593,9 @@
        0.76,
        0.71
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -16033,7 +17617,9 @@
        0.09,
        0.85
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "a_blue",
@@ -16055,7 +17641,9 @@
        0.76,
        0.56
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -16077,7 +17665,9 @@
        0.665,
        0.62
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -16099,7 +17689,9 @@
        0.18,
        0.88
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "usb_lan",
@@ -16121,7 +17713,9 @@
        0.665,
        0.88
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb3",
@@ -16143,7 +17737,9 @@
        0.585,
        0.88
       ]
-     ]
+     ],
+     "kind": "usb3",
+     "status": "checked"
     },
     {
      "id": "usb2",
@@ -16165,7 +17761,9 @@
        0.505,
        0.88
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "dvi",
@@ -16187,14 +17785,19 @@
        0.345,
        0.88
       ]
-     ]
+     ],
+     "kind": "dvi",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O ASRock FM2A75M-DGS"
   },
   "io-epia-m910": {
    "file": "io-epia-m910.jpg",
@@ -16208,7 +17811,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:VIA_EPIA-M910_Mini-ITX_Board_-_Rear_I-O_%286838995983%29.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Задняя панель Mini-ITX VIA EPIA-M910 (без заглушки).",
    "zones": [
     {
@@ -16231,7 +17834,9 @@
        0.81,
        0.55
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "a_blue",
@@ -16253,7 +17858,9 @@
        0.81,
        0.3
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_pink",
@@ -16275,7 +17882,9 @@
        0.81,
        0.8
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "hdmi",
@@ -16297,7 +17906,9 @@
        0.195,
        0.85
       ]
-     ]
+     ],
+     "kind": "hdmi",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -16319,7 +17930,9 @@
        0.05,
        0.48
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -16341,7 +17954,9 @@
        0.05,
        0.82
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "rj45_1",
@@ -16363,7 +17978,9 @@
        0.54,
        0.5
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "rj45_2",
@@ -16385,7 +18002,9 @@
        0.66,
        0.5
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb_1",
@@ -16407,7 +18026,9 @@
        0.545,
        0.84
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_2",
@@ -16429,7 +18050,9 @@
        0.665,
        0.84
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "com1",
@@ -16451,7 +18074,9 @@
        0.335,
        0.42
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "com2",
@@ -16473,7 +18098,9 @@
        0.335,
        0.84
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -16495,14 +18122,19 @@
        0.15,
        0.45
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O VIA EPIA-M910 (Mini-ITX)"
   },
   "io-ve-900": {
    "file": "io-ve-900.jpg",
@@ -16516,7 +18148,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:VIA_VE-900_Mini-ITX_Board_-_Rear_I-O_%286307963873%29.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Задняя панель Mini-ITX VIA VE-900 (без заглушки).",
    "zones": [
     {
@@ -16539,7 +18171,9 @@
        0.805,
        0.58
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "a_pink",
@@ -16561,7 +18195,9 @@
        0.805,
        0.82
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_blue",
@@ -16583,7 +18219,9 @@
        0.805,
        0.34
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "hdmi",
@@ -16605,7 +18243,9 @@
        0.195,
        0.85
       ]
-     ]
+     ],
+     "kind": "hdmi",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -16627,7 +18267,9 @@
        0.075,
        0.45
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -16649,7 +18291,9 @@
        0.075,
        0.82
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -16671,7 +18315,9 @@
        0.66,
        0.45
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb_1",
@@ -16693,7 +18339,9 @@
        0.545,
        0.86
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_2",
@@ -16715,7 +18363,9 @@
        0.665,
        0.86
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -16737,7 +18387,9 @@
        0.32,
        0.42
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -16759,14 +18411,19 @@
        0.32,
        0.84
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O VIA VE-900 (Mini-ITX)"
   },
   "io-vb8004": {
    "file": "io-vb8004.jpg",
@@ -16803,7 +18460,9 @@
        0.82,
        0.86
       ]
-     ]
+     ],
+     "kind": "hdmi",
+     "status": "draft"
     },
     {
      "id": "dc_in",
@@ -16825,7 +18484,9 @@
        0.045,
        0.86
       ]
-     ]
+     ],
+     "kind": "dc_in",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -16847,7 +18508,9 @@
        0.12,
        0.84
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -16869,7 +18532,9 @@
        0.12,
        0.45
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -16891,7 +18556,9 @@
        0.215,
        0.4
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -16913,7 +18580,9 @@
        0.215,
        0.84
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -16935,7 +18604,9 @@
        0.33,
        0.48
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "dvi",
@@ -16957,14 +18628,19 @@
        0.33,
        0.86
       ]
-     ]
+     ],
+     "kind": "dvi",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O VIA VB8004 (Mini-ITX)"
   },
   "io-computer-ports": {
    "file": "io-computer-ports.jpg",
@@ -16978,7 +18654,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Computer_ports.JPG"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Металлическая заглушка старого ПК (порты чёрные, без цветовой маркировки — PS/2 различаются только положением).",
    "zones": [
     {
@@ -17001,7 +18677,9 @@
        0.748,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_3",
@@ -17023,7 +18701,9 @@
        0.903,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_2",
@@ -17045,7 +18725,9 @@
        0.825,
        0.86
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -17067,7 +18749,9 @@
        0.055,
        0.9
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "ps2_ms",
@@ -17089,7 +18773,9 @@
        0.055,
        0.55
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -17111,7 +18797,9 @@
        0.165,
        0.48
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -17133,7 +18821,9 @@
        0.165,
        0.88
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "firewire",
@@ -17155,7 +18845,9 @@
        0.54,
        0.9
       ]
-     ]
+     ],
+     "kind": "firewire",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -17177,7 +18869,9 @@
        0.76,
        0.45
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -17199,7 +18893,9 @@
        0.285,
        0.86
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "lpt",
@@ -17221,13 +18917,21 @@
        0.33,
        0.45
       ]
-     ]
+     ],
+     "kind": "lpt",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O платы с PS/2, COM, LPT",
+   "flags": [
+    "no-color"
    ]
   },
   "io-zotac-ion": {
@@ -17265,7 +18969,9 @@
        0.825,
        0.9
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_blue",
@@ -17287,7 +18993,9 @@
        0.825,
        0.46
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_green",
@@ -17309,7 +19017,9 @@
        0.825,
        0.69
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "esata",
@@ -17331,7 +19041,9 @@
        0.58,
        0.9
       ]
-     ]
+     ],
+     "kind": "esata",
+     "status": "draft"
     },
     {
      "id": "ps2",
@@ -17353,7 +19065,9 @@
        0.03,
        0.5
       ]
-     ]
+     ],
+     "kind": "ps2",
+     "status": "checked"
     },
     {
      "id": "antenna",
@@ -17375,7 +19089,9 @@
        0.895,
        0.43
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "optical",
@@ -17397,7 +19113,9 @@
        0.225,
        0.75
       ]
-     ]
+     ],
+     "kind": "spdif_opt",
+     "status": "draft"
     },
     {
      "id": "coax",
@@ -17419,7 +19137,9 @@
        0.225,
        0.48
       ]
-     ]
+     ],
+     "kind": "spdif_coax",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -17441,7 +19161,9 @@
        0.7,
        0.52
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "usb_1",
@@ -17463,7 +19185,9 @@
        0.03,
        0.9
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_3",
@@ -17485,7 +19209,9 @@
        0.7,
        0.9
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_2",
@@ -17507,7 +19233,9 @@
        0.575,
        0.72
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "dvi",
@@ -17529,7 +19257,9 @@
        0.335,
        0.92
       ]
-     ]
+     ],
+     "kind": "dvi",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -17551,14 +19281,19 @@
        0.345,
        0.52
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя панель I/O Zotac ION (Mini-ITX)"
   },
   "io-shuttle-xs29f": {
    "file": "io-shuttle-xs29f.jpg",
@@ -17595,7 +19330,9 @@
        0.77,
        0.78
       ]
-     ]
+     ],
+     "kind": "a_mic",
+     "status": "checked"
     },
     {
      "id": "a_blue",
@@ -17617,7 +19354,9 @@
        0.77,
        0.51
       ]
-     ]
+     ],
+     "kind": "a_linein",
+     "status": "checked"
     },
     {
      "id": "a_green",
@@ -17639,7 +19378,9 @@
        0.77,
        0.64
       ]
-     ]
+     ],
+     "kind": "a_lineout",
+     "status": "checked"
     },
     {
      "id": "dc_in",
@@ -17661,7 +19402,9 @@
        0.9,
        0.66
       ]
-     ]
+     ],
+     "kind": "dc_in",
+     "status": "draft"
     },
     {
      "id": "ps2_ms",
@@ -17683,7 +19426,9 @@
        0.095,
        0.6
       ]
-     ]
+     ],
+     "kind": "ps2_ms",
+     "status": "checked"
     },
     {
      "id": "rj45",
@@ -17705,7 +19450,9 @@
        0.66,
        0.57
       ]
-     ]
+     ],
+     "kind": "rj45",
+     "status": "checked"
     },
     {
      "id": "ps2_kb",
@@ -17727,7 +19474,9 @@
        0.095,
        0.82
       ]
-     ]
+     ],
+     "kind": "ps2_kb",
+     "status": "checked"
     },
     {
      "id": "usb_1",
@@ -17749,7 +19498,9 @@
        0.545,
        0.82
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "usb_2",
@@ -17771,7 +19522,9 @@
        0.66,
        0.8
       ]
-     ]
+     ],
+     "kind": "usb2",
+     "status": "checked"
     },
     {
      "id": "vga",
@@ -17793,7 +19546,9 @@
        0.355,
        0.58
       ]
-     ]
+     ],
+     "kind": "vga",
+     "status": "checked"
     },
     {
      "id": "com",
@@ -17815,7 +19570,9 @@
        0.17,
        0.8
       ]
-     ]
+     ],
+     "kind": "com",
+     "status": "checked"
     },
     {
      "id": "dvi",
@@ -17837,14 +19594,19 @@
        0.34,
        0.8
       ]
-     ]
+     ],
+     "kind": "dvi",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "металл / плата, здесь нет порта",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "io",
+   "subject": "Задняя стенка неттопа Shuttle XS29F с заглушкой I/O"
   },
   "die-zen2-ccd": {
    "file": "die-zen2-ccd.jpg",
@@ -17881,7 +19643,9 @@
        0.24,
        0.77
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_2c",
@@ -17903,7 +19667,9 @@
        0.65,
        0.77
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_1a",
@@ -17925,7 +19691,9 @@
        0.24,
        0.22
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_1c",
@@ -17947,7 +19715,9 @@
        0.65,
        0.22
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_1d",
@@ -17969,7 +19739,9 @@
        0.65,
        0.445
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_1b",
@@ -17991,7 +19763,9 @@
        0.24,
        0.445
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_2d",
@@ -18013,7 +19787,9 @@
        0.65,
        1.0
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_2b",
@@ -18035,7 +19811,9 @@
        0.24,
        1.0
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "core2a",
@@ -18057,7 +19835,9 @@
        0,
        0.77
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core2c",
@@ -18079,7 +19859,9 @@
        0.76,
        0.77
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core1c",
@@ -18101,7 +19883,9 @@
        0.76,
        0.22
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core1a",
@@ -18123,7 +19907,9 @@
        0,
        0.22
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core1b",
@@ -18145,7 +19931,9 @@
        0,
        0.445
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core1d",
@@ -18167,7 +19955,9 @@
        0.76,
        0.445
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core2b",
@@ -18189,7 +19979,9 @@
        0,
        1.0
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "core2d",
@@ -18211,7 +20003,9 @@
        0.76,
        1.0
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "checked"
     },
     {
      "id": "fabric",
@@ -18233,7 +20027,9 @@
        0,
        0.555
       ]
-     ]
+     ],
+     "kind": "fabric",
+     "status": "checked"
     },
     {
      "id": "l3_2",
@@ -18255,7 +20051,9 @@
        0.35,
        1.0
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "l3_1",
@@ -18277,14 +20075,19 @@
        0.35,
        0.445
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл CCD AMD Ryzen 5 3600"
   },
   "die-zen2-iod": {
    "file": "die-zen2-iod.jpg",
@@ -18321,7 +20124,9 @@
        0.175,
        0.76
       ]
-     ]
+     ],
+     "kind": "umc",
+     "status": "draft"
     },
     {
      "id": "misc_phy",
@@ -18343,7 +20148,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "phy_misc",
+     "status": "draft"
     },
     {
      "id": "pcie_phy",
@@ -18365,7 +20172,9 @@
        0.25,
        1
       ]
-     ]
+     ],
+     "kind": "phy_pcie",
+     "status": "checked"
     },
     {
      "id": "ifop",
@@ -18387,7 +20196,9 @@
        0.175,
        0.15
       ]
-     ]
+     ],
+     "kind": "ifop",
+     "status": "draft"
     },
     {
      "id": "io_right",
@@ -18409,7 +20220,9 @@
        0.88,
        1
       ]
-     ]
+     ],
+     "kind": "io_block",
+     "status": "draft"
     },
     {
      "id": "ddr_phy",
@@ -18431,7 +20244,9 @@
        0,
        0.76
       ]
-     ]
+     ],
+     "kind": "phy_ddr",
+     "status": "checked"
     },
     {
      "id": "soc",
@@ -18453,14 +20268,19 @@
        0.25,
        0.86
       ]
-     ]
+     ],
+     "kind": "soc",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "I/O-кристалл AMD Ryzen 5 3600"
   },
   "die-ps5-ccx": {
    "file": "die-ps5-ccx.jpg",
@@ -18497,7 +20317,9 @@
        0.12,
        0.84
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_tl",
@@ -18519,7 +20341,9 @@
        0.12,
        0.49
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_br",
@@ -18541,7 +20365,9 @@
        0.65,
        0.84
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_tr",
@@ -18563,7 +20389,9 @@
        0.65,
        0.49
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "apu_rest",
@@ -18585,7 +20413,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "other",
+     "status": "checked"
     },
     {
      "id": "l3",
@@ -18607,14 +20437,19 @@
        0.35,
        0.84
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Фрагмент кристалла PS5: комплекс из 4 ядер"
   },
   "die-ps5-oberon": {
    "file": "die-ps5-oberon.jpg",
@@ -18651,7 +20486,9 @@
        0.9,
        1
       ]
-     ]
+     ],
+     "kind": "io_block",
+     "status": "draft"
     },
     {
      "id": "gddr_top",
@@ -18673,7 +20510,9 @@
        0.15,
        0.17
       ]
-     ]
+     ],
+     "kind": "phy_gddr",
+     "status": "draft"
     },
     {
      "id": "gddr_bot",
@@ -18695,7 +20534,9 @@
        0.15,
        1
       ]
-     ]
+     ],
+     "kind": "phy_gddr",
+     "status": "draft"
     },
     {
      "id": "cpu",
@@ -18717,7 +20558,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "cpu_cluster",
+     "status": "draft"
     },
     {
      "id": "gpu_b",
@@ -18739,7 +20582,9 @@
        0.525,
        0.82
       ]
-     ]
+     ],
+     "kind": "gpu",
+     "status": "draft"
     },
     {
      "id": "gpu_a",
@@ -18761,13 +20606,21 @@
        0.15,
        0.82
       ]
-     ]
+     ],
+     "kind": "gpu",
+     "status": "draft"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
+   ],
+   "base": "die",
+   "subject": "Кристалл APU AMD Oberon (PlayStation 5)",
+   "flags": [
+    "not-att"
    ]
   },
   "die-zen5-ccd": {
@@ -18805,7 +20658,9 @@
        0.645,
        0.8
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_r4",
@@ -18827,7 +20682,9 @@
        0.645,
        1.0
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_r2",
@@ -18849,7 +20706,9 @@
        0.645,
        0.6
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_l3",
@@ -18871,7 +20730,9 @@
        0.27,
        0.8
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_l4",
@@ -18893,7 +20754,9 @@
        0.27,
        1.0
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_l2",
@@ -18915,7 +20778,9 @@
        0.27,
        0.6
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_r1",
@@ -18937,7 +20802,9 @@
        0.645,
        0.39
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "l2_l1",
@@ -18959,7 +20826,9 @@
        0.27,
        0.39
       ]
-     ]
+     ],
+     "kind": "l2",
+     "status": "draft"
     },
     {
      "id": "core_l4",
@@ -18981,7 +20850,9 @@
        0,
        1.0
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_l3",
@@ -19003,7 +20874,9 @@
        0,
        0.8
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_r4",
@@ -19025,7 +20898,9 @@
        0.72,
        1.0
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_r3",
@@ -19047,7 +20922,9 @@
        0.72,
        0.8
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_l2",
@@ -19069,7 +20946,9 @@
        0,
        0.6
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_r2",
@@ -19091,7 +20970,9 @@
        0.72,
        0.6
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_l1",
@@ -19113,7 +20994,9 @@
        0,
        0.39
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "core_r1",
@@ -19135,7 +21018,9 @@
        0.72,
        0.39
       ]
-     ]
+     ],
+     "kind": "core",
+     "status": "draft"
     },
     {
      "id": "fabric",
@@ -19157,7 +21042,9 @@
        0,
        0.165
       ]
-     ]
+     ],
+     "kind": "fabric",
+     "status": "checked"
     },
     {
      "id": "l3",
@@ -19179,14 +21066,19 @@
        0.35,
        1.0
       ]
-     ]
+     ],
+     "kind": "l3",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл CCD AMD Ryzen 5 9600X"
   },
   "die-sh79f1616": {
    "file": "die-sh79f1616.jpg",
@@ -19223,7 +21115,9 @@
        0.08,
        0.08
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_left",
@@ -19245,7 +21139,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_bottom",
@@ -19267,7 +21163,9 @@
        0.08,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "analog",
@@ -19289,7 +21187,9 @@
        0.58,
        0.35
       ]
-     ]
+     ],
+     "kind": "analog",
+     "status": "draft"
     },
     {
      "id": "pads_right",
@@ -19311,7 +21211,9 @@
        0.91,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "ram",
@@ -19333,7 +21235,9 @@
        0.58,
        0.66
       ]
-     ]
+     ],
+     "kind": "ram",
+     "status": "draft"
     },
     {
      "id": "mixed",
@@ -19355,7 +21259,9 @@
        0.31,
        0.9
       ]
-     ]
+     ],
+     "kind": "analog",
+     "status": "draft"
     },
     {
      "id": "logic",
@@ -19377,7 +21283,9 @@
        0.31,
        0.66
       ]
-     ]
+     ],
+     "kind": "logic",
+     "status": "draft"
     },
     {
      "id": "flash",
@@ -19399,14 +21307,19 @@
        0.08,
        0.9
       ]
-     ]
+     ],
+     "kind": "flash",
+     "status": "draft"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл 8-битного МК SH79F1616"
   },
   "die-ny8a051": {
    "file": "die-ny8a051.jpg",
@@ -19443,7 +21356,9 @@
        0.05,
        0.2
       ]
-     ]
+     ],
+     "kind": "ram",
+     "status": "draft"
     },
     {
      "id": "io_left",
@@ -19465,7 +21380,9 @@
        0.05,
        0.72
       ]
-     ]
+     ],
+     "kind": "io_cells",
+     "status": "draft"
     },
     {
      "id": "analog",
@@ -19487,7 +21404,9 @@
        0.05,
        0.93
       ]
-     ]
+     ],
+     "kind": "analog",
+     "status": "draft"
     },
     {
      "id": "decoder",
@@ -19517,7 +21436,9 @@
        0.6,
        0.72
       ]
-     ]
+     ],
+     "kind": "mem_aux",
+     "status": "draft"
     },
     {
      "id": "otp",
@@ -19539,7 +21460,9 @@
        0.7,
        0.62
       ]
-     ]
+     ],
+     "kind": "otp",
+     "status": "checked"
     },
     {
      "id": "pads_bottom",
@@ -19561,7 +21484,9 @@
        0.35,
        0.93
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_top",
@@ -19583,7 +21508,9 @@
        0.4,
        0.27
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "logic",
@@ -19613,14 +21540,19 @@
        0.17,
        0.72
       ]
-     ]
+     ],
+     "kind": "logic",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла / фон",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл 8-битного МК Nyquest NY8A051H"
   },
   "die-esp32": {
    "file": "die-esp32.jpg",
@@ -19634,7 +21566,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ESP32-Dieshot.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Конструктор: кристалл ESP32 (верхний слой металла). Радиочасть с катушками-индуктивностями видна слева сверху; цифровая часть закрыта сплошным заполнением металла — внутренние блоки не различить.",
    "zones": [
     {
@@ -19657,7 +21589,9 @@
        0,
        0.94
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_top",
@@ -19679,7 +21613,9 @@
        0.35,
        0.06
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_bottom",
@@ -19701,7 +21637,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_right",
@@ -19723,7 +21661,9 @@
        0.94,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "rf",
@@ -19745,7 +21685,9 @@
        0,
        0.46
       ]
-     ]
+     ],
+     "kind": "rf",
+     "status": "checked"
     },
     {
      "id": "digital",
@@ -19775,14 +21717,19 @@
        0.35,
        0.46
       ]
-     ]
+     ],
+     "kind": "digital",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл ESP32"
   },
   "die-1986ve91t": {
    "file": "die-1986ve91t.jpg",
@@ -19819,7 +21766,9 @@
        0.76,
        0.89
       ]
-     ]
+     ],
+     "kind": "dac",
+     "status": "draft"
     },
     {
      "id": "adc",
@@ -19841,7 +21790,9 @@
        0.54,
        0.89
       ]
-     ]
+     ],
+     "kind": "adc",
+     "status": "draft"
     },
     {
      "id": "osc",
@@ -19863,7 +21814,9 @@
        0.09,
        0.77
       ]
-     ]
+     ],
+     "kind": "analog",
+     "status": "draft"
     },
     {
      "id": "rom",
@@ -19885,7 +21838,9 @@
        0.09,
        0.89
       ]
-     ]
+     ],
+     "kind": "rom",
+     "status": "draft"
     },
     {
      "id": "pads_right",
@@ -19907,7 +21862,9 @@
        0.91,
        0.89
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_left",
@@ -19929,7 +21886,9 @@
        0,
        0.89
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_bottom",
@@ -19951,7 +21910,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_top",
@@ -19973,7 +21934,9 @@
        0,
        0.11
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "mem",
@@ -19995,7 +21958,9 @@
        0.09,
        0.37
       ]
-     ]
+     ],
+     "kind": "mem",
+     "status": "draft"
     },
     {
      "id": "logic",
@@ -20025,14 +21990,19 @@
        0.09,
        0.55
       ]
-     ]
+     ],
+     "kind": "logic",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл МК Миландр 1986ВЕ91Т"
   },
   "die-mldr32f2": {
    "file": "die-mldr32f2.jpg",
@@ -20069,7 +22039,9 @@
        0.75,
        0.9
       ]
-     ]
+     ],
+     "kind": "analog",
+     "status": "draft"
     },
     {
      "id": "pads_right",
@@ -20091,7 +22063,9 @@
        0.93,
        0.9
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_left",
@@ -20113,7 +22087,9 @@
        0,
        0.9
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "io_cells",
@@ -20135,7 +22111,9 @@
        0.07,
        0.9
       ]
-     ]
+     ],
+     "kind": "io_cells",
+     "status": "draft"
     },
     {
      "id": "analog_r",
@@ -20157,7 +22135,9 @@
        0.75,
        0.65
       ]
-     ]
+     ],
+     "kind": "analog",
+     "status": "draft"
     },
     {
      "id": "pads_bottom",
@@ -20179,7 +22159,9 @@
        0,
        1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "pads_top",
@@ -20201,7 +22183,9 @@
        0,
        0.1
       ]
-     ]
+     ],
+     "kind": "pads",
+     "status": "checked"
     },
     {
      "id": "mem",
@@ -20223,7 +22207,9 @@
        0.16,
        0.84
       ]
-     ]
+     ],
+     "kind": "mem",
+     "status": "draft"
     },
     {
      "id": "logic",
@@ -20261,14 +22247,19 @@
        0.16,
        0.36
       ]
-     ]
+     ],
+     "kind": "logic",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "край кристалла",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "die",
+   "subject": "Кристалл Миландр MLDR32F2Q"
   },
   "mcu-esp32-devkit": {
    "file": "mcu-esp32-devkit.jpg",
@@ -20282,7 +22273,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Плата ESP32 DevKit (30 выводов) под углом; подписи выводов на шелкографии читаются.",
    "zones": [
     {
@@ -20305,7 +22296,9 @@
        0.33,
        0.85
       ]
-     ]
+     ],
+     "kind": "btn_boot",
+     "status": "checked"
     },
     {
      "id": "btn_en",
@@ -20327,7 +22320,9 @@
        0.15,
        0.68
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -20349,7 +22344,9 @@
        0.26,
        0.6
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "checked"
     },
     {
      "id": "uart",
@@ -20371,7 +22368,9 @@
        0.38,
        0.73
       ]
-     ]
+     ],
+     "kind": "uart",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -20397,7 +22396,9 @@
        0.22,
        0.79
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "pins_top",
@@ -20419,7 +22420,9 @@
        0.17,
        0.56
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "antenna",
@@ -20445,7 +22448,9 @@
        0.75,
        0.28
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "pins_bottom",
@@ -20467,7 +22472,9 @@
        0.43,
        0.83
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "module",
@@ -20489,14 +22496,19 @@
        0.56,
        0.52
       ]
-     ]
+     ],
+     "kind": "module",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит / фон, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "ESP32 DevKit (ESP-WROOM-32)"
   },
   "mcu-esp32-c6": {
    "file": "mcu-esp32-c6.jpg",
@@ -20533,7 +22545,9 @@
        0.22,
        0.76
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "draft"
     },
     {
      "id": "btn_rst",
@@ -20555,7 +22569,9 @@
        0.86,
        0.94
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "btn_boot",
@@ -20577,7 +22593,9 @@
        0.04,
        0.94
       ]
-     ]
+     ],
+     "kind": "btn_boot",
+     "status": "checked"
     },
     {
      "id": "pins_right",
@@ -20599,7 +22617,9 @@
        0.88,
        0.66
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_left",
@@ -20621,7 +22641,9 @@
        0.07,
        0.65
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "usbc",
@@ -20643,7 +22665,9 @@
        0.39,
        1.0
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "antenna",
@@ -20665,7 +22689,9 @@
        0.2,
        0.145
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "module",
@@ -20687,14 +22713,19 @@
        0.22,
        0.6
       ]
-     ]
+     ],
+     "kind": "module",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит / фон, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "ESP32-C6"
   },
   "mcu-esp32-c3": {
    "file": "mcu-esp32-c3.jpg",
@@ -20731,7 +22762,9 @@
        0.69,
        0.57
       ]
-     ]
+     ],
+     "kind": "leds",
+     "status": "draft"
     },
     {
      "id": "btn_right",
@@ -20753,7 +22786,9 @@
        0.7,
        0.92
       ]
-     ]
+     ],
+     "kind": "btn_other",
+     "status": "draft"
     },
     {
      "id": "btn_left",
@@ -20775,7 +22810,9 @@
        0.21,
        0.92
       ]
-     ]
+     ],
+     "kind": "btn_other",
+     "status": "draft"
     },
     {
      "id": "rgb_led",
@@ -20797,7 +22834,9 @@
        0.445,
        0.605
       ]
-     ]
+     ],
+     "kind": "rgb_led",
+     "status": "checked"
     },
     {
      "id": "uart",
@@ -20819,7 +22858,9 @@
        0.51,
        0.82
       ]
-     ]
+     ],
+     "kind": "uart",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -20841,7 +22882,9 @@
        0.2,
        0.72
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -20863,7 +22906,9 @@
        0.39,
        0.96
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "antenna",
@@ -20885,7 +22930,9 @@
        0.27,
        0.15
       ]
-     ]
+     ],
+     "kind": "antenna",
+     "status": "checked"
     },
     {
      "id": "pins_right",
@@ -20907,7 +22954,9 @@
        0.83,
        0.84
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_left",
@@ -20929,7 +22978,9 @@
        0.14,
        0.84
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "module",
@@ -20951,14 +23002,19 @@
        0.27,
        0.46
       ]
-     ]
+     ],
+     "kind": "module",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит / фон, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "ESP32-C3"
   },
   "mcu-nucleo-f411": {
    "file": "mcu-nucleo-f411.jpg",
@@ -20995,7 +23051,9 @@
        0.585,
        0.53
       ]
-     ]
+     ],
+     "kind": "led_misc",
+     "status": "draft"
     },
     {
      "id": "ld1",
@@ -21017,7 +23075,9 @@
        0.78,
        0.13
       ]
-     ]
+     ],
+     "kind": "led_misc",
+     "status": "checked"
     },
     {
      "id": "jp_stlink",
@@ -21039,7 +23099,9 @@
        0.27,
        0.18
       ]
-     ]
+     ],
+     "kind": "jp_stlink",
+     "status": "checked"
     },
     {
      "id": "btn_user",
@@ -21061,7 +23123,9 @@
        0.31,
        0.405
       ]
-     ]
+     ],
+     "kind": "btn_user",
+     "status": "checked"
     },
     {
      "id": "crystal_stlink",
@@ -21083,7 +23147,9 @@
        0.32,
        0.295
       ]
-     ]
+     ],
+     "kind": "crystal_stlink",
+     "status": "checked"
     },
     {
      "id": "logo_st",
@@ -21105,7 +23171,9 @@
        0.555,
        0.88
       ]
-     ]
+     ],
+     "kind": "marking",
+     "status": "checked"
     },
     {
      "id": "stlink_mcu",
@@ -21127,7 +23195,9 @@
        0.42,
        0.26
       ]
-     ]
+     ],
+     "kind": "stlink_mcu",
+     "status": "checked"
     },
     {
      "id": "swd",
@@ -21149,7 +23219,9 @@
        0.105,
        0.3
       ]
-     ]
+     ],
+     "kind": "swd",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -21171,7 +23243,9 @@
        0.35,
        0.5
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "checked"
     },
     {
      "id": "btn_reset",
@@ -21193,7 +23267,9 @@
        0.52,
        0.405
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -21215,7 +23291,9 @@
        0.555,
        0.15
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -21237,7 +23315,9 @@
        0.385,
        0.735
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "arduino_r",
@@ -21259,7 +23339,9 @@
        0.765,
        0.95
       ]
-     ]
+     ],
+     "kind": "arduino",
+     "status": "checked"
     },
     {
      "id": "arduino_l",
@@ -21281,7 +23363,9 @@
        0.13,
        0.93
       ]
-     ]
+     ],
+     "kind": "arduino",
+     "status": "checked"
     },
     {
      "id": "morpho_r",
@@ -21303,7 +23387,9 @@
        0.83,
        0.935
       ]
-     ]
+     ],
+     "kind": "morpho",
+     "status": "checked"
     },
     {
      "id": "morpho_l",
@@ -21325,14 +23411,19 @@
        0.03,
        0.92
       ]
-     ]
+     ],
+     "kind": "morpho",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит / фон, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "STM32 Nucleo-F411RE"
   },
   "mcu-nucleo-f401": {
    "file": "mcu-nucleo-f401.jpg",
@@ -21346,7 +23437,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embedded_World_2016%2C_STM_Nucleo_401.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "STM32 Nucleo-F401RE сверху (наклейка с названием платы).",
    "zones": [
     {
@@ -21369,7 +23460,9 @@
        0.76,
        0.14
       ]
-     ]
+     ],
+     "kind": "led_misc",
+     "status": "checked"
     },
     {
      "id": "jp_stlink",
@@ -21391,7 +23484,9 @@
        0.295,
        0.2
       ]
-     ]
+     ],
+     "kind": "jp_stlink",
+     "status": "checked"
     },
     {
      "id": "swd",
@@ -21413,7 +23508,9 @@
        0.14,
        0.31
       ]
-     ]
+     ],
+     "kind": "swd",
+     "status": "checked"
     },
     {
      "id": "crystal_stlink",
@@ -21435,7 +23532,9 @@
        0.335,
        0.3
       ]
-     ]
+     ],
+     "kind": "crystal_stlink",
+     "status": "checked"
     },
     {
      "id": "logo_st",
@@ -21457,7 +23556,9 @@
        0.545,
        0.88
       ]
-     ]
+     ],
+     "kind": "marking",
+     "status": "checked"
     },
     {
      "id": "btn_user",
@@ -21479,7 +23580,9 @@
        0.32,
        0.41
       ]
-     ]
+     ],
+     "kind": "btn_user",
+     "status": "checked"
     },
     {
      "id": "btn_reset",
@@ -21501,7 +23604,9 @@
        0.52,
        0.41
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "label",
@@ -21523,7 +23628,9 @@
        0.43,
        0.595
       ]
-     ]
+     ],
+     "kind": "marking",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -21545,7 +23652,9 @@
        0.355,
        0.505
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "checked"
     },
     {
      "id": "stlink_mcu",
@@ -21567,7 +23676,9 @@
        0.42,
        0.285
       ]
-     ]
+     ],
+     "kind": "stlink_mcu",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -21589,7 +23700,9 @@
        0.555,
        0.16
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -21611,7 +23724,9 @@
        0.37,
        0.745
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "arduino_l",
@@ -21633,7 +23748,9 @@
        0.15,
        0.945
       ]
-     ]
+     ],
+     "kind": "arduino",
+     "status": "checked"
     },
     {
      "id": "arduino_r",
@@ -21655,7 +23772,9 @@
        0.75,
        0.95
       ]
-     ]
+     ],
+     "kind": "arduino",
+     "status": "checked"
     },
     {
      "id": "morpho_l",
@@ -21677,7 +23796,9 @@
        0.075,
        0.93
       ]
-     ]
+     ],
+     "kind": "morpho",
+     "status": "checked"
     },
     {
      "id": "morpho_r",
@@ -21699,14 +23820,19 @@
        0.805,
        0.935
       ]
-     ]
+     ],
+     "kind": "morpho",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит / фон, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "STM32 Nucleo-F401RE"
   },
   "mcu-bluepill": {
    "file": "mcu-bluepill.jpg",
@@ -21743,7 +23869,9 @@
        0.75,
        0.44
       ]
-     ]
+     ],
+     "kind": "led_misc",
+     "status": "draft"
     },
     {
      "id": "led_pwr",
@@ -21765,7 +23893,9 @@
        0.74,
        0.3
       ]
-     ]
+     ],
+     "kind": "led_misc",
+     "status": "draft"
     },
     {
      "id": "btn_reset",
@@ -21787,7 +23917,9 @@
        0.22,
        0.47
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -21809,7 +23941,9 @@
        0.665,
        0.4
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "checked"
     },
     {
      "id": "crystal",
@@ -21831,7 +23965,9 @@
        0.595,
        0.44
       ]
-     ]
+     ],
+     "kind": "crystal",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -21853,7 +23989,9 @@
        0.075,
        0.44
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "swd",
@@ -21875,7 +24013,9 @@
        0.79,
        0.43
       ]
-     ]
+     ],
+     "kind": "swd",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -21897,7 +24037,9 @@
        0.49,
        0.42
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "boot_jp",
@@ -21919,7 +24061,9 @@
        0.185,
        0.35
       ]
-     ]
+     ],
+     "kind": "boot_jp",
+     "status": "checked"
     },
     {
      "id": "pins_top",
@@ -21941,7 +24085,9 @@
        0.085,
        0.2
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_bottom",
@@ -21963,7 +24109,9 @@
        0.1,
        0.6
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "loose_header",
@@ -21985,14 +24133,19 @@
        0.1,
        0.9
       ]
-     ]
+     ],
+     "kind": "loose_header",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "текстолит / фон, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "Blue Pill (STM32F103C8)"
   },
   "mcu-nano-gravitech": {
    "file": "mcu-nano-gravitech.jpg",
@@ -22006,7 +24159,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arduino_Nano_v3_20140410.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Две платы Arduino Nano v3.0 (Gravitech) сверху на деревянном столе; подписи выводов читаются.",
    "zones": [
     {
@@ -22029,7 +24182,9 @@
        0.6519,
        0.46
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "btn_a",
@@ -22051,7 +24206,9 @@
        0.2838,
        0.46
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "icsp_b",
@@ -22073,7 +24230,9 @@
        0.6315,
        0.12
       ]
-     ]
+     ],
+     "kind": "icsp",
+     "status": "checked"
     },
     {
      "id": "icsp_a",
@@ -22095,7 +24254,9 @@
        0.263,
        0.12
       ]
-     ]
+     ],
+     "kind": "icsp",
+     "status": "checked"
     },
     {
      "id": "leds_b",
@@ -22117,7 +24278,9 @@
        0.5984,
        0.35
       ]
-     ]
+     ],
+     "kind": "leds",
+     "status": "checked"
     },
     {
      "id": "leds_a",
@@ -22139,7 +24302,9 @@
        0.2292,
        0.35
       ]
-     ]
+     ],
+     "kind": "leds",
+     "status": "checked"
     },
     {
      "id": "usb_b",
@@ -22161,7 +24326,9 @@
        0.6239,
        0.96
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "usb_a",
@@ -22183,7 +24350,9 @@
        0.2552,
        0.96
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "mcu_b",
@@ -22205,7 +24374,9 @@
        0.5984,
        0.7
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "pins_l_b",
@@ -22227,7 +24398,9 @@
        0.555,
        0.9
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "mcu_a",
@@ -22249,7 +24422,9 @@
        0.2292,
        0.7
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "pins_l_a",
@@ -22271,7 +24446,9 @@
        0.185,
        0.9
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_r_b",
@@ -22293,7 +24470,9 @@
        0.7718,
        0.9
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_r_a",
@@ -22315,14 +24494,19 @@
        0.406,
        0.9
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "фон / текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "Arduino Nano (две платы)"
   },
   "mcu-leonardo": {
    "file": "mcu-leonardo.jpg",
@@ -22359,7 +24543,9 @@
        0.12,
        0.18
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "icsp",
@@ -22381,7 +24567,9 @@
        0.85,
        0.56
       ]
-     ]
+     ],
+     "kind": "icsp",
+     "status": "checked"
     },
     {
      "id": "leds",
@@ -22403,7 +24591,9 @@
        0.13,
        0.66
       ]
-     ]
+     ],
+     "kind": "leds",
+     "status": "checked"
     },
     {
      "id": "hdr_analog",
@@ -22425,7 +24615,9 @@
        0.69,
        0.935
       ]
-     ]
+     ],
+     "kind": "hdr_analog",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -22447,7 +24639,9 @@
        0.25,
        0.7
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "draft"
     },
     {
      "id": "hdr_power",
@@ -22469,7 +24663,9 @@
        0.45,
        0.935
       ]
-     ]
+     ],
+     "kind": "hdr_power",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -22491,7 +24687,9 @@
        0.04,
        0.37
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "hdr_digital",
@@ -22513,7 +24711,9 @@
        0.3,
        0.135
       ]
-     ]
+     ],
+     "kind": "hdr_digital",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -22535,7 +24735,9 @@
        0.59,
        0.76
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "dc_jack",
@@ -22557,7 +24759,9 @@
        0.05,
        0.92
       ]
-     ]
+     ],
+     "kind": "dc_jack",
+     "status": "checked"
     },
     {
      "id": "logo",
@@ -22579,14 +24783,19 @@
        0.44,
        0.4
       ]
-     ]
+     ],
+     "kind": "marking",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "фон / текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "Arduino Leonardo"
   },
   "mcu-iskra-nano": {
    "file": "mcu-iskra-nano.jpg",
@@ -22600,7 +24809,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iskra_Nano_Pro_%28Arduino_Nano_clone%29_top.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Iskra Nano Pro (отечественный аналог Arduino Nano, Амперка), белая плата; подписи выводов читаются.",
    "zones": [
     {
@@ -22623,7 +24832,9 @@
        0.505,
        0.39
       ]
-     ]
+     ],
+     "kind": "crystal",
+     "status": "checked"
     },
     {
      "id": "btn_reset",
@@ -22645,7 +24856,9 @@
        0.735,
        0.66
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "icsp",
@@ -22667,7 +24880,9 @@
        0.845,
        0.68
       ]
-     ]
+     ],
+     "kind": "icsp",
+     "status": "checked"
     },
     {
      "id": "leds",
@@ -22689,7 +24904,9 @@
        0.63,
        0.69
       ]
-     ]
+     ],
+     "kind": "leds",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -22711,7 +24928,9 @@
        0.385,
        0.66
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -22733,7 +24952,9 @@
        0.025,
        0.67
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "pins_bottom",
@@ -22755,7 +24976,9 @@
        0.06,
        0.86
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_top",
@@ -22777,14 +25000,19 @@
        0.06,
        0.27
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "фон / текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "Iskra Nano Pro (Амперка)"
   },
   "mcu-olimexino-32u4": {
    "file": "mcu-olimexino-32u4.jpg",
@@ -22821,7 +25049,9 @@
        0.285,
        0.94
       ]
-     ]
+     ],
+     "kind": "btn_user",
+     "status": "draft"
     },
     {
      "id": "crystal",
@@ -22843,7 +25073,9 @@
        0.68,
        0.43
       ]
-     ]
+     ],
+     "kind": "crystal",
+     "status": "checked"
     },
     {
      "id": "btn_rst",
@@ -22865,7 +25097,9 @@
        0.645,
        0.3
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "icsp",
@@ -22887,7 +25121,9 @@
        0.76,
        0.35
       ]
-     ]
+     ],
+     "kind": "icsp",
+     "status": "checked"
     },
     {
      "id": "ldo",
@@ -22909,7 +25145,9 @@
        0.3,
        0.7
       ]
-     ]
+     ],
+     "kind": "ldo",
+     "status": "checked"
     },
     {
      "id": "battery",
@@ -22931,7 +25169,9 @@
        0.12,
        0.73
       ]
-     ]
+     ],
+     "kind": "battery",
+     "status": "checked"
     },
     {
      "id": "logo",
@@ -22953,7 +25193,9 @@
        0.32,
        0.3
       ]
-     ]
+     ],
+     "kind": "marking",
+     "status": "checked"
     },
     {
      "id": "hdr_power",
@@ -22975,7 +25217,9 @@
        0.375,
        0.96
       ]
-     ]
+     ],
+     "kind": "hdr_power",
+     "status": "checked"
     },
     {
      "id": "hdr_analog",
@@ -22997,7 +25241,9 @@
        0.615,
        0.96
       ]
-     ]
+     ],
+     "kind": "hdr_analog",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -23019,7 +25265,9 @@
        0.54,
        0.66
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -23041,7 +25289,9 @@
        0.095,
        0.4
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "hdr_digital",
@@ -23063,7 +25313,9 @@
        0.165,
        0.11
       ]
-     ]
+     ],
+     "kind": "hdr_digital",
+     "status": "checked"
     },
     {
      "id": "dc_jack",
@@ -23085,7 +25337,9 @@
        0.03,
        0.92
       ]
-     ]
+     ],
+     "kind": "dc_jack",
+     "status": "checked"
     },
     {
      "id": "uext",
@@ -23107,14 +25361,19 @@
        0.82,
        0.78
       ]
-     ]
+     ],
+     "kind": "uext",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "фон / текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "OLIMEXINO-32U4"
   },
   "mcu-nano-make": {
    "file": "mcu-nano-make.jpg",
@@ -23128,7 +25387,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arduino_nano.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Arduino Nano (клон, зелёная плата) сверху; подписи выводов читаются.",
    "zones": [
     {
@@ -23151,7 +25410,9 @@
        0.47,
        0.33
       ]
-     ]
+     ],
+     "kind": "crystal",
+     "status": "checked"
     },
     {
      "id": "btn_reset",
@@ -23173,7 +25434,9 @@
        0.535,
        0.57
       ]
-     ]
+     ],
+     "kind": "btn_reset",
+     "status": "checked"
     },
     {
      "id": "mcu",
@@ -23195,7 +25458,9 @@
        0.39,
        0.69
       ]
-     ]
+     ],
+     "kind": "mcu",
+     "status": "checked"
     },
     {
      "id": "leds",
@@ -23217,7 +25482,9 @@
        0.63,
        0.68
       ]
-     ]
+     ],
+     "kind": "leds",
+     "status": "checked"
     },
     {
      "id": "icsp",
@@ -23239,7 +25506,9 @@
        0.865,
        0.68
       ]
-     ]
+     ],
+     "kind": "icsp",
+     "status": "checked"
     },
     {
      "id": "usb",
@@ -23261,7 +25530,9 @@
        0.03,
        0.74
       ]
-     ]
+     ],
+     "kind": "usb",
+     "status": "checked"
     },
     {
      "id": "pins_bottom",
@@ -23283,7 +25554,9 @@
        0.12,
        0.96
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "pins_top",
@@ -23305,14 +25578,19 @@
        0.12,
        0.23
       ]
-     ]
+     ],
+     "kind": "pins",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "фон / текстолит, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "mcu",
+   "subject": "Arduino Nano (клон)"
   },
   "sock-lga1851": {
    "file": "sock-lga1851.jpg",
@@ -23349,7 +25627,9 @@
        0.575,
        0.62
       ]
-     ]
+     ],
+     "kind": "cavity",
+     "status": "checked"
     },
     {
      "id": "caps",
@@ -23371,7 +25651,9 @@
        0.36,
        0.6
       ]
-     ]
+     ],
+     "kind": "caps",
+     "status": "checked"
     },
     {
      "id": "frame",
@@ -23417,7 +25699,9 @@
        0.505,
        0.29
       ]
-     ]
+     ],
+     "kind": "frame",
+     "status": "draft"
     },
     {
      "id": "contacts",
@@ -23439,7 +25723,9 @@
        0.475,
        0.73
       ]
-     ]
+     ],
+     "kind": "contacts",
+     "status": "checked"
     },
     {
      "id": "dimm",
@@ -23461,13 +25747,24 @@
        0.17,
        1.0
       ]
-     ]
+     ],
+     "kind": "dimm",
+     "status": "draft"
     },
     {
      "id": "background",
      "name": "плата вокруг сокета, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
+   ],
+   "base": "socket",
+   "subject": "Сокет LGA1851",
+   "attrs": {
+    "socket": "LGA1851"
+   },
+   "flags": [
+    "not-att"
    ]
   },
   "sock-lga1700": {
@@ -23505,7 +25802,9 @@
        0.74,
        0.96
       ]
-     ]
+     ],
+     "kind": "silk",
+     "status": "checked"
     },
     {
      "id": "dimm_label",
@@ -23527,7 +25826,9 @@
        0.89,
        0.31
       ]
-     ]
+     ],
+     "kind": "dimm_label",
+     "status": "draft"
     },
     {
      "id": "cavity",
@@ -23549,7 +25850,9 @@
        0.43,
        0.57
       ]
-     ]
+     ],
+     "kind": "cavity",
+     "status": "checked"
     },
     {
      "id": "lever",
@@ -23571,7 +25874,9 @@
        0.76,
        0.92
       ]
-     ]
+     ],
+     "kind": "lever",
+     "status": "checked"
     },
     {
      "id": "caps",
@@ -23593,7 +25898,9 @@
        0,
        0.7
       ]
-     ]
+     ],
+     "kind": "caps",
+     "status": "draft"
     },
     {
      "id": "contacts",
@@ -23615,7 +25922,9 @@
        0.33,
        0.71
       ]
-     ]
+     ],
+     "kind": "contacts",
+     "status": "checked"
     },
     {
      "id": "frame",
@@ -23661,14 +25970,22 @@
        0.33,
        0.24
       ]
-     ]
+     ],
+     "kind": "frame",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "плата вокруг сокета, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "socket",
+   "subject": "Сокет LGA1700",
+   "attrs": {
+    "socket": "LGA1700"
+   }
   },
   "sock-lga1200": {
    "file": "sock-lga1200.jpg",
@@ -23705,7 +26022,9 @@
        0.35,
        0.73
       ]
-     ]
+     ],
+     "kind": "cavity",
+     "status": "checked"
     },
     {
      "id": "housing",
@@ -23751,7 +26070,9 @@
        0.07,
        0.11
       ]
-     ]
+     ],
+     "kind": "housing",
+     "status": "draft"
     },
     {
      "id": "contacts",
@@ -23773,14 +26094,22 @@
        0.07,
        0.96
       ]
-     ]
+     ],
+     "kind": "contacts",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "плата вокруг сокета, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "socket",
+   "subject": "Сокет LGA1200",
+   "attrs": {
+    "socket": "LGA1200"
+   }
   },
   "sock-am5": {
    "file": "sock-am5.jpg",
@@ -23817,7 +26146,9 @@
        0.88,
        0.42
       ]
-     ]
+     ],
+     "kind": "lever",
+     "status": "draft"
     },
     {
      "id": "load_plate",
@@ -23839,7 +26170,9 @@
        0.2,
        0.14
       ]
-     ]
+     ],
+     "kind": "load_plate",
+     "status": "checked"
     },
     {
      "id": "frame",
@@ -23885,7 +26218,9 @@
        0.15,
        0.31
       ]
-     ]
+     ],
+     "kind": "frame",
+     "status": "checked"
     },
     {
      "id": "contacts",
@@ -23907,14 +26242,22 @@
        0.15,
        0.81
       ]
-     ]
+     ],
+     "kind": "contacts",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "плата вокруг сокета, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "socket",
+   "subject": "Сокет AM5",
+   "attrs": {
+    "socket": "AM5"
+   }
   },
   "sock-am4": {
    "file": "sock-am4.jpg",
@@ -23928,7 +26271,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Socket_AM4_%282%29.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Сокет AMD AM4 (PGA, гнёзда под штырьки процессора), рычаг опущен.",
    "zones": [
     {
@@ -23951,7 +26294,9 @@
        0.3,
        0.18
       ]
-     ]
+     ],
+     "kind": "label",
+     "status": "checked"
     },
     {
      "id": "cavity",
@@ -23973,7 +26318,9 @@
        0.365,
        0.645
       ]
-     ]
+     ],
+     "kind": "cavity",
+     "status": "checked"
     },
     {
      "id": "lever",
@@ -23995,7 +26342,9 @@
        0.865,
        0.97
       ]
-     ]
+     ],
+     "kind": "lever",
+     "status": "checked"
     },
     {
      "id": "housing",
@@ -24041,7 +26390,9 @@
        0.12,
        0.24
       ]
-     ]
+     ],
+     "kind": "housing",
+     "status": "checked"
     },
     {
      "id": "holes",
@@ -24063,14 +26414,22 @@
        0.12,
        0.88
       ]
-     ]
+     ],
+     "kind": "holes",
+     "status": "checked"
     },
     {
      "id": "background",
      "name": "плата вокруг сокета, здесь ничего нет",
-     "background": true
+     "background": true,
+     "kind": "background"
     }
-   ]
+   ],
+   "base": "socket",
+   "subject": "Сокет AM4",
+   "attrs": {
+    "socket": "AM4"
+   }
   }
  }
 }

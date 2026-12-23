@@ -1,4 +1,4 @@
-"""WSGI-приложение «Мастерская КСиК» (PEP 3333): маршруты CONTRACT.md §4 и §11.6, JSON, CSRF, сессии, статика.
+"""WSGI-приложение «Мастерская КСиК» (PEP 3333): маршруты CONTRACT.md §4, §11.6, §12, JSON, CSRF, сессии, статика.
 
 Разработка: `python3 -m server.app --port 8080` (wsgiref, http://localhost:8080, включает KSIK_DEV=1) — не для
 работы в колледже: docs.python.org/3/library/wsgiref.html — «not recommended for production».
@@ -16,7 +16,7 @@ import traceback
 from http import HTTPStatus
 from typing import Callable, Iterable
 
-from . import auth, db, play, static, teacher
+from . import auth, db, lectures, play, profile, static, teacher
 from .core import ApiError, Raw, Request
 
 VERSION = "1.0.0"
@@ -63,6 +63,10 @@ ROUTES: list[tuple[str, str, Callable]] = [
     ("POST", "/api/attempts/{attemptId}/answer", play.answer),
     ("POST", "/api/attempts/{attemptId}/inspect", play.inspect),
     ("POST", "/api/runs/{runId}/events", play.events),
+    # 12 профиль и лекции
+    ("GET", "/api/me/profile", profile.me_profile),
+    ("GET", "/api/lectures", lectures.lecture_list),
+    ("GET", "/api/lectures/{lectureId}", lectures.lecture_get),
     # 4.3 аттестация и акт
     ("POST", "/api/attestation/join", play.attestation_join),
     ("POST", "/api/attestation/{examAttemptId}/finish", play.attestation_finish),
@@ -87,6 +91,11 @@ ROUTES: list[tuple[str, str, Callable]] = [
     # 11.6 удаление и блокировка
     ("POST", "/api/t/students/delete", teacher.delete_students),
     ("POST", "/api/t/students/block", teacher.block_students),
+    # 12 карточка студента: правка, пароль, профиль с оценками, ручная оценка
+    ("PATCH", "/api/t/students/{userId}", teacher.update_student),
+    ("POST", "/api/t/students/{userId}/password", teacher.set_password),
+    ("GET", "/api/t/students/{userId}/profile", profile.t_profile),
+    ("PATCH", "/api/t/students/{userId}/grades", profile.t_set_grade),
 ]
 # пути, доступные при mustChangePassword (CONTRACT §4)
 ALLOW_MUST_CHANGE = {"/api/auth/me", "/api/auth/logout", "/api/auth/change-password", "/api/auth/login",
@@ -160,8 +169,8 @@ def application(environ: dict, start_response) -> Iterable[bytes]:
         req = Request(environ, mt.groupdict())
         try:
             req.con = _db()
-        except Exception:
-            print(f"503 db {method} {path}", file=sys.stderr)
+        except Exception as e:
+            print(f"503 db {method} {path}" + (f": {e}" if isinstance(e, db.MigrationConflict) else ""), file=sys.stderr)
             return _respond(start_response, 503, {"error": {"code": "internal", "message": "База данных недоступна"}})
         try:
             status, body = _handle(req, handler, path)

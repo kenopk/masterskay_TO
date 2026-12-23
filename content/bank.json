@@ -2,21 +2,11 @@
  "$schema": "schema/bank.schema.json",
  "bankVersion": "2027.1-dev",
  "chapters": [
-  "chapter-1"
+  "chapter-1",
+  "chapter-2",
+  "chapter-3"
  ],
  "plan": [
-  {
-   "no": 2,
-   "title": "Подбор, сборка и первичное обслуживание",
-   "room": "Участок сборки",
-   "state": "locked"
-  },
-  {
-   "no": 3,
-   "title": "Серверы, сети, ЦОД",
-   "room": "Серверная",
-   "state": "locked"
-  },
   {
    "no": 4,
    "title": "Аппаратная диагностика и электроизмерения",

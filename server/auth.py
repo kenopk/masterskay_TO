@@ -1,4 +1,7 @@
-"""Вход, регистрация, сессии, роли (CONTRACT.md §4.1, §11.1, §11.5; architecture.md §5.5).
+"""Вход, регистрация, сессии, роли (CONTRACT.md §4.1, §11.1, §11.5, §12; architecture.md §5.5).
+
+§12 (23.12.2026): вход = логин + пароль (логин уникален для всех); группа — только при регистрации.
+Пароль от преподавателя (teacher_pw) виден преподавателю, пока студент не сменит пароль сам.
 
 Сессия: secrets.token_urlsafe(32) в cookie (HttpOnly, SameSite=Lax, Path=/; в продакшене __Host- и Secure),
 в БД — только SHA-256 токена. Срок 8 ч, бездействие 2 ч. Блокировка закрывает все сессии пользователя.
@@ -35,7 +38,9 @@ def me_json(con, u) -> dict:
         g = {"id": gr["id"], "name": gr["name"]}
     return {"id": u["id"], "login": u["login"], "role": u["role"],
             "name": {"last": u["last_name"], "first": u["first_name"], "middle": u["middle_name"]},
-            "group": g, "mustChangePassword": bool(u["must_change_pw"])}
+            "group": g, "mustChangePassword": bool(u["must_change_pw"]),
+            # §12: вход с паролем, который задал преподаватель — клиент предлагает (не требует) сменить его
+            "passwordFromTeacher": u["teacher_pw"] is not None}
 
 
 # ---------- сессии ----------
@@ -141,19 +146,13 @@ def _dummy_hash() -> str:
 def login(req: Request):
     body = req.json()
     con = req.con
-    raw_group = body.get("group")
-    login_ = body.get("login")
+    login_ = body.get("login")  # §12: поле group старых клиентов игнорируется — логин уникален для всех
     password = body.get("password")
     if not isinstance(login_, str) or not isinstance(password, str) or not login_.strip() or not password:
         raise bad("Введи логин и пароль")
     if len(password) > security.MAX_PASSWORD:
         raise ApiError(401, "bad_credentials", "Неверный логин или пароль")
-    if raw_group in (None, ""):
-        u = con.execute("SELECT * FROM user WHERE group_id IS NULL AND login = ?", (login_.strip(),)).fetchone()
-    else:
-        gname = check_group_name(raw_group)
-        u = con.execute("SELECT u.* FROM user u JOIN study_group g ON g.id = u.group_id "
-                        "WHERE g.name = ? AND u.login = ?", (gname, login_.strip())).fetchone()
+    u = con.execute("SELECT * FROM user WHERE login = ?", (login_.strip(),)).fetchone()  # COLLATE NOCASE
     t = now_dt()
     if u is None:
         security.verify_password(password, _dummy_hash())  # одинаковое время на любой промах
@@ -207,7 +206,9 @@ def change_password(req: Request):
     new = check_new_password(body.get("newPassword"))
     if not isinstance(old, str) or not security.verify_password(old, u["pw_hash"]):
         raise ApiError(401, "bad_credentials", "Старый пароль неверный")
-    req.con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0 WHERE id = ?", (security.hash_password(new), u["id"]))
+    # §12: свой пароль студента — только scrypt-хеш; копия пароля от преподавателя стирается
+    req.con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, teacher_pw = NULL, teacher_pw_by = NULL, "
+                    "teacher_pw_at = NULL WHERE id = ?", (security.hash_password(new), u["id"]))
     end_sessions(req.con, u["id"], except_hash=req.session_hash)
     audit(req.con, u["id"], "change_password", f"user:{u['id']}")
     return 200, {"ok": True}
@@ -220,18 +221,29 @@ def person_name(body: dict, prefix: str = "") -> tuple[str, str, str | None]:
     return last, first, middle
 
 
+def login_taken(con, login_: str, except_id: int | None = None) -> bool:
+    return con.execute("SELECT 1 FROM user WHERE login = ? AND id IS NOT ?", (login_, except_id)).fetchone() is not None
+
+
+def login_conflict(login_: str) -> ApiError:
+    return ApiError(409, "conflict", f"Логин «{login_}» уже занят — придумай другой", field="login")
+
+
 def create_student(con, group_id: int, login_: str, last: str, first: str, middle: str | None,
-                   password: str, must_change: bool) -> int:
-    if con.execute("SELECT 1 FROM user WHERE group_id = ? AND login = ?", (group_id, login_)).fetchone():
-        raise ApiError(409, "conflict", f"Логин «{login_}» в этой группе занят", field="login")
+                   password: str, teacher_id: int | None = None) -> int:
+    """teacher_id — пароль задал преподаватель: копия хранится в teacher_pw и видна ему до смены студентом (§12)."""
+    if login_taken(con, login_):
+        raise login_conflict(login_)
     t = now()
     pw_hash = security.hash_password(password)
     try:
         cur = con.execute("INSERT INTO user(login, role, group_id, last_name, first_name, middle_name, pw_hash, "
-                          "must_change_pw, created_at) VALUES (?, 'student', ?, ?, ?, ?, ?, ?, ?)",
-                          (login_, group_id, last, first, middle, pw_hash, int(must_change), t))
+                          "must_change_pw, created_at, teacher_pw, teacher_pw_by, teacher_pw_at) "
+                          "VALUES (?, 'student', ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)",
+                          (login_, group_id, last, first, middle, pw_hash, t,
+                           password if teacher_id else None, teacher_id, t if teacher_id else None))
     except sqlite3.IntegrityError:  # одновременная регистрация того же логина
-        raise ApiError(409, "conflict", f"Логин «{login_}» в этой группе занят", field="login")
+        raise login_conflict(login_)
     con.execute("INSERT INTO enrollment(user_id, group_id, from_date) VALUES (?, ?, ?)", (cur.lastrowid, group_id, t))
     return cur.lastrowid
 
@@ -254,7 +266,7 @@ def register(req: Request):
     g = con.execute("SELECT id FROM study_group WHERE name = ?", (gname,)).fetchone()
     if not g:
         raise not_found(f"Группы {gname} нет. Попроси преподавателя её создать")
-    uid = create_student(con, g["id"], login_, last, first, middle, pw, must_change=False)
+    uid = create_student(con, g["id"], login_, last, first, middle, pw)
     audit(con, uid, "register", f"user:{uid}", {"group": gname})
     u = con.execute("SELECT * FROM user WHERE id = ?", (uid,)).fetchone()
     start_session(req, u)

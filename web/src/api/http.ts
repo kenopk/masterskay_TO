@@ -1,8 +1,8 @@
 // HttpApi — клиент настоящего сервера колледжа (CONTRACT.md §4). Cookie сессии ставит сервер (HttpOnly).
 import { ApiError, scopeQuery } from "./types.ts";
-import type { Api, ErrorCode, Me, RegisterBody, Scope } from "./types.ts";
+import type { Api, ErrorCode, Grade, Me, RegisterBody, Scope, StudentPatch } from "./types.ts";
 
-type Method = "GET" | "POST" | "PUT";
+type Method = "GET" | "POST" | "PUT" | "PATCH";
 
 export class HttpApi implements Api {
   readonly mode = "college" as const;
@@ -38,7 +38,12 @@ export class HttpApi implements Api {
   }
 
   // 4.1
-  login(group: string | null, login: string, password: string) { return this.req<{ user: Me }>("POST", "/auth/login", { group: group ?? "", login, password }); }
+  login(login: string, password: string): Promise<{ user: Me }>;
+  login(group: string | null, login: string, password: string): Promise<{ user: Me }>;
+  login(a: string | null, b: string, c?: string) {
+    const [login, password] = c === undefined ? [a ?? "", b] : [b, c]; // §12.1: группа больше не передаётся
+    return this.req<{ user: Me }>("POST", "/auth/login", { login, password });
+  }
   register(body: RegisterBody) { return this.req<{ user: Me }>("POST", "/auth/register", body); }
   logout() { return this.req<{ ok: true }>("POST", "/auth/logout"); }
   async me() {
@@ -50,6 +55,10 @@ export class HttpApi implements Api {
     }
   }
   changePassword(oldPassword: string, newPassword: string) { return this.req<{ ok: true }>("POST", "/auth/change-password", { oldPassword, newPassword }); }
+  // §12
+  myProfile() { return this.req<Awaited<ReturnType<Api["myProfile"]>>>("GET", "/me/profile"); }
+  lectures() { return this.req<Awaited<ReturnType<Api["lectures"]>>>("GET", "/lectures"); }
+  lecture(id: string) { return this.req<Awaited<ReturnType<Api["lecture"]>>>("GET", `/lectures/${encodeURIComponent(id)}`); }
   // 4.2
   chapters() { return this.req<Awaited<ReturnType<Api["chapters"]>>>("GET", "/chapters"); }
   chapter(id: string) { return this.req<Awaited<ReturnType<Api["chapter"]>>>("GET", `/chapters/${encodeURIComponent(id)}`); }
@@ -86,5 +95,11 @@ export class HttpApi implements Api {
   tOral(id: number, ok: boolean, comment?: string) { return this.req<{ ok: true }>("POST", `/t/exam-attempts/${id}/oral`, { ok, comment }); }
   tResetRun(runId: number) { return this.req<{ ok: true }>("POST", `/t/runs/${runId}/reset`); }
   tSetVariant(u: number, chapterId: string, variant: number) { return this.req<{ ok: true }>("PUT", `/t/students/${u}/variant`, { chapterId, variant }); }
+  tUpdateStudent(u: number, patch: StudentPatch) { return this.req<Awaited<ReturnType<Api["tUpdateStudent"]>>>("PATCH", `/t/students/${u}`, patch); }
+  tSetPassword(u: number, password?: string) { return this.req<Awaited<ReturnType<Api["tSetPassword"]>>>("POST", `/t/students/${u}/password`, password ? { password } : {}); }
+  tStudentProfile(u: number) { return this.req<Awaited<ReturnType<Api["tStudentProfile"]>>>("GET", `/t/students/${u}/profile`); }
+  tSetGrade(u: number, chapterId: string, grade: Grade | null, comment?: string) {
+    return this.req<Awaited<ReturnType<Api["tSetGrade"]>>>("PATCH", `/t/students/${u}/grades`, { chapterId, grade, comment });
+  }
   tAddStudents(g: number, students: Parameters<Api["tAddStudents"]>[1]) { return this.req<Awaited<ReturnType<Api["tAddStudents"]>>>("POST", `/t/groups/${g}/students`, { students }); }
 }

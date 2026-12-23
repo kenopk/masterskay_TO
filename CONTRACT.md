@@ -1,5 +1,5 @@
 # КОНТРАКТ «Мастерская КСиК» v1 (Глава 1 + сервер)
-ПРОГРАММИСТ · 22.12.2026 · ред. 2 (ПРОГРАММИСТ-СЕРВЕР: §11 внесён в API — §11.6). **Единственный источник правды** для программиста сервера, программиста клиента, методиста и искателя. Меняем только через запись на доске `team/BOARD.md` («КОНТРАКТ: изменение …») + правку этого файла.
+ПРОГРАММИСТ · 22.12.2026 · ред. 3 (ПРОГРАММИСТ-СЕРВЕР: §11 внесён в API — §11.6; 23.12.2026 — §12 правки заказчика: вход без группы, карточка студента, профиль с оценками, лекции). **Единственный источник правды** для программиста сервера, программиста клиента, методиста и искателя. Меняем только через запись на доске `team/BOARD.md` («КОНТРАКТ: изменение …») + правку этого файла.
 Основа: `research/programmer/architecture.md` (ред. 2), `teacher-data-spec.md`. Где контракт расходится с ними — прав контракт (расхождения перечислены в §9).
 
 ---
@@ -36,7 +36,9 @@ server/
   core.py · bank.py    запрос/ошибки/время · банк в памяти и варианты §6
   auth.py              вход, регистрация, сессии, роли, блокировка
   play.py              главы, наряды, лестница ТАКТ, бесконечный тест, аттестация, акт
-  teacher.py           кабинет: таблица/поиск/сортировка, разбор, частые ошибки, CSV, удаление, блокировка
+  teacher.py           кабинет: таблица/поиск/сортировка, разбор, частые ошибки, CSV, удаление, блокировка, карточка (§12.2)
+  profile.py · config.py   профиль студента с оценками (§12.3) · правила оценивания (меняет преподаватель)
+  lectures.py          лекции (§12.4)
   static.py            отдача dist/college тем же процессом
   db.py                схема SQLite (WAL), подключение
   checks.py            проверка ответов (зеркало web/src/core/check.ts)
@@ -84,7 +86,7 @@ dist/                  (в .gitignore) bank/, demo/, college/
 ### 4.1 Вход
 | Метод, путь | Запрос | Ответ 200 |
 |---|---|---|
-| `POST /auth/login` | `{group, login, password}` — §11.6 | `{user: Me}`; ставит cookie. Промах — `bad_credentials` (одно сообщение на любой промах); 5 промахов → `locked` 5 мин |
+| `POST /auth/login` | `{login, password}` — §12.1 (поле `group` старых клиентов игнорируется) | `{user: Me}`; ставит cookie. Промах — `bad_credentials` (одно сообщение на любой промах); 5 промахов → `locked` 5 мин |
 | `POST /auth/logout` | — | `{ok:true}` |
 | `GET /auth/me` | — | `{user: Me}` или 401 |
 | `POST /auth/change-password` | `{oldPassword, newPassword}` (8–1024 символа) | `{ok:true}` |
@@ -92,7 +94,8 @@ dist/                  (в .gitignore) bank/, demo/, college/
 ```ts
 Me = { id: number, login: string, role: "student"|"teacher"|"admin",
        name: { last: string, first: string, middle: string|null },
-       group: { id: number, name: string } | null, mustChangePassword: boolean }
+       group: { id: number, name: string } | null, mustChangePassword: boolean,
+       passwordFromTeacher: boolean }   // §12.2
 ```
 
 ### 4.2 Студент
@@ -174,7 +177,7 @@ Act = { id: number, code: string /* XXXXX-XXXXX */, student: Me["name"], group: 
 | `GET /t/attempts/{a}` | — | `{attempt: AttemptDetail}` — с верным ответом и кликами |
 | `GET /t/groups/{g}/frequent-errors?chapter=ch1` | — | `{rows: {taskKey, label, wrongStudents, totalStudents, top: {label, count}[]}[]}` |
 | `GET /t/groups/{g}/export.csv?chapter=ch1&kind=grades|attempts` | — | `text/csv; charset=utf-8`, UTF-8 с BOM, разделитель `;` |
-| `POST /t/students/{u}/reset-password` | — | `{login, tempPassword}` (одноразовый, `mustChangePassword`) |
+| `POST /t/students/{u}/reset-password` | — | `{login, tempPassword}` — = §12.2 `password` без тела (пароль от преподавателя, виден в карточке) |
 | `POST /t/attestation-codes` | `{groupId, chapterId, minutes?: 90, maxAttempts?: 1}` | `{examId, code, closesAt}` (код 8 символов, в БД — SHA-256) |
 | `GET /t/acts/check/{code}` | — | `{valid, act?: Act}` |
 | `POST /t/exam-attempts/{id}/oral` | `{ok: boolean, comment?}` | `{ok:true}` |
@@ -306,3 +309,72 @@ Cell = { …как в 4.4, closedAt: string|null }   // в колонке attest
 **Частые ошибки** — по области (при наряде/задании — все строки, при задании `top` до 8); в ответе `scope`. **Разбор студента** — `attempts` по области; в ответе `scope`.
 **CSV** `grades`: глава — как в §11.6; наряд — `ФИО;Группа;Логин;Вариант;№N: попыток;№N: верно с 1-й;№N: решено;…;Наряд X: статус;Наряд X: закрыт;Решено заданий, %`; задание — `…;Попыток;Верно с первой;Последний результат;Последний ответ;Дата последнего ответа;Решено;Подсказка ТАКТ (макс.)`. `attempts` — попытки области. Имя файла: `ksik-{группа|all}-{ch1|wo-1.3|wo-1.3-t4}[-{from}_{to}]-{kind}.csv`.
 **Дерево для панели** — `GET /t/outline` → `{chapters: {id, no, title, available:true, workOrders: {id, no, title, tasks: {key, no, title, type, engine}[]}[]}[], soon: {no, title}[]}` (`soon` — будущие главы из плана банка, в панели видны как «скоро», выбрать нельзя).
+
+
+## 12. Правки заказчика от 23.12.2026 (ПРОГРАММИСТ-СЕРВЕР — реализовано в server/, web/src/api/mock-server.ts; тесты tests/server/test_v2.py, tests/web/api.test.ts)
+Заменяет в §11.1 и §11.6 всё про группу при входе. Остальное §11 действует.
+
+### 12.1. Вход без группы, логин уникален для всех
+- `POST /auth/login {login, password}` — и для студентов, и для преподавателей (ссылка «Я преподаватель» больше не нужна). Поле `group`, если пришло, игнорируется.
+- Группа `NN-NN` — **только при регистрации** (`POST /auth/register`, §11.6 без изменений).
+- Логин уникален **глобально** (студенты и сотрудники вместе), без учёта регистра: занят → 409 `conflict`, `field:"login"` (регистрация, создание студентов, правка карточки). Автологины `ivanov.ii`, `ivanov.ii2`… — уникальны глобально.
+- БД: миграция v1→v2 (`PRAGMA user_version` = 2). Если в старой БД есть одинаковые логины в разных группах — миграция не применяется целиком, лог называет логины; решение: `manage.py set-login ID НОВЫЙ` или `fix-logins` (README_SERVER.md §2).
+- Клиент (типы): `Api.login(login, password)`; старая форма `login(group, login, password)` пока принимается (группа игнорируется) — убрать вместе с полем группы на экране входа.
+
+### 12.2. Карточка студента: полный доступ преподавателя
+**Решение по паролям** (координатор, объяснить заказчику): пароль, который задал преподаватель, хранится дополнительно открытым текстом (`user.teacher_pw`) и **виден преподавателю в карточке, пока студент не сменит пароль сам**. Студенту при входе с таким паролем `Me.passwordFromTeacher = true` → клиент **предлагает** (не требует) сменить. После смены студентом поле стирается; пароль студента — только scrypt-хеш, его не видит никто. Забыл — преподаватель задаёт новый и видит его. В `audit_log` — кто и когда задал пароль / правил данные (без самого пароля). `mustChangePassword` у студентов больше не ставится (остался для сотрудников).
+| Метод, путь | Запрос | Ответ 200 |
+|---|---|---|
+| `GET /t/students/{u}?chapter=…` | как §4.4/§11.7 | + `account: StudentAccount` |
+| `PATCH /t/students/{u}` | любые из `{last, first, middle, group:"NN-NN", login, blocked}` (или `{name:{last,first,middle}, …}`) | `{account: StudentAccount, changed: string[]}` |
+| `POST /t/students/{u}/password` | `{password?}` — свой (8–1024, без пробелов по краям) или без поля — сгенерированный | `{login, password, account}`; сессии студента закрываются |
+Проверки PATCH: ФИО 1–60 символов (`field:"name.last"`…); логин — формат §11.6 и уникальность (409); группа — формат (400 `field:"group"`), нет такой (404), не моя (403); `blocked:true` закрывает сессии. При смене логина вариант студента закрепляется (он считается от логина, §6.2). Перевод в группу пишется в `enrollment`. Чужой студент — 404.
+```ts
+StudentAccount = { id, login, name: Name, group: {id, name}|null, blocked: boolean, blockedAt: string|null,
+  createdAt: string, lastLoginAt: string|null,
+  password: { source: "teacher"|"student", teacherPassword: string|null, setAt: string|null, setBy: string|null /* ФИО */ },
+  history: { at, action, text /* «Пароль задан преподавателем», «Сменил пароль сам», «Данные изменены преподавателем», … */,
+             by: string|null, fields?: string[]|null }[] }   // последние 30, новые сверху
+```
+
+### 12.3. Профиль студента с оценками
+`GET /me/profile` (студент — свой) и `GET /t/students/{u}/profile` (преподаватель — тот же JSON) → `{profile: StudentProfile}`. `PATCH /t/students/{u}/grades {chapterId, grade: 2|3|4|5|null, comment?}` — итоговая оценка главы вручную после устной защиты (null — снять) → `{profile}`.
+**Правила по умолчанию** (`server/config.py`, меняет преподаватель/админ сервера; демо — `DEMO_RULES` в mock-server.ts): наряд **«зачёт»** — закрыт на 100 % (все задания решены, возвраты без ограничения); оценка — по доле заданий, решённых **с первой попытки**: ≥ 90 % → 5, ≥ 75 % → 4, ≥ 60 % → 3, иначе 2. Задание: «зачёт» — решено, оценка 5/2 по первой попытке. Аттестация — лучшая попытка, оценка по тому же правилу, **допуск** при ≥ 80 %. Итог главы (авто) — когда все наряды «зачёт» и есть допуск: среднее оценок нарядов и аттестации, 4,5 → 5. Ручная оценка главнее, у неё `label: "выставлено преподавателем"`.
+```ts
+StudentProfile = { student: {id, login, name, group}, rules: GradeRules, chapters: ChapterProfile[] }
+GradeRules = { thresholds: {minPct, grade}[], minGrade: 2, woPass: "closed", admitPct: 80, chapterGrade: "mean"|"attestation" }
+ChapterProfile = { id, no, title,
+  workOrders: { id, no, title, status, solved, total, returns, firstTryPct, passed /*зачёт*/, grade: 2..5|null, closedAt, lectureId,
+                tasks: { key, no, title, type, status, attempts, firstTry: boolean|null, firstTryPct: 100|0|null, passed, grade, closedAt }[] }[],
+  endless: { rounds, closedRounds, lastClosedAt },
+  attestation: { attempts, scorePct, grade, admitted /*допуск*/, passPct, finishedAt, examAttemptId, actId, oral: {ok, comment}|null },
+  total: { workOrdersPassed, workOrdersTotal, passed /*глава зачтена*/, completedAt, autoGrade, grade /*итог*/, source: "teacher"|"auto"|null,
+           manual: { grade, comment, at, by, label: "выставлено преподавателем" } | null } }
+```
+Оценки не хранятся — считаются при запросе (новое правило сразу действует). Хранится только ручная (`grade_override`, удаляется вместе с профилем).
+
+### 12.4. Лекции
+Источник — `content/chapter-N/lectures/N.M.md` (МЕТОДИСТЫ), формат — content/SCHEMA.md §9; `build_bank.py` разбирает Markdown в JSON-блоки (и для сервера, и для демо).
+| Метод, путь | Ответ 200 |
+|---|---|
+| `GET /lectures` | `{chapters: LectureChapter[]}` — главы с лекциями по `no`, в т. ч. будущие (`state` из плана) |
+| `GET /lectures/{id}` (`1.3`) | `{lecture: Lecture}` или 404 |
+```ts
+LectureChapter = { id: "ch1", no, title, state: "open"|"locked"|"soon", lectures: LectureCard[] }
+LectureCard = { id: "1.3", no: "1.3", title, status: string|null, workOrderId: "wo-1.3"|null, sections: {id, no, title}[], questionCount }
+Lecture = { id, chapterId, no, title, status, workOrderId, intro: Block[], sections: { id: "1.3-p4", no: "4"|null, title, blocks: Block[] }[],
+            questions: Inline[][] }
+Block = {t:"p"|"note", text: Inline[]} | {t:"h3", id: "1.3-p4-1"|null, no: "4.1"|null, text: Inline[]} | {t:"ul"|"ol", items: Inline[][]}
+      | {t:"table", head: Inline[][], rows: Inline[][][]} | {t:"code", text: string}
+Inline = string | {b: string} | {i: string} | {code: string}      // рисовать textContent, без innerHTML
+```
+**Связи:** `WorkOrderCard.lectureId` (наряд N.M ↔ лекция N.M) — кнопка «Лекция» в наряде; `LectureRef` везде (участок, задание, ТАКТ ступень 3, ошибки аттестации) получил `lectureId: string|null` и `anchor: string|null` (id пункта) — открыть лекцию на нужном месте.
+
+### 12.5. Атлас
+В API и моке атласа нет (был только на клиенте: `web/src/screens/atlas-store.ts`, localStorage `ksik-atlas-v1`) — экран убирает ПРОГРАММИСТ-КЛИЕНТ. Демо: формат хранилища `ksik-demo-v1` → версия 3 (старые данные браузера пересоздаются).
+
+### 12.6. Черновые главы и упрощённый клиент (ПРОГРАММИСТ-КЛИЕНТ, 23.12.2026 — server/play.py, mock-server.ts, tests/server/test_preview.py, tests/web/api.test.ts)
+- **content/chapter-N/chapter.json**: необязательные `"draft": "текст пометки"` и `"preview": true` (внесены в `chapter.schema.json`). `build_bank.py` пробрасывает их в карточку главы банка (`draft: string|null`, `preview: boolean`); у наряда банка — `draft: boolean` (есть задания-черновики). Главы 2–3 включены в `bank.json → chapters`, из `plan` убраны.
+- **Допуск к главе** (сервер и демо одинаково): первая глава банка открыта; следующая — `state:"locked"`, пока нет допуска (аттестация ≥ passPct) по предыдущей; `preview:true` — открыта без допуска. Старт наряда/тренировки закрытой главы студентом → 403 `forbidden`.
+- `ChapterCard` + `draft: string|null`, `preview: boolean`; `ChapterDetail` + `hasEndless`, `hasAttestation` (у черновых глав их нет); `WorkOrderCard` + `draft: boolean`; `AttemptView.task` + `draft: boolean` → клиент показывает плашку «Черновик на проверку» у главы и у задания.
+- Клиент: вход только логин + пароль (`Api.login(login, password)`), демо-вход — `Api.demoLogin?(role)` (пароли на экране не печатаются). Маршруты: `#/chapters` (синонимы `#/map`, `#/welcome`), `#/chapter/:id` (`/orders` — синоним), `#/lecture/:id?p=<якорь>`, `#/profile` (`#/atlas` → профиль). Атлас удалён. Ссылки `LectureRef` с `lectureId/anchor` ведут в читалку на пункт.

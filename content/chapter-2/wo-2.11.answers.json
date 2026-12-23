@@ -1,0 +1,1069 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-2.11",
+ "answers": {
+  "t1": {
+   "w0": {
+    "pairs": {
+     "gry": "pwrok",
+     "blu": "vm12",
+     "red": "v5",
+     "yel": "v12",
+     "ora": "v33"
+    },
+    "defaultError": "E-PSU-WIRE",
+    "okText": "Верно. Цвета проводов ATX одинаковы у всех блоков."
+   },
+   "w1": {
+    "pairs": {
+     "gry": "pwrok",
+     "grn": "pson",
+     "blk": "gnd",
+     "red": "v5",
+     "pur": "vsb"
+    },
+    "defaultError": "E-PSU-WIRE",
+    "okText": "Верно. Цвета проводов ATX одинаковы у всех блоков."
+   },
+   "w2": {
+    "pairs": {
+     "blk": "gnd",
+     "grn": "pson",
+     "gry": "pwrok",
+     "blu": "vm12",
+     "red": "v5"
+    },
+    "defaultError": "E-PSU-WIRE",
+    "okText": "Верно. Цвета проводов ATX одинаковы у всех блоков."
+   },
+   "w3": {
+    "pairs": {
+     "gry": "pwrok",
+     "red": "v5",
+     "blu": "vm12",
+     "grn": "pson",
+     "blk": "gnd"
+    },
+    "defaultError": "E-PSU-WIRE",
+    "okText": "Верно. Цвета проводов ATX одинаковы у всех блоков."
+   },
+   "w4": {
+    "pairs": {
+     "gry": "pwrok",
+     "grn": "pson",
+     "red": "v5",
+     "pur": "vsb",
+     "blu": "vm12"
+    },
+    "defaultError": "E-PSU-WIRE",
+    "okText": "Верно. Цвета проводов ATX одинаковы у всех блоков."
+   },
+   "w5": {
+    "pairs": {
+     "pur": "vsb",
+     "red": "v5",
+     "gry": "pwrok",
+     "blu": "vm12",
+     "yel": "v12"
+    },
+    "defaultError": "E-PSU-WIRE",
+    "okText": "Верно. Цвета проводов ATX одинаковы у всех блоков."
+   }
+  },
+  "t2": {
+   "r00": {
+    "number": {
+     "value": 100.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 5 × 20 = 100 Вт."
+   },
+   "r01": {
+    "number": {
+     "value": 264.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 22 = 264 Вт."
+   },
+   "r02": {
+    "number": {
+     "value": 540.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 45 = 540 Вт."
+   },
+   "r03": {
+    "number": {
+     "value": 110.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 5 × 22 = 110 Вт."
+   },
+   "r04": {
+    "number": {
+     "value": 840.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 70 = 840 Вт."
+   },
+   "r05": {
+    "number": {
+     "value": 300.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 25 = 300 Вт."
+   },
+   "r06": {
+    "number": {
+     "value": 450.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 37,5 = 450 Вт."
+   },
+   "r07": {
+    "number": {
+     "value": 59.4,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 3,3 × 18 = 59,4 Вт."
+   },
+   "r08": {
+    "number": {
+     "value": 360.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 30 = 360 Вт."
+   },
+   "r09": {
+    "number": {
+     "value": 72.6,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 3,3 × 22 = 72,6 Вт."
+   },
+   "r10": {
+    "number": {
+     "value": 648.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 54 = 648 Вт."
+   },
+   "r13": {
+    "number": {
+     "value": 600.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 50 = 600 Вт."
+   },
+   "r16": {
+    "number": {
+     "value": 996.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 12 × 83 = 996 Вт."
+   },
+   "r18": {
+    "number": {
+     "value": 49.5,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 3,3 × 15 = 49,5 Вт."
+   },
+   "r19": {
+    "number": {
+     "value": 90.0,
+     "tol": 0.6
+    },
+    "defaultError": "E-PSU-RAIL",
+    "okText": "Верно. P = 5 × 18 = 90 Вт."
+   }
+  },
+  "t3": {
+   "m00": {
+    "correct": [
+     "low"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +12 В ±5 %."
+   },
+   "m01": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "low": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +12 В ±5 %."
+   },
+   "m02": {
+    "correct": [
+     "high"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "low": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +12 В ±5 %."
+   },
+   "m03": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "low": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +12 В ±5 %."
+   },
+   "m04": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "low": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +12 В ±5 %."
+   },
+   "m05": {
+    "correct": [
+     "low"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +5 В ±5 %."
+   },
+   "m06": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "low": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +5 В ±5 %."
+   },
+   "m07": {
+    "correct": [
+     "high"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "low": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +5 В ±5 %."
+   },
+   "m08": {
+    "correct": [
+     "low"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +3,3 В ±5 %."
+   },
+   "m09": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "low": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +3,3 В ±5 %."
+   },
+   "m10": {
+    "correct": [
+     "high"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "low": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +3,3 В ±5 %."
+   },
+   "m11": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "low": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +5VSB ±5 %."
+   },
+   "m12": {
+    "correct": [
+     "low"
+    ],
+    "errors": {
+     "ok": "E-PSU-TOL",
+     "high": "E-PSU-TOL",
+     "any": "E-PSU-TOL"
+    },
+    "defaultError": "E-PSU-TOL",
+    "okText": "Верно. Допуск шины +5VSB ±5 %."
+   }
+  },
+  "t4": {
+   "atx-atx": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.049,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps_1": "E-MB-ATX",
+     "eps_2": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-m5ala": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide2": "E-MB-ATX",
+     "ide1": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-b450-tuf": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.395,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-p5wd2": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.235,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-n68c-s": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.468,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-sniper-5": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.167,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-p5n32-e": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.292,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-dsbv-d": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.035,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps2": "E-MB-ATX",
+     "eps1": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-k9mm-v": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.07,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-f1a75-m": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.225,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-z490-i": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.047,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-m5a87": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-m2n68-la": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.28,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-g31mg": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.226,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-m5a99x": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.129,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-ta990fxe": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.203,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-a320m-dvs": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.11,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-p4i65g": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide1": "E-MB-ATX",
+     "ide2": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-ab350m": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.142,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-m4a78t-e": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.182,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-k7vt4a": {
+    "targets": [
+     "atx20"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ide2": "E-MB-ATX",
+     "ide1": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-p5n7a-vm": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.208,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-p7p55d-e": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.377,
+     "y": 0.5,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps8": "E-MB-ATX",
+     "ide": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   },
+   "atx-sniper-m5": {
+    "targets": [
+     "atx24"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.208,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-ATX",
+     "usb3_hdr": "E-MB-ATX"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. Это основной разъём питания платы ATX."
+   }
+  },
+  "t5": {
+   "s00": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (88 + 220 + 100) = 530,4 Вт → блок 550 Вт."
+   },
+   "s01": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (65 + 0 + 100) = 214,5 Вт → блок 450 Вт."
+   },
+   "s02": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (230 + 145 + 100) = 617,5 Вт → блок 650 Вт."
+   },
+   "s03": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (170 + 360 + 100) = 819 Вт → блок 850 Вт."
+   },
+   "s04": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w550": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (181 + 160 + 100) = 573,3 Вт → блок 650 Вт."
+   },
+   "s05": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (120 + 160 + 100) = 494 Вт → блок 550 Вт."
+   },
+   "s06": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (125 + 0 + 100) = 292,5 Вт → блок 450 Вт."
+   },
+   "s07": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (88 + 115 + 100) = 393,9 Вт → блок 450 Вт."
+   },
+   "s08": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (120 + 145 + 100) = 474,5 Вт → блок 550 Вт."
+   },
+   "s09": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (120 + 300 + 100) = 676 Вт → блок 750 Вт."
+   },
+   "s10": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (181 + 115 + 100) = 514,8 Вт → блок 550 Вт."
+   },
+   "s11": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (181 + 300 + 100) = 755,3 Вт → блок 850 Вт."
+   },
+   "s12": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (125 + 300 + 100) = 682,5 Вт → блок 750 Вт."
+   },
+   "s13": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w550": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (170 + 180 + 100) = 585 Вт → блок 650 Вт."
+   },
+   "s14": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (142 + 360 + 100) = 782,6 Вт → блок 850 Вт."
+   },
+   "s15": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (142 + 0 + 100) = 314,6 Вт → блок 450 Вт."
+   },
+   "s16": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (230 + 75 + 100) = 526,5 Вт → блок 550 Вт."
+   },
+   "s17": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (105 + 180 + 100) = 500,5 Вт → блок 550 Вт."
+   },
+   "s18": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (125 + 75 + 100) = 390 Вт → блок 450 Вт."
+   },
+   "s19": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 1,3 × (125 + 250 + 100) = 617,5 Вт → блок 650 Вт."
+   }
+  }
+ }
+}

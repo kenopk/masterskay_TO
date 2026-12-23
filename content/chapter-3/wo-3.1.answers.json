@@ -1,0 +1,536 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-3.1",
+ "answers": {
+  "t1": {
+   "r00": {
+    "number": {
+     "value": 24,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 24 ТБ полезного объёма."
+   },
+   "r01": {
+    "number": {
+     "value": 3,
+     "tol": 0
+    },
+    "errors": {
+     "5": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 6: 3 ТБ полезного объёма."
+   },
+   "r02": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 1: 2 ТБ полезного объёма."
+   },
+   "r03": {
+    "number": {
+     "value": 12.0,
+     "tol": 0
+    },
+    "errors": {
+     "24": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 10: 12 ТБ полезного объёма."
+   },
+   "r04": {
+    "number": {
+     "value": 1,
+     "tol": 0
+    },
+    "errors": {
+     "2": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 1: 1 ТБ полезного объёма."
+   },
+   "r05": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 32 ТБ полезного объёма."
+   },
+   "r06": {
+    "number": {
+     "value": 80.0,
+     "tol": 0
+    },
+    "errors": {
+     "160": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 10: 80 ТБ полезного объёма."
+   },
+   "r07": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 32 ТБ полезного объёма."
+   },
+   "r08": {
+    "number": {
+     "value": 24,
+     "tol": 0
+    },
+    "errors": {
+     "32": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 5: 24 ТБ полезного объёма."
+   },
+   "r09": {
+    "number": {
+     "value": 60,
+     "tol": 0
+    },
+    "errors": {
+     "72": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 5: 60 ТБ полезного объёма."
+   },
+   "r10": {
+    "number": {
+     "value": 24.0,
+     "tol": 0
+    },
+    "errors": {
+     "48": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 10: 24 ТБ полезного объёма."
+   },
+   "r11": {
+    "number": {
+     "value": 16,
+     "tol": 0
+    },
+    "errors": {
+     "32": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 1: 16 ТБ полезного объёма."
+   },
+   "r12": {
+    "number": {
+     "value": 6.0,
+     "tol": 0
+    },
+    "errors": {
+     "12": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 10: 6 ТБ полезного объёма."
+   },
+   "r13": {
+    "number": {
+     "value": 48,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 48 ТБ полезного объёма."
+   },
+   "r14": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "errors": {
+     "16": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 1: 8 ТБ полезного объёма."
+   },
+   "r15": {
+    "number": {
+     "value": 60,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 60 ТБ полезного объёма."
+   },
+   "r16": {
+    "number": {
+     "value": 120,
+     "tol": 0
+    },
+    "errors": {
+     "144": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 6: 120 ТБ полезного объёма."
+   },
+   "r17": {
+    "number": {
+     "value": 12,
+     "tol": 0
+    },
+    "errors": {
+     "24": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 1: 12 ТБ полезного объёма."
+   },
+   "r18": {
+    "number": {
+     "value": 20,
+     "tol": 0
+    },
+    "errors": {
+     "40": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 1: 20 ТБ полезного объёма."
+   },
+   "r19": {
+    "number": {
+     "value": 72,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 72 ТБ полезного объёма."
+   },
+   "r20": {
+    "number": {
+     "value": 64,
+     "tol": 0
+    },
+    "errors": {
+     "80": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 5: 64 ТБ полезного объёма."
+   },
+   "r21": {
+    "number": {
+     "value": 30,
+     "tol": 0
+    },
+    "errors": {
+     "40": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 5: 30 ТБ полезного объёма."
+   },
+   "r22": {
+    "number": {
+     "value": 16,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 0: 16 ТБ полезного объёма."
+   },
+   "r23": {
+    "number": {
+     "value": 40,
+     "tol": 0
+    },
+    "errors": {
+     "60": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 6: 40 ТБ полезного объёма."
+   },
+   "r24": {
+    "number": {
+     "value": 36,
+     "tol": 0
+    },
+    "errors": {
+     "60": "E-SRV-RAID-RAW"
+    },
+    "defaultError": "E-SRV-RAID-CAP",
+    "okText": "Верно. RAID 6: 36 ТБ полезного объёма."
+   }
+  },
+  "t2": {
+   "m0": {
+    "pairs": {
+     "r1": "r1_r",
+     "r5": "r5_r",
+     "r6": "r6_r",
+     "r10": "r10_r"
+    },
+    "defaultError": "E-SRV-RAID-LEVEL",
+    "okText": "Верно."
+   },
+   "m1": {
+    "pairs": {
+     "r0": "r0_r",
+     "r5": "r5_r",
+     "r6": "r6_r",
+     "r10": "r10_r"
+    },
+    "defaultError": "E-SRV-RAID-LEVEL",
+    "okText": "Верно."
+   },
+   "m2": {
+    "pairs": {
+     "r0": "r0_r",
+     "r1": "r1_r",
+     "r6": "r6_r",
+     "r10": "r10_r"
+    },
+    "defaultError": "E-SRV-RAID-LEVEL",
+    "okText": "Верно."
+   },
+   "m3": {
+    "pairs": {
+     "r0": "r0_r",
+     "r1": "r1_r",
+     "r5": "r5_r",
+     "r10": "r10_r"
+    },
+    "defaultError": "E-SRV-RAID-LEVEL",
+    "okText": "Верно."
+   },
+   "m4": {
+    "pairs": {
+     "r0": "r0_r",
+     "r1": "r1_r",
+     "r5": "r5_r",
+     "r6": "r6_r"
+    },
+    "defaultError": "E-SRV-RAID-LEVEL",
+    "okText": "Верно."
+   }
+  },
+  "t3": {
+   "s00": {
+    "number": {
+     "value": 3072,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 24 × 128 = 3 072 ГБ (3 ТБ)."
+   },
+   "s01": {
+    "number": {
+     "value": 2048,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 8 × 256 = 2 048 ГБ (2 ТБ)."
+   },
+   "s02": {
+    "number": {
+     "value": 512,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 8 × 64 = 512 ГБ."
+   },
+   "s03": {
+    "number": {
+     "value": 128,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 8 × 16 = 128 ГБ."
+   },
+   "s04": {
+    "number": {
+     "value": 384,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 12 × 32 = 384 ГБ."
+   },
+   "s05": {
+    "number": {
+     "value": 512,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 16 × 32 = 512 ГБ."
+   },
+   "s06": {
+    "number": {
+     "value": 1536,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 12 × 128 = 1 536 ГБ (1,5 ТБ)."
+   },
+   "s07": {
+    "number": {
+     "value": 1024,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 8 × 128 = 1 024 ГБ (1 ТБ)."
+   },
+   "s08": {
+    "number": {
+     "value": 8192,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 32 × 256 = 8 192 ГБ (8 ТБ)."
+   },
+   "s09": {
+    "number": {
+     "value": 1024,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 16 × 64 = 1 024 ГБ (1 ТБ)."
+   },
+   "s10": {
+    "number": {
+     "value": 4096,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 32 × 128 = 4 096 ГБ (4 ТБ)."
+   },
+   "s11": {
+    "number": {
+     "value": 512,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 32 × 16 = 512 ГБ."
+   },
+   "s13": {
+    "number": {
+     "value": 3072,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 12 × 256 = 3 072 ГБ (3 ТБ)."
+   },
+   "s14": {
+    "number": {
+     "value": 384,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 24 × 16 = 384 ГБ."
+   },
+   "s15": {
+    "number": {
+     "value": 2048,
+     "tol": 0
+    },
+    "defaultError": "E-SRV-RAM",
+    "okText": "Верно. 16 × 128 = 2 048 ГБ (2 ТБ)."
+   }
+  },
+  "t4": {
+   "t0": {
+    "correct": [
+     "disk"
+    ],
+    "errors": {
+     "gpu": "E-SRV-TASK",
+     "fast": "E-SRV-TASK",
+     "cores": "E-SRV-TASK"
+    },
+    "defaultError": "E-SRV-TASK",
+    "okText": "Верно. Сервер подбирают по главному ресурсу задачи."
+   },
+   "t1": {
+    "correct": [
+     "fast"
+    ],
+    "errors": {
+     "gpu": "E-SRV-TASK",
+     "disk": "E-SRV-TASK",
+     "cores": "E-SRV-TASK"
+    },
+    "defaultError": "E-SRV-TASK",
+    "okText": "Верно. Сервер подбирают по главному ресурсу задачи."
+   },
+   "t2": {
+    "correct": [
+     "cores"
+    ],
+    "errors": {
+     "gpu": "E-SRV-TASK",
+     "disk": "E-SRV-TASK",
+     "fast": "E-SRV-TASK"
+    },
+    "defaultError": "E-SRV-TASK",
+    "okText": "Верно. Сервер подбирают по главному ресурсу задачи."
+   }
+  },
+  "t5": {
+   "q1": {
+    "correct": [
+     "kvm"
+    ],
+    "errors": {
+     "rdp": "E-SRV-MGMT",
+     "ssh": "E-SRV-MGMT",
+     "raid": "E-SRV-MGMT"
+    },
+    "defaultError": "E-SRV-MGMT",
+    "okText": "Верно. KVM over IP работает, когда ОС ещё не загрузилась."
+   },
+   "q2": {
+    "correct": [
+     "bmc"
+    ],
+    "errors": {
+     "ipmi": "E-SRV-MGMT",
+     "psu": "E-SRV-MGMT",
+     "bp": "E-SRV-MGMT"
+    },
+    "defaultError": "E-SRV-MGMT",
+    "okText": "Верно."
+   },
+   "q3": {
+    "correct": [
+     "red"
+    ],
+    "errors": {
+     "sum": "E-SRV-MGMT",
+     "two": "E-SRV-MGMT",
+     "swap": "E-SRV-MGMT"
+    },
+    "defaultError": "E-SRV-MGMT",
+    "okText": "Верно. Резервный блок подхватывает без паузы."
+   },
+   "q4": {
+    "correct": [
+     "load"
+    ],
+    "errors": {
+     "noise": "E-SRV-MGMT",
+     "look": "E-SRV-MGMT",
+     "raid": "E-SRV-MGMT"
+    },
+    "defaultError": "E-SRV-MGMT",
+    "okText": "Верно. Иначе сервер выключится под нагрузкой."
+   },
+   "q5": {
+    "correct": [
+     "code"
+    ],
+    "errors": {
+     "speed": "E-SRV-MGMT",
+     "spd": "E-SRV-MGMT",
+     "cache": "E-SRV-MGMT"
+    },
+    "defaultError": "E-SRV-MGMT",
+    "okText": "Верно."
+   }
+  }
+ }
+}

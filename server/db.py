@@ -4,8 +4,9 @@
 - одно соединение на запрос/поток; только плейсхолдеры `?`/`:name` — никакой подстановки строк;
 - journal_mode=WAL (читатели не ждут писателя), foreign_keys=ON, busy_timeout 5 с;
 - attempt и action не изменяются и не удаляются; сброс = run.archived = 1.
-Версия схемы — PRAGMA user_version; миграции добавляются строками в MIGRATIONS.
-v1 правилась на месте до первого развёртывания (22.12.2026, §11 заказчика); дальше — только новые миграции.
+Версия схемы — PRAGMA user_version; миграции добавляются в MIGRATIONS (SQL-строка или функция).
+v1 правилась на месте до первого развёртывания (22.12.2026, §11 заказчика); v2 — первая настоящая миграция
+(23.12.2026, §12: логин уникален глобально, пароль от преподавателя, ручная оценка главы).
 """
 from __future__ import annotations
 
@@ -172,7 +173,55 @@ CREATE TRIGGER action_no_delete BEFORE DELETE ON action
 CREATE TRIGGER audit_no_change BEFORE UPDATE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
 """
 
-MIGRATIONS = [SCHEMA_V1]  # индекс + 1 = user_version после применения
+class MigrationConflict(RuntimeError):
+    """Миграцию нельзя применить без решения человека (например, одинаковые логины в разных группах)."""
+
+
+# ---------- v2 (23.12.2026, CONTRACT §12): вход без группы, пароль от преподавателя, ручная оценка ----------
+SCHEMA_V2 = r"""
+DROP INDEX user_login_scope;
+-- логин уникален глобально (студенты и сотрудники), без учёта регистра: столбец login объявлен COLLATE NOCASE
+CREATE UNIQUE INDEX user_login ON user(login);
+-- пароль, заданный преподавателем: виден преподавателю, пока студент не сменит пароль сам (тогда NULL).
+-- Пароль, выбранный студентом, хранится только как scrypt-хеш в pw_hash.
+ALTER TABLE user ADD COLUMN teacher_pw TEXT;
+ALTER TABLE user ADD COLUMN teacher_pw_by INTEGER;
+ALTER TABLE user ADD COLUMN teacher_pw_at TEXT;
+-- итоговая оценка главы, выставленная преподавателем вручную (после устной защиты)
+CREATE TABLE grade_override (
+  user_id INTEGER NOT NULL REFERENCES user(id), chapter_id TEXT NOT NULL,
+  grade INTEGER NOT NULL CHECK (grade BETWEEN 2 AND 5), comment TEXT,
+  set_by INTEGER, set_at TEXT NOT NULL, PRIMARY KEY (user_id, chapter_id)
+);
+"""
+
+
+def login_conflicts(con: sqlite3.Connection) -> list[tuple[str, list[tuple[int, str]]]]:
+    """Логины, которые совпадают без учёта регистра у разных людей: [(логин, [(id, группа|«сотрудник»)])]."""
+    rows = con.execute("SELECT u.id, u.login, g.name AS gname FROM user u LEFT JOIN study_group g ON g.id = u.group_id "
+                       "WHERE lower(u.login) IN (SELECT lower(login) FROM user GROUP BY lower(login) HAVING COUNT(*) > 1) "
+                       "ORDER BY lower(u.login), u.id").fetchall()
+    out: dict[str, list] = {}
+    for r in rows:
+        out.setdefault(r["login"].lower(), []).append((r["id"], r["gname"] or "сотрудник"))
+    return list(out.items())
+
+
+def migrate_v2(con: sqlite3.Connection) -> None:
+    conflicts = login_conflicts(con)
+    if conflicts:
+        lines = "; ".join(f"«{lg}»: " + ", ".join(f"id {i} ({g})" for i, g in who) for lg, who in conflicts)
+        raise MigrationConflict(
+            "Миграция БД v1→v2 не применена: логин теперь уникален для всех, а эти логины повторяются — "
+            f"{lines}. Переименуйте: python3 -m server.manage set-login <id> <новый_логин> "
+            "(или fix-logins — добавит к повторам номер группы), затем запустите снова.")
+    for stmt in [x.strip() for x in SCHEMA_V2.split(";")]:
+        body = "\n".join(ln for ln in stmt.splitlines() if not ln.strip().startswith("--")).strip()
+        if body:
+            con.execute(body)
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
 
 
 def connect(path: str | Path | None = None) -> sqlite3.Connection:
@@ -192,8 +241,20 @@ def migrate(con: sqlite3.Connection) -> int:
     """Применяет недостающие миграции, возвращает версию схемы."""
     ver = con.execute("PRAGMA user_version").fetchone()[0]
     for i in range(ver, len(MIGRATIONS)):
-        con.executescript(MIGRATIONS[i])
-        con.execute(f"PRAGMA user_version = {i + 1}")  # целое из счётчика, не ввод пользователя
+        m = MIGRATIONS[i]
+        if callable(m):  # миграция-функция — в одной транзакции вместе с user_version (sqlite.org/pragma.html#pragma_user_version)
+            con.commit()
+            con.execute("BEGIN IMMEDIATE")
+            try:
+                m(con)
+                con.execute(f"PRAGMA user_version = {i + 1}")  # целое из счётчика, не ввод пользователя
+                con.commit()
+            except BaseException:
+                con.rollback()
+                raise
+            continue
+        con.executescript(m)
+        con.execute(f"PRAGMA user_version = {i + 1}")
         con.commit()
     return con.execute("PRAGMA user_version").fetchone()[0]
 

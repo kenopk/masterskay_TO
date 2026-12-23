@@ -1,13 +1,14 @@
 // Демо-данные для кабинета преподавателя: 3 группы, ~24 вымышленных студента с историей прохождения.
 // История не рисуется руками — она «проигрывается» через тот же DemoServer (те же проверки, лестница, возвраты),
 // поэтому разбор попытки (экран 11) показывает настоящие клики по фото. Все люди вымышлены.
-import { DemoServer, DEMO_CODE, sha256hex } from "./mock-server.ts";
+import { DemoServer, DEMO_CODE, sha256hex, tempPassword } from "./mock-server.ts";
 import type { Store, User } from "./mock-server.ts";
 import type { DemoBank } from "./bank.ts";
 import type { Action, AttemptView } from "./types.ts";
 import { rng, solve } from "../core/solve.ts";
 
 export const DEMO_TEACHER = { login: "teacher", password: "ksik-demo" };
+/** §12.1: вход без группы (group оставлен для старого экрана входа и подсказки «твоя группа 53-55») */
 export const DEMO_STUDENT = { group: "53-55", login: "student", password: "student" };
 export const SEED_PASSWORD = "demo12345";
 
@@ -25,12 +26,13 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   const groups = ["52-55", "53-55", "54-55"].map((n) => srv.ensureGroup(n));
   const mk = async (login: string, role: User["role"], name: User["name"], groupId: number | null, pw: string | null): Promise<User> => {
     const u: User = { id: ++st.seq, login, role, name, groupId, pw: pw === null ? null : await sha256hex(pw), blocked: false,
-      createdAt: new Date(clock).toISOString(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false };
+      createdAt: new Date(clock).toISOString(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false,
+      teacherPw: null, teacherPwAt: null, teacherPwBy: null };
     st.users.push(u);
     return u;
   };
-  await mk(DEMO_TEACHER.login, "teacher", { last: "Демо", first: "Преподаватель", middle: null }, null, DEMO_TEACHER.password);
-  await mk(DEMO_STUDENT.login, "student", { last: "Демо", first: "Студент", middle: null }, groups[1]!.id, null);
+  const teacher = await mk(DEMO_TEACHER.login, "teacher", { last: "Демо", first: "Преподаватель", middle: null }, null, DEMO_TEACHER.password);
+  const demoStudent = await mk(DEMO_STUDENT.login, "student", { last: "Демо", first: "Студент", middle: null }, groups[1]!.id, null);
 
   const ch = bank.chapters[0];
   if (!ch) { st.seeded = true; return; }
@@ -44,7 +46,12 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     const p = people[i]!;
     const g = groups[i % 3]!;
     const login = `${translitShort(p.last)}.${translitShort(p.first[0]!)}${translitShort(p.mid[0]!)}`;
-    students.push(await mk(login, "student", { last: p.last, first: p.first, middle: p.mid }, g.id, SEED_PASSWORD));
+    // §12.2: каждому третьему пароль задал преподаватель и студент его ещё не сменил — пароль виден в карточке
+    const fromTeacher = i % 3 === 0 ? tempPassword(rnd) : null;
+    const u = await mk(login, "student", { last: p.last, first: p.first, middle: p.mid }, g.id, fromTeacher ?? SEED_PASSWORD);
+    st.history.push({ userId: u.id, at: u.createdAt, action: fromTeacher ? "student_created" : "register", by: fromTeacher ? teacher.id : u.id });
+    if (fromTeacher) { u.teacherPw = fromTeacher; u.teacherPwAt = u.createdAt; u.teacherPwBy = teacher.id; }
+    students.push(u);
   }
 
   const play = async (u: User, runId: number, skill: number) => {
@@ -105,6 +112,33 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     if (i % 6 === 2) st.flags.push({ userId: u.id, kind: "too_fast", at: new Date(clock).toISOString(), count: 6, attemptId: null });
     if (i % 8 === 5) st.flags.push({ userId: u.id, kind: "tab_hidden", at: new Date(clock).toISOString(), count: 3, attemptId: null });
   }
+  // демо-студент: два наряда закрыты, наряд 1.3 — в работе, в черновой главе 2 начат первый наряд (профиль и кабинет не пустые)
+  const partial = async (runId: number, n: number, okRate = 1) => {
+    for (let k = 0; k < n; k++) {
+      const nx = srv.next(runId);
+      if ("done" in nx) return;
+      clock += 9000 + Math.floor(rnd() * 20000);
+      const inst = bank.tasks[nx.attempt.task.key]!.instances[instanceOf(srv, nx.attempt)]!;
+      const key = bank.answers[nx.attempt.task.key]?.[instanceOf(srv, nx.attempt)] ?? {};
+      const { response, inspect } = solve(nx.attempt.task.engine, nx.attempt.payload as Record<string, any>, key, rnd() < okRate, inst.photo ? bank.zones[inst.photo] ?? [] : []);
+      for (const pid of inspect) srv.inspect(nx.attempt.id, pid);
+      srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 6000, ...((response.marks?.[0]) ?? {}) }]);
+    }
+  };
+  st.session = demoStudent.id;
+  clock = realNow.getTime() - 6 * 86400_000;
+  for (const [w, skill] of [[0, 0.9], [1, 0.75]] as const) {
+    if (!wos[w]) continue;
+    const { run } = await srv.startWorkOrder(wos[w]!.id);
+    await play(demoStudent, run.id, skill);
+    clock += 86400_000 * 1.2;
+  }
+  const wo13 = wos.find((w) => w.id === "wo-1.3") ?? wos[2];
+  if (wo13) { const { run } = await srv.startWorkOrder(wo13.id); await partial(run.id, 5, 0.8); }
+  const ch2wo = bank.chapters.find((x) => x.id === "ch2")?.workOrders.find((w) => w.tasks.length);
+  if (ch2wo) { clock += 86400_000; const { run } = await srv.startWorkOrder(ch2wo.id); await partial(run.id, 2); }
+  demoStudent.lastLoginAt = new Date(Math.min(clock, realNow.getTime() - 3600_000)).toISOString();
+
   const blocked = students[students.length - 2];
   if (blocked) blocked.blocked = true;
   st.session = null;

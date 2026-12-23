@@ -2,15 +2,15 @@
 // Общая часть для наряда (train), бесконечного теста (endless) и аттестации (exam: без ТАКТ, справочника и отклика).
 import type { Action, ActionKind, AnswerResult, Api, AttemptView, ExamAccepted, LectureRef } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
-import { announce, btn, h, icon, modal, nn, pad3, toast } from "../ui/dom.ts";
-import { TYPE_NAMES, createEngine, layoutFor } from "./engines.ts";
+import { announce, badge, btn, h, icon, modal, nn, toast } from "../ui/dom.ts";
+import { createEngine, layoutFor } from "./engines.ts";
 import type { Engine } from "./engines.ts";
-import { rememberPhoto } from "./atlas-store.ts";
+import { lectureHref } from "../ui/lecture.ts";
 
 export type TaskViewOpts = {
   api: Api; attempt: AttemptView; container: HTMLElement;
+  /** пункт лекции к заданию (участок наряда) — «Справочник» */
   lecture: LectureRef | null;
-  context?: string;                         // «Наряд 1.3 «Плата: что куда»» — для атласа
   onAnswered?: (res: AnswerResult | ExamAccepted) => void;
   onNext: () => void;
   nextAttempt: () => Promise<AttemptView | null>;
@@ -27,38 +27,39 @@ export class TaskView {
   private actions: Action[] = [];
   private checkBtn: HTMLButtonElement;
   private takt: HTMLElement;
-  private ladder: HTMLElement;
   private state: "answer" | "busy" | "next" = "answer";
   private exam: boolean;
   private keyHandler: (e: KeyboardEvent) => void;
+
+  private verdictEl = h("p", { class: "task-ok", role: "status", hidden: true }, icon("check"), "Верно");
+  private instr = h("p", { class: "task-instr muted" });
 
   constructor(o: TaskViewOpts) {
     this.o = o;
     this.a = o.attempt;
     this.exam = o.attempt.mode === "exam";
-    if (this.a.photo) rememberPhoto(this.a.photo, o.context ?? "");
     const layout = layoutFor(this.a);
     const t = this.a.task;
+    // spec п. 5: без «ЗАДАНИЕ 1 · Т01», уровня, ПК и варианта — только вопрос и строка инструкции
     const head = h("div", { class: "task-head" },
-      h("p", { class: "mono caps-line" }, `ЗАДАНИЕ ${t.no} · ${t.type} «${TYPE_NAMES[t.type] ?? t.type}»`, this.a.isReturn ? " · ВОЗВРАТ" : ""),
-      h("div", { class: "tags" }, h("span", { class: "tagbox mono", title: "Уровень" }, `[${t.level}]`), t.pk.map((p) => h("span", { class: "tagbox mono" }, p)),
-        h("span", { class: "tagbox mono" }, `ВАРИАНТ ${pad3(this.a.variant)}`)),
-      h("h2", { class: "task-title", id: `tt-${this.a.id}` }, t.title),
-      t.sub ? h("p", { class: "task-sub" }, t.sub) : null);
+      t.draft ? badge("draft", "Черновик на проверку") : null,
+      this.a.isReturn && !this.exam ? h("p", { class: "task-ret" }, icon("returns"), "Другой вариант задания") : null,
+      this.verdictEl,
+      h("h2", { class: "task-title", id: `tt-${this.a.id}`, tabindex: "-1" }, t.title),
+      t.sub ? h("p", { class: "task-sub" }, t.sub) : null, this.instr);
     const work = h("div", { class: `task-work lay-${layout}` });
     const controls = h("div", { class: "task-controls" });
     this.takt = h("div", { class: "takt idle", role: "status", "aria-live": "polite" });
-    this.ladder = h("div", { class: "ladder", "aria-hidden": "true" });
-    this.checkBtn = btn(this.exam ? "Ответить" : layout === "diag" ? "Проверить вывод" : "Проверить", { kind: layout === "photo" ? "accent" : "primary", iconEnd: "arrow", cls: "wide check", disabled: true, onclick: () => void this.primary() });
-    const secondary = h("div", { class: "task-btns" },
-      !this.exam ? btn("Справочник", { icon: "book", onclick: () => void this.reference() }) : null,
-      btn("Сбросить", { icon: "reset", onclick: () => { this.eng.reset(); this.log("unmark", { data: { reset: true } }); announce("Ответ сброшен"); } }));
-    const side = h("aside", { class: "task-side", "aria-labelledby": `tt-${this.a.id}` }, head, controls,
-      this.exam ? null : this.ladder, this.exam ? h("p", { class: "muted small exam-note" }, "Аттестация: ТАКТ, справочник и отклик «верно / неверно» выключены. Ответ можно изменить до «Ответить».") : this.takt,
-      secondary, this.checkBtn);
+    this.checkBtn = btn(this.exam ? "Ответить" : "Проверить", { kind: "primary", iconEnd: "arrow", cls: "wide check", disabled: true, onclick: () => void this.primary() });
+    const links = h("p", { class: "task-links" },
+      !this.exam ? btn("Справочник", { kind: "link", onclick: () => void this.reference() }) : null,
+      !this.exam ? h("span", { "aria-hidden": "true" }, "·") : null,
+      btn(layout === "photo" && t.engine === "find" ? "Сбросить отметки" : "Сбросить", { kind: "link", onclick: () => { this.eng.reset(); this.log("unmark", { data: { reset: true } }); announce("Ответ сброшен"); } }));
+    const foot = h("div", { class: "task-foot" }, links, this.checkBtn);
+    const side = h("aside", { class: "task-side", "aria-labelledby": `tt-${this.a.id}` }, head, controls, this.exam ? null : this.takt, foot);
     o.container.replaceChildren();
     o.container.className = `task lay-${layout}`;
-    if (layout === "q") o.container.append(h("div", { class: "task-q" }, head, work, controls, h("div", { class: "task-q-foot" }, this.exam ? h("p", { class: "muted small" }, "Аттестация: отклик после «Сдать».") : this.takt, h("div", { class: "task-q-btns" }, secondary, this.checkBtn))));
+    if (layout === "q") o.container.append(h("div", { class: "task-q" }, head, work, controls, h("div", { class: "task-q-foot" }, this.exam ? h("span") : this.takt, foot)));
     else o.container.append(work, side);
     this.eng = createEngine({
       attempt: this.a, work, controls, exam: this.exam,
@@ -67,7 +68,11 @@ export class TaskView {
       inspect: async (pid) => (await o.api.inspect(this.a.id, pid)).fact,
       submit: () => void this.primary(),
     });
+    const ins = t.sub ? null : this.eng.instruction?.() ?? null;
+    this.instr.textContent = ins ?? "";
+    this.instr.hidden = !ins;
     this.renderTakt(null);
+    this.setPrimary();
     this.keyHandler = (e: KeyboardEvent) => {
       if (e.key === "Enter" && this.state === "next" && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); this.o.onNext(); }
     };
@@ -80,18 +85,22 @@ export class TaskView {
     this.actions.push({ seq: this.actions.length + 1, kind, tMs: Math.round(performance.now() - this.t0), ...data });
   }
   private refresh() {
-    if (this.state === "next") { this.state = "answer"; this.setPrimary(); }
-    if (this.state === "answer") this.checkBtn.disabled = !this.eng.response();
+    if (this.state === "next") { this.state = "answer"; this.verdictEl.hidden = true; }
+    if (this.state === "answer") this.setPrimary();
   }
   private setPrimary() {
     const lbl = this.checkBtn.querySelector(".btn-label")!;
-    if (this.state === "next") { lbl.textContent = "Дальше"; this.checkBtn.disabled = false; this.checkBtn.title = "Клавиша Enter"; }
-    else { lbl.textContent = this.exam ? "Ответить" : this.a.task.engine === "diag" ? "Проверить вывод" : "Проверить"; this.checkBtn.title = ""; this.checkBtn.disabled = !this.eng.response(); }
+    if (this.state === "next") { lbl.textContent = "Дальше"; this.checkBtn.disabled = false; this.checkBtn.title = "Клавиша Enter"; return; }
+    const step = this.eng?.primary?.() ?? null;
+    if (step) { lbl.textContent = step.label; this.checkBtn.disabled = !step.enabled; this.checkBtn.title = ""; return; }
+    lbl.textContent = this.exam ? "Ответить" : "Проверить"; this.checkBtn.title = ""; this.checkBtn.disabled = !this.eng?.response();
   }
 
   private async primary() {
     if (this.state === "next") { this.o.onNext(); return; }
     if (this.state !== "answer") return;
+    const step = this.eng.primary?.() ?? null;
+    if (step) { if (step.enabled) step.run(); return; }
     const resp = this.eng.response();
     if (!resp) return;
     this.state = "busy";
@@ -111,6 +120,7 @@ export class TaskView {
         this.setPrimary();
       } else {
         this.state = "next";
+        this.verdictEl.hidden = this.exam || res.result !== "correct";
         this.setPrimary();
         this.checkBtn.focus();
       }
@@ -124,16 +134,16 @@ export class TaskView {
 
   private renderTakt(res: AnswerResult | null) {
     if (this.exam) return;
-    const lvl = res?.feedback.level ?? this.a.hintLevel ?? 0;
-    const labels = ["1 · что отмечено", "2 · зона поиска", "3 · пункт лекции"];
-    this.ladder.replaceChildren(...labels.map((l, i) => h("span", { class: `lad ${lvl > i && res?.result !== "correct" ? "on" : ""}` }, h("i", {}), h("span", { class: "mono" }, l))));
     if (!res) {
+      // до первой проверки ТАКТ молчит; после неверной попытки подсказка остаётся видна
+      this.takt.hidden = !this.a.hintLevel;
       this.takt.className = "takt idle";
-      this.takt.replaceChildren(h("div", { class: "takt-h" }, icon("takt"), h("strong", {}, "ТАКТ"), h("span", { class: "mono" }, "ждёт")),
-        h("p", { class: "mono" }, this.a.hintLevel ? "Попробуй ещё раз: подсказка выше остаётся в силе." : "Отметь ответ и нажми «Проверить». Ошибка не страшна: подскажу в три шага."));
+      this.takt.replaceChildren(h("div", { class: "takt-h" }, icon("takt"), h("strong", {}, "ТАКТ")),
+        h("p", { class: "mono" }, "Попробуй ещё раз: подсказка выше остаётся в силе."));
       return;
     }
     const ok = res.result === "correct";
+    this.takt.hidden = false;
     this.takt.className = `takt ${ok ? "ok" : "hint"}`;
     this.takt.replaceChildren(...nn(
       h("div", { class: "takt-h" }, icon("takt"), h("strong", {}, "ТАКТ"), h("span", { class: "mono" }, ok ? "верно" : res.requeued ? "вернётся другим вариантом" : `подсказка ${res.feedback.level} из 3`)),
@@ -144,19 +154,21 @@ export class TaskView {
 
   private async reference() {
     const l = this.o.lecture;
+    this.log("select", { data: { reference: true } });
+    if (l?.lectureId) { window.open(lectureHref(l.lectureId, l.anchor), "_blank", "noopener"); return; }
     await modal({ title: "Справочник", body: h("div", {},
       l ? h("p", {}, "Пункт лекции к этому заданию: ", l.url ? h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label) : h("strong", {}, l.label)) : h("p", {}, "Для этого задания пункт лекции ещё не указан."),
-      h("p", { class: "muted small" }, "Лекции курса — в СДО колледжа. Справочник открывать можно: это не штраф, преподаватель видит только факт открытия.")),
+      h("p", { class: "muted small" }, "Справочник открывать можно: это не штраф.")),
       actions: [{ label: "Закрыть", value: "cancel", kind: "primary" }] });
-    this.log("select", { data: { reference: true } });
   }
 }
 
-export function lectureLink(l: LectureRef): HTMLElement {
+/** Ссылка на лекцию (ТАКТ, итог аттестации): открывает читалку на нужном пункте в новой вкладке, чтобы не потерять задание. */
+export function lectureLink(l: LectureRef, newTab = true): HTMLElement {
+  if (l.lectureId) return h("a", { class: "lecture mono", href: lectureHref(l.lectureId, l.anchor), target: newTab ? "_blank" : null, rel: newTab ? "noopener" : null }, icon("book"), l.label.replace(/,?\s*п\.\s*\[\?\]/, ""));
   return l.url ? h("a", { class: "lecture mono", href: l.url, target: "_blank", rel: "noopener" }, icon("book"), l.label)
-    : h("p", { class: "lecture mono" }, icon("book"), l.label);
+    : h("p", { class: "lecture mono" }, icon("book"), l.label.replace(/,?\s*п\.\s*\[\?\]/, ""));
 }
-
 /** Мягкая пауза 10 с (макет 19): без снятия баллов и блокировки. */
 export async function softPause(): Promise<void> {
   let left = 10;

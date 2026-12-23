@@ -9,6 +9,9 @@
   create-group NN-NN [--teacher LOGIN]      группа (имя строго NN-NN) и привязка к преподавателю
   assign-group NN-NN LOGIN                  привязать существующую группу к преподавателю
   backup [ПАПКА]                            онлайн-копия БД (sqlite3 Connection.backup) + SHA-256 рядом
+  set-login ID NEW_LOGIN                    переименовать пользователя (логин уникален для всех, §12)
+  fix-logins                                перед миграцией v2: к повторяющимся логинам студентов добавить
+                                            номер группы (ivanov → ivanov-5255); печатает, кого переименовал
 """
 from __future__ import annotations
 
@@ -67,7 +70,8 @@ def load_bank(con, folder: Path) -> str:
                             [(bid, key, v + 1, n) for v, n in enumerate(t["variantMap"])])
         con.execute("INSERT INTO structure VALUES (?, ?)", (bid, json.dumps(pub["chapters"], ensure_ascii=False)))
         for k, v in ((f"plan:{bid}", pub.get("plan", [])), (f"errors:{bid}", ans.get("errorCodes", {})),
-                     (f"oral:{bid}", ans.get("oral", {}))):
+                     (f"oral:{bid}", ans.get("oral", {})),
+                     (f"lectures:{bid}", {"chapters": pub.get("lectureChapters", []), "items": pub.get("lectures", {})})):
             con.execute("INSERT OR REPLACE INTO setting(key, value) VALUES (?, ?)", (k, json.dumps(v, ensure_ascii=False)))
         con.execute("UPDATE bank_version SET is_current = (id = ?)", (bid,))
         con.execute("INSERT INTO audit_log(at, action, target) VALUES (?, 'load_bank', ?)", (now(), label))
@@ -89,8 +93,8 @@ def ask_password(env: str = "KSIK_TEACHER_PASSWORD") -> str:
 def create_teacher(con, login: str, last: str, first: str, middle: str | None, admin: bool, password: str) -> int:
     if not LOGIN_RX.fullmatch(login):
         raise SystemExit("логин: 3–40 символов, латиница, цифры, . _ -")
-    if con.execute("SELECT 1 FROM user WHERE group_id IS NULL AND login = ?", (login,)).fetchone():
-        raise SystemExit(f"сотрудник {login} уже есть (смена пароля: set-password)")
+    if con.execute("SELECT 1 FROM user WHERE login = ?", (login,)).fetchone():
+        raise SystemExit(f"логин {login} уже занят (смена пароля сотрудника: set-password)")
     with con:
         cur = con.execute("INSERT INTO user(login, role, group_id, last_name, first_name, middle_name, pw_hash, "
                           "must_change_pw, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, 0, ?)",
@@ -124,6 +128,49 @@ def create_group(con, name: str, teacher: str | None) -> int:
     return gid
 
 
+def set_login(con, uid: int, new: str) -> None:
+    if not LOGIN_RX.fullmatch(new):
+        raise SystemExit("логин: 3–40 символов, латиница, цифры, . _ -")
+    u = con.execute("SELECT id, login FROM user WHERE id = ?", (uid,)).fetchone()
+    if not u:
+        raise SystemExit(f"нет пользователя id {uid}")
+    if con.execute("SELECT 1 FROM user WHERE lower(login) = lower(?) AND id <> ?", (new, uid)).fetchone():
+        raise SystemExit(f"логин {new} уже занят")
+    _freeze_variants(con, uid)
+    with con:
+        con.execute("UPDATE user SET login = ? WHERE id = ?", (new, uid))
+        con.execute("INSERT INTO audit_log(at, action, target, details_json) VALUES (?, 'set_login', ?, ?)",
+                    (now(), f"user:{uid}", json.dumps({"from": u["login"], "to": new}, ensure_ascii=False)))
+    print(f"id {uid}: {u['login']} → {new}")
+
+
+def _freeze_variants(con, uid: int) -> None:
+    """Вариант студента считается от логина (§6.2): перед сменой логина закрепляем текущие варианты всех глав."""
+    from . import bank as bankmod
+    u = con.execute("SELECT * FROM user WHERE id = ?", (uid,)).fetchone()
+    if u["role"] != "student" or not db.current_bank(con):
+        return
+    with con:
+        for ch in bankmod.current(con).chapters:
+            bankmod.student_variant(con, u, ch["id"])
+
+
+def fix_logins(con) -> int:
+    n = 0
+    for lg, who in db.login_conflicts(con):
+        for uid, gname in who[1:]:  # первый (самый ранний) сохраняет логин
+            row = con.execute("SELECT login FROM user WHERE id = ?", (uid,)).fetchone()
+            base = f"{row['login']}-{gname.replace('-', '')}" if gname != "сотрудник" else f"{row['login']}-staff"
+            cand, k = base[:40], 1
+            while con.execute("SELECT 1 FROM user WHERE lower(login) = lower(?)", (cand,)).fetchone():
+                k += 1
+                cand = f"{base[:37]}{k}"
+            set_login(con, uid, cand)
+            n += 1
+    print(f"переименовано: {n}")
+    return n
+
+
 def backup(con, folder: Path) -> Path:
     """Онлайн-копия: «Works even if the database is being accessed by other clients» (docs.python.org, sqlite3)."""
     import sqlite3
@@ -146,7 +193,7 @@ def main(argv: list[str]) -> int:
     con = db.connect()
     try:
         cmd, args = argv[0], argv[1:]
-        if cmd != "init-db":
+        if cmd not in ("init-db", "set-login", "fix-logins"):  # переименование работает и до миграции v2
             db.migrate(con)
         if cmd == "init-db":
             init_db(con)
@@ -181,11 +228,20 @@ def main(argv: list[str]) -> int:
             if len(args) != 2:
                 raise SystemExit("assign-group NN-NN LOGIN")
             create_group(con, args[0], args[1])
+        elif cmd == "set-login":
+            if len(args) != 2 or not args[0].isdigit():
+                raise SystemExit("set-login ID NEW_LOGIN")
+            set_login(con, int(args[0]), args[1])
+        elif cmd == "fix-logins":
+            fix_logins(con)
         elif cmd == "backup":
             backup(con, Path(args[0]) if args else ROOT / "var" / "backup")
         else:
             print(__doc__)
             return 2
+    except db.MigrationConflict as e:
+        print(e, file=sys.stderr)
+        return 1
     finally:
         con.close()
     return 0

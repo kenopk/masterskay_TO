@@ -1,16 +1,15 @@
 // Фото-сцена заданий «найди / отметь все / разметь / осмотри»: реальное фото + SVG-слой поверх.
 // Pointer Events (мышь, перо, палец одним API — https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events):
 // клик/тап — отметка, перетаскивание — панорама при зуме, два пальца — масштаб, колесо — масштаб у курсора.
-// Зум 100–400 % (100 % = «вписать»), координатная сетка A–L × 01–08, «На весь экран» (Fullscreen API) с запасным
-// вариантом (фиксированный слой), клавиатура: стрелки — прицел, Enter/пробел — отметить, +/− — масштаб, 0 — вписать.
+// Зум 100–400 % (100 % = «вписать»), «На весь экран» (Fullscreen API) с запасным вариантом (фиксированный слой).
+// Инструменты — компактная группа значков поверх фото справа внизу (spec п. 5); координатной сетки нет (spec п. 0.7).
+// Клавиатура: стрелки — прицел, Enter/пробел — отметить, +/− — масштаб, 0 — вписать.
 // Обводки — «сэндвич»: чёрный ореол 0.85 + цвет 3 px + белая жилка 1 px (design/color/palette.md). Фото без фильтров.
 import type { PhotoView } from "../api/types.ts";
 import { pointInPoly } from "../core/check.ts";
 import { btn, h, icon, s, css, announce } from "./dom.ts";
 import { creditLine } from "./poster.ts";
 
-export const COLS = "ABCDEFGHIJKL";
-export const ROWS = 8;
 export type Mark = { x: number; y: number; verdict?: "hit" | "miss"; zoneName?: string };
 export type Poly = { id: string; poly: [number, number][]; state: "idle" | "selected" | "assigned" | "target" | "wrong" | "correct"; label?: string; dashed?: boolean };
 export type Pt = { id: string; x: number; y: number; label: string; state: "idle" | "done" | "bad" };
@@ -21,11 +20,11 @@ export type StageOpts = {
   maxZoom?: number; keyboardHelp?: string; showCredit?: boolean;
 };
 
-/** Ячейка сетки по долям кадра: «G06». */
-export function cellOf(x: number, y: number): string {
-  const c = COLS[Math.min(11, Math.max(0, Math.floor(x * 12)))]!;
-  const r = Math.min(ROWS, Math.max(1, Math.floor(y * ROWS) + 1));
-  return `${c}${String(r).padStart(2, "0")}`;
+/** Место на фото словами (для экранного диктора), без координатных клеток. */
+export function placeOf(x: number, y: number): string {
+  const hz = x < 0.34 ? "слева" : x > 0.66 ? "справа" : "по центру";
+  const vt = y < 0.34 ? "сверху" : y > 0.66 ? "снизу" : "посередине";
+  return `${vt}, ${hz}`;
 }
 
 export class PhotoStage {
@@ -34,8 +33,6 @@ export class PhotoStage {
   private layer: HTMLElement;
   private img: HTMLImageElement;
   private svg: SVGSVGElement;
-  private topLbl: HTMLElement;
-  private leftLbl: HTMLElement;
   private zoomOut: HTMLElement;
   private fsBtn: HTMLButtonElement;
   private o: StageOpts;
@@ -62,23 +59,15 @@ export class PhotoStage {
     const help = o.keyboardHelp ?? "Стрелки — прицел, Enter или пробел — отметить, плюс и минус — масштаб, 0 — вписать.";
     this.viewport = h("div", { class: "stage-vp", tabindex: "0", role: "application",
       "aria-label": `${o.title ?? "Фото"}: ${o.photo.caption}. ${help}`, "aria-roledescription": "фото с отметками" }, this.layer);
-    this.topLbl = h("div", { class: "coord coord-top", "aria-hidden": "true" });
-    this.leftLbl = h("div", { class: "coord coord-left", "aria-hidden": "true" });
-    for (let i = 0; i < 12; i++) this.topLbl.append(h("span", {}, COLS[i]!));
-    for (let i = 1; i <= ROWS; i++) this.leftLbl.append(h("span", {}, String(i).padStart(2, "0")));
-    this.zoomOut = h("output", { class: "zoom-val mono", "aria-live": "polite" }, "100 %");
-    this.fsBtn = btn("На весь экран", { kind: "ghost", icon: "full", cls: "sm", onclick: () => this.toggleFullscreen() });
-    const bar = h("div", { class: "stage-bar" },
-      h("p", { class: "stage-cap mono" }, `ФОТО · ${o.caption ?? o.photo.caption}`),
-      h("div", { class: "zoom", role: "group", "aria-label": "Масштаб" },
-        h("span", { class: "mono zoom-lbl", "aria-hidden": "true" }, "ЗУМ"),
-        h("button", { type: "button", class: "sq", "aria-label": "Уменьшить", onclick: () => this.zoomBy(1 / 1.5) }, icon("minus")),
-        this.zoomOut,
-        h("button", { type: "button", class: "sq", "aria-label": "Увеличить", onclick: () => this.zoomBy(1.5) }, icon("plus"))),
-      btn("Вписать", { kind: "ghost", icon: "fit", cls: "sm", onclick: () => this.fit() }),
-      this.fsBtn);
-    const body = h("div", { class: "stage-body" }, h("span", { class: "coord-corner", "aria-hidden": "true" }), this.topLbl, this.leftLbl, this.viewport);
-    this.el = h("div", { class: "stage" }, bar, body, o.showCredit === false ? null : creditLine(o.photo.credit, o.photo.caption));
+    this.zoomOut = h("output", { class: "sr-only", "aria-live": "polite" }, "масштаб 100 %");
+    const tool = (label: string, ic: string, on: () => void) => h("button", { type: "button", class: "ph-tool", "aria-label": label, title: label, onclick: on }, icon(ic as never));
+    this.fsBtn = tool("На весь экран", "full", () => void this.toggleFullscreen()) as HTMLButtonElement;
+    const tools = h("div", { class: "ph-tools", role: "group", "aria-label": "Масштаб фото" },
+      tool("Уменьшить", "minus", () => this.zoomBy(1 / 1.5)), tool("Увеличить", "plus", () => this.zoomBy(1.5)),
+      tool("Вписать", "fit", () => this.fit()), this.fsBtn, this.zoomOut);
+    const body = h("div", { class: "stage-body" }, this.viewport, tools);
+    this.el = h("div", { class: "stage" }, body, o.showCredit === false ? null : creditLine(o.photo.credit, o.photo.caption));
+    void btn;
     this.bind();
   }
 
@@ -114,20 +103,8 @@ export class PhotoStage {
   private apply(): void {
     this.clamp();
     css(this.layer, { transform: `translate(${this.tx}px, ${this.ty}px) scale(${this.z})` });
-    this.zoomOut.textContent = `${Math.round(this.z * 100)} %`;
+    this.zoomOut.textContent = `масштаб ${Math.round(this.z * 100)} %`;
     this.viewport.classList.toggle("zoomed", this.z > 1.01);
-    // подписи сетки следуют за снимком
-    const cw = (this.bw * this.z) / 12, rh = (this.bh * this.z) / ROWS;
-    [...this.topLbl.children].forEach((c, i) => {
-      const x = this.tx + (i + 0.5) * cw;
-      css(c as HTMLElement, { transform: `translateX(${x}px)` });
-      (c as HTMLElement).classList.toggle("off", x < 0 || x > this.vw);
-    });
-    [...this.leftLbl.children].forEach((c, i) => {
-      const y = this.ty + (i + 0.5) * rh;
-      css(c as HTMLElement, { transform: `translateY(${y}px)` });
-      (c as HTMLElement).classList.toggle("off", y < 0 || y > this.vh);
-    });
     this.draw();
   }
   zoomAt(z2: number, px = this.vw / 2, py = this.vh / 2): void {
@@ -212,7 +189,7 @@ export class PhotoStage {
         this.cursor.y = Math.min(0.999, Math.max(0, this.cursor.y + dy));
         this.keepVisible();
         this.draw();
-        announce(`Прицел ${cellOf(this.cursor.x, this.cursor.y)}`);
+        announce(`Прицел ${placeOf(this.cursor.x, this.cursor.y)}`);
       };
       switch (e.key) {
         case "ArrowLeft": mv(-step, 0); break;
@@ -220,7 +197,7 @@ export class PhotoStage {
         case "ArrowUp": mv(0, -step); break;
         case "ArrowDown": mv(0, step); break;
         case "Enter": case " ":
-          if (!this.cursor.show) { this.cursor.show = true; this.draw(); announce(`Прицел ${cellOf(this.cursor.x, this.cursor.y)}. Стрелки двигают, Enter отмечает.`); break; }
+          if (!this.cursor.show) { this.cursor.show = true; this.draw(); announce(`Прицел ${placeOf(this.cursor.x, this.cursor.y)}. Стрелки двигают, Enter отмечает.`); break; }
           this.o.onTap?.(this.cursor.x, this.cursor.y, "keyboard"); break;
         case "+": case "=": this.zoomBy(1.5); break;
         case "-": case "_": this.zoomBy(1 / 1.5); break;
@@ -250,7 +227,8 @@ export class PhotoStage {
     this.raf = requestAnimationFrame(() => { this.raf = 0; this.apply(); });
   }
   private setFsLabel(on: boolean) {
-    this.fsBtn.querySelector(".btn-label")!.textContent = on ? "Свернуть" : "На весь экран";
+    const t = on ? "Свернуть" : "На весь экран";
+    this.fsBtn.setAttribute("aria-label", t); this.fsBtn.title = t;
     this.fsBtn.querySelector("svg")?.replaceWith(icon(on ? "exitfull" : "full"));
   }
   async toggleFullscreen(): Promise<void> {
@@ -287,7 +265,7 @@ export class PhotoStage {
       const fx = f.x * W, fy = f.y * H, fw = f.w * W, fh = f.h * H;
       g.push(s("path", { class: "ov-dim", "fill-rule": "evenodd", d: `M0 0H${W}V${H}H0Z M${fx} ${fy}h${fw}v${fh}h${-fw}Z` }));
       g.push(...this.sandwich((cls, w) => s("rect", { class: cls, x: fx, y: fy, width: fw, height: fh, fill: "none", "stroke-width": w }), "c-hint", k, true));
-      g.push(this.tag(fx, fy - 4 * k, "ЗОНА ПОИСКА · подсказка 2", k, "c-hint", "above"));
+      g.push(this.tag(fx, fy - 4 * k, "зона поиска", k, "c-hint", "above"));
     }
     for (const p of this.polys) {
       const cls = { idle: "c-zone", selected: "c-selected", assigned: "c-zone", target: "c-correct", wrong: "c-wrong", correct: "c-correct" }[p.state];
@@ -303,7 +281,7 @@ export class PhotoStage {
       const cx = p.x * W, cy = p.y * H, r = 9 * k;
       const cls = p.state === "bad" ? "c-wrong" : p.state === "done" ? "c-correct" : "c-zone";
       g.push(...this.sandwich((c, w) => s("circle", { class: c, cx, cy, r, fill: "none", "stroke-width": w }), cls, k));
-      g.push(this.tag(cx + 14 * k, cy, p.label, k, cls, "right"));
+      if (p.state !== "idle") g.push(this.tag(cx + 14 * k, cy, p.label, k, cls, "right"));
     }
     this.marks.forEach((m, i) => {
       const cx = m.x * W, cy = m.y * H, r = 13 * k;
@@ -316,14 +294,13 @@ export class PhotoStage {
         g.push(this.tag(cx + r + 6 * k, cy, `${i + 1} · ${m.zoneName ?? "не то"}`, k, cls, "right"));
       } else {
         g.push(s("text", { class: "ov-num", x: cx, y: cy + 5 * k, "font-size": 14 * k, "text-anchor": "middle" }, String(i + 1)));
-        if (m.verdict === "hit") g.push(this.tag(cx + r + 6 * k, cy, `${i + 1} · засчитано`, k, cls, "right"));
+        if (m.verdict === "hit") g.push(this.tag(cx + r + 6 * k, cy, `${i + 1} · верно`, k, cls, "right"));
       }
     });
     if (this.cursor.show) {
       const cx = this.cursor.x * W, cy = this.cursor.y * H, d = 16 * k;
       const mk = (cls: string, w: number) => s("path", { class: cls, d: `M${cx - d} ${cy}H${cx - 4 * k}M${cx + 4 * k} ${cy}H${cx + d}M${cx} ${cy - d}V${cy - 4 * k}M${cx} ${cy + 4 * k}V${cy + d}`, "stroke-width": w, fill: "none" });
       g.push(...this.sandwich(mk, "c-hint", k));
-      g.push(this.tag(cx + d + 4 * k, cy - d, cellOf(this.cursor.x, this.cursor.y), k, "c-hint", "right"));
     }
     this.svg.replaceChildren(...g);
   }

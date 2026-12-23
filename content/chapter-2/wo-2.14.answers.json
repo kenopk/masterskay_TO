@@ -1,0 +1,552 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-2.14",
+ "answers": {
+  "t1": {
+   "bios": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "x0": "E-COMPAT-PAIR",
+     "x1": "E-COMPAT-PAIR",
+     "x2": "E-COMPAT-PAIR"
+    },
+    "defaultError": "E-COMPAT-PAIR",
+    "okText": "Верно. Несовместимость всегда на стыке двух узлов."
+   },
+   "ram": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "x0": "E-COMPAT-PAIR",
+     "x1": "E-COMPAT-PAIR",
+     "x2": "E-COMPAT-PAIR"
+    },
+    "defaultError": "E-COMPAT-PAIR",
+    "okText": "Верно. Несовместимость всегда на стыке двух узлов."
+   },
+   "ff": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "x0": "E-COMPAT-PAIR",
+     "x1": "E-COMPAT-PAIR",
+     "x2": "E-COMPAT-PAIR"
+    },
+    "defaultError": "E-COMPAT-PAIR",
+    "okText": "Верно. Несовместимость всегда на стыке двух узлов."
+   },
+   "conn": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "x0": "E-COMPAT-PAIR",
+     "x1": "E-COMPAT-PAIR",
+     "x2": "E-COMPAT-PAIR"
+    },
+    "defaultError": "E-COMPAT-PAIR",
+    "okText": "Верно. Несовместимость всегда на стыке двух узлов."
+   },
+   "cool": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "x0": "E-COMPAT-PAIR",
+     "x1": "E-COMPAT-PAIR",
+     "x2": "E-COMPAT-PAIR"
+    },
+    "defaultError": "E-COMPAT-PAIR",
+    "okText": "Верно. Несовместимость всегда на стыке двух узлов."
+   },
+   "socket": {
+    "correct": [
+     "ok"
+    ],
+    "errors": {
+     "x0": "E-COMPAT-PAIR",
+     "x1": "E-COMPAT-PAIR",
+     "x2": "E-COMPAT-PAIR"
+    },
+    "defaultError": "E-COMPAT-PAIR",
+    "okText": "Верно. Несовместимость всегда на стыке двух узлов."
+   }
+  },
+  "t2": {
+   "s00": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 523 × 1,3 ≈ 679,9 Вт → 750 Вт."
+   },
+   "s01": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 275 × 1,3 ≈ 357,5 Вт → 450 Вт."
+   },
+   "s02": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 200 × 1,3 ≈ 260 Вт → 450 Вт."
+   },
+   "s03": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 518 × 1,3 ≈ 673,4 Вт → 750 Вт."
+   },
+   "s04": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 130 × 1,3 ≈ 169 Вт → 450 Вт."
+   },
+   "s05": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 590 × 1,3 ≈ 767 Вт → 850 Вт."
+   },
+   "s06": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 585 × 1,3 ≈ 760,5 Вт → 850 Вт."
+   },
+   "s07": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 415 × 1,3 ≈ 539,5 Вт → 550 Вт."
+   },
+   "s08": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w550": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 428 × 1,3 ≈ 556,4 Вт → 650 Вт."
+   },
+   "s09": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 475 × 1,3 ≈ 617,5 Вт → 650 Вт."
+   },
+   "s10": {
+    "correct": [
+     "w450"
+    ],
+    "errors": {
+     "w550": "E-PSU-CALC",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 170 × 1,3 ≈ 221 Вт → 450 Вт."
+   },
+   "s11": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 500 × 1,3 ≈ 650 Вт → 650 Вт."
+   },
+   "s12": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 530 × 1,3 ≈ 689 Вт → 750 Вт."
+   },
+   "s13": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 498 × 1,3 ≈ 647,4 Вт → 650 Вт."
+   },
+   "s14": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w750": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 410 × 1,3 ≈ 533 Вт → 550 Вт."
+   },
+   "s15": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-PSU-CALC",
+     "w550": "E-PSU-NORESERVE",
+     "w650": "E-PSU-CALC",
+     "w850": "E-PSU-CALC",
+     "w1000": "E-PSU-CALC"
+    },
+    "defaultError": "E-PSU-CALC",
+    "okText": "Верно. 520 × 1,3 ≈ 676 Вт → 750 Вт."
+   }
+  },
+  "t3": {
+   "b00": {
+    "number": {
+     "value": 8000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 100 000 × 8 % = 8 000 ₽."
+   },
+   "b01": {
+    "number": {
+     "value": 6400.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 80 000 × 8 % = 6 400 ₽."
+   },
+   "b02": {
+    "number": {
+     "value": 40000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 200 000 × 20 % = 40 000 ₽."
+   },
+   "b03": {
+    "number": {
+     "value": 36000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 200 000 × 18 % = 36 000 ₽."
+   },
+   "b04": {
+    "number": {
+     "value": 60000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 250 000 × 24 % = 60 000 ₽."
+   },
+   "b05": {
+    "number": {
+     "value": 40000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 200 000 × 20 % = 40 000 ₽."
+   },
+   "b06": {
+    "number": {
+     "value": 6000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 60 000 × 10 % = 6 000 ₽."
+   },
+   "b07": {
+    "number": {
+     "value": 32400.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 180 000 × 18 % = 32 400 ₽."
+   },
+   "b08": {
+    "number": {
+     "value": 30000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 150 000 × 20 % = 30 000 ₽."
+   },
+   "b09": {
+    "number": {
+     "value": 25000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 250 000 × 10 % = 25 000 ₽."
+   },
+   "b11": {
+    "number": {
+     "value": 25000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 250 000 × 10 % = 25 000 ₽."
+   },
+   "b12": {
+    "number": {
+     "value": 24000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 120 000 × 20 % = 24 000 ₽."
+   },
+   "b13": {
+    "number": {
+     "value": 27000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 150 000 × 18 % = 27 000 ₽."
+   },
+   "b14": {
+    "number": {
+     "value": 12000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 120 000 × 10 % = 12 000 ₽."
+   },
+   "b15": {
+    "number": {
+     "value": 30000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 150 000 × 20 % = 30 000 ₽."
+   },
+   "b16": {
+    "number": {
+     "value": 14400.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 180 000 × 8 % = 14 400 ₽."
+   },
+   "b17": {
+    "number": {
+     "value": 36000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 180 000 × 20 % = 36 000 ₽."
+   },
+   "b18": {
+    "number": {
+     "value": 16200.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 180 000 × 9 % = 16 200 ₽."
+   },
+   "b19": {
+    "number": {
+     "value": 24000.0,
+     "tol": 1
+    },
+    "defaultError": "E-COMPAT-BUDGET",
+    "okText": "Верно. 150 000 × 16 % = 24 000 ₽."
+   }
+  },
+  "t4": {
+   "e0": {
+    "pairs": {
+     "psu": "psu_r",
+     "len": "len_r",
+     "hpwr": "hpwr_r",
+     "bios": "bios_r",
+     "aio": "aio_r"
+    },
+    "defaultError": "E-COMPAT-SYMPTOM",
+    "okText": "Верно."
+   },
+   "e1": {
+    "pairs": {
+     "xmp": "xmp_r",
+     "aio": "aio_r",
+     "bios": "bios_r",
+     "len": "len_r",
+     "sata": "sata_r"
+    },
+    "defaultError": "E-COMPAT-SYMPTOM",
+    "okText": "Верно."
+   },
+   "e2": {
+    "pairs": {
+     "xmp": "xmp_r",
+     "len": "len_r",
+     "psu": "psu_r",
+     "bios": "bios_r",
+     "hpwr": "hpwr_r"
+    },
+    "defaultError": "E-COMPAT-SYMPTOM",
+    "okText": "Верно."
+   },
+   "e3": {
+    "pairs": {
+     "sata": "sata_r",
+     "xmp": "xmp_r",
+     "aio": "aio_r",
+     "hpwr": "hpwr_r",
+     "bios": "bios_r"
+    },
+    "defaultError": "E-COMPAT-SYMPTOM",
+    "okText": "Верно."
+   },
+   "e4": {
+    "pairs": {
+     "aio": "aio_r",
+     "len": "len_r",
+     "psu": "psu_r",
+     "sata": "sata_r",
+     "xmp": "xmp_r"
+    },
+    "defaultError": "E-COMPAT-SYMPTOM",
+    "okText": "Верно."
+   }
+  },
+  "t5": {
+   "l00": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "errors": {
+     "12": "E-COMPAT-LANES"
+    },
+    "defaultError": "E-COMPAT-LANES",
+    "okText": "Верно. 28 − 16 − 4 × 1 = 8."
+   },
+   "l01": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "4": "E-COMPAT-LANES"
+    },
+    "defaultError": "E-COMPAT-LANES",
+    "okText": "Верно. 20 − 16 − 4 × 1 = 0."
+   },
+   "l07": {
+    "number": {
+     "value": 0,
+     "tol": 0
+    },
+    "errors": {
+     "8": "E-COMPAT-LANES"
+    },
+    "defaultError": "E-COMPAT-LANES",
+    "okText": "Верно. 24 − 16 − 4 × 2 = 0."
+   }
+  }
+ }
+}

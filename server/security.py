@@ -51,7 +51,10 @@ def token_hash(tok: str) -> str:
     return hashlib.sha256(tok.encode("ascii")).hexdigest()
 
 
-def temp_password() -> str:
-    """Одноразовый первичный пароль для листка: 10 символов без похожих (0/O, 1/l/I)."""
-    alphabet = "abcdefghjkmnpqrstuvwxyz23456789"
-    return "".join(secrets.choice(alphabet) for _ in range(10))
+TEMP_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"  # без похожих: 0/o, 1/l/i
+
+
+def temp_password(length: int = 8) -> str:
+    """Пароль от преподавателя (§12.2): 8 символов без похожих букв — легко продиктовать и переписать.
+    31 символ ^ 8 ≈ 8,5·10^11 вариантов; вход защищён блокировкой после 5 промахов (auth.MAX_FAILS)."""
+    return "".join(secrets.choice(TEMP_ALPHABET) for _ in range(length))

@@ -1,8 +1,8 @@
 // Движки заданий (CONTRACT.md §4.5): find (T01/T02), label (T03), diag (T08), choice, match, input, uart (T06).
 // Движок отвечает только за поле задания и элементы управления; проверку делает Api (сервер или демо).
 import type { AnswerResult, AttemptView, Fact, PayloadChoice, PayloadDiag, PayloadFind, PayloadInput, PayloadLabel, PayloadMatch, PayloadUart, Response, ActionKind } from "../api/types.ts";
-import { announce, btn, h, icon, s } from "../ui/dom.ts";
-import { PhotoStage, cellOf } from "../ui/photo.ts";
+import { announce, btn, css, h, icon, s } from "../ui/dom.ts";
+import { PhotoStage, placeOf } from "../ui/photo.ts";
 import type { Mark } from "../ui/photo.ts";
 import { creditLine } from "../ui/poster.ts";
 
@@ -19,6 +19,10 @@ export type EngineHost = {
 };
 export interface Engine {
   response(): Response | null;
+  /** одна строка инструкции серым под вопросом (spec п. 5.2) */
+  instruction?(): string | null;
+  /** главная кнопка вместо «Проверить», пока шаг не последний (диагностика: «Дальше») */
+  primary?(): { label: string; enabled: boolean; run: () => void } | null;
   reset(): void;
   feedback(res: AnswerResult): void;
   newAttempt(a: AttemptView): void;
@@ -52,8 +56,7 @@ export function createEngine(host: EngineHost): Engine {
 // ===================== find: «найди на фото» / «отметь все» =====================
 class FindEngine implements Engine {
   private stage: PhotoStage;
-  private list = h("ol", { class: "marks-list", role: "list" });
-  private count = h("strong", {}, "0");
+  private list = h("ul", { class: "marks-list", role: "list", "aria-label": "Мои отметки" });
   private single: boolean;
   private host: EngineHost;
   constructor(host: EngineHost) {
@@ -62,8 +65,7 @@ class FindEngine implements Engine {
     this.single = (a.payload as PayloadFind).mode === "single";
     this.stage = new PhotoStage({ photo: a.photo!, title: a.task.title, onTap: (x, y) => this.tap(x, y), onZoom: (z) => host.log("zoom", { zoom: +z.toFixed(2) }) });
     host.work.append(this.stage.el);
-    host.controls.append(h("div", { class: "marks-head" }, h("span", { class: "caps" }, "Мои отметки: ", this.count),
-      h("span", { class: "mono muted" }, this.single ? "новый клик переносит отметку" : "повторный клик снимает отметку")), this.list);
+    host.controls.append(this.list);
     requestAnimationFrame(() => this.stage.mount());
     this.render();
   }
@@ -78,20 +80,19 @@ class FindEngine implements Engine {
       const m: Mark = { x: +x.toFixed(4), y: +y.toFixed(4) };
       if (this.single) this.stage.marks = [m]; else this.stage.marks.push(m);
       this.host.log("click", { x: m.x, y: m.y, zoom: +this.stage.z.toFixed(2) });
-      announce(`Отметка ${this.stage.marks.length} в ${cellOf(x, y)}`);
+      announce(`Отметка ${this.stage.marks.length} поставлена ${placeOf(x, y)}`);
     }
     this.render();
     this.host.changed();
   }
   private render() {
     this.stage.draw();
-    this.count.textContent = String(this.stage.marks.length);
     this.list.replaceChildren(...this.stage.marks.map((m, i) => h("li", { class: `mk ${m.verdict ?? ""}` },
       m.verdict === "hit" ? icon("check") : m.verdict === "miss" ? icon("cross") : h("span", { class: "mk-dot", "aria-hidden": "true" }),
-      h("span", { class: "mono" }, `${i + 1} · ${cellOf(m.x, m.y)}${m.verdict === "miss" ? ` · не то: ${m.zoneName ?? ""}` : m.verdict === "hit" ? ` · засчитано${m.zoneName ? `: ${m.zoneName}` : ""}` : ""}`),
-      h("button", { type: "button", class: "mk-del", "aria-label": `Снять отметку ${i + 1}`, onclick: () => { this.stage.marks.splice(i, 1); this.host.log("unmark", { x: m.x, y: m.y }); this.render(); this.host.changed(); } }, icon("cross")))));
-    if (!this.stage.marks.length) this.list.append(h("li", { class: "muted" }, "Пока нет. Кликни по фото (или Tab → стрелки → Enter)."));
+      h("span", {}, `Отметка ${i + 1}${m.verdict === "miss" ? ` — не то${m.zoneName ? `: ${m.zoneName}` : ""}` : m.verdict === "hit" ? " — верно" : ""}`),
+      h("button", { type: "button", class: "mk-del", "aria-label": `Убрать отметку ${i + 1}`, title: "Убрать", onclick: () => { this.stage.marks.splice(i, 1); this.host.log("unmark", { x: m.x, y: m.y }); this.render(); this.host.changed(); } }, icon("cross")))));
   }
+  instruction(): string { return this.single ? "Кликни по фото, потом нажми «Проверить»." : "Отметь все кликами по фото, потом нажми «Проверить»."; }
   response(): Response | null { return this.stage.marks.length ? { marks: this.stage.marks.map(({ x, y }) => ({ x, y })) } : null; }
   reset() { this.stage.marks = []; this.stage.focus = null; this.render(); this.host.changed(); }
   feedback(res: AnswerResult) {
@@ -107,66 +108,74 @@ class FindEngine implements Engine {
 }
 
 // ===================== label: «разметь кристалл» =====================
+const short = (t: string, n = 18) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
 class LabelEngine implements Engine {
   private stage: PhotoStage | null = null;
   private p: PayloadLabel;
   private assign: Record<string, string> = {};
   private sel: string | null = null;
-  private status = h("div", { class: "lbl-status", role: "status" });
-  private zonesBox = h("div", { class: "chips", role: "group", "aria-label": "Зоны на снимке" });
-  private labelsBox = h("div", { class: "chips", role: "group", "aria-label": "Названия" });
+  private count = h("p", { class: "lbl-count", role: "status" });
+  private fill = h("span", { class: "bar-fill" });
+  private selLine = h("p", { class: "lbl-sel muted small" });
+  private labelsBox = h("div", { class: "lbl-names", role: "group", "aria-label": "Названия — в списке есть лишние" });
   private verdict: "correct" | "wrong" | null = null;
   private host: EngineHost;
   constructor(host: EngineHost) {
     this.host = host;
     this.p = host.attempt.payload as PayloadLabel;
     if (host.attempt.photo) {
-      this.stage = new PhotoStage({ photo: host.attempt.photo, title: host.attempt.task.title, keyboardHelp: "Зоны выбираются кнопками справа или кликом по снимку.",
+      this.stage = new PhotoStage({ photo: host.attempt.photo, title: host.attempt.task.title,
+        keyboardHelp: "Стрелки влево и вправо — выбрать зону, плюс и минус — масштаб. Название выбирается в списке справа.",
         onTap: (x, y) => { const z = this.stage!.polyAt(x, y); if (z) this.select(z.id); }, onZoom: (z) => host.log("zoom", { zoom: +z.toFixed(2) }) });
       host.work.append(this.stage.el);
+      // клавиатура: стрелки влево/вправо — соседняя зона (кодов зон студент не видит)
+      this.stage.viewport.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        const i = Math.max(0, this.p.zones.findIndex((z) => z.id === this.sel));
+        const n = this.p.zones.length;
+        this.select(this.p.zones[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n]!.id);
+      }, { capture: true });
       requestAnimationFrame(() => this.stage!.mount());
     }
-    host.controls.append(this.status,
-      h("p", { class: "caps sect" }, "Зоны · выбери зону"), this.zonesBox,
-      h("p", { class: "caps sect" }, "Список названий · в нём есть лишние"), this.labelsBox,
-      btn("Снять подпись с зоны", { kind: "ghost", icon: "cross", cls: "sm", onclick: () => { if (this.sel) { delete this.assign[this.sel]; this.host.log("assign", { data: { zone: this.sel, label: null } }); this.render(); this.host.changed(); } } }));
+    host.controls.append(h("div", { class: "lbl-head" }, this.count, h("span", { class: "bar", "aria-hidden": "true" }, this.fill)), this.selLine, this.labelsBox,
+      btn("Снять подпись с зоны", { kind: "link", onclick: () => { if (this.sel && this.assign[this.sel]) { delete this.assign[this.sel]; this.host.log("assign", { data: { zone: this.sel, label: null } }); this.render(); this.host.changed(); } } }));
     this.sel = this.p.zones[0]?.id ?? null;
     this.render();
   }
-  private code(id: string): string {
-    const z = this.p.zones.find((q) => q.id === id)!;
-    const xs = z.poly.map((q) => q[0]), ys = z.poly.map((q) => q[1]);
-    return cellOf((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
-  }
+  private no(id: string) { return this.p.zones.findIndex((z) => z.id === id) + 1; }
   private text(lid: string) { return this.p.labels.find((l) => l.id === lid)?.text ?? ""; }
-  private select(id: string) { this.sel = id; this.host.log("select", { data: { zone: id } }); announce(`Выбрана зона ${this.code(id)}${this.assign[id] ? `: ${this.text(this.assign[id]!)}` : ""}`); this.render(); }
+  private select(id: string) {
+    this.sel = id; this.host.log("select", { data: { zone: id } });
+    announce(`Зона ${this.no(id)} из ${this.p.zones.length}${this.assign[id] ? `: ${this.text(this.assign[id]!)}` : ", не подписана"}`);
+    this.render();
+  }
   private put(lid: string) {
     if (!this.sel) return;
     this.assign[this.sel] = lid;
     this.verdict = null;
     this.host.log("assign", { data: { zone: this.sel, label: lid } });
-    announce(`${this.code(this.sel)} — ${this.text(lid)}`);
+    announce(`Зона ${this.no(this.sel)} — ${this.text(lid)}`);
     const next = this.p.zones.find((z) => !this.assign[z.id]);
     if (next) this.sel = next.id;
     this.render();
     this.host.changed();
   }
   private render() {
-    const done = this.p.zones.filter((z) => this.assign[z.id]).length;
-    this.status.className = `lbl-status ${done === this.p.zones.length ? "full" : ""}`;
-    this.status.replaceChildren(done === this.p.zones.length ? icon("check") : icon("edit"),
-      h("strong", {}, `Подписано зон: ${done} из ${this.p.zones.length}`), h("span", { class: "mono" }, this.sel ? `выбрана: ${this.code(this.sel)}` : ""));
-    this.zonesBox.replaceChildren(...this.p.zones.map((z) => h("button", { type: "button", class: `chip ${this.sel === z.id ? "on" : ""} ${this.assign[z.id] ? "has" : ""}`, "aria-pressed": String(this.sel === z.id), onclick: () => this.select(z.id) },
-      h("span", { class: "mono" }, this.code(z.id)), this.assign[z.id] ? h("span", { class: "chip-sub" }, this.text(this.assign[z.id]!)) : null)));
+    const done = this.p.zones.filter((z) => this.assign[z.id]).length, n = this.p.zones.length;
+    this.count.textContent = `Подписано ${done} из ${n}`;
+    css(this.fill, { width: `${n ? (100 * done) / n : 0}%` });
+    this.selLine.textContent = this.sel ? `Выбрана зона ${this.no(this.sel)}${this.assign[this.sel] ? `: ${this.text(this.assign[this.sel]!)}` : " — выбери название"}` : "Кликни зону на фото";
     const used = (lid: string) => Object.values(this.assign).filter((x) => x === lid).length;
-    this.labelsBox.replaceChildren(...this.p.labels.map((l) => h("button", { type: "button", class: `chip lab ${used(l.id) ? "used" : ""} ${this.sel && this.assign[this.sel] === l.id ? "on" : ""}`, onclick: () => this.put(l.id), disabled: !this.sel },
-      l.text, used(l.id) ? h("span", { class: "mono cnt" }, ` ×${used(l.id)}`) : null)));
+    this.labelsBox.replaceChildren(...this.p.labels.map((l) => h("button", { type: "button", class: `lbl-name ${used(l.id) ? "used" : ""} ${this.sel && this.assign[this.sel] === l.id ? "on" : ""}`, onclick: () => this.put(l.id), disabled: !this.sel },
+      h("span", {}, l.text), used(l.id) ? h("span", { class: "mono cnt" }, used(l.id) > 1 ? `×${used(l.id)}` : "✓") : null)));
     if (this.stage) {
       this.stage.polys = this.p.zones.map((z) => ({ id: z.id, poly: z.poly, state: this.sel === z.id ? "selected" as const : this.verdict === "correct" ? "correct" as const : "idle" as const,
-        label: this.assign[z.id] ? this.text(this.assign[z.id]!) : this.code(z.id) }));
+        label: this.assign[z.id] ? short(this.text(this.assign[z.id]!)) : "?" }));
       this.stage.draw();
     }
   }
+  instruction(): string { return "Кликни зону на фото и выбери название. В списке есть лишние."; }
   response(): Response | null { return Object.keys(this.assign).length ? { assign: { ...this.assign } } : null; }
   reset() { this.assign = {}; this.verdict = null; this.sel = this.p.zones[0]?.id ?? null; this.render(); this.host.changed(); }
   feedback(res: AnswerResult) { this.verdict = res.result === "correct" ? "correct" : "wrong"; this.render(); }
@@ -174,75 +183,76 @@ class LabelEngine implements Engine {
   destroy() { this.stage?.destroy(); }
 }
 
-// ===================== diag: осмотр → измерение → вывод =====================
+// ===================== diag: шаги «Осмотри» → «Причина» → «Действие» (spec п. 7) =====================
 class DiagEngine implements Engine {
   private p: PayloadDiag;
   private facts = new Map<string, Fact>();
-  private factsList = h("ul", { class: "facts", role: "list" });
-  private factsHead = h("p", { class: "caps sect" });
-  private inspectBox = h("div", { class: "chips", role: "group", "aria-label": "Что осмотреть" });
-  private steps = h("ol", { class: "steps", role: "list" });
-  private note = h("p", { class: "muted small" });
   private stage: PhotoStage | null = null;
   private cause: string | null = null;
   private action: string | null = null;
+  private step = 0;
+  private stepBox = h("div", { class: "diag-step" });
+  private stepHead = h("div", { class: "diag-steps" });
   private host: EngineHost;
   constructor(host: EngineHost) {
     this.host = host;
     this.p = host.attempt.payload as PayloadDiag;
-    const left = h("div", { class: "diag-left" },
-      h("article", { class: "client-card" },
-        h("p", { class: "mono caps-line" }, `ЗАЯВКА · ${host.attempt.task.type}`),
-        h("h3", {}, this.p.client.name), h("p", {}, this.p.client.request),
-        this.p.client.specs ? h("p", { class: "mono small" }, this.p.client.specs) : null),
-      h("div", { class: "facts-head" }, this.factsHead, h("span", { class: "mono muted small" }, "растут после каждой проверки")), this.factsList);
-    const mid = h("div", { class: "diag-mid" }, this.steps);
+    const req = h("div", { class: "client-card" },
+      h("p", { class: "client-req" }, this.p.client.request),
+      this.p.client.specs ? h("details", { class: "specs" }, h("summary", {}, "Паспорт модуля"), h("p", { class: "mono small" }, this.p.client.specs)) : null);
     if (host.attempt.photo) {
-      this.stage = new PhotoStage({ photo: host.attempt.photo, title: "Стенд", maxZoom: 3, keyboardHelp: "Места осмотра — кнопками под фото.",
+      this.stage = new PhotoStage({ photo: host.attempt.photo, title: "Стенд", maxZoom: 3, keyboardHelp: "Места осмотра — кнопками справа.",
         onTap: (x, y) => {
           const f = this.stage!.fracPerPx(22);
           const pt = this.stage!.points.find((q) => Math.abs(q.x - x) < f.x && Math.abs(q.y - y) < f.y);
-          if (pt) void this.look(pt.id);
+          if (pt) { this.step = 0; void this.look(pt.id); }
         } });
-      mid.append(this.stage.el);
+      host.work.append(this.stage.el);
       requestAnimationFrame(() => this.stage!.mount());
+      host.controls.append(req);
+    } else {
+      // без фото заявка — слева крупно (в панели не дублируем)
+      host.work.append(h("div", { class: "diag-nophoto" }, h("p", { class: "caps" }, "Заявка клиента"), h("p", { class: "lead" }, this.p.client.request),
+        this.p.client.specs ? h("details", { class: "specs" }, h("summary", {}, "Паспорт модуля"), h("p", { class: "mono small" }, this.p.client.specs)) : null));
     }
-    mid.append(h("p", { class: "caps sect" }, "Что осмотреть · можно всё"), this.inspectBox, this.note);
-    host.work.append(left, mid);
-    const radios = (name: string, title: string, opts: { id: string; text: string }[], set: (v: string) => void) => h("fieldset", { class: "radios" },
-      h("legend", {}, title),
-      opts.map((o) => h("label", { class: "radio" },
-        h("input", { type: "radio", name: `${name}-${host.attempt.id}`, value: o.id, onchange: () => { set(o.id); host.log("select", { data: { [name]: o.id } }); this.renderSteps(); host.changed(); } }),
-        h("span", {}, o.text))));
-    host.controls.append(
-      radios("cause", "Причина", this.p.causes, (v) => (this.cause = v)),
-      radios("action", "Действие", this.p.actions, (v) => (this.action = v)),
-      h("p", { class: "muted small" }, "Засчитываются верная причина и верное действие вместе."));
+    host.controls.append(this.stepHead, this.stepBox);
     this.render();
   }
   private async look(id: string) {
-    if (this.facts.has(id)) { (this.factsList.querySelector(`[data-pt="${id}"]`) as HTMLElement | null)?.focus(); return; }
+    if (this.facts.has(id)) { this.render(); return; }
     try {
       const f = await this.host.inspect(id);
       this.facts.set(id, f);
       this.host.log("inspect", { data: { point: id } });
       announce(`${f.label}: ${f.text}`);
       this.render();
+      this.host.changed();
     } catch { announce("Осмотр не удался, повтори"); }
   }
+  private radios(name: "cause" | "action", opts: { id: string; text: string }[]) {
+    const cur = name === "cause" ? this.cause : this.action;
+    return h("fieldset", { class: "radios" }, h("legend", { class: "sr-only" }, name === "cause" ? "Причина" : "Действие"),
+      opts.map((o) => h("label", { class: "radio" },
+        h("input", { type: "radio", name: `${name}-${this.host.attempt.id}`, value: o.id, checked: cur === o.id, onchange: () => {
+          if (name === "cause") this.cause = o.id; else this.action = o.id;
+          this.host.log("select", { data: { [name]: o.id } }); this.host.changed();
+        } }), h("span", {}, o.text))));
+  }
   private render() {
-    this.factsHead.textContent = `Известные факты · ${this.facts.size}`;
-    this.factsList.replaceChildren(...[...this.facts.values()].map((f) => h("li", { class: `fact ${f.norm ? "ok" : "bad"}`, tabindex: "-1", "data-pt": f.pointId },
-      f.norm ? icon("check") : icon("cross"),
-      h("div", {}, h("strong", {}, f.label), h("p", {}, f.text), f.extra ? h("p", { class: "mono small scope" }, f.extra) : null),
-      h("span", { class: "mono tag" }, f.norm ? "НОРМА" : "НЕ НОРМА"))));
-    if (!this.facts.size) this.factsList.append(h("li", { class: "muted" }, "Фактов пока нет: осмотри места на стенде."));
-    this.inspectBox.replaceChildren(...this.p.points.map((pt) => {
-      const f = this.facts.get(pt.id);
-      return h("button", { type: "button", class: `chip ${f ? (f.norm ? "has ok" : "has bad") : ""}`, onclick: () => void this.look(pt.id), "aria-label": `Осмотреть: ${pt.label}${f ? " (осмотрено)" : ""}` },
-        f ? icon(f.norm ? "check" : "cross") : icon("search"), pt.label);
-    }));
-    this.note.textContent = `Осмотрено ${this.facts.size} из ${this.p.points.length}. Лишняя проверка отнимает время смены.`;
+    const titles = ["Осмотри", "Причина", "Действие"];
+    this.stepHead.replaceChildren(h("p", { class: "caps" }, `Шаг ${this.step + 1} из 3 · ${titles[this.step]}`),
+      h("div", { class: "segs", "aria-hidden": "true" }, [0, 1, 2].map((i) => h("span", { class: `seg ${i < this.step ? "seg-done" : i === this.step ? "seg-current" : "seg-todo"}` }))));
+    if (this.step === 0) {
+      this.stepBox.replaceChildren(h("ul", { class: "inspect", role: "list" }, this.p.points.map((pt) => {
+        const f = this.facts.get(pt.id);
+        return h("li", { class: `insp ${f ? (f.norm ? "ok" : "bad") : ""}` },
+          h("button", { type: "button", class: "insp-btn", "aria-expanded": String(!!f), onclick: () => void this.look(pt.id) }, f ? icon(f.norm ? "check" : "cross") : icon("search"), pt.label),
+          f ? h("p", { class: "insp-fact" }, h("strong", {}, f.norm ? "норма" : "не норма"), ` — ${f.text}`, f.extra ? h("span", { class: "mono small scope" }, f.extra) : null) : null);
+      })));
+    } else {
+      this.stepBox.replaceChildren(this.step === 1 ? this.radios("cause", this.p.causes) : this.radios("action", this.p.actions),
+        btn("Назад", { kind: "link", icon: "back", onclick: () => { this.step--; this.render(); this.host.changed(); } }));
+    }
     if (this.stage) {
       this.stage.points = this.p.points.filter((q) => q.at).map((q) => {
         const f = this.facts.get(q.id);
@@ -250,19 +260,16 @@ class DiagEngine implements Engine {
       });
       this.stage.draw();
     }
-    this.renderSteps();
   }
-  private renderSteps() {
-    const s1 = this.facts.size > 0, s2 = [...this.facts.values()].some((f) => f.extra) || this.facts.size >= 2, s3 = !!(this.cause && this.action);
-    const st = (n: number, t: string, done: boolean, cur: boolean) => h("li", { class: `step ${done ? "done" : ""} ${cur ? "cur" : ""}` }, h("span", { class: "mono" }, `ШАГ ${n}`), h("strong", {}, t), done ? icon("check") : null);
-    this.steps.replaceChildren(st(1, "Осмотр", s1, !s1), st(2, "Измерение", s2, s1 && !s2), st(3, "Вывод", s3, s1 && s2 && !s3));
+  /** Главная кнопка панели: «Дальше» на шагах 1–2, «Проверить» на шаге 3 (TaskView). */
+  primary(): { label: string; enabled: boolean; run: () => void } | null {
+    if (this.step === 0) return { label: "Дальше", enabled: this.facts.size > 0, run: () => { this.step = 1; this.render(); this.host.changed(); } };
+    if (this.step === 1) return { label: "Дальше", enabled: !!this.cause, run: () => { this.step = 2; this.render(); this.host.changed(); } };
+    return null;
   }
-  response(): Response | null { return this.cause && this.action ? { cause: this.cause, action: this.action } : null; }
-  reset() {
-    this.cause = this.action = null;
-    this.host.controls.querySelectorAll("input[type=radio]").forEach((i) => ((i as HTMLInputElement).checked = false));
-    this.renderSteps(); this.host.changed();
-  }
+  instruction(): string | null { return null; }
+  response(): Response | null { return this.step === 2 && this.cause && this.action ? { cause: this.cause, action: this.action } : null; }
+  reset() { this.cause = this.action = null; this.step = 0; this.render(); this.host.changed(); }
   feedback(_res: AnswerResult) { /* причина/действие не раскрываются; факты остаются */ }
   newAttempt(a: AttemptView) { this.host.attempt = a; }
   destroy() { this.stage?.destroy(); }
@@ -301,8 +308,8 @@ class ChoiceEngine implements Engine {
       }));
     const ph = qPhoto(host.attempt);
     host.work.append(h("div", { class: `q-body ${ph ? "with-photo" : ""}` }, ph, group));
-    if (this.p.multiple) host.controls.append(h("p", { class: "muted small" }, "Верных ответов может быть несколько."));
   }
+  instruction(): string { return this.p.multiple ? "Верных ответов может быть несколько." : "Выбери один ответ."; }
   response(): Response | null { return this.sel.size ? { selected: [...this.sel] } : null; }
   reset() { this.sel.clear(); this.labels.forEach((l) => { l.classList.remove("on", "ok", "bad"); (l.querySelector("input") as HTMLInputElement).checked = false; l.querySelector(".opt-verdict")!.replaceChildren(); }); this.host.changed(); }
   feedback(res: AnswerResult) {

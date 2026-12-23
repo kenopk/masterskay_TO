@@ -26,7 +26,9 @@
   },
   "workOrders": {"type": "array", "items": {"type": "string", "pattern": "^wo-[0-9.]+\\.json$"}},
   "endless": {"type": "string"},
-  "attestation": {"type": "string"}
+  "attestation": {"type": "string"},
+  "draft": {"type": "string", "description": "Глава — черновик на проверку заказчика (текст пометки); клиент показывает плашку «Черновик на проверку»"},
+  "preview": {"type": "boolean", "description": "Глава открыта для просмотра без допуска по аттестации предыдущей главы (демо и колледж)"}
  },
  "additionalProperties": false
 }

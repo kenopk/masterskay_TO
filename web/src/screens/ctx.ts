@@ -24,14 +24,6 @@ export function errorBox(e: unknown): HTMLElement {
   return h("div", { class: "alert error", role: "alert" }, h("strong", {}, "Не получилось. "), msg);
 }
 
-/** Крошки: «← План · U1 · Глава 1». */
-export function crumbs(items: [string, string | null][]): HTMLElement {
-  return h("nav", { class: "crumbs mono", "aria-label": "Где я" }, items.map(([t, href], i) => [
-    i ? h("span", { "aria-hidden": "true" }, " · ") : h("span", { "aria-hidden": "true" }, "← "),
-    href ? h("a", { href }, t) : h("span", { "aria-current": "page" }, t),
-  ]));
-}
-
 /** Верхний регистр без «КСИК»: «КСиК» сохраняется как есть (замечание заказчика). */
 export function caps(t: string): string {
   return t.toUpperCase().replace(/КСИК/g, "КСиК");

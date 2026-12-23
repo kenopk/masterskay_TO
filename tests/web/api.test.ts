@@ -34,28 +34,61 @@ async function registerStudent(api: MockApi, login = "ivanov.ii") {
   return api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: "Иванович", login, password: "пароль-123" });
 }
 
-test("§11.1: регистрация с группой, вход группа+логин, неверная группа — отказ", async () => {
+test("§12.1: группа только при регистрации, вход = логин + пароль, логин уникален для всех", async () => {
   const api = fresh();
   await assert.rejects(api.register({ group: "5255", last: "И", first: "И", middle: null, login: "abc", password: "12345678" }), isErr("bad_request"));
   const { user } = await registerStudent(api);
   assert.equal(user.group?.name, "52-55");
+  assert.equal(user.passwordFromTeacher, false);
   await assert.rejects(registerStudent(api), isErr("conflict"));
+  await assert.rejects(api.register({ group: "53-55", last: "Другой", first: "Иван", middle: null, login: "IVANOV.II", password: "пароль-123" }), isErr("conflict"));
   await api.logout();
-  await assert.rejects(api.login("53-55", "ivanov.ii", "пароль-123"), isErr("bad_credentials"));
-  await assert.rejects(api.login("52-55", "ivanov.ii", "не тот"), isErr("bad_credentials"));
-  const r = await api.login("52-55", "IVANOV.II", "пароль-123");
+  await assert.rejects(api.login("ivanov.ii", "не тот"), isErr("bad_credentials"));
+  const r = await api.login("IVANOV.II", "пароль-123");
   assert.equal(r.user.login, "ivanov.ii");
+  assert.equal(r.user.group?.name, "52-55");
+  await api.logout();
+  const old = await api.login("53-55", "ivanov.ii", "пароль-123"); // старая форма экрана: группа игнорируется
+  assert.equal(old.user.login, "ivanov.ii");
 });
 
-test("главы: карточка главы 1 и плановые главы", async () => {
+test("главы: карточка главы 1, черновые главы 2–3 (preview) и плановые главы", async () => {
   const api = fresh();
   await registerStudent(api);
   const { chapters } = await api.chapters();
   assert.equal(chapters[0]!.id, "ch1");
   assert.equal(chapters[0]!.state, "open");
-  assert.ok(chapters.some((c) => c.id === "plan-2"));
+  assert.equal(chapters[0]!.draft ?? null, null);
+  for (const id of ["ch2", "ch3"]) {
+    const c = chapters.find((x) => x.id === id)!;
+    assert.ok(c, id);
+    assert.equal(c.state, "open", `${id}: preview открывает главу без допуска`);
+    assert.equal(c.preview, true);
+    assert.equal(typeof c.draft, "string");
+  }
+  assert.ok(chapters.some((c) => c.id === "plan-4" && c.state === "soon"));
+  assert.ok(!chapters.some((c) => c.id === "plan-2"));
   const { chapter } = await api.chapter("ch1");
   assert.ok(chapter.sections.some((s) => s.workOrders.length > 0));
+  // черновое задание главы 2 помечено draft
+  const ch2 = await api.chapter("ch2");
+  const wo = ch2.chapter.sections.flatMap((s) => s.workOrders).find((w) => w.taskCount > 0)!;
+  assert.equal(wo.draft, true);
+  const { run } = await api.startWorkOrder(wo.id);
+  const nx = await api.next(run.id);
+  assert.ok("attempt" in nx && nx.attempt.task.draft === true);
+});
+
+test("§12.6: глава без preview закрыта до допуска по предыдущей", async () => {
+  const strict: DemoBank = { ...bank, chapters: bank.chapters.map((c) => (c.id === "ch2" ? { ...c, preview: false } : c)) };
+  const api = new MockApi({ bank: strict, kv: new MemoryKV(), seed: false });
+  await registerStudent(api);
+  const { chapters } = await api.chapters();
+  assert.equal(chapters.find((c) => c.id === "ch2")!.state, "locked");
+  assert.equal(chapters.find((c) => c.id === "ch3")!.state, "open");
+  const wo = strict.chapters.find((c) => c.id === "ch2")!.workOrders.find((w) => w.tasks.length)!;
+  await assert.rejects(api.startWorkOrder(wo.id), isErr("forbidden"));
+  await assert.rejects(api.startEndless("ch2"), (e: unknown) => e instanceof ApiError && (e.code === "forbidden" || e.code === "conflict"));
 });
 
 test("наряд: верные ответы закрывают наряд, closedAt и firstTryPct = 100", async () => {
@@ -180,8 +213,9 @@ test("кабинет: демо-группы, все группы, удалени
   // блокировка
   const victim = all.rows.find((r) => !r.student.blocked)!;
   assert.equal((await api.tBlockStudents([victim.student.id], true)).updated, 1);
+  const victimPw = (await api.tStudent(victim.student.id, "ch1")).account?.password.teacherPassword ?? "demo12345";
   await api.logout();
-  await assert.rejects(api.login(victim.student.group!.name, victim.student.login, "demo12345"), isErr("blocked"));
+  await assert.rejects(api.login(victim.student.login, victimPw), isErr("blocked"));
   await api.login(null, DEMO_TEACHER.login, DEMO_TEACHER.password);
   await api.tBlockStudents([victim.student.id], false);
   // удаление (каскад)
@@ -261,4 +295,150 @@ test("§11.7 единый кабинет: область глава → наря
   assert.ok(csvT.split("\r\n")[0]!.includes("Последний ответ"));
   const att = await (await api.tExportFile!("all", { chapter: "ch1", task: key }, "attempts")).text();
   assert.ok(att.split("\r\n").filter(Boolean).length > 1);
+});
+
+test("§12.2 карточка: преподаватель правит ФИО, группу, логин, блокировку; пароль от преподавателя виден до смены", async () => {
+  const api = fresh(true);
+  await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
+  const all = await api.tGroupTable("all", "ch1");
+  const withPw = [];
+  for (const r of all.rows) { const a = (await api.tStudent(r.student.id, "ch1")).account!; if (a.password.teacherPassword) withPw.push(a); }
+  assert.ok(withPw.length > 0, "в демо есть студенты с паролем от преподавателя");
+  const created = (await api.tAddStudents(all.groups![0]!.id, [{ last: "Ёлкина", first: "Анна" }])).created[0]!;
+  assert.match(created.tempPassword, /^[a-hjkmnp-z2-9]{8}$/);
+  let acc = (await api.tStudent(created.id, "ch1")).account!;
+  assert.equal(acc.password.teacherPassword, created.tempPassword);
+  assert.equal(acc.password.setBy, "Демо Преподаватель");
+  assert.equal(acc.history[0]!.text, "Создан преподавателем");
+  const own = await api.tSetPassword(created.id, "ключ-2026");
+  assert.equal(own.account.password.teacherPassword, "ключ-2026");
+  await assert.rejects(api.tSetPassword(created.id, "short"), isErr("bad_request"));
+  const gen = await api.tSetPassword(created.id);
+  assert.match(gen.password, /^[a-hjkmnp-z2-9]{8}$/);
+  // правка карточки
+  const taken = all.rows[0]!.student.login;
+  await assert.rejects(api.tUpdateStudent(created.id, { login: taken.toUpperCase() }), isErr("conflict"));
+  await assert.rejects(api.tUpdateStudent(created.id, { login: DEMO_TEACHER.login }), isErr("conflict"));
+  await assert.rejects(api.tUpdateStudent(created.id, { group: "5355" }), isErr("bad_request"));
+  await assert.rejects(api.tUpdateStudent(created.id, { group: "99-99" }), isErr("not_found"));
+  await assert.rejects(api.tUpdateStudent(created.id, { last: "" }), isErr("bad_request"));
+  const upd = await api.tUpdateStudent(created.id, { last: "Ёлкина-Петрова", middle: "Сергеевна", group: "54-55", login: "elkina.as" });
+  assert.deepEqual(upd.changed.sort(), ["group", "last", "login", "middle"]);
+  assert.equal(upd.account.group?.name, "54-55");
+  assert.equal(upd.account.history[0]!.text, "Данные изменены преподавателем");
+  // студент входит паролем от преподавателя → предложение сменить; после смены пароль не виден
+  await api.logout();
+  const me = await api.login("elkina.as", gen.password);
+  assert.equal(me.user.passwordFromTeacher, true);
+  assert.equal(me.user.mustChangePassword, false);
+  await assert.rejects(api.changePassword("не тот", "мой-пароль-1"), isErr("bad_credentials"));
+  await api.changePassword(gen.password, "мой-пароль-1");
+  assert.equal((await api.me())!.user.passwordFromTeacher, false);
+  await api.logout();
+  await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
+  acc = (await api.tStudent(created.id, "ch1")).account!;
+  assert.deepEqual(acc.password, { source: "student", teacherPassword: null, setAt: null, setBy: null });
+  assert.ok(acc.history.some((h) => h.text === "Сменил пароль сам"));
+  // блокировка из карточки
+  assert.equal((await api.tUpdateStudent(created.id, { blocked: true })).account.blocked, true);
+  await api.logout();
+  await assert.rejects(api.login("elkina.as", "мой-пароль-1"), isErr("blocked"));
+});
+
+test("§12.3 профиль с оценками: наряд, аттестация, итог главы", async () => {
+  const api = fresh();
+  await registerStudent(api);
+  const ch = bank.chapters[0]!;
+  const wos = ch.workOrders.filter((w) => w.tasks.length);
+  for (const [n, wo] of wos.entries()) {
+    const { run } = await api.startWorkOrder(wo.id);
+    let wrongOnce = n === 0;
+    for (let g = 0; g < 200; g++) {
+      const nx = await api.next(run.id);
+      if ("done" in nx) break;
+      const { response, inspect } = respond(nx.attempt, !wrongOnce);
+      for (const p of inspect) await api.inspect(nx.attempt.id, p).catch(() => undefined);
+      let res = (await api.answer(nx.attempt.id, response as never, [])) as AnswerResult;
+      wrongOnce = false;
+      while (res.retry) {
+        const view = (await api.next(run.id)) as { attempt: AttemptView };
+        const r2 = respond(view.attempt, true);
+        for (const p of r2.inspect) await api.inspect(view.attempt.id, p).catch(() => undefined);
+        res = (await api.answer(view.attempt.id, r2.response as never, [])) as AnswerResult;
+      }
+    }
+  }
+  let p = (await api.myProfile()).profile;
+  assert.equal(p.rules.admitPct, 80);
+  const c1 = p.chapters[0]!;
+  assert.equal(c1.workOrders.length, wos.length);
+  assert.ok(c1.workOrders.every((w) => w.status === "closed" && w.passed && w.grade !== null && w.closedAt));
+  const w0 = c1.workOrders[0]!;
+  assert.ok(w0.firstTryPct! < 100, "первое задание первого наряда — со второй попытки");
+  assert.ok(w0.tasks.some((t) => t.firstTry === false && t.grade === 2));
+  assert.equal(c1.workOrders[1]!.grade, 5);
+  assert.equal(w0.lectureId, w0.no in (bank.lectures ?? {}) ? w0.no : null);
+  assert.equal(c1.attestation.scorePct, null);
+  assert.equal(c1.total.passed, false);
+  // аттестация
+  const { exam } = await api.attestationJoin(DEMO_CODE);
+  for (let g = 0; g < 80; g++) {
+    const nx = await api.next(exam.runId);
+    if ("done" in nx) break;
+    const r = respond(nx.attempt, true);
+    for (const pid of r.inspect) await api.inspect(nx.attempt.id, pid).catch(() => undefined);
+    await api.answer(nx.attempt.id, r.response as never, []);
+  }
+  await api.attestationFinish(exam.id);
+  p = (await api.myProfile()).profile;
+  const t = p.chapters[0]!.total;
+  assert.equal(p.chapters[0]!.attestation.admitted, true);
+  assert.equal(t.passed, true);
+  assert.ok(t.autoGrade !== null && t.source === "auto");
+});
+
+test("§12.3 ручная оценка у преподавателя видна студенту с пометкой", async () => {
+  const api = fresh(true);
+  await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
+  const rows = (await api.tGroupTable("all", "ch1")).rows;
+  const done = rows.find((r) => r.completedAt)!;
+  const before = (await api.tStudentProfile(done.student.id)).profile.chapters[0]!.total;
+  assert.equal(before.passed, true);
+  assert.equal(before.source, "auto");
+  await assert.rejects(api.tSetGrade(done.student.id, "ch1", 6 as never), isErr("bad_request"));
+  const after = (await api.tSetGrade(done.student.id, "ch1", 3, "Устная защита")).profile.chapters[0]!.total;
+  assert.equal(after.grade, 3);
+  assert.equal(after.source, "teacher");
+  assert.equal(after.manual?.label, "выставлено преподавателем");
+  assert.equal(after.manual?.by, "Демо Преподаватель");
+  const back = (await api.tSetGrade(done.student.id, "ch1", null)).profile.chapters[0]!.total;
+  assert.equal(back.source, "auto");
+  // студент видит свою ручную оценку
+  await api.tSetGrade(done.student.id, "ch1", 4);
+  const pw = (await api.tSetPassword(done.student.id)).password;
+  await api.logout();
+  await api.login(done.student.login, pw);
+  const mine = (await api.myProfile()).profile.chapters[0]!.total;
+  assert.equal(mine.manual?.grade, 4);
+  await assert.rejects(api.tStudentProfile(done.student.id), isErr("forbidden"));
+});
+
+test("§12.4 лекции: список по главам, текст блоками, наряд ↔ лекция", async () => {
+  const api = fresh();
+  await assert.rejects(api.lectures(), isErr("unauthorized"));
+  await registerStudent(api);
+  const { chapters } = await api.lectures();
+  assert.deepEqual(chapters, bank.lectureChapters ?? []);
+  const first = chapters[0]?.lectures[0];
+  if (!first) return; // лекций ещё нет в content/
+  const { lecture } = await api.lecture(first.id);
+  assert.equal(lecture.id, first.id);
+  assert.ok(lecture.sections.length > 0);
+  assert.ok(lecture.sections.every((s) => s.blocks.every((b) => typeof b.t === "string")));
+  await assert.rejects(api.lecture("9.99"), isErr("not_found"));
+  if (first.workOrderId) {
+    const { chapter } = await api.chapter(lecture.chapterId);
+    const wo = chapter.sections.flatMap((s) => s.workOrders).find((w) => w.id === first.workOrderId)!;
+    assert.equal(wo.lectureId, first.id);
+  }
 });

@@ -1,0 +1,645 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-2.12",
+ "answers": {
+  "t1": {
+   "t00": {
+    "number": {
+     "value": 111.5,
+     "tol": 0.3
+    },
+    "errors": {
+     "76,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 35 + 170 × 0,45 = 111,5 °C."
+   },
+   "t01": {
+    "number": {
+     "value": 88.96,
+     "tol": 0.3
+    },
+    "errors": {
+     "54": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 35 + 142 × 0,38 = 89 °C."
+   },
+   "t02": {
+    "number": {
+     "value": 79.1,
+     "tol": 0.3
+    },
+    "errors": {
+     "44,1": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 35 + 105 × 0,42 = 79,1 °C."
+   },
+   "t03": {
+    "number": {
+     "value": 94.3,
+     "tol": 0.3
+    },
+    "errors": {
+     "66,3": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 28 + 170 × 0,39 = 94,3 °C."
+   },
+   "t04": {
+    "number": {
+     "value": 67.15,
+     "tol": 0.3
+    },
+    "errors": {
+     "45,1": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 105 × 0,43 = 67,2 °C."
+   },
+   "t05": {
+    "number": {
+     "value": 90.5,
+     "tol": 0.3
+    },
+    "errors": {
+     "62,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 28 + 125 × 0,5 = 90,5 °C."
+   },
+   "t06": {
+    "number": {
+     "value": 102.94,
+     "tol": 0.3
+    },
+    "errors": {
+     "80,9": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 142 × 0,57 = 102,9 °C."
+   },
+   "t07": {
+    "number": {
+     "value": 77.35,
+     "tol": 0.3
+    },
+    "errors": {
+     "49,3": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 28 + 105 × 0,47 = 77,3 °C."
+   },
+   "t08": {
+    "number": {
+     "value": 106.25,
+     "tol": 0.3
+    },
+    "errors": {
+     "71,2": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 35 + 125 × 0,57 = 106,2 °C."
+   },
+   "t09": {
+    "number": {
+     "value": 51.9,
+     "tol": 0.3
+    },
+    "errors": {
+     "29,9": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 65 × 0,46 = 51,9 °C."
+   },
+   "t10": {
+    "number": {
+     "value": 106.45,
+     "tol": 0.3
+    },
+    "errors": {
+     "81,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 25 + 181 × 0,45 = 106,5 °C."
+   },
+   "t11": {
+    "number": {
+     "value": 88.0,
+     "tol": 0.3
+    },
+    "errors": {
+     "60": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 28 + 125 × 0,48 = 88 °C."
+   },
+   "t12": {
+    "number": {
+     "value": 87.54,
+     "tol": 0.3
+    },
+    "errors": {
+     "52,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 35 + 142 × 0,37 = 87,5 °C."
+   },
+   "t13": {
+    "number": {
+     "value": 57.5,
+     "tol": 0.3
+    },
+    "errors": {
+     "32,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 25 + 65 × 0,5 = 57,5 °C."
+   },
+   "t14": {
+    "number": {
+     "value": 70.3,
+     "tol": 0.3
+    },
+    "errors": {
+     "48,3": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 105 × 0,46 = 70,3 °C."
+   },
+   "t15": {
+    "number": {
+     "value": 120.5,
+     "tol": 0.3
+    },
+    "errors": {
+     "90,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 30 + 181 × 0,5 = 120,5 °C."
+   },
+   "t16": {
+    "number": {
+     "value": 49.95,
+     "tol": 0.3
+    },
+    "errors": {
+     "27,9": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 65 × 0,43 = 50 °C."
+   },
+   "t17": {
+    "number": {
+     "value": 88.0,
+     "tol": 0.3
+    },
+    "errors": {
+     "66": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 150 × 0,44 = 88 °C."
+   },
+   "t18": {
+    "number": {
+     "value": 96.4,
+     "tol": 0.3
+    },
+    "errors": {
+     "71,4": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 25 + 170 × 0,42 = 96,4 °C."
+   },
+   "t19": {
+    "number": {
+     "value": 112.83,
+     "tol": 0.3
+    },
+    "errors": {
+     "77,8": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 35 + 181 × 0,43 = 112,8 °C."
+   },
+   "t20": {
+    "number": {
+     "value": 49.95,
+     "tol": 0.3
+    },
+    "errors": {
+     "27,9": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 65 × 0,43 = 50 °C."
+   },
+   "t21": {
+    "number": {
+     "value": 98.84,
+     "tol": 0.3
+    },
+    "errors": {
+     "73,8": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 25 + 142 × 0,52 = 98,8 °C."
+   },
+   "t22": {
+    "number": {
+     "value": 81.25,
+     "tol": 0.3
+    },
+    "errors": {
+     "56,2": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 25 + 125 × 0,45 = 81,2 °C."
+   },
+   "t23": {
+    "number": {
+     "value": 66.1,
+     "tol": 0.3
+    },
+    "errors": {
+     "36,1": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 30 + 95 × 0,38 = 66,1 °C."
+   },
+   "t24": {
+    "number": {
+     "value": 112.5,
+     "tol": 0.3
+    },
+    "errors": {
+     "90,5": "E-COOL-NOAIR"
+    },
+    "defaultError": "E-COOL-TEMP",
+    "okText": "Верно. 22 + 181 × 0,5 = 112,5 °C."
+   }
+  },
+  "t2": {
+   "k00": {
+    "number": {
+     "value": 236.25,
+     "tol": 1.0
+    },
+    "errors": {
+     "189": "E-COOL-RESERVE",
+     "131": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 189 × 1,25 ≈ 236 Вт."
+   },
+   "k01": {
+    "number": {
+     "value": 156.25,
+     "tol": 1.0
+    },
+    "errors": {
+     "125": "E-COOL-RESERVE",
+     "250": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «офис и игры» берут PL1: 125 × 1,25 ≈ 156 Вт."
+   },
+   "k02": {
+    "number": {
+     "value": 312.5,
+     "tol": 1.0
+    },
+    "errors": {
+     "250": "E-COOL-RESERVE",
+     "156": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 250 × 1,25 ≈ 312 Вт."
+   },
+   "k03": {
+    "number": {
+     "value": 281.25,
+     "tol": 1.0
+    },
+    "errors": {
+     "225": "E-COOL-RESERVE",
+     "156": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 225 × 1,25 ≈ 281 Вт."
+   },
+   "k04": {
+    "number": {
+     "value": 131.25,
+     "tol": 1.0
+    },
+    "errors": {
+     "105": "E-COOL-RESERVE",
+     "170": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «офис и игры» берут PL1: 105 × 1,25 ≈ 131 Вт."
+   },
+   "k05": {
+    "number": {
+     "value": 155.0,
+     "tol": 1.0
+    },
+    "errors": {
+     "124": "E-COOL-RESERVE",
+     "119": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 124 × 1,25 ≈ 155 Вт."
+   },
+   "k07": {
+    "number": {
+     "value": 81.25,
+     "tol": 1.0
+    },
+    "errors": {
+     "65": "E-COOL-RESERVE",
+     "105": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «офис и игры» берут PL1: 65 × 1,25 ≈ 81 Вт."
+   },
+   "k08": {
+    "number": {
+     "value": 118.75,
+     "tol": 1.0
+    },
+    "errors": {
+     "95": "E-COOL-RESERVE",
+     "155": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «офис и игры» берут PL1: 95 × 1,25 ≈ 119 Вт."
+   },
+   "k09": {
+    "number": {
+     "value": 118.75,
+     "tol": 1.0
+    },
+    "errors": {
+     "95": "E-COOL-RESERVE",
+     "190": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «офис и игры» берут PL1: 95 × 1,25 ≈ 119 Вт."
+   },
+   "k11": {
+    "number": {
+     "value": 250.0,
+     "tol": 1.0
+    },
+    "errors": {
+     "200": "E-COOL-RESERVE",
+     "156": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 200 × 1,25 ≈ 250 Вт."
+   },
+   "k12": {
+    "number": {
+     "value": 210.0,
+     "tol": 1.0
+    },
+    "errors": {
+     "168": "E-COOL-RESERVE",
+     "131": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 168 × 1,25 ≈ 210 Вт."
+   },
+   "k14": {
+    "number": {
+     "value": 202.5,
+     "tol": 1.0
+    },
+    "errors": {
+     "162": "E-COOL-RESERVE",
+     "156": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 162 × 1,25 ≈ 202 Вт."
+   },
+   "k15": {
+    "number": {
+     "value": 130.0,
+     "tol": 1.0
+    },
+    "errors": {
+     "104": "E-COOL-RESERVE",
+     "81": "E-COOL-RESERVE"
+    },
+    "defaultError": "E-COOL-RESERVE",
+    "okText": "Верно. Для задачи «длинный рендер» берут PL2: 104 × 1,25 ≈ 130 Вт."
+   }
+  },
+  "t3": {
+   "c00": {
+    "number": {
+     "value": 68.0,
+     "tol": 0.2
+    },
+    "errors": {
+     "23,5": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 40 × 1,7 = 68 м³/ч."
+   },
+   "c01": {
+    "number": {
+     "value": 50.0,
+     "tol": 0.2
+    },
+    "errors": {
+     "144,5": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 85 ÷ 1,7 = 50 CFM."
+   },
+   "c02": {
+    "number": {
+     "value": 76.5,
+     "tol": 0.2
+    },
+    "errors": {
+     "26,5": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 45 × 1,7 = 76,5 м³/ч."
+   },
+   "c04": {
+    "number": {
+     "value": 59.5,
+     "tol": 0.2
+    },
+    "errors": {
+     "20,6": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 35 × 1,7 = 59,5 м³/ч."
+   },
+   "c05": {
+    "number": {
+     "value": 100.0,
+     "tol": 0.2
+    },
+    "errors": {
+     "289": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 170 ÷ 1,7 = 100 CFM."
+   },
+   "c07": {
+    "number": {
+     "value": 90.0,
+     "tol": 0.2
+    },
+    "errors": {
+     "260,1": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 153 ÷ 1,7 = 90 CFM."
+   },
+   "c09": {
+    "number": {
+     "value": 70.0,
+     "tol": 0.2
+    },
+    "errors": {
+     "202,3": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 119 ÷ 1,7 = 70 CFM."
+   },
+   "c11": {
+    "number": {
+     "value": 60.0,
+     "tol": 0.2
+    },
+    "errors": {
+     "173,4": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 102 ÷ 1,7 = 60 CFM."
+   },
+   "c12": {
+    "number": {
+     "value": 139.4,
+     "tol": 0.2
+    },
+    "errors": {
+     "48,2": "E-COOL-CFM"
+    },
+    "defaultError": "E-COOL-CFM",
+    "okText": "Верно. 82 × 1,7 = 139,4 м³/ч."
+   }
+  },
+  "t4": {
+   "m0": {
+    "pairs": {
+     "paste": "paste_r",
+     "pad": "pad_r",
+     "lm": "lm_r",
+     "glue": "glue_r"
+    },
+    "defaultError": "E-COOL-PART",
+    "okText": "Верно."
+   },
+   "m1": {
+    "pairs": {
+     "sleeve": "sleeve_r",
+     "fdb": "fdb_r",
+     "ball": "ball_r",
+     "pwm": "pwm_r"
+    },
+    "defaultError": "E-COOL-PART",
+    "okText": "Верно."
+   },
+   "m2": {
+    "pairs": {
+     "top": "top_r",
+     "pump": "pump_r",
+     "hp": "hp_r",
+     "film": "film_r"
+    },
+    "defaultError": "E-COOL-PART",
+    "okText": "Верно."
+   }
+  },
+  "t5": {
+   "fan-a320m-dvs": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.465,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR",
+     "usb_hdr": "E-MB-HDR"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. К CPU_FAN подключают вентилятор кулера процессора."
+   },
+   "fan-p4i65g": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.5,
+     "y": 0.4,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. К CPU_FAN подключают вентилятор кулера процессора."
+   },
+   "fan-sniper-m5": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.39,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. К CPU_FAN подключают вентилятор кулера процессора."
+   },
+   "fan-z490-i": {
+    "targets": [
+     "cpu_fan"
+    ],
+    "focus": {
+     "x": 0.417,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "eps": "E-MB-HDR"
+    },
+    "defaultError": "E-FIND-WRONG",
+    "okText": "Верно. К CPU_FAN подключают вентилятор кулера процессора."
+   }
+  }
+ }
+}

@@ -95,7 +95,7 @@ class Base(unittest.TestCase):
 
 # ---------------------------------------------------------------- вход и регистрация
 class Auth(Base):
-    def test_register_validation_and_login_with_group(self):
+    def test_register_validation_and_login_without_group(self):
         c = Client()
         body = {"name": {"last": "Иванов", "first": "Иван"}, "group": "5255", "login": "ivanov",
                 "password": PW, "password2": PW}
@@ -119,23 +119,23 @@ class Auth(Base):
         self.assertEqual(js["user"]["group"]["name"], "52-55")
         self.assertFalse(js["user"]["mustChangePassword"])
         self.assertEqual(c.get("/api/auth/me")[1]["user"]["login"], "ivanov")
-        # тот же логин в той же группе — занят; в другой группе — можно (логин уникален внутри группы)
+        # §12: логин уникален для всех — в той же и в другой группе занят (без учёта регистра)
         st, js = Client().post("/api/auth/register", {**body, "group": "52-55", "login": "IVANOV"})
-        self.assertEqual((st, js["error"]["code"]), (409, "conflict"))
+        self.assertEqual((st, js["error"]["code"], js["error"]["field"]), (409, "conflict", "login"))
         st, js = Client().post("/api/auth/register", {**body, "group": "53-55", "name": {"last": "Иванов", "first": "Пётр"}})
-        self.assertEqual(st, 200)
-        # вход = группа + логин + пароль
-        a = login("52-55", "ivanov")
-        self.assertEqual(a.get("/api/auth/me")[1]["user"]["name"]["first"], "Иван")
-        b = login("53-55", "ivanov")
-        self.assertEqual(b.get("/api/auth/me")[1]["user"]["name"]["first"], "Пётр")
+        self.assertEqual((st, js["error"]["code"]), (409, "conflict"))
+        st, js = Client().post("/api/auth/register", {**body, "group": "53-55", "login": "petrov"})  # логин сотрудника
+        self.assertEqual(st, 409)
+        # вход = логин + пароль, без группы; поле group старых клиентов игнорируется
+        a = Client()
+        st, js = a.post("/api/auth/login", {"login": "Ivanov", "password": PW})
+        self.assertEqual((st, js["user"]["name"]["first"], js["user"]["group"]["name"]), (200, "Иван", "52-55"))
         st, js = Client().post("/api/auth/login", {"group": "54-55", "login": "ivanov", "password": PW})
+        self.assertEqual(st, 200)
+        st, js = Client().post("/api/auth/login", {"login": "ivanov", "password": "чужой-пароль"})
         self.assertEqual((st, js["error"]["code"]), (401, "bad_credentials"))
-        st, js = Client().post("/api/auth/login", {"group": "52/55", "login": "ivanov", "password": PW})
-        self.assertEqual((st, js["error"]["field"]), (400, "group"))
-        # студент без группы не входит (пустая группа — вход сотрудника)
-        st, js = Client().post("/api/auth/login", {"group": "", "login": "ivanov", "password": PW})
-        self.assertEqual(st, 401)
+        st, js = Client().post("/api/auth/login", {"login": "ivanov"})
+        self.assertEqual(st, 400)
 
     def test_register_flat_fields(self):
         c = Client()
@@ -198,18 +198,27 @@ class Auth(Base):
         created = t.ok("POST", f"/api/t/groups/{self.w.g1}/students",
                        {"students": [{"last": "Петрова", "first": "Мария", "middle": "Ивановна"}]})["created"][0]
         self.assertEqual(created["login"], "petrova.mi")
+        self.assertEqual(len(created["tempPassword"]), 8)
+        # §12: пароль от преподавателя — сменить предлагается, но не обязательно
         s = Client()
-        st, js = s.post("/api/auth/login", {"group": "52-55", "login": created["login"], "password": created["tempPassword"]})
-        self.assertTrue(js["user"]["mustChangePassword"])
-        st, js = s.get("/api/chapters")
-        self.assertEqual((st, js["error"]["code"]), (403, "must_change_password"))
+        st, js = s.post("/api/auth/login", {"login": created["login"], "password": created["tempPassword"]})
+        self.assertFalse(js["user"]["mustChangePassword"])
+        self.assertTrue(js["user"]["passwordFromTeacher"])
+        self.assertEqual(s.get("/api/chapters")[0], 200)
         st, js = s.post("/api/auth/change-password", {"oldPassword": "bad", "newPassword": "новый-пароль-1"})
         self.assertEqual(st, 401)
         st, js = s.post("/api/auth/change-password", {"oldPassword": created["tempPassword"], "newPassword": "123"})
         self.assertEqual((st, js["error"]["field"]), (400, "newPassword"))
         s.ok("POST", "/api/auth/change-password", {"oldPassword": created["tempPassword"], "newPassword": "новый-пароль-1"})
-        self.assertEqual(s.get("/api/chapters")[0], 200)
+        self.assertFalse(s.get("/api/auth/me")[1]["user"]["passwordFromTeacher"])
         login("52-55", created["login"], "новый-пароль-1")
+        # шлюз mustChangePassword остаётся для учёток с флагом (сотрудник с первичным паролем)
+        self.w.con.execute("UPDATE user SET must_change_pw = 1 WHERE login = 'petrova.mi'")
+        self.w.con.commit()
+        st, js = s.get("/api/chapters")
+        self.assertEqual((st, js["error"]["code"]), (403, "must_change_password"))
+        s.ok("POST", "/api/auth/change-password", {"oldPassword": "новый-пароль-1", "newPassword": "новый-пароль-2"})
+        self.assertEqual(s.get("/api/chapters")[0], 200)
 
     def test_csrf_on_every_mutation(self):
         c = self.student()
@@ -635,8 +644,8 @@ class Teacher(Base):
         self.assertEqual(r["login"], "elkina.a")
         self.assertEqual(s.get("/api/auth/me")[0], 401)  # сессии закрыты
         s = Client()
-        js = s.post("/api/auth/login", {"group": "52-55", "login": "elkina.a", "password": r["tempPassword"]})[1]
-        self.assertTrue(js["user"]["mustChangePassword"])
+        js = s.post("/api/auth/login", {"login": "elkina.a", "password": r["tempPassword"]})[1]
+        self.assertEqual((js["user"]["mustChangePassword"], js["user"]["passwordFromTeacher"]), (False, True))
         s.ok("POST", "/api/auth/change-password", {"oldPassword": r["tempPassword"], "newPassword": PW})
         t.ok("PUT", f"/api/t/students/{ids['elkina.a']}/variant", {"chapterId": "ch1", "variant": 42})
         self.assertEqual(t.call("PUT", f"/api/t/students/{ids['elkina.a']}/variant",

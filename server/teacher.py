@@ -10,16 +10,17 @@ import io
 import json
 import re
 import secrets
+import sqlite3
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from urllib.parse import quote
 
 from . import bank as bankmod
 from . import security
-from .auth import (audit, create_student, end_sessions, person_name, require_group, require_staff,
-                   require_student_of_mine, teacher_group_ids, ONLINE_MIN)
+from .auth import (audit, create_student, end_sessions, login_conflict, login_taken, person_name, require_group,
+                   require_staff, require_student_of_mine, teacher_group_ids, ONLINE_MIN)
 from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, check_login, forbidden, id_list, iso,
-                   local_str, ms_between, not_found, now, now_dt, search_norm)
+                   local_str, ms_between, not_found, now, now_dt, opt_str, req_str, search_norm)
 from .play import (CROCKFORD, act_code, act_json, code_hash, exam_result, exam_summary, norm_code,
                    recompute_progress, wo_card)
 
@@ -388,6 +389,7 @@ def student(req: Request):
     ex = exam_summary(con, s["id"], ch["id"])
     return 200, {"student": {"id": s["id"], "login": s["login"], "name": _name(s),
                              "variant": bankmod.student_variant(con, s, ch["id"])},
+                 "account": account_json(con, s),
                  "group": {"id": g["id"], "name": g["name"]}, "blocked": s["blocked_at"] is not None,
                  "lastLoginAt": s["last_login_at"], "completedAt": ex["completedAt"],
                  "workOrders": [wo_card(con, b, s["id"], w) for w in ch["workOrders"]],
@@ -596,16 +598,142 @@ def export_csv(req: Request):
 
 
 # ---------- управление студентами ----------
-def reset_password(req: Request):
+HISTORY_ACTIONS = {"register": "Зарегистрировался", "student_created": "Создан преподавателем",
+                   "set_password": "Пароль задан преподавателем", "reset_password": "Пароль задан преподавателем",
+                   "change_password": "Сменил пароль сам", "student_update": "Данные изменены преподавателем",
+                   "grade_set": "Итоговая оценка", "set_variant": "Вариант назначен", "set_login": "Логин изменён"}
+
+
+def account_json(con, s) -> dict:
+    """§12.2: всё о пользователе для карточки преподавателя, включая пароль от преподавателя (пока его не сменили)."""
+    g = con.execute("SELECT id, name FROM study_group WHERE id = ?", (s["group_id"],)).fetchone()
+    by = con.execute("SELECT last_name, first_name, middle_name FROM user WHERE id = ?",
+                     (s["teacher_pw_by"],)).fetchone() if s["teacher_pw_by"] else None
+    hist = []
+    for a in con.execute("SELECT a.at, a.action, a.details_json, u.last_name, u.first_name, u.middle_name, a.actor_id "
+                         "FROM audit_log a LEFT JOIN user u ON u.id = a.actor_id WHERE a.target = ? AND a.action IN "
+                         f"{_in(list(HISTORY_ACTIONS))} ORDER BY a.id DESC LIMIT 30",
+                         [f"user:{s['id']}"] + list(HISTORY_ACTIONS)):
+        d = json.loads(a["details_json"]) if a["details_json"] else {}
+        hist.append({"at": a["at"], "action": a["action"], "text": HISTORY_ACTIONS[a["action"]],
+                     "by": _fio(a) if a["last_name"] and a["actor_id"] != s["id"] else None,
+                     "fields": d.get("fields")})
+    return {"id": s["id"], "login": s["login"], "name": _name(s),
+            "group": {"id": g["id"], "name": g["name"]} if g else None,
+            "blocked": s["blocked_at"] is not None, "blockedAt": s["blocked_at"],
+            "createdAt": s["created_at"], "lastLoginAt": s["last_login_at"],
+            "password": {"source": "teacher" if s["teacher_pw"] is not None else "student",
+                         "teacherPassword": s["teacher_pw"],  # NULL после смены студентом — его пароль не виден никому
+                         "setAt": s["teacher_pw_at"], "setBy": _fio(by) if by else None},
+            "history": hist}
+
+
+def _set_teacher_password(con, teacher, s, password: str | None) -> str:
+    pw = password if password is not None else security.temp_password()
+    con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, failed_logins = 0, locked_until = NULL, "
+                "teacher_pw = ?, teacher_pw_by = ?, teacher_pw_at = ? WHERE id = ?",
+                (security.hash_password(pw), pw, teacher["id"], now(), s["id"]))
+    end_sessions(con, s["id"])
+    audit(con, teacher["id"], "set_password", f"user:{s['id']}", {"generated": password is None})  # сам пароль — не в журнал
+    return pw
+
+
+def set_password(req: Request):
+    """§12.2: POST /t/students/{u}/password {password?} — свой пароль (8–1024) или сгенерированный (8 символов)."""
     u = require_staff(req)
     con = req.con
     s = require_student_of_mine(req, req.int_param("userId"))
-    tmp = security.temp_password()
-    con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 1, failed_logins = 0, locked_until = NULL WHERE id = ?",
-                (security.hash_password(tmp), s["id"]))
-    end_sessions(con, s["id"])
-    audit(con, u["id"], "reset_password", f"user:{s['id']}")
+    body = req.json()
+    pw = body.get("password")
+    if pw is not None and pw != "":
+        if not isinstance(pw, str) or not (8 <= len(pw) <= security.MAX_PASSWORD) or pw != pw.strip():
+            raise bad("Пароль — от 8 до 1024 символов, без пробелов по краям", field="password")
+    else:
+        pw = None
+    pw = _set_teacher_password(con, u, s, pw)
+    s = con.execute("SELECT * FROM user WHERE id = ?", (s["id"],)).fetchone()
+    return 200, {"login": s["login"], "password": pw, "account": account_json(con, s)}
+
+
+def reset_password(req: Request):
+    """Старый путь (§4.4): то же, что set_password без тела — сгенерированный пароль от преподавателя."""
+    u = require_staff(req)
+    con = req.con
+    s = require_student_of_mine(req, req.int_param("userId"))
+    tmp = _set_teacher_password(con, u, s, None)
     return 200, {"login": s["login"], "tempPassword": tmp}
+
+
+def update_student(req: Request):
+    """§12.2: PATCH /t/students/{u} — фамилия, имя, отчество, группа (из моих), логин (уникальный), блокировка."""
+    u = require_staff(req)
+    con = req.con
+    s = require_student_of_mine(req, req.int_param("userId"))
+    body = req.json()
+    if isinstance(body.get("name"), dict):  # {name:{last,first,middle}} или плоские поля
+        body = {**{k: v for k, v in body.items() if k != "name"}, **body["name"]}
+    sets: dict = {}
+    changed: list[str] = []
+    details: dict = {}
+    for key, col, label in (("last", "last_name", "Фамилия"), ("first", "first_name", "Имя")):
+        if key in body:
+            v = req_str(body, key, max_len=60, field=f"name.{key}", label=label)
+            if v != s[col]:
+                sets[col] = v
+                changed.append(key)
+    if "middle" in body:
+        v = opt_str(body, "middle", max_len=60, field="name.middle", label="Отчество")
+        if v != s["middle_name"]:
+            sets["middle_name"] = v
+            changed.append("middle")
+    if "login" in body:
+        lg = check_login(body.get("login"))
+        if lg != s["login"]:
+            if login_taken(con, lg, except_id=s["id"]):
+                raise login_conflict(lg)
+            for ch in bankmod.current(con).chapters:  # вариант считается от логина (§6.2) — закрепляем текущий
+                bankmod.student_variant(con, s, ch["id"])
+            sets["login"] = lg
+            changed.append("login")
+            details["login"] = {"from": s["login"], "to": lg}
+    new_group = None
+    if "group" in body:
+        gname = check_group_name(body.get("group"))
+        g = con.execute("SELECT id FROM study_group WHERE name = ?", (gname,)).fetchone()
+        if not g:
+            raise not_found(f"Группы {gname} нет. Создайте её в кабинете")
+        if g["id"] not in teacher_group_ids(con, u):
+            raise forbidden("Перевести можно только в свою группу")
+        if g["id"] != s["group_id"]:
+            sets["group_id"] = g["id"]
+            new_group = g["id"]
+            changed.append("group")
+            old = con.execute("SELECT name FROM study_group WHERE id = ?", (s["group_id"],)).fetchone()
+            details["group"] = {"from": old["name"] if old else None, "to": gname}
+    closed = 0
+    if "blocked" in body:
+        bl = body.get("blocked")
+        if not isinstance(bl, bool):
+            raise bad("blocked — true или false", field="blocked")
+        if bl != (s["blocked_at"] is not None):
+            sets["blocked_at"], sets["blocked_by"] = (now(), u["id"]) if bl else (None, None)
+            changed.append("blocked")
+            if bl:
+                closed = end_sessions(con, s["id"])
+    if sets:
+        cols = ", ".join(f"{c} = ?" for c in sets)  # имена столбцов — из списка выше, не из запроса
+        try:
+            con.execute(f"UPDATE user SET {cols} WHERE id = ?", list(sets.values()) + [s["id"]])
+        except sqlite3.IntegrityError:
+            raise login_conflict(sets.get("login", ""))
+        if new_group is not None:
+            t = now()
+            con.execute("UPDATE enrollment SET to_date = ? WHERE user_id = ? AND to_date IS NULL", (t, s["id"]))
+            con.execute("INSERT INTO enrollment(user_id, group_id, from_date) VALUES (?, ?, ?)", (s["id"], new_group, t))
+        audit(con, u["id"], "student_update", f"user:{s['id']}", {"fields": changed, **details,
+                                                                   **({"sessionsClosed": closed} if closed else {})})
+    s = con.execute("SELECT * FROM user WHERE id = ?", (s["id"],)).fetchone()
+    return 200, {"account": account_json(con, s), "changed": changed}
 
 
 TRANSLIT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
@@ -617,14 +745,15 @@ def translit(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", "".join(TRANSLIT.get(ch, ch) for ch in (s or "").lower()))
 
 
-def make_login(con, group_id: int, last: str, first: str, middle: str | None) -> str:
+def make_login(con, last: str, first: str, middle: str | None) -> str:
+    """§12: логин уникален для всех — ivanov.ii, ivanov.ii2, …"""
     base = translit(last)[:24] or "student"
     ini = translit(first)[:1] + translit(middle or "")[:1]
     base = f"{base}.{ini}" if ini else base
     if len(base) < 3:
         base = (base + "student")[:8]
     cand, n = base, 1
-    while con.execute("SELECT 1 FROM user WHERE group_id = ? AND login = ?", (group_id, cand)).fetchone():
+    while login_taken(con, cand):
         n += 1
         cand = f"{base}{n}"
     return cand
@@ -643,9 +772,10 @@ def add_students(req: Request):
         if not isinstance(st, dict):
             raise bad("студент — объект", field=f"students.{i}")
         last, first, middle = person_name(st, f"students.{i}.")
-        lg = check_login(st["login"], f"students.{i}.login") if st.get("login") else make_login(con, gid, last, first, middle)
+        lg = check_login(st["login"], f"students.{i}.login") if st.get("login") else make_login(con, last, first, middle)
         tmp = security.temp_password()
-        uid = create_student(con, gid, lg, last, first, middle, tmp, must_change=True)
+        uid = create_student(con, gid, lg, last, first, middle, tmp, teacher_id=u["id"])
+        audit(con, u["id"], "student_created", f"user:{uid}")
         created.append({"id": uid, "login": lg, "tempPassword": tmp})
     audit(con, u["id"], "students_create", f"group:{gid}", {"count": len(created), "ids": [c["id"] for c in created]})
     return 200, {"created": created}
@@ -674,7 +804,7 @@ def delete_students(req: Request):
     con.execute(f"DELETE FROM attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM exam_attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM queue WHERE run_id IN {runs}", ids)
-    for t in ("run", "progress", "variant_assignment", "session", "enrollment"):
+    for t in ("run", "progress", "variant_assignment", "session", "enrollment", "grade_override"):
         con.execute(f"DELETE FROM {t} WHERE user_id IN {ph}", ids)
     cur = con.execute(f"DELETE FROM user WHERE id IN {ph}", ids)
     con.execute(f"DELETE FROM purge_user WHERE user_id IN {ph}", ids)

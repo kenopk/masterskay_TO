@@ -47,6 +47,7 @@ export function css(el: HTMLElement | SVGElement, props: Record<string, string |
 const ICONS: Record<string, string> = {
   arrow: "M4 12h15M13 6l6 6-6 6",
   back: "M20 12H5M11 6l-6 6 6 6",
+  chev: "M9 5l7 7-7 7",
   check: "M4 12.5l5 5L20 6.5",
   cross: "M6 6l12 12M18 6L6 18",
   lock: "M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z",
@@ -164,4 +165,37 @@ export const pct = (n: number | null | undefined) => (n == null ? "—" : `${n} 
 /** Для append/replaceChildren: убрать пустые элементы. */
 export function nn(...k: (Node | string | null | undefined | false)[]): (Node | string)[] {
   return k.filter((x): x is Node | string => x != null && x !== false);
+}
+
+/** Меню «⋯» строки таблицы: <details> с пунктами; список позиционируется fixed (не обрезается прокруткой таблицы). */
+export function rowMenu(label: string, items: ({ label: string; icon?: string; danger?: boolean; href?: string; onclick?: () => void } | null)[]): HTMLElement {
+  const list = items.filter((x): x is NonNullable<typeof x> => !!x);
+  const menu = h("div", { class: "menu", role: "menu" });
+  const d = h("details", { class: "row-menu" },
+    h("summary", { class: "menu-dots", "aria-label": label, title: label }, h("span", { "aria-hidden": "true" }, "⋯")), menu) as HTMLDetailsElement;
+  const close = () => { d.open = false; };
+  menu.append(...list.map((it) => it.href
+    ? h("a", { class: `menu-item ${it.danger ? "danger-t" : ""}`, role: "menuitem", href: it.href }, it.icon ? icon(it.icon as never) : null, it.label)
+    : h("button", { type: "button", class: `menu-item ${it.danger ? "danger-t" : ""}`, role: "menuitem", onclick: () => { close(); it.onclick?.(); } }, it.icon ? icon(it.icon as never) : null, it.label)));
+  const place = () => {
+    const r = d.querySelector("summary")!.getBoundingClientRect();
+    const w = Math.max(220, menu.offsetWidth);
+    css(menu, { position: "fixed", top: `${Math.min(r.bottom + 4, innerHeight - menu.offsetHeight - 8)}px`, left: `${Math.max(8, Math.min(r.right - w, innerWidth - w - 8))}px` });
+  };
+  const outside = (e: Event) => { if (!d.contains(e.target as Node)) close(); };
+  const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { close(); (d.querySelector("summary") as HTMLElement).focus(); } };
+  d.addEventListener("toggle", () => {
+    if (d.open) {
+      document.querySelectorAll<HTMLDetailsElement>("details.row-menu[open]").forEach((x) => { if (x !== d) x.open = false; });
+      place();
+      requestAnimationFrame(place);
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("keydown", esc);
+      addEventListener("scroll", close, { once: true, capture: true });
+    } else {
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("keydown", esc);
+    }
+  });
+  return d;
 }

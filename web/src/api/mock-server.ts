@@ -1,12 +1,13 @@
 // DemoServer — «сервер в браузере» для демо (CONTRACT.md §3, §4, §6, §7, §11).
 // Повторяет логику сервера: варианты от seed, лестница ТАКТ, очередь возвратов другим вариантом,
-// бесконечный тест, аттестация, акт, кабинет преподавателя. Работает над объектом Store в памяти;
+// тренировка (endless), аттестация, акт, кабинет преподавателя. Работает над объектом Store в памяти;
 // MockApi загружает/сохраняет его в localStorage. Время — через now() (для демо-данных и тестов).
 import { ApiError } from "./types.ts";
 import type {
   Act, Action, AnswerResult, AttemptDetail, AttemptRow, AttemptView, Cell, ChapterCard, ChapterDetail, ExamAccepted,
-  ExamAttemptState, ExamResult, Fact, FlagRow, FrequentError, GroupTable, LectureRef, Me, Mode, Name, Outline, RunState, Scope, ScopeLevel,
-  StudentRef, TaskStat, WorkOrderCard,
+  ExamAttemptState, ExamResult, Fact, FlagRow, FrequentError, Grade, GradeRules, GroupTable, Lecture, LectureChapter, LectureRef, Me, Mode,
+  Name, Outline, RunState, Scope, ScopeLevel, StudentAccount, StudentPatch, StudentProfile, ChapterProfile, StudentRef, TaskStat, WorkOrderCard,
+  WorkOrderProfile,
 } from "./types.ts";
 import { toScope } from "./types.ts";
 import type { BankChapter, BankTask, DemoBank } from "./bank.ts";
@@ -28,6 +29,8 @@ export type User = {
   pw: string | null; // SHA-256 hex; null — встроенная демо-учётка, принимает любой пароль
   blocked: boolean; createdAt: string; lastLoginAt: string | null; failed: number; lockedUntil: string | null;
   variants: Record<string, number>; mustChange: boolean;
+  /** §12.2: пароль, заданный преподавателем (виден в карточке), пока студент не сменит его сам; иначе null */
+  teacherPw: string | null; teacherPwAt: string | null; teacherPwBy: number | null;
 };
 export type Group = { id: number; name: string; specialty: string };
 export type Item = { taskKey: string; variant: number; shown: number[]; fails: number; solved: boolean; firstTry: boolean | null; returns: number; result?: string };
@@ -49,15 +52,50 @@ export type ExamAttempt = {
 };
 export type ActRow = { id: number; examAttemptId: number; code: string; date: string };
 export type Flag = { userId: number; kind: FlagRow["kind"]; at: string; count: number; attemptId: number | null };
+export type GradeOverride = { userId: number; chapterId: string; grade: Grade; comment: string | null; by: number; at: string };
+export type HistoryRow = { userId: number; at: string; action: string; by: number; fields?: string[] };
 export type Store = {
-  v: 2; seq: number; session: number | null; seeded: boolean;
+  v: 3; seq: number; session: number | null; seeded: boolean;
   users: User[]; groups: Group[]; runs: Run[]; attempts: Attempt[]; codes: ExamCode[];
   examAttempts: ExamAttempt[]; acts: ActRow[]; flags: Flag[]; audit: { at: string; who: number; what: string; n: number }[];
+  /** §12: ручные оценки главы и история карточки студента (как audit_log сервера по user:{id}) */
+  grades: GradeOverride[]; history: HistoryRow[];
 };
 
 export function emptyStore(): Store {
-  return { v: 2, seq: 100, session: null, seeded: false, users: [], groups: [], runs: [], attempts: [], codes: [], examAttempts: [], acts: [], flags: [], audit: [] };
+  return { v: 3, seq: 100, session: null, seeded: false, users: [], groups: [], runs: [], attempts: [], codes: [], examAttempts: [], acts: [], flags: [], audit: [],
+    grades: [], history: [] };
 }
+
+/** Правила оценивания — зеркало server/config.py (§12.3). */
+export const DEMO_RULES: GradeRules = {
+  thresholds: [{ minPct: 90, grade: 5 }, { minPct: 75, grade: 4 }, { minPct: 60, grade: 3 }], minGrade: 2,
+  woPass: "closed", admitPct: 80, chapterGrade: "mean",
+};
+export function gradeFor(pct: number | null): Grade | null {
+  if (pct == null) return null;
+  for (const t of DEMO_RULES.thresholds) if (pct >= t.minPct) return t.grade;
+  return DEMO_RULES.minGrade as Grade;
+}
+export function chapterGrade(wo: (Grade | null)[], att: Grade | null): Grade | null {
+  if (att == null || wo.some((g) => g == null)) return null;
+  if (DEMO_RULES.chapterGrade === "attestation") return att;
+  const vals = [...(wo as Grade[]), att];
+  return Math.floor(vals.reduce((a, b) => a + b, 0) / vals.length + 0.5) as Grade;
+}
+/** Пароль от преподавателя: 8 символов без похожих букв (0/o, 1/l/i) — как server/security.py. */
+export const TEMP_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
+export function tempPassword(rand: () => number = Math.random): string {
+  let s = "";
+  for (let i = 0; i < 8; i++) s += TEMP_ALPHABET[Math.floor(rand() * TEMP_ALPHABET.length)];
+  return s;
+}
+const HISTORY_TEXT: Record<string, string> = {
+  register: "Зарегистрировался", student_created: "Создан преподавателем", set_password: "Пароль задан преподавателем",
+  change_password: "Сменил пароль сам", student_update: "Данные изменены преподавателем", grade_set: "Итоговая оценка",
+  set_variant: "Вариант назначен",
+};
+const LOGIN_RX = /^[A-Za-z0-9][A-Za-z0-9._-]{2,39}$/;
 
 const err = (status: number, code: ConstructorParameters<typeof ApiError>[1], msg: string, extra: Record<string, unknown> = {}) => new ApiError(status, code, msg, extra);
 export const BLOCKED_MSG = "Учётная запись заблокирована. Обратитесь к преподавателю.";
@@ -84,7 +122,8 @@ export class DemoServer {
   // ================= люди =================
   me(u: User): Me {
     const g = u.groupId != null ? this.st.groups.find((x) => x.id === u.groupId) : undefined;
-    return { id: u.id, login: u.login, role: u.role, name: u.name, group: g ? { id: g.id, name: g.name } : null, mustChangePassword: u.mustChange };
+    return { id: u.id, login: u.login, role: u.role, name: u.name, group: g ? { id: g.id, name: g.name } : null, mustChangePassword: u.mustChange,
+      passwordFromTeacher: u.teacherPw != null };
   }
   sessionUser(): User {
     const u = this.st.users.find((x) => x.id === this.st.session);
@@ -99,21 +138,19 @@ export class DemoServer {
   groupByName(name: string): Group | undefined { return this.st.groups.find((g) => g.name === name); }
   ensureGroup(name: string): Group {
     let g = this.groupByName(name);
-    if (!g) { g = { id: this.id(), name, specialty: "09.02.01 КСиК" }; this.st.groups.push(g); }
+    if (!g) { g = { id: this.id(), name, specialty: "КСиК" }; this.st.groups.push(g); }
     return g;
   }
 
-  async login(group: string | null, login: string, password: string): Promise<{ user: Me }> {
+  /** §12.1: логин уникален для всех (без учёта регистра) */
+  byLogin(login: string): User | undefined {
     const lg = login.trim().toLowerCase();
-    let u: User | undefined;
-    if (group == null || group === "") {
-      u = this.st.users.find((x) => x.role !== "student" && x.login === lg);
-    } else {
-      if (!isGroup(group)) throw err(400, "bad_request", "Номер группы — 4 цифры, например 52-55");
-      const g = this.groupByName(group);
-      u = g ? this.st.users.find((x) => x.role === "student" && x.groupId === g.id && x.login === lg) : undefined;
-    }
-    const bad = () => err(401, "bad_credentials", "Неверная группа, логин или пароль");
+    return this.st.users.find((x) => x.login.toLowerCase() === lg);
+  }
+  async login(login: string, password: string): Promise<{ user: Me }> {
+    if (!login?.trim() || !password) throw err(400, "bad_request", "Введи логин и пароль");
+    const u = this.byLogin(login);
+    const bad = () => err(401, "bad_credentials", "Неверный логин или пароль");
     if (!u) throw bad();
     if (u.lockedUntil && new Date(u.lockedUntil) > this.now()) {
       const sec = Math.ceil((new Date(u.lockedUntil).getTime() - this.now().getTime()) / 1000);
@@ -138,12 +175,14 @@ export class DemoServer {
     if (!/^[a-z0-9._-]{3,32}$/.test(login ?? "")) throw err(400, "bad_request", "Логин: 3–32 символа, латиница, цифры, точка, дефис");
     if ((b.password ?? "").length < 8 || b.password.length > 1024) throw err(400, "bad_request", "Пароль — не короче 8 символов");
     const g = this.ensureGroup(b.group);
-    if (this.st.users.some((x) => x.groupId === g.id && x.login === login)) throw err(409, "conflict", `Логин «${login}» в группе ${g.name} уже занят`);
+    if (this.byLogin(login)) throw err(409, "conflict", `Логин «${login}» уже занят — придумай другой`, { field: "login" });
     const u: User = {
       id: this.id(), login, role: "student", name: { last, first, middle }, groupId: g.id, pw: await sha256hex(b.password),
       blocked: false, createdAt: this.iso(), lastLoginAt: this.iso(), failed: 0, lockedUntil: null, variants: {}, mustChange: false,
+      teacherPw: null, teacherPwAt: null, teacherPwBy: null,
     };
     this.st.users.push(u);
+    this.history(u.id, "register", u.id);
     this.st.session = u.id;
     return { user: this.me(u) };
   }
@@ -178,7 +217,8 @@ export class DemoServer {
       status: closed.length ? "closed" : open ? "in_progress" : "not_started",
       correct: st?.correct ?? 0, total: st?.total ?? w.tasks.length, returns: st?.returns ?? 0,
       firstTryPct: first ? this.runState(first).firstTryPct : (st?.firstTryPct ?? null),
-      closedAt: first?.closedAt ?? null, runId: cur?.id ?? null,
+      closedAt: first?.closedAt ?? null, runId: cur?.id ?? null, lectureId: w.lectureId ?? null,
+      draft: !!w.draft,
     };
   }
   private woWithTasks(ch: BankChapter) { return ch.workOrders.filter((w) => w.tasks.length > 0); }
@@ -190,13 +230,24 @@ export class DemoServer {
     return this.st.examAttempts.filter((e) => e.userId === u.id && e.chapterId === chapterId && e.result?.passed).sort((a, z) => a.id - z.id)[0];
   }
 
+  /** §12.6 (как server/play.py chapter_state): первая глава открыта; следующая — после допуска по предыдущей; preview — без допуска. */
+  chapterState(u: User, ch: BankChapter): "open" | "locked" {
+    if (ch.preview) return "open";
+    const prev = this.bank.chapters.filter((c) => c.no < ch.no).sort((a, z) => z.no - a.no)[0];
+    return !prev || this.firstPassed(u, prev.id) ? "open" : "locked";
+  }
+  private requireOpen(u: User, ch: BankChapter): void {
+    if (u.role === "student" && this.chapterState(u, ch) !== "open") throw err(403, "forbidden", `Глава ${ch.no} откроется после аттестации главы ${ch.no - 1}`);
+  }
+
   card(u: User, ch: BankChapter): ChapterCard {
     const wos = this.woWithTasks(ch);
     const closed = wos.filter((w) => this.woCard(u, ch, w.id).status === "closed").length;
     const ex = this.lastExam(u, ch.id);
     const fp = this.firstPassed(u, ch.id);
     return {
-      id: ch.id, no: ch.no, title: ch.title, room: ch.room, state: "open",
+      id: ch.id, no: ch.no, title: ch.title, room: ch.room, state: this.chapterState(u, ch),
+      draft: ch.draft ?? null, preview: !!ch.preview,
       progressPct: wos.length ? Math.round((100 * closed) / wos.length) : 0,
       completedAt: fp?.finishedAt ?? null,
       attestation: {
@@ -226,6 +277,7 @@ export class DemoServer {
     await this.variant(u, c.id);
     const detail: ChapterDetail = {
       ...this.card(u, c), pk: c.pk, variant: u.variants[c.id],
+      hasEndless: !!c.endless?.tasks.length, hasAttestation: !!c.attestation?.tasks.length,
       sections: c.sections.map((s) => ({ id: s.id, no: s.no, title: s.title, lecture: s.lecture, workOrders: s.workOrders.filter((w) => c.workOrders.some((x) => x.id === w)).map((w) => this.woCard(u, c, w)) })),
     };
     return { chapter: detail };
@@ -267,6 +319,7 @@ export class DemoServer {
     if (!ch) throw err(404, "not_found", "Нет такого наряда");
     const w = ch.workOrders.find((x) => x.id === woId)!;
     if (!w.tasks.length) throw err(409, "conflict", "Наряд ещё готовится");
+    this.requireOpen(u, ch);
     const open = this.liveRuns(u).find((r) => r.mode === "train" && r.workOrderId === woId && r.status === "in_progress");
     if (open) return { run: this.runState(open) };
     const v = await this.variant(u, ch.id);
@@ -276,6 +329,7 @@ export class DemoServer {
   async startEndless(chapterId: string): Promise<{ run: RunState }> {
     const u = this.sessionUser();
     const ch = this.chapterOf(chapterId);
+    this.requireOpen(u, ch);
     const open = this.liveRuns(u).find((r) => r.mode === "endless" && r.chapterId === chapterId && r.status === "in_progress");
     if (open) return { run: this.runState(open) };
     const pool = (ch.endless?.tasks ?? []).filter((k) => this.bank.tasks[k]);
@@ -313,7 +367,7 @@ export class DemoServer {
     return {
       id: a.id, runId: a.runId, mode: a.mode, isReturn: a.isReturn,
       task: { key: t.key, no: a.itemIdx + 1, of: r.items.length, type: t.type, engine: t.engine, level: t.level, pk: t.pk,
-        title: inst.title ?? t.title, sub: inst.sub ?? t.sub },
+        title: inst.title ?? t.title, sub: inst.sub ?? t.sub, draft: !!t.draft },
       variant: a.variant, bankVersion: this.bank.bankVersion, hintLevel: a.hintLevel,
       photo: ph ? { id: ph.id, src: ph.src, width: ph.width, height: ph.height, caption: ph.caption, credit: ph.credit } : null,
       payload: inst.payload as AttemptView["payload"],
@@ -783,7 +837,7 @@ export class DemoServer {
     const exams: ExamResult[] = this.st.examAttempts.filter((e) => e.userId === u.id && e.chapterId === ch.id && e.result)
       .map((e) => ({ ...e.result!, examAttemptId: e.id, oral: { questions: [], ok: e.oralOk, comment: e.oralComment } }));
     const g = this.st.groups.find((x) => x.id === u.groupId);
-    return { student: this.studentRef(u, ch.id), workOrders: this.woWithTasks(ch).map((w) => this.woCard(u, ch, w.id)), attempts, flags, exams,
+    return { student: this.studentRef(u, ch.id), account: this.account(u), workOrders: this.woWithTasks(ch).map((w) => this.woCard(u, ch, w.id)), attempts, flags, exams,
       group: g ? { id: g.id, name: g.name } : undefined, blocked: u.blocked, lastLoginAt: u.lastLoginAt, completedAt: this.firstPassed(u, ch.id)?.finishedAt ?? null,
       scope: this.pubScope(sc) };
   }
@@ -883,12 +937,9 @@ export class DemoServer {
     return out;
   }
 
-  tResetPassword(userId: number): { login: string; tempPassword: string } {
-    const u = this.studentOf(userId);
-    u.pw = null; // демо: любой пароль до смены
-    u.mustChange = false;
-    this.audit(`reset-password ${u.login}`, 1);
-    return { login: u.login, tempPassword: "любой (демо)" };
+  async tResetPassword(userId: number): Promise<{ login: string; tempPassword: string }> {
+    const r = await this.tSetPassword(userId);
+    return { login: r.login, tempPassword: r.password };
   }
   tAttestationCode(b: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }) {
     this.teacher();
@@ -937,11 +988,14 @@ export class DemoServer {
     for (const s of students) {
       const base = translit(`${s.last}.${(s.first[0] ?? "")}${(s.middle?.[0] ?? "")}`).toLowerCase() || "student";
       let login = base, k = 1;
-      while (this.st.users.some((x) => x.groupId === g.id && x.login === login)) login = `${base}${++k}`;
-      const temp = Math.random().toString(36).slice(2, 10);
+      while (this.byLogin(login)) login = `${base}${++k}`; // §12.1: логин уникален для всех
+      const temp = tempPassword();
+      const me = this.st.session ?? 0;
       const u: User = { id: this.id(), login, role: "student", name: { last: s.last, first: s.first, middle: s.middle ?? null }, groupId: g.id, pw: await sha256hex(temp),
-        blocked: false, createdAt: this.iso(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false };
+        blocked: false, createdAt: this.iso(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false,
+        teacherPw: temp, teacherPwAt: this.iso(), teacherPwBy: me };
       this.st.users.push(u);
+      this.history(u.id, "student_created", me);
       created.push({ id: u.id, login, tempPassword: temp });
     }
     this.audit("add-students", created.length);
@@ -966,6 +1020,8 @@ export class DemoServer {
     this.st.examAttempts = this.st.examAttempts.filter((e) => !eaIds.has(e.id));
     this.st.acts = this.st.acts.filter((a) => !eaIds.has(a.examAttemptId));
     this.st.flags = this.st.flags.filter((f) => !set.has(f.userId));
+    this.st.grades = this.st.grades.filter((g) => !set.has(g.userId));
+    this.st.history = this.st.history.filter((h) => !set.has(h.userId));
     this.audit("delete-students", set.size);
     return { deleted: set.size };
   }
@@ -978,6 +1034,160 @@ export class DemoServer {
     return { updated: n, sessionsClosed: 0 };
   }
   private audit(what: string, n: number) { this.st.audit.push({ at: this.iso(), who: this.st.session ?? 0, what, n }); }
+  history(userId: number, action: string, by: number, fields?: string[]) {
+    this.st.history.push({ userId, at: this.iso(), action, by, ...(fields ? { fields } : {}) });
+  }
+  private fio(id: number | null): string | null {
+    const u = id == null ? undefined : this.st.users.find((x) => x.id === id);
+    return u ? [u.name.last, u.name.first, u.name.middle].filter(Boolean).join(" ") : null;
+  }
+
+  // ================= §12.2 карточка студента =================
+  account(u: User): StudentAccount {
+    const g = this.st.groups.find((x) => x.id === u.groupId);
+    const hist = this.st.history.filter((h) => h.userId === u.id).slice().reverse().slice(0, 30)
+      .map((h) => ({ at: h.at, action: h.action, text: HISTORY_TEXT[h.action] ?? h.action, by: h.by !== u.id ? this.fio(h.by) : null, fields: h.fields ?? null }));
+    return {
+      id: u.id, login: u.login, name: u.name, group: g ? { id: g.id, name: g.name } : null,
+      blocked: u.blocked, blockedAt: null, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt,
+      password: { source: u.teacherPw != null ? "teacher" : "student", teacherPassword: u.teacherPw ?? null,
+        setAt: u.teacherPw != null ? u.teacherPwAt : null, setBy: u.teacherPw != null ? this.fio(u.teacherPwBy) : null },
+      history: hist,
+    };
+  }
+  async tSetPassword(userId: number, password?: string): Promise<{ login: string; password: string; account: StudentAccount }> {
+    const t = this.teacher();
+    const u = this.studentOf(userId);
+    if (password != null && password !== "" && (password.length < 8 || password.length > 1024 || password !== password.trim()))
+      throw err(400, "bad_request", "Пароль — от 8 до 1024 символов, без пробелов по краям", { field: "password" });
+    const pw = password ? password : tempPassword();
+    u.pw = await sha256hex(pw); u.mustChange = false; u.failed = 0; u.lockedUntil = null;
+    u.teacherPw = pw; u.teacherPwAt = this.iso(); u.teacherPwBy = t.id;
+    this.history(u.id, "set_password", t.id);
+    return { login: u.login, password: pw, account: this.account(u) };
+  }
+  async tUpdateStudent(userId: number, patch: StudentPatch & { name?: Partial<Name> }): Promise<{ account: StudentAccount; changed: string[] }> {
+    const t = this.teacher();
+    const u = this.studentOf(userId);
+    const p: StudentPatch = { ...patch, ...(patch.name ?? {}) };
+    const changed: string[] = [];
+    const next = { ...u.name };
+    for (const k of ["last", "first"] as const) {
+      if (p[k] === undefined) continue;
+      const v = String(p[k] ?? "").trim();
+      if (!v || v.length > 60) throw err(400, "bad_request", `${k === "last" ? "Фамилия" : "Имя"}: от 1 до 60 символов`, { field: `name.${k}` });
+      if (v !== u.name[k]) { next[k] = v; changed.push(k); }
+    }
+    if (p.middle !== undefined) {
+      const v = (p.middle ?? "").trim() || null;
+      if (v && v.length > 60) throw err(400, "bad_request", "Отчество: до 60 символов", { field: "name.middle" });
+      if (v !== u.name.middle) { next.middle = v; changed.push("middle"); }
+    }
+    let login = u.login;
+    if (p.login !== undefined) {
+      const lg = String(p.login ?? "").trim();
+      if (!LOGIN_RX.test(lg)) throw err(400, "bad_request", "Логин: 3–40 символов, латиница, цифры, точка, дефис, подчёркивание", { field: "login" });
+      if (lg !== u.login) {
+        const other = this.byLogin(lg);
+        if (other && other.id !== u.id) throw err(409, "conflict", `Логин «${lg}» уже занят — придумай другой`, { field: "login" });
+        login = lg; changed.push("login");
+      }
+    }
+    let groupId = u.groupId;
+    if (p.group !== undefined) {
+      if (!isGroup(String(p.group))) throw err(400, "bad_request", "Группа — две пары цифр через дефис, например 52-55", { field: "group" });
+      const g = this.groupByName(String(p.group));
+      if (!g) throw err(404, "not_found", `Группы ${p.group} нет. Создайте её в кабинете`);
+      if (g.id !== u.groupId) { groupId = g.id; changed.push("group"); }
+    }
+    let blocked = u.blocked;
+    if (p.blocked !== undefined) {
+      if (typeof p.blocked !== "boolean") throw err(400, "bad_request", "blocked — true или false", { field: "blocked" });
+      if (p.blocked !== u.blocked) { blocked = p.blocked; changed.push("blocked"); }
+    }
+    if (login !== u.login) for (const c of this.bank.chapters) await this.variant(u, c.id); // вариант считается от логина — закрепить
+    u.name = next; u.login = login; u.groupId = groupId; u.blocked = blocked;
+    if (changed.length) this.history(u.id, "student_update", t.id, changed);
+    return { account: this.account(u), changed };
+  }
+
+  // ================= §12.3 профиль с оценками =================
+  private baseRun(u: User, woId: string): Run | undefined {
+    const runs = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
+    return runs.find((r) => r.status === "closed") ?? runs[runs.length - 1];
+  }
+  private woProfile(u: User, w: BankChapter["workOrders"][number]): WorkOrderProfile {
+    const run = this.baseRun(u, w.id);
+    const st = run ? this.runState(run) : null;
+    const tasks = w.tasks.filter((k) => this.bank.tasks[k]).map((key) => {
+      const t = this.task(key);
+      const atts = run ? this.st.attempts.filter((a) => a.runId === run.id && a.taskKey === key && a.answeredAt).sort((a, z) => a.id - z.id) : [];
+      const ok = atts.filter((a) => a.result === "correct");
+      const first = atts.length ? atts[0]!.result === "correct" : null;
+      const pct = first == null ? null : first ? 100 : 0;
+      return { key, no: t.no, title: t.title, type: t.type, status: (ok.length ? "closed" : atts.length ? "in_progress" : "not_started") as WorkOrderCard["status"],
+        attempts: atts.length, firstTry: first, firstTryPct: pct, passed: ok.length > 0, grade: ok.length ? gradeFor(pct) : null,
+        closedAt: ok[0]?.answeredAt ?? null };
+    });
+    const closed = run?.status === "closed";
+    const ftp = st?.firstTryPct ?? null;
+    return { id: w.id, no: w.no, title: w.title, status: closed ? "closed" : run ? "in_progress" : "not_started",
+      solved: tasks.filter((x) => x.passed).length, total: tasks.length, returns: st?.returns ?? 0, firstTryPct: ftp,
+      passed: closed, grade: closed ? gradeFor(ftp) : null, closedAt: closed ? run!.closedAt : null, lectureId: w.lectureId ?? null, tasks };
+  }
+  private chapterProfile(u: User, ch: BankChapter): ChapterProfile {
+    const wos = this.woWithTasks(ch).map((w) => this.woProfile(u, w));
+    const exams = this.st.examAttempts.filter((e) => e.userId === u.id && e.chapterId === ch.id && e.result);
+    const passPct = DEMO_RULES.admitPct;
+    let attestation: ChapterProfile["attestation"] = { attempts: 0, scorePct: null, grade: null, admitted: null, passPct, finishedAt: null, examAttemptId: null, actId: null, oral: null };
+    if (exams.length) {
+      const best = exams.slice().sort((a, z) => (z.result!.scorePct - a.result!.scorePct) || (a.id - z.id))[0]!;
+      const pct = best.result!.scorePct;
+      attestation = { attempts: exams.length, scorePct: pct, grade: gradeFor(pct), admitted: pct >= passPct, passPct, finishedAt: best.finishedAt,
+        examAttemptId: best.id, actId: best.actId, oral: best.oralOk == null ? null : { ok: best.oralOk, comment: best.oralComment } };
+    }
+    const passed = wos.length > 0 && wos.every((w) => w.passed) && attestation.admitted === true;
+    const auto = passed ? chapterGrade(wos.map((w) => w.grade), attestation.grade) : null;
+    const m = this.st.grades.find((g) => g.userId === u.id && g.chapterId === ch.id);
+    const manual = m ? { grade: m.grade, comment: m.comment, at: m.at, by: this.fio(m.by), label: "выставлено преподавателем" } : null;
+    const endless = this.liveRuns(u).filter((r) => r.mode === "endless" && r.chapterId === ch.id);
+    const closedE = endless.filter((r) => r.status === "closed").map((r) => r.closedAt!).sort();
+    return { id: ch.id, no: ch.no, title: ch.title, workOrders: wos,
+      endless: { rounds: endless.length, closedRounds: closedE.length, lastClosedAt: closedE[closedE.length - 1] ?? null },
+      attestation,
+      total: { workOrdersPassed: wos.filter((w) => w.passed).length, workOrdersTotal: wos.length, passed,
+        completedAt: this.firstPassed(u, ch.id)?.finishedAt ?? null, autoGrade: auto, manual,
+        grade: manual ? manual.grade : auto, source: manual ? "teacher" : auto ? "auto" : null } };
+  }
+  profile(u: User): StudentProfile {
+    const g = this.st.groups.find((x) => x.id === u.groupId);
+    return { student: { id: u.id, login: u.login, name: u.name, group: g ? { id: g.id, name: g.name } : null },
+      rules: DEMO_RULES, chapters: this.bank.chapters.map((c) => this.chapterProfile(u, c)) };
+  }
+  myProfile(): { profile: StudentProfile } { return { profile: this.profile(this.sessionUser()) }; }
+  tStudentProfile(userId: number): { profile: StudentProfile } { return { profile: this.profile(this.studentOf(userId)) }; }
+  tSetGrade(userId: number, chapterId: string, grade: Grade | null, comment?: string): { profile: StudentProfile } {
+    const t = this.teacher();
+    const u = this.studentOf(userId);
+    const ch = this.chapterOf(chapterId);
+    if (grade !== null && ![2, 3, 4, 5].includes(grade as number)) throw err(400, "bad_request", "Оценка — 2, 3, 4 или 5 (null — снять)", { field: "grade" });
+    this.st.grades = this.st.grades.filter((g) => !(g.userId === u.id && g.chapterId === ch.id));
+    if (grade !== null) this.st.grades.push({ userId: u.id, chapterId: ch.id, grade, comment: comment?.trim() || null, by: t.id, at: this.iso() });
+    this.history(u.id, "grade_set", t.id);
+    return { profile: this.profile(u) };
+  }
+
+  // ================= §12.4 лекции =================
+  lectures(): { chapters: LectureChapter[] } {
+    this.sessionUser();
+    return { chapters: this.bank.lectureChapters ?? [] };
+  }
+  lecture(id: string): { lecture: Lecture } {
+    this.sessionUser();
+    const l = this.bank.lectures?.[id];
+    if (!l) throw err(404, "not_found", "Нет такой лекции");
+    return { lecture: l };
+  }
 }
 
 const TR: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };

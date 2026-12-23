@@ -1,7 +1,7 @@
 // Единый кабинет преподавателя (CONTRACT.md §11.7): одна панель «что проверяем» над всеми вкладками.
 // Группа · Глава · Наряд · Задание · Период. Выбор живёт в адресе (#/t…?g=&ch=&wo=&task=&from=&to=) и в localStorage.
 import type { Outline, Scope } from "../api/types.ts";
-import { btn, field, h, icon } from "../ui/dom.ts";
+import { field, h } from "../ui/dom.ts";
 import { fmtDate } from "../core/text.ts";
 import type { Ctx } from "./ctx.ts";
 
@@ -88,11 +88,52 @@ export function scopeText(sc: TScope, outline: Outline, groups: TGroup[]): strin
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export type TabId = "groups" | "errors" | "attest" | "export";
-const TABS: [TabId, string, string][] = [["groups", "Группы и таблица", "t"], ["errors", "Частые ошибки", "t/errors"], ["attest", "Аттестация", "t/attestation"], ["export", "Выгрузка", "t/export"]];
+const TABS: [TabId, string, string][] = [["groups", "Студенты", "t"], ["errors", "Ошибки", "t/errors"], ["attest", "Аттестация", "t/attestation"], ["export", "Выгрузка", "t/export"]];
+
+/** «ДД.ММ.ГГГГ» ↔ «ГГГГ-ММ-ДД». Своё поле вместо input[type=date]: формат не зависит от языка браузера. */
+export function isoToRu(iso: string | null): string {
+  return iso && DATE.test(iso) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "";
+}
+export function ruToIso(ru: string): string | null | undefined {
+  const t = ru.trim();
+  if (!t) return null;
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t);
+  if (!m) return undefined;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  if (d.getFullYear() !== Number(m[3]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[1])) return undefined;
+  return `${m[3]}-${m[2]}-${m[1]}`;
+}
+export function dateField(id: string, label: string, iso: string | null, change: (iso: string | null) => void): HTMLElement {
+  const inp = h("input", { id, class: "date-ru mono", type: "text", inputmode: "numeric", lang: "ru", autocomplete: "off", maxlength: 10, placeholder: "ДД.ММ.ГГГГ",
+    value: isoToRu(iso), "aria-describedby": `${id}-hint` }) as HTMLInputElement;
+  inp.addEventListener("input", () => {
+    // точки ставятся сами: 23122026 → 23.12.2026
+    const d = inp.value.replace(/\D/g, "").slice(0, 8);
+    inp.value = d.length > 4 ? `${d.slice(0, 2)}.${d.slice(2, 4)}.${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}.${d.slice(2)}` : d;
+    inp.removeAttribute("aria-invalid");
+  });
+  inp.addEventListener("change", () => {
+    const v = ruToIso(inp.value);
+    if (v === undefined) { inp.setAttribute("aria-invalid", "true"); return; }
+    change(v);
+  });
+  return h("div", { class: "field date-f" }, h("label", { class: "field-label", for: id }, label), inp, h("span", { class: "sr-only", id: `${id}-hint` }, "Формат ДД.ММ.ГГГГ, по Москве"));
+}
+
+type PeriodId = "all" | "today" | "7" | "30" | "custom";
+function periodOf(sc: TScope, today: Date): PeriodId {
+  if (!sc.from && !sc.to) return "all";
+  const t = isoDay(today);
+  const back = (n: number) => isoDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() - n));
+  if (sc.to === t && sc.from === t) return "today";
+  if (sc.to === t && sc.from === back(6)) return "7";
+  if (sc.to === t && sc.from === back(29)) return "30";
+  return "custom";
+}
 
 /**
- * Рамка кабинета: подпись, панель области (постоянная), вкладки. Смена области — новый адрес (кнопка «Назад» работает),
- * вкладки несут область с собой. onChange(sc) по умолчанию переходит на тот же экран с новой областью.
+ * Рамка кабинета (spec п. 12): одна строка выпадающих списков (Группа · Глава · Наряд · [Задание] · Период [даты]) и вкладки.
+ * Смена области — новый адрес (кнопка «Назад» работает), вкладки несут область с собой.
  */
 export function cabinetFrame(c: Ctx, o: { tab: TabId | null; sc: TScope; outline: Outline; groups: TGroup[]; path: string; keep?: Record<string, string>; note?: string | null }): HTMLElement {
   const { sc, outline, groups } = o;
@@ -101,44 +142,41 @@ export function cabinetFrame(c: Ctx, o: { tab: TabId | null; sc: TScope; outline
     saveScope(next);
     location.hash = scopeHref(o.path, next, o.keep);
   };
+  void c;
   const gSel = h("select", { id: "sc-group", onchange: () => go({ ...sc, g: gSel.value === "all" ? "all" : Number(gSel.value) }) },
-    h("option", { value: "all", selected: sc.g === "all" }, "все группы"),
+    h("option", { value: "all", selected: sc.g === "all" }, "Все группы"),
     groups.map((g) => h("option", { value: String(g.id), selected: sc.g === g.id }, g.name))) as HTMLSelectElement;
   const chSel = h("select", { id: "sc-ch", onchange: () => go({ ...sc, ch: chSel.value, wo: null, task: null }) },
-    outline.chapters.map((x) => h("option", { value: x.id, selected: x.id === sc.ch }, `Глава ${x.no} · ${shortT(x.title, 34)}`)),
-    outline.soon.length ? h("optgroup", { label: "Скоро" }, outline.soon.map((x) => h("option", { value: `soon-${x.no}`, disabled: true }, `Глава ${x.no} · ${shortT(x.title, 30)} — скоро`))) : null) as HTMLSelectElement;
+    outline.chapters.map((x) => h("option", { value: x.id, selected: x.id === sc.ch }, `Глава ${x.no} · ${shortT(x.title, 34)}`))) as HTMLSelectElement;
   const ch = outline.chapters.find((x) => x.id === sc.ch);
   const woSel = h("select", { id: "sc-wo", onchange: () => go({ ...sc, wo: woSel.value || null, task: null }) },
-    h("option", { value: "", selected: !sc.wo }, "все наряды"),
+    h("option", { value: "", selected: !sc.wo }, "Все наряды"),
     (ch?.workOrders ?? []).map((w) => h("option", { value: w.id, selected: w.id === sc.wo }, `${w.no} · ${shortT(w.title, 30)}`))) as HTMLSelectElement;
   const wo = woOf(outline, sc);
-  const tSel = h("select", { id: "sc-task", disabled: !wo, onchange: () => go({ ...sc, task: tSel.value || null }) },
-    h("option", { value: "", selected: !sc.task }, wo ? "все задания наряда" : "сначала выбери наряд"),
-    (wo?.tasks ?? []).map((t) => h("option", { value: t.key, selected: t.key === sc.task }, `№${t.no} · ${t.type} · ${shortT(t.title, 40)}`))) as HTMLSelectElement;
-  const from = h("input", { id: "sc-from", type: "date", value: sc.from ?? "", max: sc.to ?? undefined, onchange: () => go({ ...sc, from: from.value || null }) }) as HTMLInputElement;
-  const to = h("input", { id: "sc-to", type: "date", value: sc.to ?? "", min: sc.from ?? undefined, onchange: () => go({ ...sc, to: to.value || null }) }) as HTMLInputElement;
+  const tSel = wo ? h("select", { id: "sc-task", onchange: () => go({ ...sc, task: tSel!.value || null }) },
+    h("option", { value: "", selected: !sc.task }, "Все задания"),
+    wo.tasks.map((t) => h("option", { value: t.key, selected: t.key === sc.task }, `№${t.no} · ${shortT(t.title, 40)}`))) as HTMLSelectElement : null;
   const today = new Date();
-  const preset = (label: string, days: number | null) => {
-    const f = days == null ? null : isoDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days));
-    const t = days == null ? null : isoDay(today);
-    const on = sc.from === f && sc.to === t;
-    return h("button", { type: "button", class: `chip-btn ${on ? "on" : ""}`, "aria-pressed": String(on), onclick: () => go({ ...sc, from: f, to: t }) }, label);
-  };
-  const period = h("div", { class: "sc-period", role: "group", "aria-labelledby": "sc-period-l" },
-    h("div", { class: "sc-ph" }, h("span", { class: "field-label", id: "sc-period-l" }, "Период"),
-      h("div", { class: "sc-presets" }, preset("сегодня", 0), preset("7 дн.", 6), preset("30 дн.", 29), preset("всё", null))),
-    h("div", { class: "sc-dates" }, h("label", { class: "sr-only", for: "sc-from" }, "Период с (по Москве)"), from, h("span", { "aria-hidden": "true" }, "–"), h("label", { class: "sr-only", for: "sc-to" }, "по"), to));
-  const crumb = h("p", { class: "sc-sum mono", role: "status" }, icon("target"), h("span", {}, "Проверяю: ", h("strong", {}, scopeText(sc, outline, groups))),
-    sc.task || sc.wo ? h("a", { href: scopeHref(o.path, { ...sc, task: null, wo: sc.task ? sc.wo : null }, o.keep), class: "sc-up" }, sc.task ? "↑ весь наряд" : "↑ вся глава") : null,
-    (sc.wo || sc.from || sc.to || sc.g !== "all") ? btn("Сбросить выбор", { kind: "link", onclick: () => go({ ...DEFAULT_SCOPE, ch: sc.ch }) }) : null);
+  const per = periodOf(sc, today);
+  const back = (n: number) => isoDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() - n));
+  const pSel = h("select", { id: "sc-period", onchange: () => {
+    const v = pSel.value as PeriodId;
+    const t = isoDay(today);
+    if (v === "all") go({ ...sc, from: null, to: null });
+    else if (v === "today") go({ ...sc, from: t, to: t });
+    else if (v === "7") go({ ...sc, from: back(6), to: t });
+    else if (v === "30") go({ ...sc, from: back(29), to: t });
+    else go({ ...sc, from: back(13), to: t });
+  } }, ([["all", "Всё время"], ["today", "Сегодня"], ["7", "7 дней"], ["30", "30 дней"], ["custom", "Свои даты…"]] as [PeriodId, string][])
+    .map(([v, t]) => h("option", { value: v, selected: v === per }, t))) as HTMLSelectElement;
+  const dates = per === "custom" ? [dateField("sc-from", "С", sc.from, (v) => go({ ...sc, from: v })), dateField("sc-to", "По", sc.to, (v) => go({ ...sc, to: v }))] : [];
   const tabs = h("nav", { class: "cab-tabs", "aria-label": "Разделы кабинета" },
     TABS.map(([id, label, path]) => h("a", { href: scopeHref(path, sc), class: id === o.tab ? "on" : "", "aria-current": id === o.tab ? "page" : false }, label)));
   // адрес всегда несёт область (даже если пришли по пункту шапки «Кабинет» без параметров)
   const want = scopeHref(o.path, sc, o.keep);
-  if (!o.keep && location.hash.split("?")[0] === want.split("?")[0] && location.hash !== want && !/[?&](q|sort|dir|st|flags|behind|page)=/.test(location.hash)) history.replaceState(null, "", want);
+  if (!o.keep && location.hash.split("?")[0] === want.split("?")[0] && location.hash !== want && !/[?&](q|sort|dir|st|page)=/.test(location.hash)) history.replaceState(null, "", want);
   return h("div", { class: "cabinet" },
-    h("h2", { class: "sr-only" }, "Кабинет преподавателя: что проверяем"),
-    h("section", { class: "scope-bar", "aria-label": "Что проверяем: область для всех вкладок кабинета" },
-      field("Группа", gSel), field("Глава", chSel), field("Наряд", woSel), field("Задание", tSel), period),
-    h("div", { class: "cab-nav" }, tabs, crumb), o.note ? h("p", { class: "sc-note small" }, o.note) : "");
+    h("section", { class: `scope-bar ${tSel ? "has-task" : ""} ${dates.length ? "has-dates" : ""}`.trim(), "aria-label": "Что проверяем: область для всех вкладок кабинета" },
+      field("Группа", gSel), field("Глава", chSel), field("Наряд", woSel), tSel ? field("Задание", tSel) : null, field("Период", pSel), ...dates),
+    tabs, o.note ? h("p", { class: "sc-note small" }, o.note) : "");
 }

@@ -1,0 +1,652 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-2.15",
+ "answers": {
+  "t1": {
+   "r0": {
+    "pairs": {
+     "q1": "exp",
+     "q6": "amb",
+     "q9": "amb",
+     "q3": "imp",
+     "q2": "exp"
+    },
+    "defaultError": "E-BUILD-REQ",
+    "okText": "Верно. Неоднозначное уточняют у клиента до начала работы."
+   },
+   "r1": {
+    "pairs": {
+     "q2": "exp",
+     "q1": "exp",
+     "q5": "amb",
+     "q4": "imp",
+     "q3": "imp"
+    },
+    "defaultError": "E-BUILD-REQ",
+    "okText": "Верно. Неоднозначное уточняют у клиента до начала работы."
+   },
+   "r2": {
+    "pairs": {
+     "q1": "exp",
+     "q2": "exp",
+     "q5": "amb",
+     "q6": "amb",
+     "q8": "imp"
+    },
+    "defaultError": "E-BUILD-REQ",
+    "okText": "Верно. Неоднозначное уточняют у клиента до начала работы."
+   },
+   "r3": {
+    "pairs": {
+     "q5": "amb",
+     "q2": "exp",
+     "q9": "amb",
+     "q4": "imp",
+     "q6": "amb"
+    },
+    "defaultError": "E-BUILD-REQ",
+    "okText": "Верно. Неоднозначное уточняют у клиента до начала работы."
+   },
+   "r4": {
+    "pairs": {
+     "q9": "amb",
+     "q3": "imp",
+     "q6": "amb",
+     "q4": "imp",
+     "q5": "amb"
+    },
+    "defaultError": "E-BUILD-REQ",
+    "okText": "Верно. Неоднозначное уточняют у клиента до начала работы."
+   }
+  },
+  "t2": {
+   "p00": {
+    "correct": [
+     "w1200"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (170 + 575 + 100) = 1098,5 Вт → 1200 Вт; рекомендация 1000 Вт; берём 1200 Вт."
+   },
+   "p01": {
+    "correct": [
+     "w1200"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (125 + 575 + 100) = 1 040 Вт → 1200 Вт; рекомендация 1000 Вт; берём 1200 Вт."
+   },
+   "p02": {
+    "correct": [
+     "w1000"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (88 + 575 + 100) = 991,9 Вт → 1000 Вт; рекомендация 1000 Вт; берём 1000 Вт."
+   },
+   "p03": {
+    "correct": [
+     "w1200"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (230 + 575 + 100) = 1176,5 Вт → 1200 Вт; рекомендация 1000 Вт; берём 1200 Вт."
+   },
+   "p04": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (88 + 360 + 100) = 712,4 Вт → 750 Вт; рекомендация 850 Вт; берём 850 Вт."
+   },
+   "p05": {
+    "correct": [
+     "w1000"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (230 + 360 + 100) = 897 Вт → 1000 Вт; рекомендация 850 Вт; берём 1000 Вт."
+   },
+   "p06": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (105 + 360 + 100) = 734,5 Вт → 750 Вт; рекомендация 850 Вт; берём 850 Вт."
+   },
+   "p07": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (125 + 360 + 100) = 760,5 Вт → 850 Вт; рекомендация 850 Вт; берём 850 Вт."
+   },
+   "p08": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (105 + 300 + 100) = 656,5 Вт → 750 Вт; рекомендация 750 Вт; берём 750 Вт."
+   },
+   "p09": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (88 + 300 + 100) = 634,4 Вт → 650 Вт; рекомендация 750 Вт; берём 750 Вт."
+   },
+   "p10": {
+    "correct": [
+     "w750"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (65 + 300 + 100) = 604,5 Вт → 650 Вт; рекомендация 750 Вт; берём 750 Вт."
+   },
+   "p11": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (230 + 300 + 100) = 819 Вт → 850 Вт; рекомендация 750 Вт; берём 850 Вт."
+   },
+   "p12": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (88 + 250 + 100) = 569,4 Вт → 650 Вт; рекомендация 650 Вт; берём 650 Вт."
+   },
+   "p13": {
+    "correct": [
+     "w850"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (250 + 250 + 100) = 780 Вт → 850 Вт; рекомендация 650 Вт; берём 850 Вт."
+   },
+   "p14": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (105 + 250 + 100) = 591,5 Вт → 650 Вт; рекомендация 650 Вт; берём 650 Вт."
+   },
+   "p15": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (65 + 250 + 100) = 539,5 Вт → 550 Вт; рекомендация 650 Вт; берём 650 Вт."
+   },
+   "p16": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (65 + 145 + 100) = 403 Вт → 450 Вт; рекомендация 550 Вт; берём 550 Вт."
+   },
+   "p17": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (88 + 145 + 100) = 432,9 Вт → 450 Вт; рекомендация 550 Вт; берём 550 Вт."
+   },
+   "p18": {
+    "correct": [
+     "w550"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w650": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (125 + 145 + 100) = 481 Вт → 550 Вт; рекомендация 550 Вт; берём 550 Вт."
+   },
+   "p19": {
+    "correct": [
+     "w650"
+    ],
+    "errors": {
+     "w450": "E-BUILD-PSU2",
+     "w550": "E-BUILD-PSU2",
+     "w750": "E-BUILD-PSU2",
+     "w850": "E-BUILD-PSU2",
+     "w1000": "E-BUILD-PSU2",
+     "w1200": "E-BUILD-PSU2"
+    },
+    "defaultError": "E-BUILD-PSU2",
+    "okText": "Верно. Расчёт 1,3 × (230 + 145 + 100) = 617,5 Вт → 650 Вт; рекомендация 550 Вт; берём 650 Вт."
+   }
+  },
+  "t3": {
+   "b0": {
+    "correct": [
+     "gpu"
+    ],
+    "errors": {
+     "cpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   },
+   "b1": {
+    "correct": [
+     "gpu"
+    ],
+    "errors": {
+     "cpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   },
+   "b2": {
+    "correct": [
+     "gpu"
+    ],
+    "errors": {
+     "cpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   },
+   "b3": {
+    "correct": [
+     "cpu"
+    ],
+    "errors": {
+     "gpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   },
+   "b4": {
+    "correct": [
+     "cpu"
+    ],
+    "errors": {
+     "gpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   },
+   "b5": {
+    "correct": [
+     "cpu"
+    ],
+    "errors": {
+     "gpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   },
+   "b6": {
+    "correct": [
+     "gpu"
+    ],
+    "errors": {
+     "cpu": "E-BUILD-BOTTLENECK",
+     "psu": "E-BUILD-BOTTLENECK",
+     "none": "E-BUILD-BOTTLENECK"
+    },
+    "defaultError": "E-BUILD-BOTTLENECK",
+    "okText": "Верно. Проверка: снизь разрешение; если кадров почти не прибавилось, упор в процессор."
+   }
+  },
+  "t4": {
+   "o0": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   },
+   "o1": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   },
+   "o2": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   },
+   "o3": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   },
+   "o4": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   },
+   "o5": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   },
+   "o6": {
+    "correct": [
+     "next"
+    ],
+    "errors": {
+     "later": "E-BUILD-ORDER",
+     "prev": "E-BUILD-ORDER"
+    },
+    "defaultError": "E-BUILD-ORDER",
+    "okText": "Верно. На столе ставят то, что неудобно делать в корпусе, потом переходят к корпусу."
+   }
+  },
+  "t5": {
+   "n1": {
+    "cause": "c_mb",
+    "action": "a_mb",
+    "mustInspect": [
+     "cable"
+    ],
+    "facts": {
+     "cable": {
+      "text": "Кабель HDMI вставлен в разъём на задней панели платы.",
+      "norm": false
+     },
+     "ram": {
+      "text": "Модули в A2 и B2 до щелчка.",
+      "norm": true
+     },
+     "gpu": {
+      "text": "Карта вставлена, питание подключено.",
+      "norm": true
+     },
+     "psu": {
+      "text": "Выключатель в положении I, 24-pin и EPS на месте.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Индикаторы не горят, POST пройден.",
+      "norm": true
+     }
+    },
+    "errors": {
+     "c_ram": "E-BOOT-DIMM",
+     "a_ram": "E-BOOT-DIMM",
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "c_dead": "E-DIAG-REPLACE",
+     "a_new": "E-DIAG-REPLACE",
+     "a_os": "E-DIAG-WRONG"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром, замена деталей не понадобилась."
+   },
+   "n2": {
+    "cause": "c_gpu",
+    "action": "a_gpu",
+    "mustInspect": [
+     "gpu",
+     "leds"
+    ],
+    "facts": {
+     "cable": {
+      "text": "Кабель DisplayPort в видеокарте.",
+      "norm": true
+     },
+     "ram": {
+      "text": "Память на месте.",
+      "norm": true
+     },
+     "gpu": {
+      "text": "Разъём питания 12V-2x6 на карте пустой.",
+      "norm": false
+     },
+     "psu": {
+      "text": "БП включён, 24-pin и EPS на месте.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Горит VGA.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_ram": "E-BOOT-DIMM",
+     "a_ram": "E-BOOT-DIMM",
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "c_dead": "E-DIAG-REPLACE",
+     "a_new": "E-DIAG-REPLACE",
+     "a_os": "E-DIAG-WRONG"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром, замена деталей не понадобилась."
+   },
+   "n3": {
+    "cause": "c_ram",
+    "action": "a_ram",
+    "mustInspect": [
+     "ram",
+     "leds"
+    ],
+    "facts": {
+     "cable": {
+      "text": "Кабель в видеокарте.",
+      "norm": true
+     },
+     "ram": {
+      "text": "Второй модуль сидит с перекосом, одна защёлка открыта.",
+      "norm": false
+     },
+     "gpu": {
+      "text": "Карта и питание на месте.",
+      "norm": true
+     },
+     "psu": {
+      "text": "БП включён.",
+      "norm": true
+     },
+     "leds": {
+      "text": "Горит DRAM.",
+      "norm": false
+     }
+    },
+    "errors": {
+     "c_psu": "E-BOOT-PSU",
+     "a_psu": "E-BOOT-PSU",
+     "c_dead": "E-DIAG-REPLACE",
+     "a_new": "E-DIAG-REPLACE",
+     "a_os": "E-DIAG-WRONG"
+    },
+    "defaultError": "E-DIAG-WRONG",
+    "okText": "Верно. Причина найдена осмотром, замена деталей не понадобилась."
+   }
+  }
+ }
+}

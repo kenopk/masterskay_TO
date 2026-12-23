@@ -1,0 +1,554 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "wo-2.10",
+ "answers": {
+  "t1": {
+   "a0": {
+    "number": {
+     "value": 3.516,
+     "tol": 0.1
+    },
+    "errors": {
+     "3,7": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 1280 × 720 × 4 = 3 686 400 байт ≈ 3 5 МиБ."
+   },
+   "b0": {
+    "number": {
+     "value": 2.637,
+     "tol": 0.1
+    },
+    "errors": {
+     "2,8": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 1280 × 720 × 3 = 2 764 800 байт ≈ 2 6 МиБ."
+   },
+   "a1": {
+    "number": {
+     "value": 5.493,
+     "tol": 0.1
+    },
+    "errors": {
+     "5,8": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 1600 × 900 × 4 = 5 760 000 байт ≈ 5 5 МиБ."
+   },
+   "b1": {
+    "number": {
+     "value": 4.12,
+     "tol": 0.1
+    },
+    "errors": {
+     "4,3": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 1600 × 900 × 3 = 4 320 000 байт ≈ 4 1 МиБ."
+   },
+   "a2": {
+    "number": {
+     "value": 7.91,
+     "tol": 0.1
+    },
+    "errors": {
+     "8,3": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 1920 × 1080 × 4 = 8 294 400 байт ≈ 7 9 МиБ."
+   },
+   "b2": {
+    "number": {
+     "value": 5.933,
+     "tol": 0.1
+    },
+    "errors": {
+     "6,2": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 1920 × 1080 × 3 = 6 220 800 байт ≈ 5 9 МиБ."
+   },
+   "a3": {
+    "number": {
+     "value": 10.547,
+     "tol": 0.1
+    },
+    "errors": {
+     "11,1": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 2560 × 1080 × 4 = 11 059 200 байт ≈ 10 5 МиБ."
+   },
+   "b3": {
+    "number": {
+     "value": 7.91,
+     "tol": 0.1
+    },
+    "errors": {
+     "8,3": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 2560 × 1080 × 3 = 8 294 400 байт ≈ 7 9 МиБ."
+   },
+   "a4": {
+    "number": {
+     "value": 14.062,
+     "tol": 0.1
+    },
+    "errors": {
+     "14,7": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 2560 × 1440 × 4 = 14 745 600 байт ≈ 14 1 МиБ."
+   },
+   "b4": {
+    "number": {
+     "value": 10.547,
+     "tol": 0.1
+    },
+    "errors": {
+     "11,1": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 2560 × 1440 × 3 = 11 059 200 байт ≈ 10 5 МиБ."
+   },
+   "a5": {
+    "number": {
+     "value": 18.896,
+     "tol": 0.1
+    },
+    "errors": {
+     "19,8": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 3440 × 1440 × 4 = 19 814 400 байт ≈ 18 9 МиБ."
+   },
+   "b5": {
+    "number": {
+     "value": 14.172,
+     "tol": 0.1
+    },
+    "errors": {
+     "14,9": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 3440 × 1440 × 3 = 14 860 800 байт ≈ 14 2 МиБ."
+   },
+   "a6": {
+    "number": {
+     "value": 31.641,
+     "tol": 0.1
+    },
+    "errors": {
+     "33,2": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 3840 × 2160 × 4 = 33 177 600 байт ≈ 31 6 МиБ."
+   },
+   "b6": {
+    "number": {
+     "value": 23.73,
+     "tol": 0.1
+    },
+    "errors": {
+     "24,9": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 3840 × 2160 × 3 = 24 883 200 байт ≈ 23 7 МиБ."
+   },
+   "a7": {
+    "number": {
+     "value": 56.25,
+     "tol": 0.1
+    },
+    "errors": {
+     "59": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 5120 × 2880 × 4 = 58 982 400 байт ≈ 56 2 МиБ."
+   },
+   "b7": {
+    "number": {
+     "value": 42.188,
+     "tol": 0.1
+    },
+    "errors": {
+     "44,2": "E-GPU-FRAME"
+    },
+    "defaultError": "E-GPU-FRAME",
+    "okText": "Верно. 5120 × 2880 × 3 = 44 236 800 байт ≈ 42 2 МиБ."
+   }
+  },
+  "t2": {
+   "w00": {
+    "number": {
+     "value": 560.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "4480": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 320 ÷ 8 × 14 = 560 ГБ/с."
+   },
+   "w01": {
+    "number": {
+     "value": 720.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "5760": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 320 ÷ 8 × 18 = 720 ГБ/с."
+   },
+   "w02": {
+    "number": {
+     "value": 168.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "1344": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 64 ÷ 8 × 21 = 168 ГБ/с."
+   },
+   "w03": {
+    "number": {
+     "value": 280.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "2240": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 160 ÷ 8 × 14 = 280 ГБ/с."
+   },
+   "w04": {
+    "number": {
+     "value": 256.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "2048": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 128 ÷ 8 × 16 = 256 ГБ/с."
+   },
+   "w05": {
+    "number": {
+     "value": 1792.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "14336": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 512 ÷ 8 × 28 = 1 792 ГБ/с."
+   },
+   "w06": {
+    "number": {
+     "value": 360.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "2880": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 96 ÷ 8 × 30 = 360 ГБ/с."
+   },
+   "w07": {
+    "number": {
+     "value": 336.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "2688": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 96 ÷ 8 × 28 = 336 ГБ/с."
+   },
+   "w08": {
+    "number": {
+     "value": 384.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "3072": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 128 ÷ 8 × 24 = 384 ГБ/с."
+   },
+   "w09": {
+    "number": {
+     "value": 352.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "2816": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 128 ÷ 8 × 22 = 352 ГБ/с."
+   },
+   "w10": {
+    "number": {
+     "value": 192.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "1536": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 96 ÷ 8 × 16 = 192 ГБ/с."
+   },
+   "w11": {
+    "number": {
+     "value": 504.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "4032": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 192 ÷ 8 × 21 = 504 ГБ/с."
+   },
+   "w12": {
+    "number": {
+     "value": 512.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "4096": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 256 ÷ 8 × 16 = 512 ГБ/с."
+   },
+   "w13": {
+    "number": {
+     "value": 336.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "2688": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 192 ÷ 8 × 14 = 336 ГБ/с."
+   },
+   "w14": {
+    "number": {
+     "value": 960.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "7680": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 256 ÷ 8 × 30 = 960 ГБ/с."
+   },
+   "w15": {
+    "number": {
+     "value": 240.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "1920": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 64 ÷ 8 × 30 = 240 ГБ/с."
+   },
+   "w16": {
+    "number": {
+     "value": 480.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "3840": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 192 ÷ 8 × 20 = 480 ГБ/с."
+   },
+   "w17": {
+    "number": {
+     "value": 112.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "896": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 64 ÷ 8 × 14 = 112 ГБ/с."
+   },
+   "w18": {
+    "number": {
+     "value": 400.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "3200": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 160 ÷ 8 × 20 = 400 ГБ/с."
+   },
+   "w19": {
+    "number": {
+     "value": 672.0,
+     "tol": 0.5
+    },
+    "errors": {
+     "5376": "E-GPU-BW-NO8"
+    },
+    "defaultError": "E-GPU-BW",
+    "okText": "Верно. 192 ÷ 8 × 28 = 672 ГБ/с."
+   }
+  },
+  "t3": {
+   "p0": {
+    "number": {
+     "value": 75,
+     "tol": 0
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт = 75 Вт."
+   },
+   "p1": {
+    "number": {
+     "value": 150,
+     "tol": 0
+    },
+    "errors": {
+     "75": "E-GPU-NOSLOT"
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт + 75 = 150 Вт."
+   },
+   "p2": {
+    "number": {
+     "value": 225,
+     "tol": 0
+    },
+    "errors": {
+     "150": "E-GPU-NOSLOT"
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт + 150 = 225 Вт."
+   },
+   "p3": {
+    "number": {
+     "value": 300,
+     "tol": 0
+    },
+    "errors": {
+     "225": "E-GPU-NOSLOT"
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт + 75 + 150 = 300 Вт."
+   },
+   "p4": {
+    "number": {
+     "value": 375,
+     "tol": 0
+    },
+    "errors": {
+     "300": "E-GPU-NOSLOT"
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт + 150 + 150 = 375 Вт."
+   },
+   "p5": {
+    "number": {
+     "value": 525,
+     "tol": 0
+    },
+    "errors": {
+     "450": "E-GPU-NOSLOT"
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт + 150 + 150 + 150 = 525 Вт."
+   },
+   "p6": {
+    "number": {
+     "value": 225,
+     "tol": 0
+    },
+    "errors": {
+     "150": "E-GPU-NOSLOT"
+    },
+    "defaultError": "E-GPU-POWER",
+    "okText": "Верно. Слот 75 Вт + 75 + 75 = 225 Вт."
+   }
+  },
+  "t4": {
+   "i1": {
+    "correct": [
+     "dgpu"
+    ],
+    "defaultError": "E-GPU-KIND",
+    "okText": "Верно. Индекс F значит без встроенной графики: без видеокарты изображения не будет."
+   },
+   "i2": {
+    "correct": [
+     "weaker"
+    ],
+    "defaultError": "E-GPU-KIND",
+    "okText": "Верно. Сравнивают только карты одного формата."
+   },
+   "i3": {
+    "correct": [
+     "pro"
+    ],
+    "defaultError": "E-GPU-KIND",
+    "okText": "Верно. Сертифицированные драйверы и ECC есть у профессиональных карт."
+   },
+   "i4": {
+    "correct": [
+     "card"
+    ],
+    "defaultError": "E-GPU-KIND",
+    "okText": "Верно. Разъёмы платы при установленной карте обычно не дают изображения."
+   }
+  },
+  "t5": {
+   "h0": {
+    "pairs": {
+     "fb": "fb_r",
+     "vga": "vga_r",
+     "voodoo": "voodoo_r",
+     "gf256": "gf_r"
+    },
+    "defaultError": "E-GPU-HIST",
+    "okText": "Верно. Работа по рисованию постепенно перешла с процессора на карту."
+   },
+   "h1": {
+    "pairs": {
+     "vga": "vga_r",
+     "voodoo": "voodoo_r",
+     "gf256": "gf_r",
+     "pcie": "pcie_r"
+    },
+    "defaultError": "E-GPU-HIST",
+    "okText": "Верно. Работа по рисованию постепенно перешла с процессора на карту."
+   },
+   "h2": {
+    "pairs": {
+     "voodoo": "voodoo_r",
+     "gf256": "gf_r",
+     "pcie": "pcie_r",
+     "rt": "rt_r"
+    },
+    "defaultError": "E-GPU-HIST",
+    "okText": "Верно. Работа по рисованию постепенно перешла с процессора на карту."
+   },
+   "h3": {
+    "pairs": {
+     "voodoo": "voodoo_r",
+     "gf256": "gf_r",
+     "pcie": "pcie_r",
+     "rt": "rt_r"
+    },
+    "defaultError": "E-GPU-HIST",
+    "okText": "Верно. Работа по рисованию постепенно перешла с процессора на карту."
+   }
+  }
+ }
+}

@@ -19,6 +19,7 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -43,6 +44,206 @@ def opaque(prefix: str, *parts: str) -> str:
     return prefix + hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:6]
 
 
+# ---------- лекции: Markdown-подмножество → JSON-блоки (content/SCHEMA.md §9, CONTRACT.md §12.4) ----------
+LECTURE_ID_RX = re.compile(r"^(\d+)\.(\d+)$")
+LECTURE_REF_RX = re.compile(r"Лекци[яи]\s+(\d+\.\d+)(?:\s*,\s*п\.\s*(\d+))?")
+_INLINE_RX = re.compile(r"`([^`]+)`|\*\*(.+?)\*\*|(?<![*\w])\*(?!\s)([^*]+?)(?<!\s)\*(?![*\w])")
+_FORBIDDEN_MD = [(re.compile(r"!\[[^\]]*\]\("), "картинки не поддерживаются"),
+                 (re.compile(r"\[[^\]]+\]\([^)]*\)"), "ссылки [..](..) не поддерживаются"),
+                 (re.compile(r"</?[A-Za-z][A-Za-z0-9]*(\s[^<>]*)?/?>"), "HTML не поддерживается")]
+
+
+def md_inline(text: str) -> list:
+    """Строка → [str | {b} | {i} | {code}]; соседние строки склеены."""
+    out: list = []
+
+    def add(x):
+        if isinstance(x, str) and out and isinstance(out[-1], str):
+            out[-1] += x
+        elif x != "":
+            out.append(x)
+    pos = 0
+    for m in _INLINE_RX.finditer(text):
+        add(text[pos:m.start()])
+        if m.group(1) is not None:
+            add({"code": m.group(1)})
+        elif m.group(2) is not None:
+            add({"b": m.group(2)})
+        else:
+            add({"i": m.group(3)})
+        pos = m.end()
+    add(text[pos:])
+    return out
+
+
+def _cells(line: str) -> list[str]:
+    t = line.strip()
+    if t.startswith("|"):
+        t = t[1:]
+    if t.endswith("|"):
+        t = t[:-1]
+    return [c.strip() for c in t.split("|")]
+
+
+def parse_lecture(text: str, lec_id: str, where: str) -> tuple[dict, list[str], list[str]]:
+    """Разбор лекции. Возвращает (лекция, ошибки, предупреждения)."""
+    errors: list[str] = []
+    warns: list[str] = []
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if not lines or not lines[0].startswith("# "):
+        return {}, [f"{where}: первая строка — «# Лекция {lec_id}. Название»"], warns
+    head = lines[0][2:].strip()
+    m = re.match(r"^Лекция\s+(\d+\.\d+)\.?\s*(.*)$", head)
+    title = head
+    if m:
+        title = m.group(2).strip() or head
+        if m.group(1) != lec_id:
+            warns.append(f"{where}: в заголовке «Лекция {m.group(1)}», а файл {lec_id}.md")
+    status = None
+    i = 1
+    while i < len(lines) and not lines[i].strip():
+        i += 1
+    if i < len(lines) and re.match(r"^>\s*Статус\s*:", lines[i]):
+        status = lines[i].split(":", 1)[1].strip() or None
+        i += 1
+    intro: list = []
+    sections: list[dict] = []
+    questions: list = []
+    cur = intro           # куда складываем блоки
+    in_questions = False
+    para: list[str] = []
+    lst: dict | None = None
+    table: list[list[str]] | None = None
+    code: list[str] | None = None
+
+    def flush():
+        nonlocal para, lst, table
+        if para:
+            cur.append({"t": "p", "text": md_inline(" ".join(x.strip() for x in para))})
+            para = []
+        if lst is not None:
+            if in_questions:
+                questions.extend(lst["items"])
+            else:
+                cur.append(lst)
+            lst = None
+        if table is not None:
+            rows = table
+            head_row, body = rows[0], rows[1:]
+            if body and all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) for c in body[0] if c) and body[0]:
+                body = body[1:]
+            else:
+                warns.append(f"{where}: у таблицы нет строки |---| после шапки — первая строка считается шапкой")
+            cur.append({"t": "table", "head": [md_inline(c) for c in head_row],
+                        "rows": [[md_inline(c) for c in r] for r in body]})
+            table = None
+
+    for n, raw in enumerate(lines[i:], start=i + 1):
+        line = raw.rstrip()
+        if code is not None:
+            if line.strip().startswith("```"):
+                cur.append({"t": "code", "text": "\n".join(code)})
+                code = None
+            else:
+                code.append(raw)
+            continue
+        if line.strip().startswith("```"):
+            flush()
+            code = []
+            continue
+        for rx, msg in _FORBIDDEN_MD:
+            if rx.search(line):
+                errors.append(f"{where}:{n}: {msg}")
+        if not line.strip():
+            flush()
+            continue
+        if line.startswith("# "):
+            errors.append(f"{where}:{n}: заголовок «# » бывает только в первой строке")
+            continue
+        if line.startswith("####"):
+            errors.append(f"{where}:{n}: уровни заголовков — только ## и ###")
+            continue
+        if line.startswith("## "):
+            flush()
+            h = line[3:].strip()
+            if re.match(r"^Контрольные вопросы", h, re.I):
+                in_questions = True
+                cur = []  # абзацы раздела вопросов не показываем как раздел
+                continue
+            in_questions = False
+            hm = re.match(r"^(\d+)\.?\s+(.+)$", h)
+            no = hm.group(1) if hm else None
+            sid = f"{lec_id}-p{no}" if no else f"{lec_id}-s{len(sections) + 1}"
+            if any(x["id"] == sid for x in sections):
+                errors.append(f"{where}:{n}: повтор пункта {no}")
+            sections.append({"id": sid, "no": no, "title": hm.group(2).strip() if hm else h, "blocks": []})
+            cur = sections[-1]["blocks"]
+            continue
+        if line.startswith("### "):
+            flush()
+            h = line[4:].strip()
+            hm = re.match(r"^(\d+(?:\.\d+)+)\.?\s+(.+)$", h)
+            no = hm.group(1) if hm else None
+            cur.append({"t": "h3", "id": f"{lec_id}-p{no.replace('.', '-')}" if no else None, "no": no,
+                        "text": md_inline(hm.group(2) if hm else h)})
+            continue
+        if line.lstrip().startswith("|"):
+            if table is None:
+                flush()
+                table = []
+            table.append(_cells(line))
+            continue
+        lm = re.match(r"^(\s*)([-*]|\d+[.)])\s+(.*)$", line)
+        if lm:
+            kind = "ol" if lm.group(2)[0].isdigit() else "ul"
+            if lm.group(1):
+                warns.append(f"{where}:{n}: вложенные списки не поддерживаются — пункт поднят на уровень выше")
+            if para:
+                flush()
+            if lst is None or lst["t"] != kind:
+                if lst is not None:
+                    flush()
+                lst = {"t": kind, "items": []}
+            lst["items"].append(md_inline(lm.group(3).strip()))
+            continue
+        if lst is not None and raw[:1] in (" ", "\t"):  # продолжение пункта списка
+            lst["items"][-1] = md_inline(_plain(lst["items"][-1]) + " " + line.strip())
+            continue
+        if line.startswith(">"):
+            flush()
+            cur.append({"t": "note", "text": md_inline(line.lstrip("> ").strip())})
+            continue
+        if table is not None or lst is not None:
+            flush()
+        para.append(line)
+    if code is not None:
+        errors.append(f"{where}: не закрыт блок ```")
+    flush()
+    if not sections:
+        warns.append(f"{where}: нет разделов «## N. Название»")
+    if not questions:
+        warns.append(f"{where}: нет раздела «## Контрольные вопросы» со списком")
+    return {"id": lec_id, "title": title, "status": status, "intro": intro, "sections": sections,
+            "questions": questions}, errors, warns
+
+
+def _plain(inl: list) -> str:
+    """Обратно в разметку (для склейки продолжения пункта списка)."""
+    out = []
+    for x in inl:
+        if isinstance(x, str):
+            out.append(x)
+        elif "b" in x:
+            out.append(f"**{x['b']}**")
+        elif "i" in x:
+            out.append(f"*{x['i']}*")
+        else:
+            out.append(f"`{x['code']}`")
+    return "".join(out)
+
+
 class Build:
     def __init__(self, content: Path):
         self.content = content
@@ -54,6 +255,7 @@ class Build:
         self.few: list[str] = []  # задания, где экземпляров меньше цели
         self.error_codes: dict[str, dict] = {}  # chapter-N/errors.json (МЕТОДИСТ): код → {what, takt{1,2,3}, lecture}
         self.oral: dict[str, dict] = {}         # chapter-N/oral.json: глава → {pick, questions[{id, task, text}]}
+        self.lectures: dict[str, dict] = {}     # chapter-N/lectures/N.M.md (МЕТОДИСТЫ): id → лекция JSON-блоками
 
     def err(self, where: str, msg: str) -> None:
         self.errors.append(f"ОШИБКА {where}: {msg}")
@@ -248,6 +450,90 @@ class Build:
         return pub, ans
 
     # ---------- весь банк ----------
+    # ---------- лекции ----------
+    def build_lectures(self, bank: dict, chapters: list[dict]) -> list[dict]:
+        """content/chapter-N/lectures/N.M.md → self.lectures; возвращает список глав с карточками лекций."""
+        by_no = {c["no"]: c for c in chapters}
+        plan = {p["no"]: p for p in bank.get("plan", [])}
+        out = []
+        dirs = []
+        for d in self.content.glob("chapter-*/lectures"):
+            m = re.fullmatch(r"chapter-(\d+)", d.parent.name)
+            if m and d.is_dir():
+                dirs.append((int(m.group(1)), d))
+        for no, d in sorted(dirs):
+            ch = by_no.get(no)
+            cid = ch["id"] if ch else f"ch{no}"
+            wo_ids = {w["id"] for w in ch["workOrders"]} if ch else set()
+            files = []
+            for f in d.glob("*.md"):
+                m = LECTURE_ID_RX.fullmatch(f.stem)
+                rel = f"{d.parent.name}/lectures/{f.name}"
+                if not m:
+                    self.err(rel, "имя файла лекции — N.M.md (например 1.3.md)")
+                    continue
+                if int(m.group(1)) != no:
+                    self.err(rel, f"лекция {f.stem} лежит в главе {no}")
+                    continue
+                files.append((int(m.group(2)), f, rel))
+            cards = []
+            for _, f, rel in sorted(files):
+                try:
+                    text = f.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    self.err(rel, "файл не в UTF-8")
+                    continue
+                lec, errs, warns = parse_lecture(text, f.stem, rel)
+                self.errors.extend(f"ОШИБКА {e}" for e in errs)
+                self.warnings.extend(f"внимание {w}" for w in warns)
+                if not lec:
+                    continue
+                wo = f"wo-{f.stem}" if f"wo-{f.stem}" in wo_ids else None
+                lec = {"id": f.stem, "chapterId": cid, "no": f.stem, "workOrderId": wo, **{k: v for k, v in lec.items() if k != "id"}}
+                self.lectures[f.stem] = lec
+                cards.append({"id": f.stem, "no": f.stem, "title": lec["title"], "status": lec["status"],
+                              "workOrderId": wo, "sections": [{"id": x["id"], "no": x["no"], "title": x["title"]}
+                                                              for x in lec["sections"]],
+                              "questionCount": len(lec["questions"])})
+            if cards:
+                p = plan.get(no, {})
+                out.append({"id": cid, "no": no, "title": ch["title"] if ch else p.get("title", f"Глава {no}"),
+                            "state": "open" if ch else p.get("state", "soon"), "lectures": cards})
+        return out
+
+    def lecture_ref(self, ref):
+        """«Лекция 1.3, п. 4 «…»» → + lectureId/anchor (пункт — по номеру, иначе по названию в «»)."""
+        if not isinstance(ref, dict) or not isinstance(ref.get("label"), str):
+            return ref
+        m = LECTURE_REF_RX.search(ref["label"])
+        lec = self.lectures.get(m.group(1)) if m else None
+        anchor = None
+        if lec:
+            if m.group(2):
+                anchor = next((x["id"] for x in lec["sections"] if x["no"] == m.group(2)), None)
+            if anchor is None:
+                q = re.search(r"«(.+?)»", ref["label"][m.end():])
+                if q:
+                    norm = lambda t: re.sub(r"\s+", " ", t.casefold().replace("ё", "е")).strip()
+                    anchor = next((x["id"] for x in lec["sections"] if norm(x["title"]) == norm(q.group(1))), None)
+        return {**ref, "lectureId": lec["id"] if lec else None, "anchor": anchor}
+
+    def link_lectures(self, chapters: list[dict]) -> None:
+        for t in self.tasks.values():
+            if t.get("lecture"):
+                t["lecture"] = self.lecture_ref(t["lecture"])
+        for e in self.error_codes.values():
+            if e.get("lecture"):
+                e["lecture"] = self.lecture_ref(e["lecture"])
+        for ch in chapters:
+            for sec in ch["sections"]:
+                if sec.get("lecture"):
+                    sec["lecture"] = self.lecture_ref(sec["lecture"])
+                elif sec["id"] in self.lectures:
+                    sec["lecture"] = self.lecture_ref({"label": f"Лекция {sec['id']}", "url": None})
+            for w in ch["workOrders"]:
+                w["lectureId"] = w["no"] if w["no"] in self.lectures else None
+
     def run(self) -> dict:
         bank = self.load("bank.json")
         self.photos = self.load("media/photos.json").get("photos", {})
@@ -282,7 +568,8 @@ class Build:
                     keys.append(key)
                 card = {"id": wo["id"], "no": wo["no"], "section": wo["section"], "title": wo["title"],
                         "client": wo["client"], "request": wo["request"],
-                        "types": sorted({t["type"] for t in wo["tasks"]}), "tasks": keys}
+                        "types": sorted({t["type"] for t in wo["tasks"]}), "tasks": keys,
+                        "draft": any(bool(t.get("draft")) for t in wo["tasks"])}
                 if wo["section"] not in sections:
                     self.err(wo_file, f"нет участка {wo['section']} в chapter.json")
                 else:
@@ -334,7 +621,11 @@ class Build:
                                   "questions": [{k: q[k] for k in ("id", "task", "text") if k in q} for q in qs]}
             chapters.append({"id": cid, "no": ch["no"], "title": ch["title"], "room": ch["room"],
                              "pk": ch["pk"], "sections": list(sections.values()),
+                             # §12.6: черновая глава (плашка «Черновик на проверку») и просмотр без допуска
+                             "draft": ch.get("draft") or None, "preview": bool(ch.get("preview")),
                              "workOrders": wo_cards, **pools})
+        lecture_chapters = self.build_lectures(bank, chapters)
+        self.link_lectures(chapters)
         public_photos = {pid: {"id": pid, "src": f"media/{ph['file']}", "width": ph["width"],
                                "height": ph["height"], "caption": ph["caption"], "credit": ph["credit"]}
                          for pid, ph in self.photos.items() if pid in self.used_photos}
@@ -342,7 +633,8 @@ class Build:
         return {
             "public": {"bankVersion": bank.get("bankVersion", "?"),
                        "builtAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                       "variants": VARIANTS, "chapters": chapters, "plan": bank.get("plan", []), "tasks": self.tasks, "photos": public_photos},
+                       "variants": VARIANTS, "chapters": chapters, "plan": bank.get("plan", []), "tasks": self.tasks, "photos": public_photos,
+                       "lectureChapters": lecture_chapters, "lectures": self.lectures},
             "answers": {"bankVersion": bank.get("bankVersion", "?"), "answers": self.answers, "zones": zones,
                         "errorCodes": self.error_codes, "oral": self.oral},
         }
@@ -377,7 +669,7 @@ def main(argv=None) -> int:
     for pid in b.used_photos:
         f = b.photos[pid]["file"]
         shutil.copy2(Path(a.content) / "media" / f, out / "media" / f)
-    print(f"банк {res['public']['bankVersion']}: заданий {len(b.tasks)}, фото {len(b.used_photos)}, "
+    print(f"банк {res['public']['bankVersion']}: заданий {len(b.tasks)}, фото {len(b.used_photos)}, лекций {len(b.lectures)}, "
           f"предупреждений {len(b.warnings)} → {out}")
     return 0
 

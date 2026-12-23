@@ -2,16 +2,18 @@
 // Тот же интерфейс Api и тот же JSON, что у сервера. Логика — DemoServer (mock-server.ts), данные — localStorage
 // (ключ ksik-demo-v1), банк — content/bank.demo.json (С ОТВЕТАМИ: демо, не аттестация).
 import { ApiError } from "./types.ts";
-import type { Action, Api, EventKind, RegisterBody, Response, Scope } from "./types.ts";
+import type { Action, Api, EventKind, Grade, Me, RegisterBody, Response, Scope, StudentPatch } from "./types.ts";
 import type { DemoBank } from "./bank.ts";
 import { DemoServer, emptyStore, sha256hex } from "./mock-server.ts";
 import type { Store } from "./mock-server.ts";
-import { seedDemo } from "./mock-seed.ts";
+import { seedDemo, DEMO_STUDENT, DEMO_TEACHER } from "./mock-seed.ts";
 import { toCsv } from "../core/csv.ts";
 
 export { DEMO_CODE, DEMO_SALT } from "./mock-server.ts";
 export { DEMO_TEACHER, DEMO_STUDENT, SEED_PASSWORD } from "./mock-seed.ts";
 export const STORE_KEY = "ksik-demo-v1";
+/** версия формата Store: другая — демо-данные пересоздаются (v3 — §12: логин без группы, пароль от преподавателя, оценки) */
+export const STORE_VERSION = 3;
 
 /** Хранилище: в браузере localStorage, в тестах Node — память. */
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem?(k: string): void }
@@ -45,7 +47,7 @@ export class MockApi implements Api {
   private load(): Store | null {
     try {
       const s = JSON.parse(this.kv.getItem(STORE_KEY) ?? "null") as Store | null;
-      if (s && s.v === 2) return s;
+      if (s && s.v === STORE_VERSION) return s;
     } catch { /* повреждённое хранилище — начинаем заново */ }
     return null;
   }
@@ -73,7 +75,7 @@ export class MockApi implements Api {
     return p;
   }
 
-  /** Банк демо (для экранов «Источники фото» и «Атлас»). */
+  /** Банк демо (для экрана «Источники фото»). */
   bank(): Promise<DemoBank> { return this.bankP; }
 
   /** «Сбросить демо»: стереть прогресс этого браузера, демо-группы сгенерируются заново. */
@@ -84,7 +86,16 @@ export class MockApi implements Api {
   }
 
   // 4.1
-  login(group: string | null, login: string, password: string) { return this.exec((s) => s.login(group, login, password)); }
+  login(login: string, password: string): Promise<{ user: Me }>;
+  login(group: string | null, login: string, password: string): Promise<{ user: Me }>;
+  login(a: string | null, b: string, c?: string) {
+    const [login, password] = c === undefined ? [a ?? "", b] : [b, c]; // §12.1: группа больше не нужна
+    return this.exec((s) => s.login(login, password));
+  }
+  demoLogin(role: "student" | "teacher") {
+    const d = role === "teacher" ? DEMO_TEACHER : DEMO_STUDENT;
+    return this.login(d.login, d.password);
+  }
   register(body: RegisterBody) { return this.exec((s) => s.register(body)); }
   logout() { return this.exec((s) => { s.st.session = null; return { ok: true as const }; }); }
   me() { return this.exec((s) => { try { return { user: s.me(s.sessionUser()) }; } catch { return null; } }); }
@@ -92,10 +103,17 @@ export class MockApi implements Api {
     return this.exec(async (s) => {
       const u = s.sessionUser();
       if (newPassword.length < 8) throw new ApiError(400, "bad_request", "Новый пароль — не короче 8 символов");
+      if (u.pw !== null && u.pw !== (await sha256hex(_old))) throw new ApiError(401, "bad_credentials", "Старый пароль неверный");
       u.pw = await sha256hex(newPassword); u.mustChange = false;
+      u.teacherPw = null; u.teacherPwAt = null; u.teacherPwBy = null; // §12.2: свой пароль студента не виден никому
+      s.history(u.id, "change_password", u.id);
       return { ok: true as const };
     });
   }
+  // §12
+  myProfile() { return this.exec((s) => s.myProfile()); }
+  lectures() { return this.exec((s) => s.lectures()); }
+  lecture(id: string) { return this.exec((s) => s.lecture(id)); }
   // 4.2
   chapters() { return this.exec((s) => s.chapters()); }
   chapter(id: string) { return this.exec((s) => s.chapter(id)); }
@@ -130,6 +148,10 @@ export class MockApi implements Api {
   tResetRun(runId: number) { return this.exec((s) => s.tResetRun(runId)); }
   tSetVariant(u: number, chapterId: string, variant: number) { return this.exec((s) => s.tSetVariant(u, chapterId, variant)); }
   tAddStudents(g: number, students: { last: string; first: string; middle?: string }[]) { return this.exec((s) => s.tAddStudents(g, students)); }
+  tUpdateStudent(u: number, patch: StudentPatch) { return this.exec((s) => s.tUpdateStudent(u, patch)); }
+  tSetPassword(u: number, password?: string) { return this.exec((s) => s.tSetPassword(u, password)); }
+  tStudentProfile(u: number) { return this.exec((s) => s.tStudentProfile(u)); }
+  tSetGrade(u: number, chapterId: string, grade: Grade | null, comment?: string) { return this.exec((s) => s.tSetGrade(u, chapterId, grade, comment)); }
   tDeleteStudents(ids: number[]) { return this.exec((s) => s.tDeleteStudents(ids)); }
   tBlockStudents(ids: number[], blocked: boolean) { return this.exec((s) => s.tBlockStudents(ids, blocked)); }
   tCreateGroup(name: string) { return this.exec((s) => s.tCreateGroup(name)); }

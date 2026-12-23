@@ -1,6 +1,6 @@
 // Демо-банк (dist/bank/bank.demo.json): публичная часть + ключи ответов. Формат — tools/build_bank.py, content/SCHEMA.md.
 // Типы описывают только то, что читает клиент; лишние поля банка игнорируются (банк наполняют методист и искатель).
-import type { Credit, Engine, LectureRef, TaskType } from "./types.ts";
+import type { Credit, Engine, Lecture, LectureChapter, LectureRef, TaskType } from "./types.ts";
 
 export type BankInstance = { id: string; photo: string | null; payload: Record<string, any>; title?: string; sub?: string };
 export type BankTask = {
@@ -10,9 +10,15 @@ export type BankTask = {
 };
 export type BankZone = { id: string; name: string; poly?: [number, number][]; background?: true };
 export type BankPhoto = { id: string; src: string; width: number; height: number; caption: string; credit: Credit };
-export type BankWorkOrder = { id: string; no: string; section: string; title: string; client: string; request: string; types: string[]; tasks: string[] };
+export type BankWorkOrder = { id: string; no: string; section: string; title: string; client: string; request: string; types: string[]; tasks: string[];
+  /** §12.4: лекция наряда (build_bank) */
+  lectureId?: string | null;
+  /** §12.6: в наряде есть задания-черновики */
+  draft?: boolean };
 export type BankChapter = {
   id: string; no: number; title: string; room: string; pk: string[];
+  /** §12.6: глава-черновик (текст пометки) и просмотр без допуска */
+  draft?: string | null; preview?: boolean;
   sections: { id: string; no: string; title: string; lecture: LectureRef | null; workOrders: string[] }[];
   workOrders: BankWorkOrder[];
   endless?: { tasks: string[]; roundSize?: number };
@@ -29,6 +35,9 @@ export type DemoBank = {
   zones: Record<string, BankZone[]>;
   errorCodes?: Record<string, { what?: string; takt?: Record<string, string>; lecture?: LectureRef | null } | string>;
   oral?: Record<string, { pick?: number; questions: { id: string; task: string; text: string }[] }>;
+  /** §12.4: лекции (content/chapter-N/lectures/*.md → JSON-блоки) */
+  lectureChapters?: LectureChapter[];
+  lectures?: Record<string, Lecture>;
 };
 
 /** Человеческое описание кода ошибки, если методист положил словарь в банк. */

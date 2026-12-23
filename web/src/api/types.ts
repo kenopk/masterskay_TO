@@ -1,19 +1,24 @@
-// Типы JSON API — зеркало CONTRACT.md §4. Меняется только вместе с контрактом.
+// Типы JSON API — зеркало CONTRACT.md §4, §11, §12. Меняется только вместе с контрактом.
 // Экраны знают только интерфейс Api; режим (демо/колледж) — внутри mock.ts / http.ts.
 
 export type Role = "student" | "teacher" | "admin";
 export type Name = { last: string; first: string; middle: string | null };
-export type Me = { id: number; login: string; role: Role; name: Name; group: { id: number; name: string } | null; mustChangePassword: boolean };
+export type Me = { id: number; login: string; role: Role; name: Name; group: { id: number; name: string } | null; mustChangePassword: boolean;
+  /** §12.2: вошёл паролем, который задал преподаватель — предложить (не требовать) сменить */
+  passwordFromTeacher?: boolean };
 
 export type TaskType = "T01" | "T02" | "T03" | "T04" | "T05" | "T06" | "T08" | "T11" | "T17" | "Q";
 export type Engine = "find" | "label" | "diag" | "choice" | "match" | "input" | "uart";
-export type LectureRef = { label: string; url: string | null };
+/** §12.4: lectureId/anchor — открыть лекцию на нужном пункте (GET /lectures/{lectureId}, раздел с id = anchor) */
+export type LectureRef = { label: string; url: string | null; lectureId?: string | null; anchor?: string | null };
 export type Mode = "train" | "endless" | "exam";
 export type WoStatus = "not_started" | "in_progress" | "closed";
 
 export type ChapterCard = {
   id: string; no: number; title: string; room: string;
   state: "open" | "locked" | "soon"; progressPct: number;
+  /** §12.6: глава — черновик на проверку заказчика (текст пометки) / открыта без допуска */
+  draft?: string | null; preview?: boolean;
   /** §11.3: дата «допуск получен» (аттестация ≥ passPct) или null */
   completedAt?: string | null;
   attestation: { available: boolean; passed: boolean | null; scorePct: number | null;
@@ -27,11 +32,17 @@ export type WorkOrderCard = {
   closedAt?: string | null;
   /** текущий (не архивный) run наряда — для «Сбросить наряд» в кабинете */
   runId?: number | null;
+  /** §12.4: лекция наряда (наряд 1.3 ↔ лекция 1.3) или null — кнопка «Лекция» */
+  lectureId?: string | null;
+  /** §12.6: в наряде есть задания-черновики */
+  draft?: boolean;
 };
 export type ChapterDetail = ChapterCard & {
   pk: string[];
   /** вариант студента по главе (1..100) */
   variant?: number;
+  /** §12.6: есть ли тренировка и аттестация (у черновых глав пока нет) */
+  hasEndless?: boolean; hasAttestation?: boolean;
   sections: { id: string; no: string; title: string; lecture: LectureRef | null; workOrders: WorkOrderCard[] }[];
 };
 export type RunState = {
@@ -62,7 +73,9 @@ export type Response =
 
 export type AttemptView = {
   id: number; runId: number; mode: Mode; isReturn: boolean;
-  task: { key: string; no: number; of: number; type: TaskType; engine: Engine; level: string; pk: string[]; title: string; sub: string | null };
+  task: { key: string; no: number; of: number; type: TaskType; engine: Engine; level: string; pk: string[]; title: string; sub: string | null;
+    /** §12.6: задание — черновик на проверку заказчика */
+    draft?: boolean };
   variant: number; bankVersion: string; hintLevel: 0 | 1 | 2 | 3; photo: PhotoView | null; payload: Payload;
 };
 export type ActionKind = "click" | "unmark" | "assign" | "select" | "input" | "zoom" | "inspect";
@@ -139,6 +152,47 @@ export type AttemptDetail = AttemptRow & {
   actions: (Action & { zoneName: string | null })[];
   neighbors: { prevId: number | null; nextId: number | null };
 };
+// ---------- §12: карточка студента, профиль с оценками, лекции ----------
+/** §12.2: всё о студенте для преподавателя. password.teacherPassword — пароль, заданный преподавателем;
+ *  null, когда студент сменил пароль сам (свой пароль студента хранится только как хеш и не виден никому). */
+export type StudentAccount = {
+  id: number; login: string; name: Name; group: { id: number; name: string } | null;
+  blocked: boolean; blockedAt: string | null; createdAt: string; lastLoginAt: string | null;
+  password: { source: "teacher" | "student"; teacherPassword: string | null; setAt: string | null; setBy: string | null };
+  history: { at: string; action: string; text: string; by: string | null; fields?: string[] | null }[];
+};
+export type StudentPatch = { last?: string; first?: string; middle?: string | null; group?: string; login?: string; blocked?: boolean };
+export type Grade = 2 | 3 | 4 | 5;
+export type GradeRules = { thresholds: { minPct: number; grade: Grade }[]; minGrade: number; woPass: string; admitPct: number; chapterGrade: string };
+export type TaskProfile = { key: string; no: number; title: string; type: TaskType; status: WoStatus; attempts: number;
+  firstTry: boolean | null; firstTryPct: number | null; passed: boolean; grade: Grade | null; closedAt: string | null };
+export type WorkOrderProfile = { id: string; no: string; title: string; status: WoStatus; solved: number; total: number; returns: number;
+  firstTryPct: number | null; /** зачёт */ passed: boolean; grade: Grade | null; closedAt: string | null; lectureId: string | null; tasks: TaskProfile[] };
+export type ChapterProfile = {
+  id: string; no: number; title: string; workOrders: WorkOrderProfile[];
+  endless: { rounds: number; closedRounds: number; lastClosedAt: string | null };
+  attestation: { attempts: number; scorePct: number | null; grade: Grade | null; /** допуск */ admitted: boolean | null; passPct: number;
+    finishedAt: string | null; examAttemptId: number | null; actId: number | null; oral: { ok: boolean; comment: string | null } | null };
+  total: { workOrdersPassed: number; workOrdersTotal: number; /** глава зачтена: все наряды + допуск */ passed: boolean; completedAt: string | null;
+    autoGrade: Grade | null; manual: { grade: Grade; comment: string | null; at: string; by: string | null; label: string } | null;
+    /** итог: ручная оценка, иначе автоматическая */ grade: Grade | null; source: "teacher" | "auto" | null };
+};
+export type StudentProfile = { student: { id: number; login: string; name: Name; group: { id: number; name: string } | null };
+  rules: GradeRules; chapters: ChapterProfile[] };
+/** Лекция JSON-блоками (CONTRACT §12.4, content/SCHEMA.md §9). Рисовать textContent, без innerHTML. */
+export type Inline = string | { b: string } | { i: string } | { code: string };
+export type LectureBlock =
+  | { t: "p"; text: Inline[] } | { t: "note"; text: Inline[] }
+  | { t: "h3"; id: string | null; no: string | null; text: Inline[] }
+  | { t: "ul" | "ol"; items: Inline[][] }
+  | { t: "table"; head: Inline[][]; rows: Inline[][][] }
+  | { t: "code"; text: string };
+export type LectureCard = { id: string; no: string; title: string; status: string | null; workOrderId: string | null;
+  sections: { id: string; no: string | null; title: string }[]; questionCount: number };
+export type Lecture = { id: string; chapterId: string; no: string; title: string; status: string | null; workOrderId: string | null;
+  intro: LectureBlock[]; sections: { id: string; no: string | null; title: string; blocks: LectureBlock[] }[]; questions: Inline[][] };
+export type LectureChapter = { id: string; no: number; title: string; state: "open" | "locked" | "soon"; lectures: LectureCard[] };
+
 export type RegisterBody = { group: string; last: string; first: string; middle: string | null; login: string; password: string };
 export type FrequentError = { taskKey: string; label: string; wrongStudents: number; totalStudents: number; top: { label: string; count: number }[] };
 
@@ -173,12 +227,18 @@ export class ApiError extends Error {
 export interface Api {
   readonly mode: "demo" | "college";
   // 4.1
-  /** §11.1: group = "52-55" для студента, null — вход преподавателя */
+  /** §12.1: вход = логин + пароль (логин уникален для всех), группа — только при регистрации */
+  login(login: string, password: string): Promise<{ user: Me }>;
+  /** @deprecated §12.1: старая форма (группа игнорируется) — до переделки экрана входа */
   login(group: string | null, login: string, password: string): Promise<{ user: Me }>;
   register(body: RegisterBody): Promise<{ user: Me }>;
   logout(): Promise<{ ok: true }>;
   me(): Promise<{ user: Me } | null>;
   changePassword(oldPassword: string, newPassword: string): Promise<{ ok: true }>;
+  // §12.3–12.4
+  myProfile(): Promise<{ profile: StudentProfile }>;
+  lectures(): Promise<{ chapters: LectureChapter[] }>;
+  lecture(lectureId: string): Promise<{ lecture: Lecture }>;
   // 4.2
   chapters(): Promise<{ chapters: ChapterCard[] }>;
   chapter(chapterId: string): Promise<{ chapter: ChapterDetail }>;
@@ -203,7 +263,17 @@ export interface Api {
   /** §11.7: дерево глав/нарядов/заданий для панели области */
   tOutline(): Promise<Outline>;
   tStudent(userId: number, scope: Scope | string): Promise<{ student: StudentRef; workOrders: WorkOrderCard[]; attempts: AttemptRow[]; flags: FlagRow[]; exams: ExamResult[];
-    group?: { id: number; name: string }; blocked?: boolean; lastLoginAt?: string | null; completedAt?: string | null; scope?: Scope }>;
+    group?: { id: number; name: string }; blocked?: boolean; lastLoginAt?: string | null; completedAt?: string | null; scope?: Scope;
+    /** §12.2: карточка (ФИО, группа, логин, пароль от преподавателя, история) */
+    account?: StudentAccount }>;
+  /** §12.2: PATCH /t/students/{u} — ФИО, группа (из моих), логин (уникальный), блокировка */
+  tUpdateStudent(userId: number, patch: StudentPatch): Promise<{ account: StudentAccount; changed: string[] }>;
+  /** §12.2: свой пароль (8–1024) или сгенерированный (без аргумента, 8 символов); виден в карточке до смены студентом */
+  tSetPassword(userId: number, password?: string): Promise<{ login: string; password: string; account: StudentAccount }>;
+  /** §12.3: профиль студента с оценками (тот же, что видит студент) */
+  tStudentProfile(userId: number): Promise<{ profile: StudentProfile }>;
+  /** §12.3: итоговая оценка главы вручную (после устной защиты); null — снять */
+  tSetGrade(userId: number, chapterId: string, grade: Grade | null, comment?: string): Promise<{ profile: StudentProfile }>;
   tAttempt(attemptId: number): Promise<{ attempt: AttemptDetail }>;
   tFrequentErrors(groupId: number | "all", scope: Scope | string): Promise<{ rows: FrequentError[]; scope?: Scope }>;
   tExportUrl(groupId: number | "all", scope: Scope | string, kind: "grades" | "attempts", ids?: number[]): string;
@@ -211,6 +281,8 @@ export interface Api {
   tDeleteStudents(ids: number[]): Promise<{ deleted: number }>;
   /** Только демо: CSV собирается в браузере вместо ссылки tExportUrl. */
   tExportFile?(groupId: number | "all", scope: Scope | string, kind: "grades" | "attempts", ids?: number[]): Promise<Blob>;
+  /** Только демо: вход демо-учёткой (пароли на экране не показываются). */
+  demoLogin?(role: "student" | "teacher"): Promise<{ user: Me }>;
   /** Только демо: стереть прогресс этого браузера. */
   resetDemo?(): Promise<void>;
   tBlockStudents(ids: number[], blocked: boolean): Promise<{ updated: number; sessionsClosed?: number }>;

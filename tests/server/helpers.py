@@ -146,7 +146,7 @@ class Client:
         env.update({"REQUEST_METHOD": method, "PATH_INFO": path, "QUERY_STRING": query,
                     "CONTENT_LENGTH": str(len(data)), "CONTENT_TYPE": "application/json",
                     "wsgi.input": io.BytesIO(data), "HTTP_HOST": self.host, "HTTP_USER_AGENT": "test-agent"})
-        h = {"X-KSIK": "1", "Origin": f"http://{self.host}"} if method in ("POST", "PUT", "DELETE") else {}
+        h = {"X-KSIK": "1", "Origin": f"http://{self.host}"} if method in ("POST", "PUT", "PATCH", "DELETE") else {}
         h.update(headers or {})
         for k, v in h.items():
             if v is None:
@@ -198,7 +198,7 @@ class Client:
 
 def login(group, login_, password=PW) -> Client:
     c = Client()
-    st, js = c.post("/api/auth/login", {"group": group, "login": login_, "password": password})
+    st, js = c.post("/api/auth/login", {"login": login_, "password": password})  # §12: группа при входе не нужна
     assert st == 200, js
     return c
 

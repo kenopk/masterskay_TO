@@ -13,9 +13,9 @@ import json
 import math
 
 from . import bank as bankmod
-from . import checks
+from . import checks, config
 from .auth import audit, require_user
-from .core import ApiError, Request, bad, canon, dumps, ms_between, not_found, now, parse_iso
+from .core import ApiError, Request, bad, canon, dumps, forbidden, ms_between, not_found, now, parse_iso
 
 PENDING, SOLVED, REQUEUED, ANSWERED = 0, 1, 2, 3
 MAX_ACTIONS = 2000
@@ -94,7 +94,9 @@ def wo_card(con, b, user_id: int, wo: dict) -> dict:
             "status": p["status"] if p else "not_started", "correct": p["correct"] if p else 0,
             "total": len(wo["tasks"]), "returns": p["returns"] if p else 0,
             "firstTryPct": (round(p["first_try_pct"]) if p and p["first_try_pct"] is not None else None),
-            "closedAt": p["closed_at"] if p else None}
+            "closedAt": p["closed_at"] if p else None,
+            "lectureId": wo.get("lectureId"),   # §12.4: наряд N.M ↔ лекция N.M (кнопка «Лекция» в наряде)
+            "draft": bool(wo.get("draft"))}     # §12.6: в наряде есть задания-черновики  # §12.4: наряд N.M ↔ лекция N.M (кнопка «Лекция» в наряде)
 
 
 def exam_summary(con, user_id: int, chapter_id: str) -> dict:
@@ -121,11 +123,29 @@ def _exam_open_for(con, user, chapter_id: str) -> bool:
     return False
 
 
+def chapter_state(con, b, user, ch: dict) -> str:
+    """§12.6: первая глава банка открыта; следующая — после допуска по предыдущей; preview — открыта без допуска."""
+    if ch.get("preview"):
+        return "open"
+    prev = [c for c in b.chapters if c["no"] < ch["no"]]
+    if not prev:
+        return "open"
+    last = max(prev, key=lambda c: c["no"])
+    return "open" if exam_summary(con, user["id"], last["id"])["completedAt"] else "locked"
+
+
+def _require_open(con, b, user, ch: dict) -> None:
+    if user["role"] == "student" and chapter_state(con, b, user, ch) != "open":
+        raise forbidden(f"Глава {ch['no']} откроется после аттестации главы {ch['no'] - 1}")
+
+
 def chapter_card(con, b, user, ch: dict) -> dict:
     cards = [wo_card(con, b, user["id"], w) for w in ch["workOrders"]]
     closed = sum(1 for c in cards if c["status"] == "closed")
     ex = exam_summary(con, user["id"], ch["id"])
-    return {"id": ch["id"], "no": ch["no"], "title": ch["title"], "room": ch["room"], "state": "open",
+    return {"id": ch["id"], "no": ch["no"], "title": ch["title"], "room": ch["room"],
+            "state": chapter_state(con, b, user, ch),
+            "draft": ch.get("draft") or None, "preview": bool(ch.get("preview")),
             "progressPct": round(100 * closed / len(cards)) if cards else 0, "completedAt": ex["completedAt"],
             "attestation": {"available": _exam_open_for(con, user, ch["id"]), "passed": ex["passed"],
                             "scorePct": ex["scorePct"]}}
@@ -152,7 +172,10 @@ def chapter(req: Request):
     bankmod.student_variant(con, u, ch["id"])
     card = chapter_card(con, b, u, ch)
     wos = {w["id"]: w for w in ch["workOrders"]}
-    card.update({"pk": ch.get("pk", []), "sections": [
+    card.update({"pk": ch.get("pk", []),
+                 # §12.6: есть ли тренировка и аттестация (у черновых глав их пока нет)
+                 "hasEndless": bool((ch.get("endless") or {}).get("tasks")),
+                 "hasAttestation": bool((ch.get("attestation") or {}).get("tasks")), "sections": [
         {"id": s["id"], "no": s["no"], "title": s["title"], "lecture": s.get("lecture"),
          "workOrders": [wo_card(con, b, u["id"], wos[w]) for w in s.get("workOrders", []) if w in wos]}
         for s in ch["sections"]]})
@@ -186,6 +209,7 @@ def start_work_order(req: Request):
     if not wo:
         raise not_found("Нет такого наряда")
     ch = b.wo_chapter[wo["id"]]
+    _require_open(con, b, u, ch)
     r = con.execute("SELECT * FROM run WHERE user_id = ? AND work_order_id = ? AND mode = 'train' AND archived = 0 "
                     "AND status = 'in_progress' AND bank_version_id = ? ORDER BY id DESC LIMIT 1",
                     (u["id"], wo["id"], b.id)).fetchone()
@@ -202,6 +226,7 @@ def start_endless(req: Request):
     con = req.con
     b = bankmod.current(con)
     ch = b.chapter(req.params["chapterId"])
+    _require_open(con, b, u, ch)
     pool = ch.get("endless") or {}
     keys = pool.get("tasks") or []
     if not keys:
@@ -256,7 +281,8 @@ def attempt_view(con, b, run, att, total: int) -> dict:
     return {"id": att["id"], "runId": run["id"], "mode": run["mode"], "isReturn": bool(att["is_return"]),
             "task": {"key": t["key"], "no": att["queue_pos"] + 1, "of": total, "type": t["type"],
                      "engine": t["engine"], "level": t.get("level", ""), "pk": t.get("pk", []),
-                     "title": pub.get("title") or t["title"], "sub": pub.get("sub", t.get("sub"))},
+                     "title": pub.get("title") or t["title"], "sub": pub.get("sub", t.get("sub")),
+                     "draft": bool(t.get("draft"))},  # §12.6: плашка «Черновик на проверку»
             "variant": att["variant"], "bankVersion": b.label, "hintLevel": att["hint_level"],
             "photo": b.photo_view(item["photo"]), "payload": pub["payload"]}
 
@@ -710,7 +736,7 @@ def exam_result(con, ea) -> dict | None:
     res = {r["queue_pos"]: r["result"] for r in con.execute(
         "SELECT queue_pos, result FROM attempt WHERE run_id = ? AND answered_at IS NOT NULL", (run["id"],))}
     wrong = [{"no": r["pos"] + 1, "lecture": b.lecture_for(r["task_key"])} for r in q if res.get(r["pos"]) != "correct"]
-    pass_pct = int((b.chapter(run["chapter_id"]).get("attestation") or {}).get("passPct", 80))
+    pass_pct = config.admit_pct((b.chapter(run["chapter_id"]).get("attestation") or {}).get("passPct"))
     return {"examAttemptId": ea["id"], "scorePct": round(ea["score_pct"]), "correct": len(q) - len(wrong),
             "total": len(q), "passPct": pass_pct, "passed": bool(ea["passed"]), "wrong": wrong,
             "actId": ea["id"] if ea["passed"] else None, "finishedAt": ea["finished_at"]}
@@ -734,7 +760,7 @@ def attestation_finish(req: Request):
         correct = con.execute("SELECT COUNT(*) FROM attempt WHERE run_id = ? AND result = 'correct'",
                               (run["id"],)).fetchone()[0]
         pct = round(100 * correct / len(q)) if q else 0
-        pass_pct = int((b.chapter(run["chapter_id"]).get("attestation") or {}).get("passPct", 80))
+        pass_pct = config.admit_pct((b.chapter(run["chapter_id"]).get("attestation") or {}).get("passPct"))
         t = now()
         con.execute("UPDATE exam_attempt SET finished_at = ?, score_pct = ?, passed = ? WHERE id = ?",
                     (t, pct, int(pct >= pass_pct), ea["id"]))

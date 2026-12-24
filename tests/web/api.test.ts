@@ -384,7 +384,10 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
   assert.ok(w0.firstTryPct! < 100, "первое задание первого наряда — со второй попытки");
   assert.ok(w0.tasks.some((t) => t.firstTry === false && t.grade === 2));
   assert.equal(c1.workOrders[1]!.grade, 5);
-  assert.equal(w0.lectureId, w0.no in (bank.lectures ?? {}) ? w0.no : null);
+  // 24.12.2026: номер наряда позиционный («1.1» — Лаба 1), лекция — лекция участка (у лаб её нет)
+  assert.equal(w0.lectureId, wos[0]!.lectureId ?? null);
+  assert.deepEqual(wos.map((w) => w.no), wos.map((_, i) => `${ch.no}.${i + 1}`));
+  assert.equal(wos.find((w) => w.id === "wo-1.1")?.lectureId, "1.1");
   assert.equal(c1.attestation.scorePct, null);
   assert.equal(c1.total.passed, false);
   // аттестация

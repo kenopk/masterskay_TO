@@ -177,7 +177,7 @@ export async function chapterScreen(c: Ctx): Promise<void> {
     const again = w.passes?.[w.passes.length - 1];
     const st = again && again.no > 1 && again.status === "in_progress" ? h("span", { class: "st" }, icon("returns"), `Заново · прохождение ${again.no}`)
       : w.status === "closed" ? h("span", { class: "st ok-t" }, "Закрыт", icon("check")) : w.status === "in_progress" ? h("span", { class: "st" }, `Идёт · ${w.correct} из ${w.total}`) : h("span", { class: "st muted" }, "Не начат");
-    const inner = [h("span", { class: "lr-no mono" }, w.no), h("span", { class: "lr-body" }, h("strong", {}, w.title), h("span", { class: "muted" }, w.client)), st, icon("arrow", "lr-arrow")];
+    const inner = [h("span", { class: "lr-no mono" }, w.no), h("span", { class: "lr-body" }, h("strong", {}, w.title), h("span", { class: "muted" }, w.lectureId ? `${w.client} · Лекция ${w.lectureId}` : w.client)), st, icon("arrow", "lr-arrow")];
     // §14.3: закрыт расписанием — замок и дата открытия, открыть нельзя (кроме уже закрытого наряда: итог виден)
     if (!locked && w.taskCount && !staff && !woOpen(w) && w.status !== "closed")
       return h("li", {}, h("div", { class: "lrow off wo-locked" }, inner.slice(0, 2), h("span", { class: "st lock-st" }, icon("lock"), accessText(w.access))));
@@ -231,7 +231,7 @@ export async function lectureScreen(c: Ctx): Promise<void> {
       h("h2", { id: `${s.id}-h` }, s.no ? h("span", { class: "mono" }, `${s.no}. `) : null, s.title), s.blocks.map(block))),
     l.questions.length ? h("section", { class: "lec-sec lec-q", "aria-labelledby": "q-h" }, h("h2", { id: "q-h" }, "Контрольные вопросы"),
       h("ol", {}, l.questions.map((q) => h("li", {}, inline(q))))) : null,
-    l.workOrderId ? h("p", { class: "lec-wo" }, link(`К наряду ${l.no}`, `#/work-order/${l.workOrderId}`, { kind: "secondary", iconEnd: "arrow" })) : null);
+    l.workOrderId ? h("p", { class: "lec-wo" }, link(`К наряду ${l.workOrderNo ?? l.no}`, `#/work-order/${l.workOrderId}`, { kind: "secondary", iconEnd: "arrow" })) : null);
   c.root.className = "page lecture";
   c.root.append(art, toc ?? h("div"));
   if (target) requestAnimationFrame(() => requestAnimationFrame(() => {

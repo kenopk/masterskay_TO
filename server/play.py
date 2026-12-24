@@ -284,6 +284,8 @@ def start_work_order(req: Request):
         rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, wo["tasks"])
         r = con.execute("SELECT * FROM run WHERE id = ?", (rid,)).fetchone()
         recompute_progress(con, u["id"], wo["id"])
+    else:
+        refresh_unanswered(con, b, r)  # §14.1а: повторный вход — нетронутые задания с фото получают новые фото
     r = _live_run(con, r)  # §13.2: отсчёт — с первого открытия наряда под лимитом
     return 200, {"run": run_state(con, r)}
 
@@ -353,6 +355,8 @@ def start_endless(req: Request):
         rid = _new_run(con, b, u, "endless", ch["id"], None, v, chosen, round_no=rnd,
                        item_variant=bankmod.return_variant(v, rnd - 1))
         r = con.execute("SELECT * FROM run WHERE id = ?", (rid,)).fetchone()
+    else:
+        refresh_unanswered(con, bankmod.by_id(con, r["bank_version_id"]), r)  # §14.1а
     return 200, {"run": run_state(con, r)}
 
 
@@ -409,6 +413,37 @@ def _create_attempt(con, b, run, qrow, hint_level: int, inspected: str | None = 
         (run["id"], run["user_id"], qrow["pos"], qrow["task_key"], inst, variant, n + 1, qrow["is_return"],
          hint_level, t, inspected, int(repeat)))
     return cur.lastrowid
+
+
+def refresh_unanswered(con, b, run) -> int:
+    """§14.1а: повторный вход в работу (наряд, лаба, тренировка). Выданное, но не тронутое задание с фото — без ответа,
+    без черновика, без осмотренных точек и без прежнего ответа на этот номер — получает новый случайный экземпляр
+    с невиденным фото (прежнее фото уже отмечено «видел»). Начатое (есть черновик/осмотр) и повтор после ошибки
+    остаются как есть, чтобы не потерять ответ. Возвращает число заменённых попыток."""
+    if run["status"] != "in_progress" or run["mode"] == "exam" or run["archived"]:
+        return 0
+    rows = con.execute(
+        "SELECT a.* FROM attempt a LEFT JOIN answer_draft d ON d.attempt_id = a.id WHERE a.run_id = ? "
+        "AND a.answered_at IS NULL AND d.attempt_id IS NULL ORDER BY a.id", (run["id"],)).fetchall()
+    n = 0
+    for a in rows:
+        if a["inspected_json"] and json.loads(a["inspected_json"]):
+            continue
+        if con.execute("SELECT 1 FROM attempt WHERE run_id = ? AND queue_pos = ? AND answered_at IS NOT NULL LIMIT 1",
+                       (run["id"], a["queue_pos"])).fetchone():
+            continue
+        if not b.photos_of(b.item(a["task_key"], a["instance_no"])):
+            continue
+        qv = con.execute("SELECT variant FROM queue WHERE run_id = ? AND pos = ?", (run["id"], a["queue_pos"])).fetchone()
+        t = now()
+        inst, variant, repeat = photos.choose(b, a["task_key"], qv["variant"] if qv else a["variant"],
+                                              photos.seen_map(con, run["user_id"]))
+        for pid in b.photos_of(b.item(a["task_key"], inst)):
+            photos.mark_seen(con, run["user_id"], pid, t)
+        con.execute("UPDATE attempt SET instance_no = ?, variant = ?, photo_repeat = ?, shown_at = ? WHERE id = ?",
+                    (inst, variant, int(repeat), t, a["id"]))
+        n += 1
+    return n
 
 
 def _live_run(con, run):

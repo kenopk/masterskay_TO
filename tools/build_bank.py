@@ -614,6 +614,7 @@ class Build:
             ch = by_no.get(no)
             cid = ch["id"] if ch else f"ch{no}"
             wo_ids = {w["id"] for w in ch["workOrders"]} if ch else set()
+            wo_nos = {w["id"]: w["no"] for w in ch["workOrders"]} if ch else {}
             files = []
             for f in d.glob("*.md"):
                 m = LECTURE_ID_RX.fullmatch(f.stem)
@@ -638,10 +639,12 @@ class Build:
                 if not lec:
                     continue
                 wo = f"wo-{f.stem}" if f"wo-{f.stem}" in wo_ids else None
-                lec = {"id": f.stem, "chapterId": cid, "no": f.stem, "workOrderId": wo, **{k: v for k, v in lec.items() if k != "id"}}
+                wo_no = wo_nos.get(wo)
+                lec = {"id": f.stem, "chapterId": cid, "no": f.stem, "workOrderId": wo, "workOrderNo": wo_no,
+                       **{k: v for k, v in lec.items() if k != "id"}}
                 self.lectures[f.stem] = lec
                 cards.append({"id": f.stem, "no": f.stem, "title": lec["title"], "status": lec["status"],
-                              "workOrderId": wo, "sections": [{"id": x["id"], "no": x["no"], "title": x["title"]}
+                              "workOrderId": wo, "workOrderNo": wo_no, "sections": [{"id": x["id"], "no": x["no"], "title": x["title"]}
                                                               for x in lec["sections"]],
                               "questionCount": len(lec["questions"])})
             if cards:
@@ -728,8 +731,11 @@ class Build:
                     sec["lecture"] = self.lecture_ref(sec["lecture"])
                 elif sec["id"] in self.lectures:
                     sec["lecture"] = self.lecture_ref({"label": f"Лекция {sec['id']}", "url": None})
+            secs = {sec["id"]: sec for sec in ch["sections"]}
             for w in ch["workOrders"]:
-                w["lectureId"] = w["no"] if w["no"] in self.lectures else None
+                # лекция наряда — лекция его участка (номер наряда теперь позиционный и с номером лекции не совпадает)
+                lid = ((secs.get(w["section"]) or {}).get("lecture") or {}).get("lectureId")
+                w["lectureId"] = lid if lid in self.lectures else None
 
     def check_photo_zones(self, pid: str, ph: dict) -> None:
         """Фото общей базы (поле base): у каждой зоны kind из словаря базы и статус draft|checked|verified."""
@@ -794,6 +800,10 @@ class Build:
                 else:
                     sections[wo["section"]]["workOrders"].append(wo["id"])
                 wo_cards.append(card)
+            # правка заказчика 24.12.2026: номер наряда = позиция в главе («1.1», «1.2», …), а не «Лаба 1»/номер лекции.
+            # id нарядов не меняются (прогресс студентов), поле no в content/*.json больше не показывается.
+            for i, card in enumerate(wo_cards):
+                card["no"] = f"{ch['no']}.{i + 1}"
             pools = {}
             for kind in ("endless", "attestation"):
                 fname = ch.get(kind)

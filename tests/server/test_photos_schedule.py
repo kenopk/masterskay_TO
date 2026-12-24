@@ -51,23 +51,27 @@ class Photos(Base):
                                   "ORDER BY a.id", user_login)]
 
     def test_choose_pure(self):
+        import random
         b = self.w.bank()
         add_photo_copies(b, self.T1, 3)
-        # ничего не видел — экземпляр варианта (как до §14)
-        self.assertEqual(photos.choose(b, self.T1, 17, {}), (0, 17, False))
-        # фото варианта видел — невиденное, выбор детерминирован (одинаковый при одинаковых данных)
+        pool = {"board-atx", "board-atx-copy1", "board-atx-copy2", "board-atx-copy3"}
+        # §14.1а: ничего не видел — случайный экземпляр с фото, не зависящий от варианта
+        got = {b.item(self.T1, photos.choose(b, self.T1, 17, {}, rng=random.Random(k))[0])["photo"] for k in range(40)}
+        self.assertEqual(got, pool)
+        self.assertFalse(photos.choose(b, self.T1, 17, {})[2])
+        # фото видел — только невиденные
         seen = {"board-atx": "2026-12-20T10:00:00Z"}
-        a = photos.choose(b, self.T1, 17, seen)
-        self.assertEqual(a, photos.choose(b, self.T1, 17, dict(seen)))
-        self.assertFalse(a[2])
-        self.assertNotEqual(b.item(self.T1, a[0])["photo"], "board-atx")
+        for k in range(20):
+            a = photos.choose(b, self.T1, 17, seen, rng=random.Random(k))
+            self.assertFalse(a[2])
+            self.assertNotEqual(b.item(self.T1, a[0])["photo"], "board-atx")
         # всё видел — наименее давно показанное, с отметкой «повтор»
         allseen = {"board-atx": "2026-12-21T10:00:00Z", "board-atx-copy1": "2026-12-20T09:00:00Z",
                    "board-atx-copy2": "2026-12-22T10:00:00Z", "board-atx-copy3": "2026-12-21T11:00:00Z"}
         inst, _v, rep = photos.choose(b, self.T1, 17, allseen)
         self.assertTrue(rep)
         self.assertEqual(b.item(self.T1, inst)["photo"], "board-atx-copy1")
-        # задание без фото — как раньше
+        # задание без фото — как раньше (экземпляр варианта)
         self.assertEqual(photos.choose(b, "ch1/wo-1.2/t2", 5, allseen)[2], False)
 
     def test_unseen_across_tasks_retakes_then_least_recent_with_report(self):
@@ -81,11 +85,12 @@ class Photos(Base):
         self.assertEqual(self.play_wo(s, self.WO, wrong_first=1)["status"], "closed")
         p1 = self.shown_photos("ivanov")
         firsts = [(k, ph) for k, ph, rep, ps in p1]
-        self.assertEqual(firsts[0], (self.T1, "board-atx"))
+        t1_photo = firsts[0][1]
+        self.assertEqual(firsts[0][0], self.T1)
         # ошибка на t1 → повтор того же экземпляра (то же фото — не новый показ), затем t2 — другое фото
-        self.assertEqual({ph for k, ph, rep, ps in p1 if k == self.T1}, {"board-atx"})
+        self.assertEqual({ph for k, ph, rep, ps in p1 if k == self.T1}, {t1_photo})
         t2_photo = next(ph for k, ph, rep, ps in p1 if k == self.T2)
-        self.assertNotEqual(t2_photo, "board-atx")
+        self.assertNotEqual(t2_photo, t1_photo)
         self.assertTrue(all(rep == 0 for *_x, rep, _p in p1))
         # «Пройти заново»: снова ни одного виденного фото, пока они есть
         core.clock = at(2026, 12, 23, 10, 0)
@@ -93,13 +98,13 @@ class Photos(Base):
         self.assertEqual((r2["pass"], r2["status"]), (2, "in_progress"))
         o = self.s_ok(s, "POST", f"/api/runs/{r2['id']}/open", {"no": 1})
         a1 = o["attempt"]
-        self.assertNotIn(a1["photo"]["id"], {"board-atx", t2_photo})
+        self.assertNotIn(a1["photo"]["id"], {t1_photo, t2_photo})
         self.s_ok(s, "POST", f"/api/attempts/{a1['id']}/answer", {"response": self.w.correct_response(a1["id"]), "actions": []})
         # три фото пула видены — t2 получает наименее давно показанное (из первого прохождения, 09:00) и отметку «повтор фото»
         core.clock = at(2026, 12, 23, 10, 5)
         o = self.s_ok(s, "POST", f"/api/runs/{r2['id']}/open", {"no": 2})
         rep_photo = o["attempt"]["photo"]["id"]
-        self.assertIn(rep_photo, {"board-atx", t2_photo})
+        self.assertIn(rep_photo, {t1_photo, t2_photo})
         last = self.w.q("SELECT photo_repeat FROM attempt WHERE id = ?", o["attempt"]["id"])[0][0]
         self.assertEqual(last, 1)
         # отчёт преподавателю: карточка студента — счётчик, строки попыток — отметка и номер прохождения
@@ -116,6 +121,42 @@ class Photos(Base):
         seen = self.w.q("SELECT photo_id, times FROM photo_seen WHERE user_id = ? ORDER BY photo_id", uid)
         self.assertEqual({x[0]: x[1] for x in seen}, {"board-atx": 1, "board-atx-copy1": 1, "board-atx-copy2": 1, rep_photo: 2})
         self.assert_no_answers()
+
+    def test_reentry_gives_new_random_photo_until_pool_exhausted(self):
+        """§14.1а: 10 входов подряд в наряд (открыл — вышел, не отвечая) → 10 разных первых фото; черновик сохраняет фото;
+        невиденные кончились — повтор наименее давно показанного с отметкой."""
+        b = self.w.bank()
+        add_photo_copies(b, self.T1, 11)   # 12 фото на задание 1
+        s = self.student()
+        firsts = []
+        for k in range(10):
+            core.clock = at(2026, 12, 23, 9, k)
+            run = self.s_ok(s, "POST", f"/api/work-orders/{self.WO}/run", {})["run"]
+            o = self.s_ok(s, "POST", f"/api/runs/{run['id']}/open", {"no": 1})
+            firsts.append(o["attempt"]["photo"]["id"])
+        self.assertEqual(len(set(firsts)), 10, firsts)
+        self.assertEqual(self.w.q("SELECT COUNT(*) FROM attempt WHERE photo_repeat = 1")[0][0], 0)
+        # одно и то же прохождение (прогресс не теряется), одна попытка на номер
+        self.assertEqual(self.w.q("SELECT COUNT(DISTINCT run_id), COUNT(*) FROM attempt WHERE task_key = ?", self.T1)[0][:], (1, 1))
+        # черновик ответа — при новом входе фото то же
+        aid = o["attempt"]["id"]
+        self.s_ok(s, "PUT", f"/api/attempts/{aid}/draft", {"response": self.w.wrong_response(aid)})
+        core.clock = at(2026, 12, 23, 9, 30)
+        run = self.s_ok(s, "POST", f"/api/work-orders/{self.WO}/run", {})["run"]
+        o2 = self.s_ok(s, "POST", f"/api/runs/{run['id']}/open", {"no": 1})
+        self.assertEqual(o2["attempt"]["photo"]["id"], firsts[-1])
+        self.s_ok(s, "PUT", f"/api/attempts/{aid}/draft", {"response": None})
+        # ещё 2 входа — оставшиеся 2 невиденных, затем повтор самого давнего (первого)
+        for k in range(2):
+            core.clock = at(2026, 12, 23, 10, k)
+            run = self.s_ok(s, "POST", f"/api/work-orders/{self.WO}/run", {})["run"]
+            firsts.append(self.s_ok(s, "POST", f"/api/runs/{run['id']}/open", {"no": 1})["attempt"]["photo"]["id"])
+        self.assertEqual(len(set(firsts)), 12)
+        core.clock = at(2026, 12, 23, 11, 0)
+        run = self.s_ok(s, "POST", f"/api/work-orders/{self.WO}/run", {})["run"]
+        rep = self.s_ok(s, "POST", f"/api/runs/{run['id']}/open", {"no": 1})["attempt"]["photo"]["id"]
+        self.assertEqual(rep, firsts[0])
+        self.assertEqual(self.w.q("SELECT photo_repeat FROM attempt WHERE task_key = ?", self.T1)[0][0], 1)
 
     def test_return_after_error_and_exam_use_unseen(self):
         b = self.w.bank()

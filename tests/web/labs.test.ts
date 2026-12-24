@@ -50,8 +50,10 @@ test("E-HEX-BIN: перевод двоичного числа студента �
 test("серия: экземпляр свежий, только если не видено ни одно его фото", async () => {
   const photos = [["a", "b"], ["c", "d"]];
   const o = { key: "k", variant: 1, variantMap: Array(100).fill(0), instances: [0, 1], photoOf: (i: number) => photos[i]![0]!, photosOf: (i: number) => photos[i]! };
-  assert.equal((await choosePhoto({ ...o, seen: new Map() })).instance, 0);
-  assert.equal((await choosePhoto({ ...o, seen: new Map([["b", "2026-12-20"]]) })).instance, 1);
+  const got = new Set<number>();
+  for (let k = 0; k < 2; k++) got.add((await choosePhoto({ ...o, seen: new Map(), rand: () => k })).instance);
+  assert.deepEqual([...got].sort(), [0, 1], "ничего не видено — любой экземпляр (случайно)");
+  for (let k = 0; k < 20; k++) assert.equal((await choosePhoto({ ...o, seen: new Map([["b", "2026-12-20"]]) })).instance, 1);
 });
 
 /** Номер экземпляра по показанному заданию (как respond в api.test.ts). */
@@ -138,4 +140,37 @@ test("демо: порядок и построй кадр UART", async () => {
   assert.equal(r1.errorCode, "E-UART-START");
   const r2 = await api2.answer(r1.retry!.attemptId, { bits: [0, ...data, 1] }, []) as AnswerResult;
   assert.equal(r2.result, "correct");
+});
+
+test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 и 1.1 (открыл — вышел) → 10 разных первых фото; черновик держит фото", async () => {
+  const api = await student("sidorov.s");
+  const firstPhoto = (a: AttemptView): string => {
+    const steps = (a.payload as { steps?: { photo: number }[] }).steps;
+    return steps?.length && a.photos ? a.photos[steps[0]!.photo]!.id : a.photo!.id;
+  };
+  for (const wo of ["wo-1.9", "wo-1.10", "wo-1.1"]) {
+    const seen: string[] = [];
+    let last: AttemptView | null = null;
+    let runId = 0;
+    for (let k = 0; k < 10; k++) {
+      const { run } = await api.startWorkOrder(wo);
+      if (runId) assert.equal(run.id, runId, "то же прохождение — прогресс не теряется");
+      runId = run.id;
+      const o = await api.openTask(run.id, 1);
+      assert.ok("attempt" in o, wo);
+      last = o.attempt;
+      seen.push(firstPhoto(o.attempt));
+    }
+    const pool = new Set(bank.tasks[last!.task.key]!.instances.map((x) => {
+      const st = (x.payload as { steps?: { photo: number }[] }).steps;
+      return st?.length && x.photos ? x.photos[st[0]!.photo]! : x.photo!;
+    }));
+    assert.equal(new Set(seen).size, Math.min(10, pool.size), `${wo}: ${seen.join(", ")}`);
+    // черновик — при новом входе то же фото
+    await api.saveDraft(last!.id, { marks: [] } as never);
+    const { run } = await api.startWorkOrder(wo);
+    const o = await api.openTask(run.id, 1);
+    assert.ok("attempt" in o);
+    assert.equal(firstPhoto(o.attempt), seen[seen.length - 1], `${wo}: черновик сохраняет фото`);
+  }
 });

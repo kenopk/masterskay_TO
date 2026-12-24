@@ -105,7 +105,7 @@ export async function runScreen(c: Ctx): Promise<void> {
     c.root.append(h("div", { class: "run-bar has-chip has-nav" }, numChip(found?.w.no ?? nn2(ch.no)),
       h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), h("span", {}, `${woName(found?.w.no ?? "")} «${found?.w.title ?? ""}»${(run.pass ?? 1) > 1 ? ` · прохождение ${run.pass}` : ""}`)),
       nav.el, timer.el,
-      lecId ? h("a", { class: "run-lec", href: lectureHref(lecId), target: "_blank", rel: "noopener" }, icon("book"), h("span", {}, "Лекция")) : h("span")), area);
+      lecId ? h("a", { class: "run-lec", href: lectureHref(lecId), target: "_blank", rel: "noopener" }, icon("book"), h("span", {}, `Лекция ${lecId}`)) : h("span")), area);
   } else {
     c.root.className = "page run endless";
     c.root.append(h("div", { class: "run-bar end-bar has-chip has-nav" }, numChip(nn2(ch.no)),

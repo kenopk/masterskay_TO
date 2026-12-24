@@ -261,8 +261,10 @@ export type LectureBlock =
   | { t: "table"; head: Inline[][]; rows: Inline[][][] }
   | { t: "code"; text: string };
 export type LectureCard = { id: string; no: string; title: string; status: string | null; workOrderId: string | null;
+  /** номер наряда для показа (позиция в главе, 24.12.2026: лекция 1.1 → наряд 1.3) */ workOrderNo?: string | null;
   sections: { id: string; no: string | null; title: string }[]; questionCount: number };
 export type Lecture = { id: string; chapterId: string; no: string; title: string; status: string | null; workOrderId: string | null;
+  workOrderNo?: string | null;
   intro: LectureBlock[]; sections: { id: string; no: string | null; title: string; blocks: LectureBlock[] }[]; questions: Inline[][] };
 /** Факт из лекции для колонки «Из лекций» на экране «Главы» (content/chapter-N/facts.json, SCHEMA.md §9.1).
  *  avoid — наряды, где факт подсказал бы ответ: клиент не показывает его, пока студент в этом наряде. */

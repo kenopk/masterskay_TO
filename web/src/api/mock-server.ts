@@ -656,7 +656,7 @@ export class DemoServer {
     this.requireAccess(u, "wo", woId, w.no);   // §14.3
     const mine = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
     const open = mine.find((r) => r.status === "in_progress");
-    if (open) return { run: this.runState(await this.live(open)) };
+    if (open) { await this.refreshUnanswered(open); return { run: this.runState(await this.live(open)) }; }  // §14.1а
     // §14.2: закрытый наряд — итог; новое прохождение — только «Пройти заново»
     const last = mine.filter((r) => r.status === "closed").pop();
     if (last) return { run: this.runState(last) };
@@ -690,7 +690,7 @@ export class DemoServer {
     const ch = this.chapterOf(chapterId);
     this.requireOpen(u, ch);
     const open = this.liveRuns(u).find((r) => r.mode === "endless" && r.chapterId === chapterId && r.status === "in_progress");
-    if (open) return { run: this.runState(open) };
+    if (open) { await this.refreshUnanswered(open); return { run: this.runState(open) }; }  // §14.1а
     const pool = (ch.endless?.tasks ?? []).filter((k) => this.bank.tasks[k]);
     if (!pool.length) throw err(409, "conflict", "Пул бесконечного теста пуст");
     const v = await this.variant(u, ch.id);
@@ -709,13 +709,7 @@ export class DemoServer {
     const t = this.task(it.taskKey);
     let inst: number, variant = it.variant, repeat = false;
     if (same) inst = same.instance, variant = same.variant;
-    else {
-      const seen = new Map(this.st.photoSeen.filter((x) => x.userId === r.userId).map((x) => [x.photoId, x.lastAt] as const));
-      const pick = await choosePhoto({ key: it.taskKey, variant: it.variant, variantMap: t.variantMap, instances: t.instances.map((_, i) => i),
-        photoOf: (i) => t.instances[i]?.photo ?? null, photosOf: (i) => this.photosOf(t.instances[i]), seen });
-      inst = pick.instance; variant = pick.variant; repeat = pick.repeat;
-      for (const pid of this.photosOf(t.instances[inst])) this.markSeen(r.userId, pid);
-    }
+    else ({ instance: inst, variant, repeat } = await this.pickPhoto(r.userId, it.taskKey, it.variant));
     if (!it.shown.includes(inst)) it.shown.push(inst);
     const a: Attempt = {
       id: this.id(), runId: r.id, userId: r.userId, itemIdx: idx, taskKey: it.taskKey, instance: inst, variant, photoRepeat: repeat,
@@ -725,6 +719,43 @@ export class DemoServer {
     this.st.attempts.push(a);
     r.current = a.id;
     return a;
+  }
+
+  /** §14.1/§14.1а: случайный экземпляр с невиденным фото и отметка «видел» сразу при выдаче (как photos.choose + mark_seen). */
+  private async pickPhoto(userId: number, taskKey: string, variant: number): Promise<{ instance: number; variant: number; repeat: boolean }> {
+    const t = this.task(taskKey);
+    const seen = new Map(this.st.photoSeen.filter((x) => x.userId === userId).map((x) => [x.photoId, x.lastAt] as const));
+    const pick = await choosePhoto({ key: taskKey, variant, variantMap: t.variantMap, instances: t.instances.map((_, i) => i),
+      photoOf: (i) => t.instances[i]?.photo ?? null, photosOf: (i) => this.photosOf(t.instances[i]),
+      leadOf: (i) => this.leadPhoto(t.instances[i]), seen });
+    for (const pid of this.photosOf(t.instances[pick.instance])) this.markSeen(userId, pid);
+    return pick;
+  }
+
+  /** §14.1а: повторный вход в работу — выданное, но не тронутое задание с фото (без ответа, черновика, осмотра и без прежнего
+   *  ответа на этот номер) получает новый случайный экземпляр с невиденным фото. Как play.refresh_unanswered сервера. */
+  private async refreshUnanswered(r: Run): Promise<number> {
+    if (r.status !== "in_progress" || r.mode === "exam" || r.archived) return 0;
+    let n = 0;
+    for (const a of this.st.attempts.filter((x) => x.runId === r.id && !x.answeredAt && x.draft == null && !x.inspected.length)) {
+      if (this.runAttempts(r, a.itemIdx).some((x) => x.answeredAt)) continue;
+      const t = this.task(a.taskKey);
+      if (!this.photosOf(t.instances[a.instance]).length) continue;
+      const it = r.items[a.itemIdx]!;
+      const pick = await this.pickPhoto(r.userId, a.taskKey, it.variant);
+      a.instance = pick.instance; a.variant = pick.variant; a.photoRepeat = pick.repeat; a.shownAt = this.iso();
+      if (!it.shown.includes(pick.instance)) it.shown.push(pick.instance);
+      n++;
+    }
+    return n;
+  }
+
+  /** Фото, которое студент видит первым: у серии — фото первого шага, иначе первое фото экземпляра. */
+  private leadPhoto(inst: BankInstance | undefined): string | null {
+    const ps = this.photosOf(inst);
+    const steps = (inst?.payload as { steps?: { photo?: number }[] } | undefined)?.steps;
+    const k = steps?.[0]?.photo;
+    return (typeof k === "number" ? ps[k] : undefined) ?? ps[0] ?? null;
   }
 
   /** Все фото экземпляра (серия, сравни, порядок — список photos; иначе одно фото). Как Bank.photos_of сервера. */

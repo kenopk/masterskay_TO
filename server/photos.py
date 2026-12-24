@@ -1,18 +1,22 @@
-"""Без повторов фото (CONTRACT §14.1): студент не видит одно и то же фото дважды — ни в другом задании,
-ни при «Пройти наряд заново», ни при возврате после ошибки, ни в аттестации.
+"""Без повторов фото и случайный выбор (CONTRACT §14.1, §14.1а): студент не видит одно и то же фото дважды — ни в
+другом задании, ни при повторном входе в наряд, ни при «Пройти наряд заново», ни при возврате после ошибки, ни в
+аттестации; при каждом открытии работы экземпляры с фото выбираются случайно.
 
 Правила:
-- photo_seen — какие фото студенту уже показывались (запись при выдаче нового экземпляра задания; повтор той же
+- photo_seen — какие фото студенту уже показывались (запись сразу при выдаче экземпляра задания; повтор той же
   попытки после ошибки — тот же экземпляр, это не новый показ);
-- выбор экземпляра детерминирован: сначала экземпляр варианта студента (§6.3); если его фото уже видено — первый
-  вариант по шагу возврата v_k (§6.5) с невиденным фото; затем любой экземпляр с невиденным фото по хешу
-  H("fresh|задание|вариант|экземпляр");
-- невиденных фото в пуле задания не осталось — наименее давно показанное (last_at), attempt.photo_repeat = 1:
-  счётчик «повтор фото» в карточке студента у преподавателя.
+- выбор экземпляра с фото — СЛУЧАЙНЫЙ (secrets.SystemRandom, без зависимости от студента, варианта и задания) среди
+  экземпляров, у которых ни одно фото ещё не видено;
+- невиденных не осталось — экземпляр с наименьшим числом виденных фото, при равенстве — у которого первое
+  показываемое фото не видено, затем наименее давно показанное (last_at), затем случайно; attempt.photo_repeat = 1:
+  счётчик «повтор фото» в карточке студента у преподавателя;
+- задание без фото — экземпляр варианта студента, как раньше (§6.3).
 """
 from __future__ import annotations
 
-from . import bank as bankmod
+import secrets
+
+_rng = secrets.SystemRandom()
 
 
 def seen_map(con, user_id: int) -> dict[str, str]:
@@ -20,30 +24,40 @@ def seen_map(con, user_id: int) -> dict[str, str]:
         "SELECT photo_id, last_at FROM photo_seen WHERE user_id = ?", (user_id,))}
 
 
-def choose(b, key: str, variant: int, seen: dict[str, str]) -> tuple[int, int, bool]:
-    """(экземпляр, вариант, повтор фото). Задание без фото — экземпляр варианта, как раньше."""
+def lead_photo(b, item: dict) -> str | None:
+    """Фото, которое студент видит первым: у серии — фото первого шага, иначе первое фото экземпляра."""
+    ps = b.photos_of(item)
+    if not ps:
+        return None
+    steps = (item["public"].get("payload") or {}).get("steps") or []
+    try:
+        return ps[int(steps[0]["photo"])] if steps else ps[0]
+    except (KeyError, IndexError, TypeError, ValueError):
+        return ps[0]
+
+
+def choose(b, key: str, variant: int, seen: dict[str, str], rng=None) -> tuple[int, int, bool]:
+    """(экземпляр, вариант, повтор фото)."""
+    rng = rng or _rng
     vmap = b.vmap[key]
-    pics = lambda i: b.photos_of(b.items[(key, i)])  # noqa: E731  серия — несколько фото: свежий, если не видено ни одно
-    unseen = lambda i: not any(p in seen for p in pics(i))  # noqa: E731
-    last = lambda i: max((seen.get(p, "") for p in pics(i)), default="")  # noqa: E731
     nominal = vmap[variant - 1]
     all_inst = b.instances.get(key, [nominal])
-    if not any(pics(i) for i in all_inst):
+    pics = {i: b.photos_of(b.items[(key, i)]) for i in all_inst}
+    with_photo = [i for i in all_inst if pics[i]]
+    if not with_photo:
         return nominal, variant, False
-    if unseen(nominal):
-        return nominal, variant, False
-    for k in range(1, bankmod.VARIANTS):
-        vk = bankmod.return_variant(variant, k)
-        i = vmap[vk - 1]
-        if unseen(i):
-            return i, vk, False
-    fresh = [i for i in all_inst if unseen(i)]
-    if fresh:
-        return min(fresh, key=lambda i: (bankmod.H(f"fresh|{key}|{variant}|{i}"), i)), variant, False
-    # все фото пула уже видены — наименее давно показанное
-    best = min(all_inst, key=lambda i: (last(i), bankmod.H(f"fresh|{key}|{variant}|{i}"), i))
-    back = next((v for v in range(1, bankmod.VARIANTS + 1) if vmap[v - 1] == best), variant)
-    return best, back, True
+
+    def rank(i: int) -> tuple:
+        ps = pics[i]
+        n = sum(1 for p in ps if p in seen)
+        return (n, lead_photo(b, b.items[(key, i)]) in seen, max((seen.get(p, "") for p in ps), default=""))
+
+    ranks = {i: rank(i) for i in with_photo}
+    best = min(ranks.values())
+    inst = rng.choice(sorted(i for i in with_photo if ranks[i] == best))
+    # вариант для подписи: запрошенный, если он и есть этот экземпляр, иначе первый вариант с этим экземпляром
+    back = variant if vmap[variant - 1] == inst else (vmap.index(inst) + 1 if inst in vmap else variant)
+    return inst, back, best[0] > 0
 
 
 def mark_seen(con, user_id: int, photo_id: str | None, t: str) -> None:

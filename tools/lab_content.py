@@ -630,7 +630,7 @@ LAB1_ALL = [S_PSU, S_GPU, S_COOLER, S_CASEFAN, S_RAM,
             {"id": "usb3h", "title": "Найди колодку USB 3.x.", "accept": ["usb3_hdr"]},
             {"id": "cage", "title": "Найди корзину (салазки) для дисков.", "accept": ["drive_cage", "drive_sled"], "errors": {"psu": "E-PC-PSU"}},
             {"id": "io", "title": "Найди блок разъёмов задней панели (I/O).", "accept": ["io", "io_shield"]}]
-TASKS_MORE["lab1"] = series_task("lab1", "Лаба 1. Системный блок изнутри: найди узлы на четырёх фото.", ["pc", "mb"], LAB1_ALL)
+TASKS_MORE["lab1"] = series_task("lab1", "Системный блок изнутри: найди узлы на четырёх фото.", ["pc", "mb"], LAB1_ALL)
 
 for _tid, (_title, _base, _asks) in LAB1_SERIES.items():
     TASKS_MORE[_tid] = series_task(_tid, _title, _base, _asks)
@@ -803,7 +803,7 @@ LAB2_SERIES = {
 LAB2_ALL = [M_MCU, M_USBC, M_USBMICRO, M_USB, M_RESET, M_BOOT, M_USER, M_UART, M_LDO33, M_LDO, M_CRYSTAL, M_ICSP, M_SWD,
             M_LEDUSER, M_LEDS, M_ANT, M_DC, M_GPIO, M_PWRHDR]
 
-TASKS_MORE["lab2"] = series_task("lab2", "Лаба 2. Плата МК до винтика: найди узлы на пяти разных платах.", "mcu", LAB2_ALL, photos=5, steps=15,
+TASKS_MORE["lab2"] = series_task("lab2", "Плата МК до винтика: найди узлы на пяти разных платах.", "mcu", LAB2_ALL, photos=5, steps=15,
                                  sub="Вопросы идут вперемешку по разным платам. «Type-C» — только Type-C, «micro-USB» — только micro-USB.")
 TASKS_MORE["whatis"] = find_task("whatis", "T21", "Что это за узел на плате? Он подсвечен на фото.", {
     "base": "mcu", "whatis": True, "minStatus": "checked", "k": 4, "perPhoto": 3, "defaultError": "E-MCU-WHAT",

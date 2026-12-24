@@ -148,10 +148,13 @@ class SeriesBank(Base):
         b.instances[key].append(n0)
         b.vmap[key] = [n0] * 100
         try:
-            self.assertEqual(photos.choose(b, key, 5, {}), (n0, 5, False))
+            import random
+            picks = {photos.choose(b, key, 5, {}, rng=random.Random(k))[0] for k in range(200)}
+            self.assertIn(n0, picks)  # §14.1а: ничего не видено — любой экземпляр, случайно
             # видено ВТОРОЕ фото серии — экземпляр уже не свежий
-            pick = photos.choose(b, key, 5, {"board-atx-2": "2026-12-20T10:00:00Z"})
-            self.assertNotEqual(pick[0], n0)
+            for k in range(50):
+                pick = photos.choose(b, key, 5, {"board-atx-2": "2026-12-20T10:00:00Z"}, rng=random.Random(k))
+                self.assertNotEqual(pick[0], n0)
             self.assertEqual(b.photos_of(item), ["board-atx", "board-atx-2"])
         finally:
             for i, it in old.items():

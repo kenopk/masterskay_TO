@@ -146,7 +146,10 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   };
   st.session = demoStudent.id;
   clock = realNow.getTime() - 6 * 86400_000;
-  for (const [w, skill] of [[0, 0.9], [1, 0.75]] as const) {
+  // демо-студент: закрыты наряды лекций 1.1 и 1.2 (wo-1.1, wo-1.2); лабы (наряды 1.1–1.2 по порядку) не начаты —
+  // заказчик проверяет случайные фото при каждом входе (правка 24.12.2026)
+  const demoClosed = ["wo-1.1", "wo-1.2"].map((id) => wos.findIndex((x) => x.id === id)).map((k, j) => (k >= 0 ? k : j));
+  for (const [w, skill] of [[demoClosed[0]!, 0.9], [demoClosed[1]!, 0.75]] as const) {
     if (!wos[w]) continue;
     const { run } = await srv.startWorkOrder(wos[w]!.id);
     await play(demoStudent, run.id, skill);

@@ -59,15 +59,20 @@ test("§14 время по Москве: формат ДД.ММ.ГГГГ ЧЧ:М
   assert.equal(mskTomorrowAt(new Date("2026-12-23T22:30:00Z"), 9), "2026-12-25T06:00:00Z", "в Москве уже 24-е — завтра 25-е");
 });
 
-test("§14.1 выбор экземпляра: невиденное фото, детерминированно; всё видено — наименее давно показанное с отметкой", async () => {
+test("§14.1а выбор экземпляра: случайно среди невиденных фото; всё видено — наименее давно показанное с отметкой", async () => {
   const t = bank.tasks["ch1/wo-1.3/t1"]!;
   const base = { key: t.key, variant: 17, variantMap: t.variantMap, instances: t.instances.map((_, i) => i), photoOf: (i: number) => t.instances[i]?.photo ?? null };
   const first = await choosePhoto({ ...base, seen: new Map() });
-  assert.deepEqual(first, { instance: t.variantMap[16], variant: 17, repeat: false }, "ничего не видел — экземпляр варианта");
+  assert.equal(first.repeat, false);
+  const firstPhotos = new Set<string>();
+  for (let k = 0; k < 30; k++) firstPhotos.add(t.instances[(await choosePhoto({ ...base, seen: new Map() })).instance]!.photo!);
+  assert.ok(firstPhotos.size > 1, "ничего не видел — фото случайное, не по варианту");
   const seen = new Map([[t.instances[first.instance]!.photo!, "2026-12-20T10:00:00Z"]]);
-  const second = await choosePhoto({ ...base, seen });
-  assert.deepEqual(second, await choosePhoto({ ...base, seen: new Map(seen) }));
-  assert.notEqual(t.instances[second.instance]!.photo, t.instances[first.instance]!.photo);
+  for (let k = 0; k < 20; k++) {
+    const second = await choosePhoto({ ...base, seen });
+    assert.equal(second.repeat, false);
+    assert.notEqual(t.instances[second.instance]!.photo, t.instances[first.instance]!.photo);
+  }
   const all = new Map<string, string>([...new Set(t.instances.map((x) => x.photo!))].map((p, k) => [p, `2026-12-20T10:${String(10 + k).padStart(2, "0")}:00Z`] as const));
   const oldest = [...all.entries()].sort((a, z) => (a[1] < z[1] ? -1 : 1))[0]![0];
   all.set(oldest, "2026-12-19T00:00:00Z");

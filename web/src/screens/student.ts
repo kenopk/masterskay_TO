@@ -4,7 +4,7 @@ import type { ChapterCard, ChapterDetail, LectureChapter, WorkOrderCard } from "
 import { ApiError } from "../api/types.ts";
 import { badge, btn, field, h, icon, link, segments, toast } from "../ui/dom.ts";
 import { isStaff, prefControls } from "../ui/shell.ts";
-import { posterDigits, creditLine, CUTOUT_CREDITS, sourceLabel } from "../ui/poster.ts";
+import { posterDigits, creditLine, CUTOUT_CREDITS, sourceLabel, sourceName } from "../ui/poster.ts";
 import { block, inline, lectureHref } from "../ui/lecture.ts";
 import { worksTable } from "../ui/works.ts";
 import { bigDigits, flag, posterHead } from "../ui/sheet.ts";
@@ -302,7 +302,7 @@ export async function creditsScreen(c: Ctx): Promise<void> {
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Что на фото"), h("th", { scope: "col" }, "Автор"), h("th", { scope: "col" }, "Лицензия"), h("th", { scope: "col" }, "Источник"))),
         h("tbody", {}, [...items.values()].map((p) => h("tr", {}, h("td", {}, p.caption), h("td", {}, p.credit.author),
           h("td", {}, p.credit.licenseUrl ? h("a", { href: p.credit.licenseUrl, rel: "license noopener", target: "_blank" }, p.credit.license) : p.credit.license),
-          h("td", {}, p.credit.sourceUrl ? h("a", { href: p.credit.sourceUrl, rel: "noopener", target: "_blank" }, "Wikimedia Commons") : sourceLabel(p.credit))))))),
+          h("td", {}, p.credit.sourceUrl ? h("a", { href: p.credit.sourceUrl, rel: "noopener", target: "_blank" }, sourceName(p.credit.sourceUrl)) : sourceLabel(p.credit))))))),
     h("p", { class: "muted small" }, "Логотип — СПб ГБПОУ «Петровский колледж». Шрифты: Golos Text и JetBrains Mono (SIL OFL 1.1), Evolventa (LPPL 1.3c / GPLv2)."));
 }
 

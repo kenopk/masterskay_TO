@@ -7,7 +7,9 @@
   1) проверяет каждое фото: база и kind зон по словарю content/media/zone-kinds.json, координаты 0..1,
      лицензия (только CC0, PD, CC BY, CC BY-SA любых версий; «собственный снимок» — своя съёмка колледжа;
      «предоставлено преподавателем для учебного использования» — фото, присланные преподавателем: только с
-     источником teacher — поле партии/фото "source": "teacher" или флаг --teacher),
+     источником teacher — поле партии/фото "source": "teacher" или флаг --teacher;
+     снимок с сайта не Commons — поле "source_site" из SITES (zeptobars.com): commons_file не нужен,
+     page_url — страница статьи на этом сайте, source_image — адрес самой картинки (ловит дубль)),
      автор и ссылки, размер (длинная сторона ≥ 1000 px), пропорции = исходный размер (иначе доли зон сдвинутся);
   2) не даёт добавить дубль: тот же commons_file уже в реестре или в партии; перцептивный хеш (dHash 64 бит)
      ближе 6 бит к любому фото реестра (тот же снимок под другим именем);
@@ -37,6 +39,7 @@ ZONE_ID_RX = re.compile(r"^[a-z0-9_]+$")
 PREFIX = {"mb": "mb", "socket": "sock", "io": "io", "die": "die", "mcu": "mcu", "stand": "stand", "pc": "pc", "defect": "defect"}
 TEACHER_LICENSE = "предоставлено преподавателем для учебного использования"
 TEACHER_AUTHOR = "прислал преподаватель"
+SITES = {"zeptobars.com": "Zeptobars"}   # сайты-источники кроме Commons: домен → как подписывать источник
 LICENSE_RX = re.compile(r"^(CC0|PD|CC BY(-SA)? [1-4]\.[05](?: [A-Z]{2,3})?|собственный снимок|" + TEACHER_LICENSE + r")$")
 
 
@@ -66,6 +69,12 @@ def commons_key(s: str) -> str:
     t = re.sub(r"^https?://commons\.wikimedia\.org/wiki/", "", t)
     t = re.sub(r"^(File|Файл):", "", t, flags=re.I)
     return re.sub(r"\s+", " ", t.replace("_", " ")).strip().casefold()
+
+
+def source_key(url: str) -> str:
+    """Адрес картинки с сайта-источника → ключ дубля (без схемы, ?query, суффикса -HD)."""
+    t = re.sub(r"^https?://", "", (url or "").strip().lower()).split("?")[0]
+    return "src:" + re.sub(r"-hd(\.[a-z]+)$", r"\1", t)
 
 
 def dhash(img) -> int:
@@ -146,14 +155,26 @@ def check_photo(n: int, d: dict, folder: Path, kinds: dict, reg: dict, seen_comm
     if lic == TEACHER_LICENSE and not teacher:
         bad("лицензия преподавателя — только с источником teacher (\"source\": \"teacher\" или --teacher)")
     own = lic in ("собственный снимок", TEACHER_LICENSE)
+    site = (d.get("source_site") or "").strip().lower()
+    if site and site not in SITES:
+        bad(f"source_site «{site}» — только {', '.join(SITES)}")
     if not own:
-        for k in ("commons_file", "page_url", "license_url"):
+        for k in (("page_url", "license_url", "source_image") if site else ("commons_file", "page_url", "license_url")):
             if not (d.get(k) or "").strip():
                 bad(f"нет поля {k}")
         if d.get("page_url") and not str(d["page_url"]).startswith("https://"):
             bad("page_url должен начинаться с https://")
+        if site:
+            if d.get("commons_file"):
+                bad(f"источник {site}: поле commons_file не нужно (фото не с Commons)")
+            for k in ("page_url", "source_image"):
+                host = re.sub(r"^https://([^/]+)/.*$", r"\1", str(d.get(k) or "")).lower()
+                if d.get(k) and not (host == site or host.endswith("." + site)):
+                    bad(f"{k} должен быть на сайте {site}")
     ck = commons_key(d.get("commons_file") or "")
     keys = {ck} | ({commons_key(d["page_url"])} if "commons.wikimedia.org/wiki/" in str(d.get("page_url") or "") else set())
+    if site and d.get("source_image"):
+        keys.add(source_key(d["source_image"]))
     for k in keys - {""}:
         if k in seen_commons:
             bad(f"этот файл Commons уже {seen_commons[k]}")
@@ -230,7 +251,7 @@ def check_photo(n: int, d: dict, folder: Path, kinds: dict, reg: dict, seen_comm
         bad(f"id {pid!r}: латиница, цифры, дефисы (mb-p8z77-v)")
     if pid in reg["photos"]:
         bad(f"id {pid} уже есть в реестре")
-    return {"id": pid, "img": im, "lic": lic, "zones": zones, "src": d, "commons": ck, "own": own, "teacher": teacher}
+    return {"id": pid, "img": im, "lic": lic, "zones": zones, "src": d, "commons": ck, "own": own, "teacher": teacher, "site": site}
 
 
 def encode(im, fmt: str) -> tuple[bytes, int, int]:
@@ -265,6 +286,8 @@ def run(folder: Path, batch_path: Path, content: Path, dry=False, skip_bad=False
         keys = {commons_key(c.get("title", "")), commons_key(ph.get("commonsFile", ""))}
         if "commons.wikimedia.org/wiki/" in (c.get("sourceUrl") or ""):
             keys.add(commons_key(c["sourceUrl"]))
+        if ph.get("sourceImage"):
+            keys.add(source_key(ph["sourceImage"]))
         for k in keys - {""}:
             seen.setdefault(k, f"в реестре ({pid})")
     hashes = registry_hashes(content, reg)
@@ -324,7 +347,13 @@ def run(folder: Path, batch_path: Path, content: Path, dry=False, skip_bad=False
                             "capture": d.get("capture") or "tools/add_photos.py: пережато в JPEG 85, длинная сторона ≤ 1600 px",
                             "attribution": f"{entry['credit']['author']} · {r['lic']} · " + (
                                 d.get("source_title") or "архив преподавателя" if r["teacher"]
+                                else f"{SITES[r['site']]} ({r['site']})" if r["site"]
                                 else "Wikimedia Commons" if not r["own"] else "Петровский колледж")}
+        if r["site"]:
+            entry["sourceSite"] = r["site"]
+            entry["sourceImage"] = d["source_image"]
+            credits[r["id"]]["sourceSite"] = r["site"]
+            credits[r["id"]]["sourceImage"] = d["source_image"]
         if r["teacher"]:
             entry["source"] = "teacher"
             credits[r["id"]]["source"] = "teacher"

@@ -143,6 +143,36 @@ class AddPhotos(unittest.TestCase):
         self.assertEqual(cr["attribution"], f"прислал преподаватель · {add_photos.TEACHER_LICENSE} · архив преподавателя фотобаза.zip")
         self.assertEqual((cr["source"], cr["sourceFile"]), ("teacher", "мат плата/x.jpg"))
 
+    def test_source_site(self):
+        """Снимок с сайта не Commons (zeptobars.com): без commons_file, ссылка на статью, дубль по адресу картинки."""
+        z = [{"kind": "pads", "rect": [0.0, 0.0, 1.0, 0.1], "status": "checked"}]
+        t = {"file": "good.png", "id": "die-zepto", "base": "die", "subject": "Кристалл X", "zones": z,
+             "source_site": "zeptobars.com", "author": "Zeptobars (Михаил Сваричевский)", "license": "CC BY 3.0",
+             "license_url": "https://creativecommons.org/licenses/by/3.0/", "source_title": "X : weekend die-shot",
+             "page_url": "https://zeptobars.com/en/read/X", "source_image": "https://s.zeptobars.com/X-HD.jpg"}
+        code, out = self.run_batch([dict(t, source_site="example.com")])
+        self.assertEqual(code, 1, out)
+        self.assertIn("source_site «example.com»", out)
+        code, out = self.run_batch([dict(t, page_url="https://evil.example/en/read/X")])
+        self.assertEqual(code, 1, out)
+        self.assertIn("page_url должен быть на сайте zeptobars.com", out)
+        code, out = self.run_batch([dict(t, commons_file="File:X.jpg")])
+        self.assertEqual(code, 1, out)
+        self.assertIn("поле commons_file не нужно", out)
+        code, out = self.run_batch([dict(t)])
+        self.assertEqual(code, 0, out)
+        g = self.reg()["die-zepto"]
+        self.assertEqual(g["credit"]["sourceUrl"], "https://zeptobars.com/en/read/X")
+        self.assertEqual(g["credit"]["title"], "X : weekend die-shot")
+        self.assertEqual((g["sourceSite"], g["sourceImage"]), ("zeptobars.com", "https://s.zeptobars.com/X-HD.jpg"))
+        self.assertNotIn("commonsFile", g)
+        cr = json.loads((self.c / "photos" / "credits.json").read_text(encoding="utf-8"))["die-zepto"]
+        self.assertEqual(cr["attribution"], "Zeptobars (Михаил Сваричевский) · CC BY 3.0 · Zeptobars (zeptobars.com)")
+        noise(self.folder / "other.png", 11)
+        code, out = self.run_batch([dict(t, file="other.png", id="die-zepto-2", source_image="https://s.zeptobars.com/X.jpg")])
+        self.assertEqual(code, 1, out)
+        self.assertIn("уже в реестре (die-zepto)", out)
+
     def test_licenses(self):
         n = add_photos.norm_license
         self.assertEqual(n("CC-BY-SA-3.0"), "CC BY-SA 3.0")

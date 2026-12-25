@@ -29,12 +29,17 @@ export function creditLine(c: { title?: string; author: string; license: string;
   const title = (caption ?? c.title ?? "").replace(/^File:/, "").replace(/\.(jpe?g|png)$/i, "");
   return h("p", { class: "credit mono" }, "ФОТО · ", title ? `${title} — ` : "", c.author, ", ",
     c.licenseUrl ? h("a", { href: c.licenseUrl, rel: "noopener license", target: "_blank" }, c.license) : c.license, ", ",
-    c.sourceUrl ? h("a", { href: c.sourceUrl, rel: "noopener", target: "_blank" }, "Wikimedia Commons") : sourceLabel(c));
+    c.sourceUrl ? h("a", { href: c.sourceUrl, rel: "noopener", target: "_blank" }, sourceName(c.sourceUrl)) : sourceLabel(c));
+}
+
+/** Подпись ссылки на источник фото: Commons или сайт-источник (снимки кристаллов Zeptobars, CC BY 3.0). */
+export function sourceName(url: string): string {
+  return /^https:\/\/([a-z0-9-]+\.)*zeptobars\.com\//i.test(url) ? "Zeptobars" : "Wikimedia Commons";
 }
 
 /** Источник фото без ссылки: своя съёмка колледжа, архив преподавателя или (по умолчанию) Commons. */
 export function sourceLabel(c: { license: string; sourceUrl?: string }): string {
-  if (c.sourceUrl) return "Wikimedia Commons";
+  if (c.sourceUrl) return sourceName(c.sourceUrl);
   if (c.license === "собственный снимок") return "Петровский колледж";
   if (c.license.startsWith("предоставлено преподавателем")) return "архив преподавателя";
   return "Wikimedia Commons";

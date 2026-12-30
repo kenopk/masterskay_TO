@@ -1,19 +1,21 @@
 """Вход, регистрация, сессии, роли (CONTRACT.md §4.1, §11.1, §11.5, §12; architecture.md §5.5).
 
 §12 (23.12.2026): вход = логин + пароль (логин уникален для всех); группа — только при регистрации.
-Пароль от преподавателя (teacher_pw) виден преподавателю, пока студент не сменит пароль сам.
+§22 (30.12.2026, раунд «безопасность»): пароли — ТОЛЬКО scrypt-хеши, открытый пароль от преподавателя больше не
+хранится и никому не показывается; забыл пароль — преподаватель выдаёт одноразовую ссылку сброса (reset_*).
+Лимиты 429 (guard.py) на вход, регистрацию, смену пароля и ссылки сброса; подозрительные входы — в audit_log.
 
-Сессия: secrets.token_urlsafe(32) в cookie (HttpOnly, SameSite=Lax, Path=/; в продакшене __Host- и Secure),
-в БД — только SHA-256 токена. Срок 8 ч, бездействие 2 ч. Блокировка закрывает все сессии пользователя.
+Сессия: secrets.token_urlsafe(32) в cookie (HttpOnly, SameSite=Strict, Path=/; в продакшене __Host- и Secure),
+в cookie нет ни роли, ни логина — только случайный id; в БД — только SHA-256 токена. Срок 8 ч, бездействие 2 ч.
+Блокировка, смена и сброс пароля закрывают все сессии пользователя.
 """
 from __future__ import annotations
 
-import hashlib
 import os
 import sqlite3
 from datetime import timedelta
 
-from . import security
+from . import guard, security, settings
 from .core import (ApiError, Request, bad, check_group_name, check_login, cookie_name, dev, dumps, forbidden,
                    iso, not_found, now, now_dt, opt_str, parse_iso, req_str)
 
@@ -21,6 +23,7 @@ SESSION_HOURS = 8
 IDLE_HOURS = 2
 ONLINE_MIN = 5
 MAX_FAILS = 5
+MAX_SESSIONS = 10
 LOCK_MIN = 5
 BLOCKED_MSG = "Учётная запись заблокирована. Обратитесь к преподавателю."
 DELETED_MSG = "Учётная запись удалена преподавателем. Если это ошибка, обратитесь к преподавателю — профиль можно восстановить."
@@ -40,13 +43,15 @@ def me_json(con, u) -> dict:
     return {"id": u["id"], "login": u["login"], "role": u["role"],
             "name": {"last": u["last_name"], "first": u["first_name"], "middle": u["middle_name"]},
             "group": g, "mustChangePassword": bool(u["must_change_pw"]),
-            # §12: вход с паролем, который задал преподаватель — клиент предлагает (не требует) сменить его
-            "passwordFromTeacher": u["teacher_pw"] is not None}
+            # §12: вход с паролем, который задал преподаватель — клиент предлагает (не требует) сменить его.
+            # §22: сам пароль не хранится, только отметка «задал преподаватель» (кто и когда)
+            "passwordFromTeacher": u["teacher_pw_at"] is not None}
 
 
 # ---------- сессии ----------
 def _set_cookie(req: Request, token: str, max_age: int) -> None:
-    attrs = [f"{cookie_name()}={token}", "Path=/", "HttpOnly", "SameSite=Lax", f"Max-Age={max_age}"]
+    # §22: SameSite=Strict — cookie не уходит ни с одного запроса с чужого сайта (API зовётся только со своей страницы)
+    attrs = [f"{cookie_name()}={token}", "Path=/", "HttpOnly", "SameSite=Strict", f"Max-Age={max_age}"]
     if not dev():
         attrs.append("Secure")
     req.set_cookies.append("; ".join(attrs))
@@ -56,13 +61,16 @@ def start_session(req: Request, u) -> None:
     con = req.con
     tok, sha = security.new_session_token()
     t = now_dt()
-    hint = hashlib.sha256(req.user_agent().encode("utf-8")).hexdigest()[:16]  # не храним сам User-Agent
+    hint = guard.device_hint(req.user_agent())  # не храним сам User-Agent
     others = con.execute("SELECT COUNT(*) FROM session WHERE user_id = ? AND expires_at > ? AND last_seen > ? "
                          "AND device_hint IS NOT ?",
                          (u["id"], iso(t), iso(t - timedelta(hours=IDLE_HOURS)), hint)).fetchone()[0]
     con.execute("INSERT INTO session(token_sha256, user_id, created_at, last_seen, expires_at, device_hint) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
                 (sha, u["id"], iso(t), iso(t), iso(t + timedelta(hours=SESSION_HOURS)), hint))
+    # §22: не больше MAX_SESSIONS живых сессий на учётку — старые закрываются (таблица не растёт от повторных входов)
+    con.execute("DELETE FROM session WHERE user_id = ? AND token_sha256 NOT IN (SELECT token_sha256 FROM session "
+                "WHERE user_id = ? ORDER BY last_seen DESC, created_at DESC LIMIT ?)", (u["id"], u["id"], MAX_SESSIONS))
     if others and u["role"] == "student":  # М09: вход со второго устройства — только флаг, без санкций
         con.execute("INSERT INTO flag(user_id, kind, at, count, details_json) VALUES (?, 'two_devices', ?, ?, NULL)",
                     (u["id"], iso(t), others + 1))
@@ -152,13 +160,24 @@ def login(req: Request):
     password = body.get("password")
     if not isinstance(login_, str) or not isinstance(password, str) or not login_.strip() or not password:
         raise bad("Введи логин и пароль")
-    if len(password) > security.MAX_PASSWORD:
+    # §22: всё, что ниже пишет в БД (счётчики лимитов, промахи, журнал), сохраняется и при ошибке входа
+    req.commit_anyway = True
+    ip = guard.client_ip(req)
+    guard.housekeeping(con)
+    guard.hit(req, "login_ip", ip)
+    guard.check(req, "login_fail_ip", ip)
+    if len(password) > security.MAX_PASSWORD or len(login_) > 100:
         raise ApiError(401, "bad_credentials", "Неверный логин или пароль")
     u = con.execute("SELECT * FROM user WHERE login = ?", (login_.strip(),)).fetchone()  # COLLATE NOCASE
     t = now_dt()
     if u is None:
         security.verify_password(password, _dummy_hash())  # одинаковое время на любой промах
+        nfail = guard.add(con, "login_fail_ip", ip)
+        guard.note_failed_login(req, login_)
+        if nfail <= 10:   # журнал не раздувается перебором: первые 10 за окно, дальше — «много логинов» и 429
+            guard.event(con, "login_unknown", None, req)   # сам введённый логин не пишем: туда бывает вводят пароль
         raise ApiError(401, "bad_credentials", "Неверный логин или пароль")
+    guard.check(req, "login_fail_user", str(u["id"]))
     lu = parse_iso(u["locked_until"])
     if lu and lu > t:
         raise ApiError(423, "locked", "Слишком много попыток. Подожди несколько минут.",
@@ -166,23 +185,32 @@ def login(req: Request):
     if not security.verify_password(password, u["pw_hash"]):
         fails = u["failed_logins"] + 1
         locked = iso(t + timedelta(minutes=LOCK_MIN)) if fails >= MAX_FAILS else None
-        con.execute("UPDATE user SET failed_logins = ?, locked_until = ? WHERE id = ?",
+        con.execute("UPDATE user SET failed_logins = ?, locked_until = ?, fails_streak = fails_streak + 1 WHERE id = ?",
                     (0 if locked else fails, locked, u["id"]))
-        audit(con, None, "login_failed", f"user:{u['id']}")
-        req.commit_anyway = True
+        guard.add(con, "login_fail_ip", ip)
+        guard.add(con, "login_fail_user", str(u["id"]))
+        guard.note_failed_login(req, login_)
+        guard.event(con, "login_failed", u["id"], req, {"inARow": u["fails_streak"] + 1}, actor_id=None)
         if locked:
+            guard.event(con, "login_locked", u["id"], req, {"minutes": LOCK_MIN})
             raise ApiError(423, "locked", "Слишком много попыток. Подожди несколько минут.", retryAfterSec=LOCK_MIN * 60)
         raise ApiError(401, "bad_credentials", "Неверный логин или пароль")
     if u["deleted_at"]:   # правка 30.12: в корзине — вход запрещён (данные целы, преподаватель может восстановить)
-        audit(con, u["id"], "login_deleted", f"user:{u['id']}")
-        req.commit_anyway = True
+        guard.event(con, "login_deleted", u["id"], req)
         raise ApiError(403, "deleted", DELETED_MSG)
     if u["blocked_at"]:
-        audit(con, u["id"], "login_blocked", f"user:{u['id']}")
-        req.commit_anyway = True
+        guard.event(con, "login_blocked", u["id"], req)
         raise ApiError(403, "blocked", BLOCKED_MSG)
+    req.commit_anyway = False
+    if u["fails_streak"] >= settings.FAILS_BEFORE_SUCCESS:
+        guard.event(con, "login_after_fails", u["id"], req, {"fails": u["fails_streak"]})
+    if guard.remember_place(con, u["id"], req):
+        guard.event(con, "login_new_place", u["id"], req)
+    if security.needs_rehash(u["pw_hash"]):   # старые параметры scrypt → пересчитать новыми (пароль сейчас известен)
+        con.execute("UPDATE user SET pw_hash = ? WHERE id = ?", (security.hash_password(password), u["id"]))
     start_session(req, u)
-    audit(con, u["id"], "login", f"user:{u['id']}")
+    con.execute("UPDATE user SET fails_streak = 0 WHERE id = ?", (u["id"],))
+    audit(con, u["id"], "login", f"user:{u['id']}", {"ip": ip})
     u = con.execute("SELECT * FROM user WHERE id = ?", (u["id"],)).fetchone()
     return 200, {"user": me_json(con, u)}
 
@@ -210,11 +238,15 @@ def change_password(req: Request):
     body = req.json()
     old = body.get("oldPassword")
     new = check_new_password(body.get("newPassword"))
+    guard.check(req, "change_pw_user", str(u["id"]))
     if not isinstance(old, str) or not security.verify_password(old, u["pw_hash"]):
+        guard.add(req.con, "change_pw_user", str(u["id"]))
+        req.commit_anyway = True
         raise ApiError(401, "bad_credentials", "Старый пароль неверный")
-    # §12: свой пароль студента — только scrypt-хеш; копия пароля от преподавателя стирается
-    req.con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, teacher_pw = NULL, teacher_pw_by = NULL, "
+    # §12/§22: пароль — только scrypt-хеш; отметка «задал преподаватель» снимается
+    req.con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, teacher_pw_by = NULL, "
                     "teacher_pw_at = NULL WHERE id = ?", (security.hash_password(new), u["id"]))
+    req.con.execute("DELETE FROM password_reset WHERE user_id = ?", (u["id"],))
     end_sessions(req.con, u["id"], except_hash=req.session_hash)
     audit(req.con, u["id"], "change_password", f"user:{u['id']}")
     return 200, {"ok": True}
@@ -241,17 +273,16 @@ def login_conflict(login_: str, con=None) -> ApiError:
 
 def create_student(con, group_id: int, login_: str, last: str, first: str, middle: str | None,
                    password: str, teacher_id: int | None = None) -> int:
-    """teacher_id — пароль задал преподаватель: копия хранится в teacher_pw и видна ему до смены студентом (§12)."""
+    """teacher_id — пароль задал преподаватель: отмечаем кто и когда (сам пароль — только хеш, §22)."""
     if login_taken(con, login_):
         raise login_conflict(login_, con)
     t = now()
     pw_hash = security.hash_password(password)
     try:
         cur = con.execute("INSERT INTO user(login, role, group_id, last_name, first_name, middle_name, pw_hash, "
-                          "must_change_pw, created_at, teacher_pw, teacher_pw_by, teacher_pw_at) "
-                          "VALUES (?, 'student', ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)",
-                          (login_, group_id, last, first, middle, pw_hash, t,
-                           password if teacher_id else None, teacher_id, t if teacher_id else None))
+                          "must_change_pw, created_at, teacher_pw_by, teacher_pw_at) "
+                          "VALUES (?, 'student', ?, ?, ?, ?, ?, 0, ?, ?, ?)",
+                          (login_, group_id, last, first, middle, pw_hash, t, teacher_id, t if teacher_id else None))
     except sqlite3.IntegrityError:  # одновременная регистрация того же логина
         raise login_conflict(login_)
     con.execute("INSERT INTO enrollment(user_id, group_id, from_date) VALUES (?, ?, ?)", (cur.lastrowid, group_id, t))
@@ -262,6 +293,8 @@ def register(req: Request):
     if os.environ.get("KSIK_REGISTRATION", "1") == "0":
         raise forbidden("Регистрация закрыта. Логин выдаёт преподаватель.")
     body = req.json()
+    req.commit_anyway = True   # §22: счётчик регистраций с адреса растёт и при ошибке (перебор занятых логинов)
+    guard.hit(req, "register_ip", guard.client_ip(req), "Слишком много регистраций с этого адреса. Попробуй через час.")
     name = body.get("name")  # {name:{last,first,middle}} по контракту; плоские last/first/middle тоже принимаются
     if isinstance(name, dict):
         last, first, middle = person_name(name, "name.")
@@ -278,6 +311,57 @@ def register(req: Request):
         raise not_found(f"Группы {gname} нет. Попроси преподавателя её создать")
     uid = create_student(con, g["id"], login_, last, first, middle, pw)
     audit(con, uid, "register", f"user:{uid}", {"group": gname})
+    guard.remember_place(con, uid, req)
     u = con.execute("SELECT * FROM user WHERE id = ?", (uid,)).fetchone()
+    start_session(req, u)
+    return 200, {"user": me_json(con, u)}
+
+
+# ---------- §22: одноразовая ссылка сброса пароля ----------
+def _reset_row(req: Request, token) -> sqlite3.Row:
+    """Действующая (не использованная, не просроченная) ссылка или 400 reset_invalid. Промахи с адреса — лимит."""
+    con = req.con
+    ip = guard.client_ip(req)
+    guard.check(req, "reset_ip", ip)
+    row = None
+    if isinstance(token, str) and 20 <= len(token) <= 100:
+        row = con.execute("SELECT r.*, u.login, u.first_name, u.deleted_at, u.blocked_at FROM password_reset r "
+                          "JOIN user u ON u.id = r.user_id WHERE r.token_sha256 = ? AND r.used_at IS NULL "
+                          "AND r.expires_at > ?", (security.token_hash(token), now())).fetchone()
+    if row is None or row["deleted_at"] or row["blocked_at"]:
+        guard.add(con, "reset_ip", ip)
+        guard.event(con, "reset_link_bad", row["user_id"] if row else None, req)
+        req.commit_anyway = True
+        raise ApiError(400, "reset_invalid", "Ссылка недействительна: она уже использована, устарела или набрана "
+                       "с ошибкой. Попроси у преподавателя новую.")
+    return row
+
+
+def reset_info(req: Request):
+    """POST /auth/reset/info {token} → {login, firstName, expiresAt} — для экрана «Новый пароль» (без входа)."""
+    row = _reset_row(req, req.json().get("token"))
+    return 200, {"login": row["login"], "firstName": row["first_name"], "expiresAt": row["expires_at"]}
+
+
+def reset_password(req: Request):
+    """POST /auth/reset {token, newPassword} — одноразово: ставит новый пароль (хеш), гасит ВСЕ ссылки и сессии
+    пользователя и сразу входит."""
+    body = req.json()
+    new = check_new_password(body.get("newPassword"))
+    row = _reset_row(req, body.get("token"))
+    con = req.con
+    t = now()
+    cur = con.execute("UPDATE password_reset SET used_at = ? WHERE token_sha256 = ? AND used_at IS NULL",
+                      (t, row["token_sha256"]))
+    if cur.rowcount != 1:   # гонка двух вкладок: второй раз — как недействительная
+        raise ApiError(400, "reset_invalid", "Ссылка уже использована. Попроси у преподавателя новую.")
+    con.execute("DELETE FROM password_reset WHERE user_id = ? AND token_sha256 != ?", (row["user_id"], row["token_sha256"]))
+    con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, failed_logins = 0, locked_until = NULL, "
+                "fails_streak = 0, teacher_pw_by = NULL, teacher_pw_at = NULL WHERE id = ?",
+                (security.hash_password(new), row["user_id"]))
+    end_sessions(con, row["user_id"])
+    guard.event(con, "reset_link_used", row["user_id"], req)
+    u = con.execute("SELECT * FROM user WHERE id = ?", (row["user_id"],)).fetchone()
+    guard.remember_place(con, u["id"], req)
     start_session(req, u)
     return 200, {"user": me_json(con, u)}

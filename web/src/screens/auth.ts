@@ -74,7 +74,7 @@ export async function loginScreen(c: Ctx): Promise<void> {
     h("h1", {}, "Вход"),
     form,
     h("p", { class: "lf-links" }, "Нет логина? ", h("a", { href: "#/register" }, "Регистрация")),
-    h("p", { class: "muted small" }, "Забыли пароль — скажите преподавателю, он задаст новый."),
+    h("p", { class: "muted small" }, "Забыли пароль — скажите преподавателю: он выдаст одноразовую ссылку, по ней вы зададите новый."),
     demo));
   requestAnimationFrame(() => login.focus());
 }
@@ -123,4 +123,42 @@ export async function registerScreen(c: Ctx): Promise<void> {
     h("h1", {}, "Регистрация"), h("p", { class: "muted" }, "Логин и пароль понадобятся для входа."),
     form, h("p", { class: "lf-links" }, "Уже есть логин? ", h("a", { href: "#/login" }, "Войти"))));
   requestAnimationFrame(() => last.focus());
+}
+
+/** §22: вход по одноразовой ссылке сброса пароля (#/reset/<token>): новый пароль → сразу вход. Токен в адресе после «#»
+ *  на сервер в адресе не уходит (фрагмент не передаётся) — только телом POST; после успеха адрес заменяется. */
+export async function resetScreen(c: Ctx): Promise<void> {
+  const token = c.params.token ?? "";
+  const err = errLine();
+  c.root.className = "login-page";
+  const panel = h("section", { class: "login-form" }, h("div", { class: "lf-brand" }, logo()), h("h1", {}, "Новый пароль"));
+  c.root.append(poster(), panel);
+  let info: { login: string; firstName: string; expiresAt: string };
+  try { info = await c.api.resetInfo(token); }
+  catch (e) {
+    panel.append(h("p", { class: "form-error", role: "alert" }, e instanceof ApiError ? e.message : "Не удалось проверить ссылку. Проверь связь."),
+      h("p", { class: "lf-links" }, h("a", { href: "#/login" }, "Ко входу")));
+    return;
+  }
+  const pw1 = passwordInput("rs-pw1", "new-password");
+  const pw2 = passwordInput("rs-pw2", "new-password");
+  const user = h("input", { type: "text", autocomplete: "username", value: info.login, hidden: true, readonly: true, "aria-hidden": "true", tabindex: "-1" });
+  const until = new Date(info.expiresAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  const form = h("form", { class: "lf-form", novalidate: true, onsubmit: async (ev: Event) => {
+    ev.preventDefault();
+    err.hidden = true;
+    if (pw1.input.value.length < 8) { err.textContent = "Пароль — не короче 8 символов."; err.hidden = false; pw1.input.focus(); return; }
+    if (pw1.input.value !== pw2.input.value) { err.textContent = "Пароли не совпадают."; err.hidden = false; pw2.input.focus(); return; }
+    try {
+      const { user: me } = await c.api.resetPassword(token, pw1.input.value);
+      history.replaceState(null, "", location.pathname + location.search);   // ссылка больше не нужна — убрать из истории
+      afterLogin(me);
+    } catch (e) { showErr(err, e, "Не удалось сменить пароль. Проверь связь."); }
+  } },
+    user,
+    h("p", {}, `${info.firstName}, придумай новый пароль для входа под логином `, h("strong", { class: "mono" }, info.login), "."),
+    h("div", { class: "grid2" }, field("Новый пароль", pw1.wrap, "не короче 8 символов"), field("Пароль ещё раз", pw2.wrap)),
+    err, btn("Сохранить и войти", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
+  panel.append(h("p", { class: "muted small" }, icon("clock"), ` Ссылка одноразовая, действует до ${until}. Прежний пароль перестанет работать, открытые входы на других устройствах закроются.`), form);
+  requestAnimationFrame(() => pw1.input.focus());
 }

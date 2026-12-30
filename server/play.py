@@ -14,7 +14,7 @@ import math
 import re
 
 from . import bank as bankmod
-from . import checks, config, locks, photos, schedule, timing
+from . import checks, config, guard, locks, photos, schedule, timing
 from . import checks12  # раунд B 30.12: движки работы 1.2
 from .auth import audit, require_user
 from .core import ApiError, Request, bad, canon, dumps, forbidden, iso, ms_between, not_found, now, parse_iso
@@ -1206,12 +1206,20 @@ def attestation_join(req: Request):
     u = require_user(req)
     con = req.con
     code = req.json().get("code")
-    if not isinstance(code, str) or not (4 <= len(code) <= 20):
-        raise ApiError(400, "code_invalid", "Неверный или просроченный код")
+    # §22: перебор кодов — лимит неверных кодов на студента и на адрес (429), каждый промах — в журнал
+    ip = guard.client_ip(req)
+    guard.check(req, "exam_code_user", str(u["id"]), "Слишком много неверных кодов. Подожди 10 минут.")
+    guard.check(req, "exam_code_ip", ip, "Слишком много неверных кодов с этого адреса. Подожди 10 минут.")
     t = now()
-    e = con.execute("SELECT * FROM exam WHERE code_sha256 = ? AND opens_at <= ? AND closes_at > ?",
-                    (code_hash(code), t, t)).fetchone()
+    e = None
+    if isinstance(code, str) and 4 <= len(code) <= 20:
+        e = con.execute("SELECT * FROM exam WHERE code_sha256 = ? AND opens_at <= ? AND closes_at > ?",
+                        (code_hash(code), t, t)).fetchone()
     if not e or u["group_id"] != e["group_id"]:
+        guard.add(con, "exam_code_user", str(u["id"]))
+        guard.add(con, "exam_code_ip", ip)
+        guard.event(con, "exam_code_bad", u["id"], req)
+        req.commit_anyway = True
         raise ApiError(400, "code_invalid", "Неверный или просроченный код")
     b0 = bankmod.current(con)
     schedule.require_open(con, u, "exam", e["chapter_id"], f"главы {b0.chapter(e['chapter_id'])['no']}")  # §14.3

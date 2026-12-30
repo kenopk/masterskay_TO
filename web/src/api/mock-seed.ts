@@ -1,7 +1,7 @@
 // Демо-данные для кабинета преподавателя: 3 группы, ~24 вымышленных студента с историей прохождения.
 // История не рисуется руками — она «проигрывается» через тот же DemoServer (те же проверки, лестница, возвраты),
 // поэтому разбор попытки (экран 11) показывает настоящие клики по фото. Все люди вымышлены.
-import { DemoServer, DEMO_CODE, sha256hex, tempPassword } from "./mock-server.ts";
+import { DemoServer, DEMO_CODE, pwHash, SEC_TEXT } from "./mock-server.ts";
 import type { Store, User } from "./mock-server.ts";
 import type { DemoBank } from "./bank.ts";
 import type { Action, AttemptView } from "./types.ts";
@@ -25,10 +25,13 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   const srv = new DemoServer(st, bank, () => new Date(clock));
   const rnd = rng(2027);
   const groups = ["52-55", "53-55", "54-55"].map((n) => srv.ensureGroup(n));
+  // §22: хеш общего демо-пароля считается один раз (PBKDF2 20 000 итераций × 30 учёток замедлял первое открытие демо)
+  const hashes = new Map<string, string>();
+  const hashOf = async (pw: string) => { if (!hashes.has(pw)) hashes.set(pw, await pwHash(pw)); return hashes.get(pw)!; };
   const mk = async (login: string, role: User["role"], name: User["name"], groupId: number | null, pw: string | null): Promise<User> => {
-    const u: User = { id: ++st.seq, login, role, name, groupId, pw: pw === null ? null : await sha256hex(pw), blocked: false,
+    const u: User = { id: ++st.seq, login, role, name, groupId, pw: pw === null ? null : await hashOf(pw), blocked: false,
       createdAt: new Date(clock).toISOString(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false,
-      teacherPw: null, teacherPwAt: null, teacherPwBy: null };
+      teacherPwAt: null, teacherPwBy: null };
     st.users.push(u);
     return u;
   };
@@ -51,11 +54,12 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     const p = people[i]!;
     const g = groups[i % 3]!;
     const login = `${translitShort(p.last)}.${translitShort(p.first[0]!)}${translitShort(p.mid[0]!)}`;
-    // §12.2: каждому третьему пароль задал преподаватель и студент его ещё не сменил — пароль виден в карточке
-    const fromTeacher = i % 3 === 0 ? tempPassword(rnd) : null;
-    const u = await mk(login, "student", { last: p.last, first: p.first, middle: p.mid }, g.id, fromTeacher ?? SEED_PASSWORD);
+    // §12.2/§22: каждому третьему пароль задал преподаватель и студент его ещё не сменил (сам пароль — только хеш)
+    const fromTeacher = i % 3 === 0;
+    if (fromTeacher) for (let k = 0; k < 8; k++) rnd();   // прежний tempPassword(rnd): последовательность демо-данных та же
+    const u = await mk(login, "student", { last: p.last, first: p.first, middle: p.mid }, g.id, SEED_PASSWORD);
     st.history.push({ userId: u.id, at: u.createdAt, action: fromTeacher ? "student_created" : "register", by: fromTeacher ? teacher.id : u.id });
-    if (fromTeacher) { u.teacherPw = fromTeacher; u.teacherPwAt = u.createdAt; u.teacherPwBy = teacher.id; }
+    if (fromTeacher) { u.teacherPwAt = u.createdAt; u.teacherPwBy = teacher.id; }
     students.push(u);
   }
 
@@ -216,6 +220,27 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     st.schedule.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: id, state: "date", opensAt: addDays(first, 2 * k), closesAt: null,
       by: teacher.id, at: realNow.toISOString().replace(".000Z", "Z").replace(/\.\d+Z$/, "Z") });
   });
+  // §22: пример журнала «Подозрительные входы» (в демо адреса нет — «этот браузер»; устройства — для наглядности)
+  const sus = students.filter((u) => !u.blocked && !u.deletedAt);
+  const ev = (minAgo: number, kind: keyof typeof SEC_TEXT, u: User | undefined, device: string, details: Record<string, unknown> = {}) => {
+    st.security ??= [];
+    st.security.push({ id: ++st.seq, at: new Date(realNow.getTime() - minAgo * 60_000).toISOString(), kind, text: SEC_TEXT[kind], student: null,
+      ip: kind === "ip_many_logins" ? "10.20.0.17" : "10.20.0.3", device, details: { ...details, userId: u?.id ?? null } });
+  };
+  const a1 = sus[4], a2 = sus[9], a3 = sus[14];
+  if (a1 && a2 && a3) {
+    ev(3 * 1440, "login_new_place", a2, "Chrome · Android");
+    ev(2 * 1440 + 30, "login_failed", a1, "Яндекс Браузер · Windows", { inARow: 1 });
+    ev(2 * 1440 + 29, "login_failed", a1, "Яндекс Браузер · Windows", { inARow: 2 });
+    ev(2 * 1440 + 28, "login_failed", a1, "Яндекс Браузер · Windows", { inARow: 3 });
+    ev(2 * 1440 + 27, "login_after_fails", a1, "Яндекс Браузер · Windows", { fails: 3 });
+    ev(1440 + 5, "ip_many_logins", undefined, "Chrome · Windows", { distinct: 6, windowMin: 10 });
+    for (let k = 0; k < 5; k++) ev(95 - k, "login_failed", a3, "Firefox · Linux", { inARow: k + 1 });
+    ev(90, "login_locked", a3, "Firefox · Linux", { minutes: 5 });
+    ev(60, "reset_link_issued", a3, "Chrome · Windows", { ttlMin: 30, by: teacher.id });
+    ev(52, "reset_link_used", a3, "Firefox · Linux");
+    ev(20, "exam_code_bad", a2, "Chrome · Android");
+  }
   st.session = null;
   st.seeded = true;
 }

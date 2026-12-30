@@ -3,7 +3,7 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MockApi, MemoryKV, DEMO_TEACHER } from "../../web/src/api/mock.ts";
@@ -18,6 +18,7 @@ before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
   execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
   bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
+  rmSync(out, { recursive: true, force: true });   // 30.12 (раунд безопасности): не оставлять 220 МБ в /tmp
 });
 const fresh = (seed = false) => new MockApi({ bank, kv: new MemoryKV(), seed });
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;

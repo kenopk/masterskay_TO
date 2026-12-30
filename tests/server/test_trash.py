@@ -146,9 +146,9 @@ class MigrationV6(Base):
             con.commit()
             self.assertEqual(con.execute("PRAGMA user_version").fetchone()[0], 5)
             self.assertEqual(db.migrate(con), len(db.MIGRATIONS))
-            self.assertEqual(len(db.MIGRATIONS), 6)
+            self.assertGreaterEqual(len(db.MIGRATIONS), 6)   # §22: v7 и дальше
             row = con.execute("SELECT login, deleted_at, deleted_by FROM user").fetchone()
             self.assertEqual((row["login"], row["deleted_at"], row["deleted_by"]), ("old", None, None))
-            self.assertEqual(db.migrate(con), 6)   # повторно — ничего
+            self.assertEqual(db.migrate(con), len(db.MIGRATIONS))   # повторно — ничего
             con.close()
         self.assertIsInstance(sqlite3.sqlite_version, str)

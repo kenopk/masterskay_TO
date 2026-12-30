@@ -1687,3 +1687,60 @@
   .dl-tg .ub-cell.nib { margin-left: 8px; }
   .dl-tg .ub-cell[aria-pressed="true"] { background: var(--success-subtle); border-color: var(--success-fg); }
 }
+
+/* ---------- B (раунд «безопасность» 30.12): лёгкие анимации без рывков. Только CSS-классы (CSP без инлайна), только
+   opacity/transform (не дёргают раскладку), 120–240 мс. Выключаются настройкой «Анимация» (data-motion="off") и системным
+   prefers-reduced-motion — правила в @layer base выше с !important сильнее любых правил ниже.
+   fill-mode backwards (не both): после окончания анимация не держит transform — иначе блок страницы навсегда оставался
+   отдельным слоем (stacking context), и выпадающее меню «Ещё» уходило под таблицу. ---------- */
+@layer components {
+  @keyframes ksik-view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes ksik-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ksik-pop-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes ksik-drop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @keyframes ksik-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes ksik-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* переход между экранами: только при смене адреса (main[data-enter] ставит main.ts), не при перерисовке того же экрана */
+  main[data-enter] > * { animation: ksik-view-in .22s cubic-bezier(.2, .7, .3, 1) backwards; }
+  /* появление блоков страницы по очереди (первые восемь, шаг 30 мс) */
+  main[data-enter] .page > *, main[data-enter] .chapters > *, main[data-enter] .sc-grid > * { animation: ksik-view-in .24s cubic-bezier(.2, .7, .3, 1) backwards; }
+  main[data-enter] .page > :nth-child(2), main[data-enter] .chapters > :nth-child(2), main[data-enter] .sc-grid > :nth-child(2) { animation-delay: 30ms; }
+  main[data-enter] .page > :nth-child(3), main[data-enter] .chapters > :nth-child(3), main[data-enter] .sc-grid > :nth-child(3) { animation-delay: 60ms; }
+  main[data-enter] .page > :nth-child(4), main[data-enter] .chapters > :nth-child(4), main[data-enter] .sc-grid > :nth-child(4) { animation-delay: 90ms; }
+  main[data-enter] .page > :nth-child(5), main[data-enter] .chapters > :nth-child(5), main[data-enter] .sc-grid > :nth-child(5) { animation-delay: 120ms; }
+  main[data-enter] .page > :nth-child(6), main[data-enter] .chapters > :nth-child(6), main[data-enter] .sc-grid > :nth-child(6) { animation-delay: 150ms; }
+  main[data-enter] .page > :nth-child(7), main[data-enter] .chapters > :nth-child(7), main[data-enter] .sc-grid > :nth-child(7) { animation-delay: 180ms; }
+  main[data-enter] .page > :nth-child(n+8), main[data-enter] .chapters > :nth-child(n+8), main[data-enter] .sc-grid > :nth-child(n+8) { animation-delay: 210ms; }
+  main[data-enter] .card, main[data-enter] .cont-card, main[data-enter] .err-card { animation: ksik-pop-in .24s cubic-bezier(.2, .7, .3, 1) backwards; }
+
+  /* окна, подсказки, меню, уведомления */
+  dialog.modal[open] { animation: ksik-pop-in .2s cubic-bezier(.2, .7, .3, 1) backwards; }
+  dialog.modal[open]::backdrop { animation: ksik-fade-in .2s ease-out backwards; }
+  .help-pop:not([hidden]) { animation: ksik-drop-in .15s ease-out backwards; }
+  details[open] > .menu { animation: ksik-drop-in .14s ease-out backwards; }
+  .nav-panel.open { animation: ksik-drop-in .16s ease-out backwards; }
+  .toast { animation: ksik-toast-in .2s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .howto, .soft-note, .form-error:not([hidden]), .field-error:not([hidden]) { animation: ksik-fade-in .18s ease-out backwards; }
+
+  /* полосы прогресса растут слева направо при появлении */
+  .bar-fill { transform-origin: left center; animation: ksik-grow-x .45s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .seg-done, .seg-ret { animation: ksik-fade-in .3s ease-out backwards; }
+
+  /* кнопки и поля: мягкая смена цвета вместо скачка */
+  .btn, .tool, .menu-item, .nav a, .pw-eye, .sw-track, input, select, textarea {
+    transition: background-color .12s ease, color .12s ease, border-color .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+
+  /* §22: ссылка сброса пароля, журнал подозрительных входов */
+  .reset-url { width: 100%; font-size: .85rem; padding: 10px 12px; border: 2px solid var(--border-strong); background: var(--surface-sunken, var(--surface-default)); color: var(--text-primary); }
+  .reset-facts { display: grid; gap: 6px; font-size: .9rem; }
+  .reset-facts li { display: flex; gap: 8px; align-items: flex-start; }
+  .reset-facts .ic { flex: none; margin-top: 3px; }
+  .sec-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .sec-sum { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 8px; }
+  .sec-sum strong { font-family: var(--font-mono); font-size: 1.25rem; margin-right: 4px; }
+  .sec-tbl td { vertical-align: top; }
+  .res-tag.neutral { color: var(--text-secondary); }
+}

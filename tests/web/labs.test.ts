@@ -147,7 +147,19 @@ test("демо: порядок и построй кадр UART", async () => {
 });
 
 test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 и 1.1 (открыл — вышел) → 10 разных первых фото; черновик держит фото", async () => {
-  const api = await student("sidorov.s");
+  // D (30.12): раньше тест ждал ровно min(10, пул) разных первых фото — на CI wo-1.10 дал 9 из 10: у серий фото
+  // пересекаются, и при некоторых случайных выборах «полностью невиденные» экземпляры кончаются раньше 10-го входа —
+  // тогда по §14.1а повтор законен. Теперь проверяется само правило §14.1а на каждом входе по состоянию «видел»
+  // ДО входа (из хранилища демо), без зависимости от случайности: пока есть экземпляр, у которого не видено ни одно фото,
+  // выбран именно такой (значит, первое фото новое); когда таких нет — экземпляр с наименьшим числом виденных фото.
+  const kv = new MemoryKV();
+  const api = new MockApi({ bank, kv, seed: false });
+  await api.register({ group: "52-55", last: "Сидоров", first: "Семён", middle: null, login: "sidorov.s", password: "пароль-123" });
+  const seenNow = (): Set<string> => {
+    const st = JSON.parse(kv.getItem("ksik-demo-v1") ?? "{}") as { photoSeen?: { photoId: string }[] };
+    return new Set((st.photoSeen ?? []).map((x) => x.photoId));
+  };
+  const instPhotos = (x: { photos?: string[]; photo?: string | null }): string[] => x.photos?.length ? x.photos : x.photo ? [x.photo] : [];
   const firstPhoto = (a: AttemptView): string => {
     const steps = (a.payload as { steps?: { photo: number }[] }).steps;
     return steps?.length && a.photos ? a.photos[steps[0]!.photo]!.id : a.photo!.id;
@@ -156,13 +168,33 @@ test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 
     const seen: string[] = [];
     let last: AttemptView | null = null;
     let runId = 0;
+    let freshEntries = 0;
     for (let k = 0; k < 10; k++) {
+      const before = seenNow();
       const { run } = await api.startWorkOrder(wo);
       if (runId) assert.equal(run.id, runId, "то же прохождение — прогресс не теряется");
       runId = run.id;
       const o = await api.openTask(run.id, 1);
       assert.ok("attempt" in o, wo);
       last = o.attempt;
+      const shown = o.attempt.photos?.length ? o.attempt.photos.map((p) => p.id) : [o.attempt.photo!.id];
+      const insts = bank.tasks[o.attempt.task.key]!.instances.map((x) => instPhotos(x as never)).filter((ps) => ps.length);
+      const seenCount = (ps: string[]) => ps.filter((p) => before.has(p)).length;
+      const minSeen = Math.min(...insts.map(seenCount));
+      assert.equal(seenCount(shown), minSeen, `${wo} вход ${k + 1}: выбран не самый «невиденный» экземпляр`);
+      if (minSeen === 0) {   // был полностью невиденный экземпляр — первое фото обязано быть новым
+        assert.ok(!before.has(firstPhoto(o.attempt)), `${wo} вход ${k + 1}: первое фото уже видено`);
+        assert.ok(!seen.includes(firstPhoto(o.attempt)), `${wo} вход ${k + 1}: повтор первого фото`);
+        freshEntries++;
+      } else {   // невиденных нет: среди равных по числу виденных — тот, чьё первое фото не видено (если такой есть)
+        const leadOf = (x: { photos?: string[]; photo?: string | null; payload: unknown }) => {
+          const st2 = (x.payload as { steps?: { photo: number }[] }).steps;
+          return st2?.length && x.photos ? x.photos[st2[0]!.photo]! : x.photo ?? null;
+        };
+        const tie = bank.tasks[o.attempt.task.key]!.instances.filter((x) => instPhotos(x as never).length && seenCount(instPhotos(x as never)) === minSeen);
+        if (tie.some((x) => { const l = leadOf(x as never); return l != null && !before.has(l); }))
+          assert.ok(!before.has(firstPhoto(o.attempt)), `${wo} вход ${k + 1}: было невиденное первое фото`);
+      }
       seen.push(firstPhoto(o.attempt));
       if (o.attempt.task.engine === "series") {   // правка 30.12: в серии все фото разные и у каждого есть вопрос
         const ids = (o.attempt.photos ?? []).map((p) => p.id);
@@ -172,11 +204,9 @@ test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 
         assert.equal(asked.size, ids.length, `${wo}: вопросы не по всем фото`);
       }
     }
-    const pool = new Set(bank.tasks[last!.task.key]!.instances.map((x) => {
-      const st = (x.payload as { steps?: { photo: number }[] }).steps;
-      return st?.length && x.photos ? x.photos[st[0]!.photo]! : x.photo!;
-    }));
-    assert.equal(new Set(seen).size, Math.min(10, pool.size), `${wo}: ${seen.join(", ")}`);
+    // база не пустая: хотя бы первые 4 входа (по числу фото в серии) — гарантированно новые фото
+    assert.ok(freshEntries >= 4, `${wo}: новых фото только ${freshEntries}`);
+    assert.equal(new Set(seen.slice(0, freshEntries)).size, freshEntries, `${wo}: ${seen.join(", ")}`);
     // черновик — при новом входе то же фото
     await api.saveDraft(last!.id, { marks: [] } as never);
     const { run } = await api.startWorkOrder(wo);

@@ -6,7 +6,7 @@ import { ApiError } from "../api/types.ts";
 import { announce, btn, css, field, h, icon, link, modal, nn, pad3, rowMenu, s, toast } from "../ui/dom.ts";
 import type { Kid } from "../ui/dom.ts";
 import { PhotoStage } from "../ui/photo.ts";
-import { passwordInput, passwordOutput } from "../ui/password.ts";
+import { passwordInput } from "../ui/password.ts";
 import { flagBadge, flagBadges } from "../ui/flags.ts";
 import { codeHelp, coincHelp, exportHelp, flagsHelp, mandatoryHelp, reopenHelp, tableHelp, trashHelp } from "./teacher-help.ts";
 import { groupField } from "../ui/group-field.ts";
@@ -385,6 +385,47 @@ async function coincidencesDialog(c: Ctx, g: number | "all", chId: string, href:
   await modal({ title: "Совпадения неверных ответов", cls: "wide-modal", body, actions: [{ label: "Закрыть", value: "cancel", kind: "primary" }] });
 }
 
+/** §22: журнал «Подозрительные входы» — неверные пароли подряд, блокировка, вход с нового места, перебор логинов с одного
+ *  адреса, срабатывания лимитов, ссылки сброса. Паролей и токенов в журнале нет. */
+export async function securityDialog(c: Ctx, groups: Group[], g: number | "all"): Promise<void> {
+  const box = h("div", { class: "sec-log" });
+  const gSel = h("select", { "aria-label": "Группа" }, h("option", { value: "all", selected: g === "all" }, "Все мои группы"),
+    groups.map((x) => h("option", { value: String(x.id), selected: x.id === g }, x.name))) as HTMLSelectElement;
+  const dSel = h("select", { "aria-label": "Период" }, [[1, "за сутки"], [7, "за 7 дней"], [30, "за 30 дней"]].map(([v, t]) =>
+    h("option", { value: String(v), selected: v === 7 }, String(t)))) as HTMLSelectElement;
+  const KIND_CLS: Record<string, string> = { login_locked: "wrong", ip_many_logins: "wrong", rate_limited: "wrong", login_after_fails: "partial",
+    login_new_place: "partial", login_failed: "neutral", reset_link_issued: "neutral", reset_link_used: "correct", reset_link_bad: "partial",
+    exam_code_bad: "partial", login_blocked: "partial", login_deleted: "partial", login_unknown: "neutral" };
+  const draw = async () => {
+    box.replaceChildren(h("p", { class: "muted" }, "Загрузка…"));
+    const log = await c.api.tSecurityLog(gSel.value === "all" ? "all" : Number(gSel.value), Number(dSel.value));
+    const n = (k: string) => log.events.filter((e) => e.kind === k).length;
+    const sum = h("p", { class: "sec-sum" },
+      h("span", {}, h("strong", {}, String(n("login_failed"))), " неверных паролей"),
+      h("span", {}, h("strong", {}, String(n("login_locked"))), " блокировок на 5 мин"),
+      h("span", {}, h("strong", {}, String(n("login_new_place"))), " входов с нового места"),
+      h("span", {}, h("strong", {}, String(n("ip_many_logins") + n("rate_limited"))), " перебор/лимиты"));
+    box.replaceChildren(sum, log.events.length ? h("div", { class: "tbl-wrap" }, h("table", { class: "tbl sec-tbl" },
+      h("thead", {}, h("tr", {}, ...["Когда (МСК)", "Событие", "Студент", "Адрес", "Устройство"].map((x) => h("th", { scope: "col" }, x)))),
+      h("tbody", {}, log.events.slice(0, 200).map((e) => h("tr", {},
+        h("td", { class: "mono" }, fmtDate(e.at, true)),
+        h("td", {}, h("span", { class: `res-tag ${KIND_CLS[e.kind] ?? "neutral"}` }, e.text),
+          typeof e.details.inARow === "number" && (e.details.inARow as number) > 1 ? h("span", { class: "muted small" }, ` · ${e.details.inARow}-й подряд`) : null,
+          typeof e.details.distinct === "number" ? h("span", { class: "muted small" }, ` · ${e.details.distinct} логинов за ${e.details.windowMin ?? 10} мин`) : null),
+        h("td", {}, e.student ? h("span", {}, fullName(e.student.name), h("span", { class: "mono muted" }, ` ${e.student.group?.name ?? ""}`)) : h("span", { class: "muted" }, "—")),
+        h("td", { class: "mono" }, e.ip ?? "—"),
+        h("td", {}, e.device ?? "—"))))))
+      : h("p", {}, "Подозрительных событий нет."));
+  };
+  gSel.addEventListener("change", () => void draw());
+  dSel.addEventListener("change", () => void draw());
+  await draw();
+  await modal({ title: "Подозрительные входы", cls: "wide-modal", body: h("div", {},
+    h("div", { class: "sec-filters" }, gSel, dSel),
+    h("p", { class: "muted small" }, "Журнал входов студентов ваших групп: неверные пароли подряд, блокировка после 5 промахов, вход с нового адреса или устройства, перебор многих логинов с одного адреса, срабатывание лимитов, ссылки сброса пароля. Паролей в журнале нет. Это повод проверить, а не наказание: новый адрес бывает и у телефона студента."),
+    box), actions: [{ label: "Закрыть", value: "cancel", kind: "primary" }] });
+}
+
 /** Правка 30.12: корзина «Удалённые студенты» — восстановить (одиночно и массово, вместе с прогрессом) и удалить навсегда
  *  (отдельная кнопка, ввод слова). Возвращает true, если что-то изменилось (перезагрузить таблицу). */
 export async function trashDialog(c: Ctx, groups: Group[], g: number | "all"): Promise<boolean> {
@@ -596,6 +637,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
           h("button", { type: "button", class: "menu-item", onclick: () => void coincidencesDialog(c, sc.g, sc.ch, (id, a) => studentHref(id, a)) }, icon("flag"), "Совпадения неверных ответов…"),
           h("button", { type: "button", class: "menu-item", onclick: () => void trashDialog(c, groups, sc.g).then((ch) => { if (ch) void load(); }) }, icon("trash"),
             `Удалённые студенты${trashCount(groups) ? ` · ${trashCount(groups)}` : ""}…`),
+          h("button", { type: "button", class: "menu-item", onclick: () => void securityDialog(c, groups, sc.g) }, icon("shield"), "Подозрительные входы…"),
           h("button", { type: "button", class: "menu-item", onclick: () => void newGroup() }, icon("plus"), "Новая группа"),
           h("button", { type: "button", class: "menu-item", onclick: () => void download(c.api, sc, "xlsx") }, icon("download"), "Выгрузить в журнал (Excel, ведомость)"),
           h("button", { type: "button", class: "menu-item", onclick: () => void download(c.api, sc, "grades") }, icon("download"), "Выгрузить в журнал (CSV)")))));
@@ -754,27 +796,50 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
     h("div", { class: "grid2" }, field("Отчество", middle), h("div", { class: "field" }, h("span", { class: "field-label", id: "s-group-label" }, "Группа"), grp.el)),
     field("Логин", login), err, save);
 
+  // §22 (заказчик 30.12): пароль не виден никому — в базе только хеш. Забыл — одноразовая ссылка сброса (показывается один раз).
   const pw = acc?.password;
-  const shown = pw?.source === "teacher" && pw.teacherPassword ? pw.teacherPassword : null;
+  const resetLinkDialog = async () => {
+    let r;
+    try { r = await c.api.tResetLink(uid); }
+    catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось выдать ссылку", "error"); return; }
+    const url = `${location.origin}${location.pathname}#/reset/${r.token}`;
+    const out = h("input", { type: "text", class: "mono reset-url", readonly: true, value: url, "aria-label": "Ссылка сброса пароля", spellcheck: "false",
+      onfocus: (e: Event) => (e.currentTarget as HTMLInputElement).select() }) as HTMLInputElement;
+    const until = fmtDate(r.expiresAt, true);
+    await modal({ title: "Ссылка для нового пароля", cls: "reset-modal", body: h("div", { class: "form-stack" },
+      h("p", {}, `Передайте ссылку студенту ${fullName(st.name)} (логин `, h("strong", { class: "mono" }, r.login), ") лично или в личном сообщении — не в общий чат."),
+      out,
+      h("ul", { class: "plain reset-facts" },
+        h("li", {}, icon("clock"), ` Действует ${r.ttlMin} минут — до ${until}; сработает один раз.`),
+        h("li", {}, icon("lock"), " Показывается только сейчас: в базе хранится лишь её хеш. Закроете окно — выдать новую можно в любой момент, прежняя сразу перестанет работать."),
+        h("li", {}, icon("key"), " Студент сам задаст новый пароль; его прежний пароль и открытые входы закроются."))),
+      actions: [{ label: "Закрыть", value: "cancel" }, { label: "Скопировать ссылку", value: "copy", kind: "primary", icon: "download" }],
+      onOpen: () => out.select() }).then((v) => {
+      if (v === "copy") void navigator.clipboard?.writeText(url).then(() => toast("Ссылка скопирована."), () => toast("Не удалось скопировать — выделите ссылку и скопируйте вручную.", "error"));
+    });
+    c.rerender();
+  };
   const setPw = async () => {
-    const ownF = passwordInput("own-pw", "new-password", "", { required: false, minlength: 8, cls: "mono" });
+    const ownF = passwordInput("own-pw", "new-password", "", { required: true, minlength: 8, cls: "mono" });
     const own = ownF.input;
-    const v = await modal({ title: "Задать новый пароль?", body: h("div", { class: "form-stack" },
-      h("p", {}, "Студент войдёт с новым паролем, его открытые сессии закроются. Пароль будет виден здесь, пока студент не сменит его сам."),
-      field("Свой пароль (необязательно)", ownF.wrap, "Пусто — пароль из 8 символов сгенерируется сам")),
+    const v = await modal({ title: "Задать пароль вручную?", body: h("div", { class: "form-stack" },
+      h("p", {}, "Пароль, который вы введёте, сообщите студенту сами. Он сохранится только в виде хеша — посмотреть его потом нельзя. Открытые входы студента закроются."),
+      field("Новый пароль", ownF.wrap, "не короче 8 символов")),
       actions: [{ label: "Отмена", value: "cancel" }, { label: "Задать пароль", value: "ok", kind: "primary", icon: "key" }] });
     if (v !== "ok") return;
-    if (own.value && own.value.trim().length < 8) { toast("Свой пароль — не короче 8 символов.", "error"); return; }
-    try { const r = await c.api.tSetPassword(uid, own.value.trim() || undefined); toast(`Новый пароль для ${r.login} задан.`); c.rerender(); }
+    if (own.value.trim().length < 8) { toast("Пароль — не короче 8 символов.", "error"); return; }
+    try { const r = await c.api.tSetPassword(uid, own.value.trim()); toast(`Новый пароль для ${r.login} задан.`); c.rerender(); }
     catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось задать пароль", "error"); }
   };
+  const rl = pw?.resetLink;
   const pwBlock = h("section", { class: "sc-box", "aria-labelledby": "spw-h" }, h("h2", { id: "spw-h" }, "Пароль"),
-    shown ? [h("div", { class: "pw-shown" }, passwordOutput(shown, "Пароль от преподавателя").wrap,
-        btn("Скопировать", { kind: "secondary", cls: "sm", onclick: () => { void navigator.clipboard?.writeText(shown).then(() => toast("Пароль скопирован."), () => toast("Не удалось скопировать — перепишите вручную.", "error")); } })),
-      h("p", { class: "muted small" }, `Студент ещё не менял этот пароль${pw?.setAt ? ` · задан ${fmtDate(pw.setAt, true)}${pw.setBy ? `, ${pw.setBy}` : ""}` : ""}.`)]
-      : [h("p", { class: "pw-hidden" }, icon("lock"), "Пароль выбран студентом и скрыт."),
-        h("p", { class: "muted small" }, "Студент сменил пароль — он виден только студенту. Можно задать новый.")],
-    btn("Задать новый пароль", { kind: "secondary", icon: "key", cls: "wide", onclick: () => void setPw() }));
+    h("p", { class: "pw-hidden" }, icon("lock"), "Пароль скрыт: в базе только его хеш, увидеть пароль нельзя никому."),
+    h("p", { class: "muted small" }, pw?.source === "teacher"
+      ? `Пароль задал преподаватель${pw.setAt ? ` · ${fmtDate(pw.setAt, true)}${pw.setBy ? `, ${pw.setBy}` : ""}` : ""}; студенту предложено сменить его.`
+      : "Пароль выбран студентом."),
+    rl ? h("p", { class: "soft-note small" }, icon("clock"), ` Выдана ссылка сброса · действует до ${fmtDate(rl.expiresAt, true)}`) : null,
+    btn("Выдать ссылку сброса", { kind: "primary", icon: "key", cls: "wide", onclick: () => void resetLinkDialog() }),
+    btn("Задать пароль вручную", { kind: "link", cls: "sm", onclick: () => void setPw() }));
 
   const blockRow = { student: st, group: st.group ?? undefined, blocked: st.blocked, cells: {}, flags: 0 } as Row;
   const accessBlock = h("section", { class: "sc-box sc-access", "aria-labelledby": "sac-h" },

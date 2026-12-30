@@ -76,54 +76,59 @@ class Card(Base):
     def setUp(self):
         super().setUp()
         self.t = self.teacher()
-        self.sid = self.t.ok("POST", f"/api/t/groups/{self.w.g1}/students",
-                             {"students": [{"last": "Ёлкина", "first": "Анна", "login": "elkina"}]})["created"][0]["id"]
+        c = self.t.ok("POST", f"/api/t/groups/{self.w.g1}/students",
+                      {"students": [{"last": "Ёлкина", "first": "Анна", "login": "elkina"}]})["created"][0]
+        self.sid, self.temp = c["id"], c["tempPassword"]   # первичный пароль — только в ответе создания, один раз
 
-    def test_teacher_password_visible_until_student_changes_it(self):
+    def test_teacher_never_sees_password_only_hash(self):
+        """§22 (заказчик 30.12): в БД только scrypt-хеши; пароль не виден никому — вместо показа ссылка сброса."""
         acc = self.t.ok("GET", f"/api/t/students/{self.sid}?chapter=ch1")["account"]
         pw = acc["password"]
         self.assertEqual(pw["source"], "teacher")
-        self.assertEqual(len(pw["teacherPassword"]), 8)
+        self.assertNotIn("teacherPassword", pw)
         self.assertEqual(pw["setBy"], "Петров Пётр")
+        self.assertIsNone(pw["resetLink"])
+        self.assertNotIn(self.temp, json.dumps(acc, ensure_ascii=False))
+        self.assertNotIn("teacher_pw", [r[1] for r in self.w.q("PRAGMA table_info(user)")])
         self.assertEqual(acc["history"][0]["text"], "Создан преподавателем")
-        # свой пароль преподавателя
+        # свой пароль преподавателя: хеш, в ответе пароля нет
         r = self.t.ok("POST", f"/api/t/students/{self.sid}/password", {"password": "ключ-2026"})
-        self.assertEqual((r["password"], r["account"]["password"]["teacherPassword"]), ("ключ-2026", "ключ-2026"))
+        self.assertNotIn("password", {k for k in r if k != "account"})
+        self.assertNotIn("ключ-2026", json.dumps(r, ensure_ascii=False))
         st, js = self.t.post(f"/api/t/students/{self.sid}/password", {"password": "short"})
         self.assertEqual((st, js["error"]["field"]), (400, "password"))
-        # сгенерированный: 8 символов без похожих
-        r = self.t.ok("POST", f"/api/t/students/{self.sid}/password", {})
-        gen = r["password"]
-        self.assertRegex(gen, r"^[a-hjkmnp-z2-9]{8}$")
-        row = self.w.q("SELECT pw_hash, teacher_pw FROM user WHERE id = ?", self.sid)[0]
+        st, js = self.t.post(f"/api/t/students/{self.sid}/password", {})   # сгенерированного больше нет
+        self.assertEqual((st, js["error"]["field"]), (400, "password"))
+        row = self.w.q("SELECT pw_hash FROM user WHERE id = ?", self.sid)[0]
         self.assertTrue(row["pw_hash"].startswith("scrypt$"))
-        self.assertEqual(row["teacher_pw"], gen)
-        audit = self.w.q("SELECT details_json FROM audit_log WHERE action = 'set_password' ORDER BY id")
-        self.assertEqual(len(audit), 2)
-        self.assertTrue(all(gen not in (a[0] or "") and "ключ-2026" not in (a[0] or "") for a in audit))
+        self.assertTrue(security.verify_password("ключ-2026", row["pw_hash"]))
+        dump = "\n".join(str(tuple(r)) for t in ("user", "audit_log", "password_reset", "session")
+                         for r in self.w.q(f"SELECT * FROM {t}"))
+        self.assertNotIn("ключ-2026", dump)
+        self.assertNotIn(self.temp, dump)
         # чужой преподаватель карточку и пароль не видит
         t2 = self.teacher("sidorova")
         self.assertEqual(t2.get(f"/api/t/students/{self.sid}")[0], 404)
-        self.assertEqual(t2.post(f"/api/t/students/{self.sid}/password", {})[0], 404)
+        self.assertEqual(t2.post(f"/api/t/students/{self.sid}/password", {"password": "чужой-пароль"})[0], 404)
+        self.assertEqual(t2.post(f"/api/t/students/{self.sid}/reset-link")[0], 404)
         # студент входит паролем от преподавателя, ему предлагают сменить
         s = Client()
-        js = s.post("/api/auth/login", {"login": "elkina", "password": gen})[1]
+        js = s.post("/api/auth/login", {"login": "elkina", "password": "ключ-2026"})[1]
         self.assertTrue(js["user"]["passwordFromTeacher"])
-        s.ok("POST", "/api/auth/change-password", {"oldPassword": gen, "newPassword": "мой-секрет-1"})
+        s.ok("POST", "/api/auth/change-password", {"oldPassword": "ключ-2026", "newPassword": "мой-секрет-1"})
         acc = self.t.ok("GET", f"/api/t/students/{self.sid}")["account"]
-        self.assertEqual(acc["password"], {"source": "student", "teacherPassword": None, "setAt": None, "setBy": None})
-        row = self.w.q("SELECT pw_hash, teacher_pw FROM user WHERE id = ?", self.sid)[0]
-        self.assertIsNone(row["teacher_pw"])
+        self.assertEqual(acc["password"], {"source": "student", "setAt": None, "setBy": None, "resetLink": None})
+        row = self.w.q("SELECT pw_hash FROM user WHERE id = ?", self.sid)[0]
         self.assertTrue(security.verify_password("мой-секрет-1", row["pw_hash"]))
         self.assertNotIn("мой-секрет-1", json.dumps(acc, ensure_ascii=False))
         self.assertIn("Сменил пароль сам", [h["text"] for h in acc["history"]])
-        # самостоятельная регистрация — пароль студента, не виден
+        # самостоятельная регистрация — пароль студента
         register("53-55", "orlov", "Орлов", "Иван")
         oid = self.w.q("SELECT id FROM user WHERE login = 'orlov'")[0][0]
-        self.assertIsNone(self.t.ok("GET", f"/api/t/students/{oid}")["account"]["password"]["teacherPassword"])
+        self.assertEqual(self.t.ok("GET", f"/api/t/students/{oid}")["account"]["password"]["source"], "student")
 
     def test_patch_student_card(self):
-        s = login("52-55", "elkina", self.t.ok("GET", f"/api/t/students/{self.sid}")["account"]["password"]["teacherPassword"])
+        s = login("52-55", "elkina", self.temp)
         s.ok("GET", "/api/chapters/ch1")  # вариант главы закрепляется при первом открытии
         v_db = self.w.q("SELECT variant FROM variant_assignment WHERE user_id = ?", self.sid)[0][0]
         r = self.t.ok("PATCH", f"/api/t/students/{self.sid}",

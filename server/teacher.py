@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta
 from urllib.parse import quote
 
 from . import bank as bankmod
-from . import security
+from . import guard, security, settings
 from .auth import (audit, create_student, end_sessions, login_conflict, login_taken, person_name, require_group,
                    require_staff, require_student_of_mine, teacher_group_ids, ONLINE_MIN)
 from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, check_login, forbidden, id_list, iso,
@@ -666,6 +666,7 @@ def export_csv(req: Request):
 # ---------- управление студентами ----------
 HISTORY_ACTIONS = {"register": "Зарегистрировался", "student_created": "Создан преподавателем",
                    "set_password": "Пароль задан преподавателем", "reset_password": "Пароль задан преподавателем",
+                   "reset_link_issued": "Выдана ссылка сброса пароля", "reset_link_used": "Пароль сброшен по ссылке",
                    "change_password": "Сменил пароль сам", "student_update": "Данные изменены преподавателем",
                    "grade_set": "Итоговая оценка", "set_variant": "Вариант назначен", "set_login": "Логин изменён",
                    "wo_reopen": "Работа открыта снова",
@@ -673,7 +674,8 @@ HISTORY_ACTIONS = {"register": "Зарегистрировался", "student_cr
 
 
 def account_json(con, s) -> dict:
-    """§12.2: всё о пользователе для карточки преподавателя, включая пароль от преподавателя (пока его не сменили)."""
+    """§12.2/§22: всё о пользователе для карточки преподавателя. Самого пароля здесь нет и быть не может — в БД только
+    scrypt-хеш; видно лишь, кто задал пароль, и есть ли действующая ссылка сброса."""
     g = con.execute("SELECT id, name FROM study_group WHERE id = ?", (s["group_id"],)).fetchone()
     by = con.execute("SELECT last_name, first_name, middle_name FROM user WHERE id = ?",
                      (s["teacher_pw_by"],)).fetchone() if s["teacher_pw_by"] else None
@@ -690,46 +692,118 @@ def account_json(con, s) -> dict:
             "group": {"id": g["id"], "name": g["name"]} if g else None,
             "blocked": s["blocked_at"] is not None, "blockedAt": s["blocked_at"],
             "createdAt": s["created_at"], "lastLoginAt": s["last_login_at"],
-            "password": {"source": "teacher" if s["teacher_pw"] is not None else "student",
-                         "teacherPassword": s["teacher_pw"],  # NULL после смены студентом — его пароль не виден никому
-                         "setAt": s["teacher_pw_at"], "setBy": _fio(by) if by else None},
+            "password": {"source": "teacher" if s["teacher_pw_at"] is not None else "student",
+                         "setAt": s["teacher_pw_at"], "setBy": _fio(by) if by else None,
+                         "resetLink": _reset_state(con, s["id"])},
             "history": hist}
 
 
-def _set_teacher_password(con, teacher, s, password: str | None) -> str:
-    pw = password if password is not None else security.temp_password()
-    con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, failed_logins = 0, locked_until = NULL, "
-                "teacher_pw = ?, teacher_pw_by = ?, teacher_pw_at = ? WHERE id = ?",
-                (security.hash_password(pw), pw, teacher["id"], now(), s["id"]))
-    end_sessions(con, s["id"])
-    audit(con, teacher["id"], "set_password", f"user:{s['id']}", {"generated": password is None})  # сам пароль — не в журнал
-    return pw
+def _reset_state(con, uid: int) -> dict | None:
+    r = con.execute("SELECT created_at, expires_at FROM password_reset WHERE user_id = ? AND used_at IS NULL "
+                    "AND expires_at > ? ORDER BY created_at DESC LIMIT 1", (uid, now())).fetchone()
+    return {"createdAt": r["created_at"], "expiresAt": r["expires_at"]} if r else None
 
 
 def set_password(req: Request):
-    """§12.2: POST /t/students/{u}/password {password?} — свой пароль (8–1024) или сгенерированный (8 символов)."""
+    """§12.2/§22: POST /t/students/{u}/password {password} — преподаватель сам вводит пароль (8–1024) и сам сообщает
+    его студенту. Хранится только scrypt-хеш; в ответе пароля нет. Сгенерированного пароля больше нет — вместо
+    него одноразовая ссылка сброса (POST …/reset-link)."""
     u = require_staff(req)
     con = req.con
     s = require_student_of_mine(req, req.int_param("userId"))
-    body = req.json()
-    pw = body.get("password")
-    if pw is not None and pw != "":
-        if not isinstance(pw, str) or not (8 <= len(pw) <= security.MAX_PASSWORD) or pw != pw.strip():
-            raise bad("Пароль — от 8 до 1024 символов, без пробелов по краям", field="password")
-    else:
-        pw = None
-    pw = _set_teacher_password(con, u, s, pw)
+    pw = req.json().get("password")
+    if not isinstance(pw, str) or not pw:
+        raise bad("Введите пароль или выдайте ссылку сброса", field="password")
+    if not (8 <= len(pw) <= security.MAX_PASSWORD) or pw != pw.strip():
+        raise bad("Пароль — от 8 до 1024 символов, без пробелов по краям", field="password")
+    con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, failed_logins = 0, locked_until = NULL, fails_streak = 0, "
+                "teacher_pw_by = ?, teacher_pw_at = ? WHERE id = ?", (security.hash_password(pw), u["id"], now(), s["id"]))
+    con.execute("DELETE FROM password_reset WHERE user_id = ?", (s["id"],))
+    end_sessions(con, s["id"])
+    audit(con, u["id"], "set_password", f"user:{s['id']}", {"generated": False})  # сам пароль — не в журнал
     s = con.execute("SELECT * FROM user WHERE id = ?", (s["id"],)).fetchone()
-    return 200, {"login": s["login"], "password": pw, "account": account_json(con, s)}
+    return 200, {"login": s["login"], "account": account_json(con, s)}
+
+
+def reset_link(req: Request):
+    """§22: POST /t/students/{u}/reset-link → {login, token, expiresAt, ttlMin, account}. Одноразовая ссылка сброса:
+    32 случайных байта, в БД только SHA-256, срок KSIK_RESET_TTL_MIN (30 мин), прежние ссылки гаснут. Токен
+    показывается ОДИН раз (клиент строит адрес …#/reset/<token>). Сессии студента не трогаем до использования
+    ссылки. Лимиты: 60 ссылок в час на преподавателя, 5 в час на студента (429)."""
+    u = require_staff(req)
+    con = req.con
+    s = require_student_of_mine(req, req.int_param("userId"))
+    guard.hit(req, "reset_issue_teacher", str(u["id"]), "Слишком много ссылок сброса за час. Подождите.")
+    guard.hit(req, "reset_issue_user", str(s["id"]), "Для этого студента уже выдано 5 ссылок за час. Подождите.")
+    tok, sha = security.new_reset_token()
+    t = now_dt()
+    ttl = settings.reset_ttl_min()
+    con.execute("DELETE FROM password_reset WHERE user_id = ?", (s["id"],))
+    con.execute("INSERT INTO password_reset(token_sha256, user_id, created_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?)",
+                (sha, s["id"], u["id"], iso(t), iso(t + timedelta(minutes=ttl))))
+    guard.event(con, "reset_link_issued", s["id"], req, {"ttlMin": ttl}, actor_id=u["id"])
+    return 200, {"login": s["login"], "token": tok, "expiresAt": iso(t + timedelta(minutes=ttl)), "ttlMin": ttl,
+                 "account": account_json(con, s)}
 
 
 def reset_password(req: Request):
-    """Старый путь (§4.4): то же, что set_password без тела — сгенерированный пароль от преподавателя."""
+    """Старый путь (§4.4) POST /t/students/{u}/reset-password: с §22 — то же, что reset-link (временного пароля нет)."""
+    return reset_link(req)
+
+
+SEC_TEXT = guard.EVENTS
+SEC_KINDS = list(guard.EVENTS)
+
+
+def security_log(req: Request):
+    """§22: GET /t/security-log?group=<id|all>&days=7 → {events:[…], kinds:{вид: текст}}. Подозрительные входы
+    студентов моих групп (+ события по адресу без учётки: перебор логинов, лимиты). Паролей и токенов в журнале нет."""
     u = require_staff(req)
     con = req.con
-    s = require_student_of_mine(req, req.int_param("userId"))
-    tmp = _set_teacher_password(con, u, s, None)
-    return 200, {"login": s["login"], "tempPassword": tmp}
+    gids = teacher_group_ids(con, u)
+    graw = req.query.get("group") or "all"
+    if graw != "all":
+        try:
+            g = int(graw)
+        except ValueError:
+            raise bad("group — id группы или all", field="group") from None
+        require_group(req, g)
+        gids = [g]
+    try:
+        days = min(90, max(1, int(req.query.get("days") or 7)))
+    except ValueError:
+        days = 7
+    since = iso(now_dt() - timedelta(days=days))
+    rows = con.execute(
+        "SELECT a.id, a.at, a.action, a.target, a.details_json, a.actor_id FROM audit_log a "
+        f"WHERE a.at >= ? AND a.action IN {_in(SEC_KINDS)} ORDER BY a.id DESC LIMIT 2000", [since] + SEC_KINDS).fetchall()
+    users = {}
+    out = []
+    for a in rows:
+        uid = int(a["target"].split(":", 1)[1]) if a["target"] and a["target"].startswith("user:") else None
+        if uid is not None:
+            if uid not in users:
+                users[uid] = con.execute("SELECT id, login, role, group_id, last_name, first_name, middle_name FROM user "
+                                         "WHERE id = ?", (uid,)).fetchone()
+            su = users[uid]
+            if su is None or su["role"] != "student" or su["group_id"] not in gids:
+                continue
+        elif a["action"] not in ("ip_many_logins", "rate_limited", "login_unknown", "reset_link_bad"):
+            continue
+        d = json.loads(a["details_json"]) if a["details_json"] else {}
+        g = None
+        stu = None
+        if uid is not None:
+            su = users[uid]
+            gr = con.execute("SELECT id, name FROM study_group WHERE id = ?", (su["group_id"],)).fetchone()
+            g = {"id": gr["id"], "name": gr["name"]} if gr else None
+            stu = {"id": su["id"], "login": su["login"], "name": _name(su), "group": g}
+        out.append({"id": a["id"], "at": a["at"], "kind": a["action"], "text": SEC_TEXT[a["action"]],
+                    "student": stu, "ip": d.get("ip"), "device": d.get("device"),
+                    "details": {k: v for k, v in d.items() if k not in ("ip", "device")}})
+        if len(out) >= 500:
+            break
+    return 200, {"events": out, "kinds": SEC_TEXT, "days": days}
 
 
 def update_student(req: Request):
@@ -874,7 +948,8 @@ def purge_users(con, ids: list[int]) -> int:
     con.execute(f"DELETE FROM attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM exam_attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM queue WHERE run_id IN {runs}", ids)
-    for t in ("run", "progress", "variant_assignment", "session", "enrollment", "grade_override", "photo_seen", "wo_reopen"):
+    for t in ("run", "progress", "variant_assignment", "session", "enrollment", "grade_override", "photo_seen", "wo_reopen",
+              "password_reset", "login_seen"):
         con.execute(f"DELETE FROM {t} WHERE user_id IN {ph}", ids)
     cur = con.execute(f"DELETE FROM user WHERE id IN {ph}", ids)
     con.execute(f"DELETE FROM purge_user WHERE user_id IN {ph}", ids)

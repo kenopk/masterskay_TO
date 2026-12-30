@@ -55,6 +55,8 @@ export class HttpApi implements Api {
     }
   }
   changePassword(oldPassword: string, newPassword: string) { return this.req<{ ok: true }>("POST", "/auth/change-password", { oldPassword, newPassword }); }
+  resetInfo(token: string) { return this.req<Awaited<ReturnType<Api["resetInfo"]>>>("POST", "/auth/reset/info", { token }); }
+  resetPassword(token: string, newPassword: string) { return this.req<{ user: Me }>("POST", "/auth/reset", { token, newPassword }); }
   // §12
   myProfile() { return this.req<Awaited<ReturnType<Api["myProfile"]>>>("GET", "/me/profile"); }
   lectures() { return this.req<Awaited<ReturnType<Api["lectures"]>>>("GET", "/lectures"); }
@@ -98,6 +100,8 @@ export class HttpApi implements Api {
   tBlockStudents(ids: number[], blocked: boolean) { return this.req<{ updated: number; sessionsClosed?: number }>("POST", "/t/students/block", { ids, blocked }); }
   tCreateGroup(name: string) { return this.req<{ group: { id: number; name: string } }>("POST", "/t/groups", { name }); }
   tResetPassword(u: number) { return this.req<Awaited<ReturnType<Api["tResetPassword"]>>>("POST", `/t/students/${u}/reset-password`); }
+  tResetLink(u: number) { return this.req<Awaited<ReturnType<Api["tResetLink"]>>>("POST", `/t/students/${u}/reset-link`); }
+  tSecurityLog(group: number | "all", days = 7) { return this.req<Awaited<ReturnType<Api["tSecurityLog"]>>>("GET", `/t/security-log${this.q({ group: String(group), days: String(days) })}`); }
   tAttestationCode(body: Parameters<Api["tAttestationCode"]>[0]) { return this.req<Awaited<ReturnType<Api["tAttestationCode"]>>>("POST", "/t/attestation-codes", body); }
   tActCheck(code: string) { return this.req<Awaited<ReturnType<Api["tActCheck"]>>>("GET", `/t/acts/check/${encodeURIComponent(code)}`); }
   tOral(id: number, ok: boolean, comment?: string) { return this.req<{ ok: true }>("POST", `/t/exam-attempts/${id}/oral`, { ok, comment }); }
@@ -113,7 +117,7 @@ export class HttpApi implements Api {
     return this.req<Awaited<ReturnType<Api["tSetSchedule"]>>>("PUT", "/t/schedule", retakes === undefined ? { group, chapter: chapterId, rows } : { group, chapter: chapterId, rows, retakes });
   }
   tUpdateStudent(u: number, patch: StudentPatch) { return this.req<Awaited<ReturnType<Api["tUpdateStudent"]>>>("PATCH", `/t/students/${u}`, patch); }
-  tSetPassword(u: number, password?: string) { return this.req<Awaited<ReturnType<Api["tSetPassword"]>>>("POST", `/t/students/${u}/password`, password ? { password } : {}); }
+  tSetPassword(u: number, password: string) { return this.req<Awaited<ReturnType<Api["tSetPassword"]>>>("POST", `/t/students/${u}/password`, { password }); }
   tStudentProfile(u: number) { return this.req<Awaited<ReturnType<Api["tStudentProfile"]>>>("GET", `/t/students/${u}/profile`); }
   tSetGrade(u: number, chapterId: string, grade: Grade | null, comment?: string) {
     return this.req<Awaited<ReturnType<Api["tSetGrade"]>>>("PATCH", `/t/students/${u}/grades`, { chapterId, grade, comment });

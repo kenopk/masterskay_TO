@@ -79,7 +79,7 @@ dist/                  (в .gitignore) bank/, demo/, college/
 - Запрос/ответ `application/json; charset=utf-8`. Ошибка: HTTP-код + `{"error":{"code":"…","message":"текст для человека"}}`.
 - Коды: `bad_request` 400 · `unauthorized` 401 · `bad_credentials` 401 · `forbidden` 403 · `csrf` 403 · `must_change_password` 403 · `blocked` 403 (§11.6) · `not_found` 404 · `conflict` 409 · `locked` 423 (+`retryAfterSec`) · `code_invalid` 400 · `not_implemented` 501 (заглушки каркаса).
 - Все изменяющие запросы (POST/PUT/DELETE): заголовок `X-KSIK: 1` и `Origin` = свой хост, иначе `csrf`.
-- Сессия: cookie `__Host-sid` (Secure; HttpOnly; SameSite=Lax; Path=/), в БД — SHA-256 токена. Разработка по http://localhost: `KSIK_DEV=1` → имя `ksik_sid` без Secure.
+- Сессия: cookie `__Host-sid` (Secure; HttpOnly; SameSite=Strict — §22; Path=/), в БД — SHA-256 токена; в cookie нет роли и логина. Разработка по http://localhost: `KSIK_DEV=1` → имя `ksik_sid` без Secure.
 - Пока `mustChangePassword` — всё, кроме `auth/me`, `auth/logout`, `auth/change-password`, отвечает `must_change_password`.
 - Время — ISO 8601 UTC строкой. Координаты на фото — доли 0..1 **исходного** снимка (x вправо, y вниз).
 
@@ -323,7 +323,7 @@ Cell = { …как в 4.4, closedAt: string|null }   // в колонке attest
 - Клиент (типы): `Api.login(login, password)`; старая форма `login(group, login, password)` пока принимается (группа игнорируется) — убрать вместе с полем группы на экране входа.
 
 ### 12.2. Карточка студента: полный доступ преподавателя
-**Решение по паролям** (координатор, объяснить заказчику): пароль, который задал преподаватель, хранится дополнительно открытым текстом (`user.teacher_pw`) и **виден преподавателю в карточке, пока студент не сменит пароль сам**. Студенту при входе с таким паролем `Me.passwordFromTeacher = true` → клиент **предлагает** (не требует) сменить. После смены студентом поле стирается; пароль студента — только scrypt-хеш, его не видит никто. Забыл — преподаватель задаёт новый и видит его. В `audit_log` — кто и когда задал пароль / правил данные (без самого пароля). `mustChangePassword` у студентов больше не ставится (остался для сотрудников).
+**⚠ Заменено §22 (заказчик 30.12): открытого пароля больше нет, только хеши; вместо показа — одноразовая ссылка сброса.** ~~**Решение по паролям** (координатор, объяснить заказчику): пароль, который задал преподаватель, хранится дополнительно открытым текстом (`user.teacher_pw`) и **виден преподавателю в карточке, пока студент не сменит пароль сам**. Студенту при входе с таким паролем `Me.passwordFromTeacher = true` → клиент **предлагает** (не требует) сменить. После смены студентом поле стирается; пароль студента — только scrypt-хеш, его не видит никто. Забыл — преподаватель задаёт новый и видит его.~~ В `audit_log` — кто и когда задал пароль / правил данные (без самого пароля). `mustChangePassword` у студентов больше не ставится (остался для сотрудников).
 | Метод, путь | Запрос | Ответ 200 |
 |---|---|---|
 | `GET /t/students/{u}?chapter=…` | как §4.4/§11.7 | + `account: StudentAccount` |
@@ -549,3 +549,33 @@ Inline = string | {b: string} | {i: string} | {code: string}      // рисов�
 - `tools/split_dies.py` (после add_lab_tasks и генераторов методиста): задания wo-1.1 с базой die → `cpu-<id>` в wo-1.9 (`types:["cpu"]`) и `chip-<id>` в wo-1.10 (`skipTypes:["cpu"]`), перед блоком обязательных; «сравни» (compare) — только chip. Ссылки attestation/oral/endless → `wo-1.10/chip-…`. Фильтр `types`/`skipTypes` по `attrs.type` — в pool, series и ручных экземплярах pool.
 ### 21.6. Демо-хранилище
 - `compactStore`/`expandStore`: в localStorage не пишутся поля по умолчанию попыток и пунктов прохождения; у попыток закрытых/сброшенных прохождений из сохранённого результата — только итог и текст. Повтор «Пройти заново» в демо-группе — на двух самых коротких работах. Хранилище демо 6,66 → 3,9 млн символов (тест: < 4,6 млн; иначе localStorage не сохраняет и каждый запрос заново строит демо-группы).
+
+## 22. Раунд «безопасность» 30.12.2026 (ПРОГРАММИСТ-1 — server/settings.py, server/guard.py (новые), server/security.py, server/auth.py, server/teacher.py, server/play.py, server/app.py, server/static.py, server/db.py (миграция 7), server/bank.py, server/manage.py (backup), server/wsgi.py; web/src/main.ts (ленивый кабинет, data-enter), screens/auth.ts (resetScreen), screens/teacher.ts (пароль, securityDialog), screens/student.ts, api/types.ts, api/http.ts, api/mock.ts, api/mock-server.ts, api/mock-seed.ts, core/csv.ts, ui/dom.ts (значок shield), web/index.html (CSP + Trusted Types), web/styles/app.css (анимации), tools/build_web.mjs (раздельные бандлы, проверка секретов), tools/stress_memory.py; тесты tests/server/test_security.py, tests/web/security.test.ts; отчёт research/programmer/security-audit-2026-12-30.md)
+### 22.1. Пароли — только хеши
+- В БД только scrypt (n=2¹⁷, r=8, p=1, соль 16 байт, `maxmem` 256 МиБ); хеши со старыми параметрами пересчитываются при входе. Столбец `user.teacher_pw` стёрт и удалён (миграция v7, затем `wal_checkpoint(TRUNCATE)` + `VACUUM`; `secure_delete=ON` всегда). `teacher_pw_by/at` остались (кто и когда задал).
+- `Me.passwordFromTeacher` = `teacher_pw_at IS NOT NULL`. `StudentAccount.password = {source, setAt, setBy, resetLink: {createdAt, expiresAt}|null}` — поля `teacherPassword` больше нет.
+- `POST /t/students/{u}/password {password}` — только введённый преподавателем пароль (8–1024), ответ `{login, account}` без пароля; без пароля → 400 `field:"password"`. Сгенерированного пароля в карточке нет.
+- `POST /t/groups/{g}/students` — первичный пароль (8 символов) по-прежнему в ответе **один раз** (`tempPassword`), хранится только хеш.
+### 22.2. Одноразовая ссылка сброса
+| Метод, путь | Запрос | Ответ 200 |
+|---|---|---|
+| `POST /t/students/{u}/reset-link` (staff, свои группы) | — | `{login, token, expiresAt, ttlMin, account}`; `token` = `secrets.token_urlsafe(32)` показывается один раз, в БД `password_reset.token_sha256`; прежние ссылки студента гаснут; сессии не трогаются. 429 `rate_limited`: 60/ч на преподавателя, 5/ч на студента |
+| `POST /t/students/{u}/reset-password` (старый путь) | — | то же, что reset-link |
+| `POST /auth/reset/info` | `{token}` | `{login, firstName, expiresAt}`; иначе 400 `reset_invalid` |
+| `POST /auth/reset` | `{token, newPassword}` (8–1024) | `{user: Me}` + cookie; ссылка помечается использованной, остальные ссылки и **все сессии** студента удаляются |
+- Клиент: адрес `…#/reset/<token>` (фрагмент не уходит на сервер и в Referer); экран «Новый пароль» (`resetScreen`), после успеха адрес заменяется (`history.replaceState`). Срок — `KSIK_RESET_TTL_MIN` (30). Неверные токены: 30/10 мин с адреса → 429.
+### 22.3. Лимиты (429 `rate_limited` + `retryAfterSec` + заголовок `Retry-After`)
+- `server/settings.py LIMITS` (счётчики `rate_counter`, фиксированное окно, общие для процессов): login_ip 600/10 мин, login_fail_ip 100/10 мин, login_fail_user 20/ч, register_ip 80/ч, reset_ip 30/10 мин, reset_issue_teacher 60/ч, reset_issue_user 5/ч, exam_code_user 10/10 мин, exam_code_ip 100/10 мин, change_pw_user 10/10 мин. Блокировка 5 промахов → 423 на 5 мин — как раньше. Демо — те же ответы для ссылок сброса.
+- Адрес клиента: `REMOTE_ADDR`; при `KSIK_TRUST_PROXY=1` — `X-Real-IP` или последний `X-Forwarded-For`.
+### 22.4. Подозрительные входы
+- `audit_log.action` ∈ `login_failed`, `login_locked`, `login_after_fails` (≥ 3 промахов подряд, затем вход; `user.fails_streak`), `login_new_place` (новая пара HMAC(адрес)+отпечаток UA в `login_seen`, если входы уже были), `login_blocked`, `login_deleted`, `login_unknown` (без введённого логина; ≤ 10 на адрес за окно), `ip_many_logins` (≥ 5 разных логинов с промахом с адреса за 10 мин), `rate_limited`, `reset_link_issued/used/bad`, `exam_code_bad`; `details_json`: `ip`, `device` («Chrome · Windows»), без паролей и токенов.
+- `GET /t/security-log?group=<id|all>&days=1..90` (staff) → `SecurityLog = {events: SecurityEvent[], kinds, days}`; `SecurityEvent = {id, at, kind, text, student: {id, login, name, group}|null, ip, device, details}` — только студенты своих групп + события без учётки. Клиент: Кабинет → Ещё → «Подозрительные входы…».
+### 22.5. Прочее
+- Cookie `SameSite=Strict`; не больше 10 сессий на учётку; уборка просроченных сессий, ссылок и окон лимитов — раз в 10 мин при входе.
+- Код кабинета: `main.ts` грузит `screens/teacher.ts` через `import()` только для staff; `server/static.py` отдаёт `js/screens/teacher*.js` только по сессии teacher/admin (иначе 404, `Cache-Control: private, no-store`). nginx — проксировать этот путь в сервер (README_SERVER.md §4).
+- Сборки раздельные: `dist/college` без `api/mock*.js`, `api/bank.js`, `entry-demo.js`; `dist/demo` без `api/http.js`, `entry-college.js`; сборка падает при похожем на секрет (ключи, токены, приватные ключи) в файлах.
+- Заголовки API: CSP `default-src 'none'; frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer`, CORP/COOP `same-origin`, `Permissions-Policy`, `X-Robots-Tag`, HSTS по HTTPS. Статика: CSP + `require-trusted-types-for 'script'; trusted-types 'none'` (и в meta демо), `frame-ancestors 'none'`, `/robots.txt` — Disallow.
+- Тело запроса ≤ 256 КБ → 413 `too_large` до разбора маршрута; `Transfer-Encoding: chunked` без длины → 411. Загрузок файлов нет.
+- БД: файл 600, папка 700; `settings.check_production()` в `wsgi.py`: без `KSIK_SECRET` (≥ 32) или с БД внутри статики — сервер не стартует. Ключ актов и соль: env → записанные в БД → HMAC(`KSIK_SECRET`) (не пишется в БД). `manage.py backup [папка] [--keep N]`: integrity_check, права 600, ротация.
+- Демо: пароли PBKDF2-SHA-256 (20 000 итераций, соль 16 байт; старые SHA-256 из localStorage принимаются и пересчитываются при входе), `teacherPw` стирается при загрузке хранилища; CSV демо экранирует `= + - @` (как сервер).
+- Анимации (B): `main[data-enter]` (ставит роутер только при смене экрана) — появление 220 мс, по очереди до 8 блоков, окна/подсказки/меню/уведомления, рост полос прогресса; только opacity/transform; выключаются «Анимация: выкл» и `prefers-reduced-motion`.

@@ -10,7 +10,10 @@ v1 правилась на месте до первого развёртыван
 v3 — черновики ответов и время на выполнение (23.12.2026, §13);
 v4 — без повторов фото, «Пройти работу заново», расписание открытия работ (23.12.2026, §14);
 v5 — закрытие работы на 80 %, совпадения неверных ответов (29.12.2026, §17);
-v6 — мягкое удаление студента, корзина и восстановление (30.12.2026, §19).
+v6 — мягкое удаление студента, корзина и восстановление (30.12.2026, §19);
+v7 — раунд «безопасность» (30.12.2026, §22): открытый пароль от преподавателя стёрт и столбец удалён (только scrypt-хеш),
+одноразовые ссылки сброса (в БД — SHA-256 токена), счётчики лимитов, «где входил» (HMAC адреса).
+Файл БД создаётся с правами 600 (папка — 700), secure_delete=ON: удалённые данные затираются нулями.
 """
 from __future__ import annotations
 
@@ -358,17 +361,76 @@ def migrate_v6(con: sqlite3.Connection) -> None:
     _exec_script(con, SCHEMA_V6)
 
 
-MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+# ---------- v7 (30.12.2026, CONTRACT §22): только хеши паролей, ссылки сброса, лимиты, «где входил» ----------
+SCHEMA_V7 = r"""
+-- неудачные входы подряд (до успешного): для события «вход после нескольких неверных паролей»
+ALTER TABLE user ADD COLUMN fails_streak INTEGER NOT NULL DEFAULT 0;
+-- одноразовая ссылка сброса пароля: в БД только SHA-256 токена (сам токен показан преподавателю один раз)
+CREATE TABLE password_reset (
+  token_sha256 TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id),
+  created_by INTEGER REFERENCES user(id), created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT
+);
+CREATE INDEX password_reset_user ON password_reset(user_id);
+-- счётчики лимитов (фиксированное окно), общие для всех процессов сервера
+CREATE TABLE rate_counter (
+  key TEXT NOT NULL, window_start INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (key, window_start)
+) WITHOUT ROWID;
+CREATE INDEX rate_counter_window ON rate_counter(window_start);
+-- где входил: HMAC адреса + отпечаток User-Agent (не сам адрес) — для события «вход с нового места»
+CREATE TABLE login_seen (
+  user_id INTEGER NOT NULL REFERENCES user(id), place TEXT NOT NULL, device TEXT NOT NULL,
+  first_at TEXT NOT NULL, last_at TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (user_id, place, device)
+);
+CREATE INDEX audit_action_at ON audit_log(action, at);
+CREATE INDEX audit_target ON audit_log(target);
+CREATE INDEX session_expires ON session(expires_at);
+"""
+
+
+def migrate_v7(con: sqlite3.Connection) -> None:
+    """Пароль от преподавателя хранился открыто (§12.2, решение 23.12) — теперь только хеш: pw_hash уже содержит
+    scrypt-хеш того же пароля (create_student/_set_teacher_password хешировали его), поэтому открытый текст просто
+    стирается и столбец удаляется. Кто и когда задал пароль (teacher_pw_by/at) остаётся — это не секрет."""
+    con.execute("PRAGMA secure_delete = ON")
+    cols = [r[1] for r in con.execute("PRAGMA table_info(user)")]
+    if "teacher_pw" in cols:
+        n = con.execute("SELECT COUNT(*) FROM user WHERE teacher_pw IS NOT NULL").fetchone()[0]
+        con.execute("UPDATE user SET teacher_pw = NULL")
+        con.execute("ALTER TABLE user DROP COLUMN teacher_pw")   # SQLite ≥ 3.35 (sqlite.org/lang_altertable.html)
+        if n:
+            con.execute("INSERT INTO audit_log(at, actor_id, action, target, details_json) VALUES "
+                        "(strftime('%Y-%m-%dT%H:%M:%SZ','now'), NULL, 'migrate_v7_plain_pw_erased', NULL, ?)",
+                        (f'{{"count":{int(n)}}}',))
+    _exec_script(con, SCHEMA_V7)
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+
+
+def _private_file(p: Path) -> None:
+    """Папка БД — 700, файл — 600 (создаём сами до sqlite3: -wal и -shm SQLite создаёт с правами файла БД)."""
+    if not p.parent.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if os.name == "posix":
+            os.chmod(p.parent, 0o700)
+    if not p.exists():
+        os.close(os.open(p, os.O_CREAT | os.O_WRONLY, 0o600))
+    elif os.name == "posix" and p.stat().st_mode & 0o077 and os.access(p, os.W_OK):
+        try:
+            os.chmod(p, 0o600)
+        except PermissionError:   # файл чужой (например, root) — предупредит settings.check_production
+            pass
 
 
 def connect(path: str | Path | None = None) -> sqlite3.Connection:
     p = Path(path) if path else DB_PATH
     if str(p) != ":memory:":
-        p.parent.mkdir(parents=True, exist_ok=True)
+        _private_file(p)
     con = sqlite3.connect(p, timeout=5.0, isolation_level="DEFERRED")
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     con.execute("PRAGMA busy_timeout = 5000")
+    con.execute("PRAGMA secure_delete = ON")   # удалённые строки (сессии, ссылки сброса) затираются нулями
     if str(p) != ":memory:":
         con.execute("PRAGMA journal_mode = WAL")
     return con
@@ -393,6 +455,11 @@ def migrate(con: sqlite3.Connection) -> int:
         con.executescript(m)
         con.execute(f"PRAGMA user_version = {i + 1}")
         con.commit()
+    if ver < 7 <= len(MIGRATIONS):
+        # после стирания открытых паролей: перенести WAL в файл и пересобрать его, чтобы старые страницы не остались
+        con.commit()
+        con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        con.execute("VACUUM")
     return con.execute("PRAGMA user_version").fetchone()[0]
 
 

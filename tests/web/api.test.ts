@@ -220,7 +220,7 @@ test("кабинет: демо-группы, все группы, удалени
   // блокировка
   const victim = all.rows.find((r) => !r.student.blocked)!;
   assert.equal((await api.tBlockStudents([victim.student.id], true)).updated, 1);
-  const victimPw = (await api.tStudent(victim.student.id, "ch1")).account?.password.teacherPassword ?? "demo12345";
+  const victimPw = "demo12345";   // §22: пароли в демо только хешами; у сидов — общий демо-пароль
   await api.logout();
   await assert.rejects(api.login(victim.student.login, victimPw), isErr("blocked"));
   await api.login(null, DEMO_TEACHER.login, DEMO_TEACHER.password);
@@ -304,24 +304,26 @@ test("§11.7 единый кабинет: область глава → наря
   assert.ok(att.split("\r\n").filter(Boolean).length > 1);
 });
 
-test("§12.2 карточка: преподаватель правит ФИО, группу, логин, блокировку; пароль от преподавателя виден до смены", async () => {
+test("§12.2/§22 карточка: преподаватель правит ФИО, группу, логин, блокировку; пароль не виден — только хеш", async () => {
   const api = fresh(true);
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   const all = await api.tGroupTable("all", "ch1");
   const withPw = [];
-  for (const r of all.rows) { const a = (await api.tStudent(r.student.id, "ch1")).account!; if (a.password.teacherPassword) withPw.push(a); }
+  for (const r of all.rows) { const a = (await api.tStudent(r.student.id, "ch1")).account!; if (a.password.source === "teacher") withPw.push(a); }
   assert.ok(withPw.length > 0, "в демо есть студенты с паролем от преподавателя");
+  assert.ok(withPw.every((a) => !("teacherPassword" in a.password)), "§22: самого пароля в карточке нет");
   const created = (await api.tAddStudents(all.groups![0]!.id, [{ last: "Ёлкина", first: "Анна" }])).created[0]!;
   assert.match(created.tempPassword, /^[a-hjkmnp-z2-9]{8}$/);
   let acc = (await api.tStudent(created.id, "ch1")).account!;
-  assert.equal(acc.password.teacherPassword, created.tempPassword);
+  assert.equal(acc.password.source, "teacher");
+  assert.ok(!JSON.stringify(acc).includes(created.tempPassword));
   assert.equal(acc.password.setBy, "Демо Преподаватель");
   assert.equal(acc.history[0]!.text, "Создан преподавателем");
   const own = await api.tSetPassword(created.id, "ключ-2026");
-  assert.equal(own.account.password.teacherPassword, "ключ-2026");
+  assert.ok(!JSON.stringify(own).includes("ключ-2026"), "в ответе пароля нет");
   await assert.rejects(api.tSetPassword(created.id, "short"), isErr("bad_request"));
-  const gen = await api.tSetPassword(created.id);
-  assert.match(gen.password, /^[a-hjkmnp-z2-9]{8}$/);
+  await assert.rejects(api.tSetPassword(created.id, ""), isErr("bad_request"));
+  const gen = { password: "ключ-2026" };
   // правка карточки
   const taken = all.rows[0]!.student.login;
   await assert.rejects(api.tUpdateStudent(created.id, { login: taken.toUpperCase() }), isErr("conflict"));
@@ -344,7 +346,7 @@ test("§12.2 карточка: преподаватель правит ФИО, �
   await api.logout();
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   acc = (await api.tStudent(created.id, "ch1")).account!;
-  assert.deepEqual(acc.password, { source: "student", teacherPassword: null, setAt: null, setBy: null });
+  assert.deepEqual(acc.password, { source: "student", setAt: null, setBy: null, resetLink: null });
   assert.ok(acc.history.some((h) => h.text === "Сменил пароль сам"));
   // блокировка из карточки
   assert.equal((await api.tUpdateStudent(created.id, { blocked: true })).account.blocked, true);
@@ -428,7 +430,8 @@ test("§12.3 ручная оценка у преподавателя видна 
   assert.equal(back.source, "auto");
   // студент видит свою ручную оценку
   await api.tSetGrade(done.student.id, "ch1", 4);
-  const pw = (await api.tSetPassword(done.student.id)).password;
+  const pw = "ручной-пароль-1";
+  await api.tSetPassword(done.student.id, pw);
   await api.logout();
   await api.login(done.student.login, pw);
   const mine = (await api.myProfile()).profile.chapters[0]!.total;

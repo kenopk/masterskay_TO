@@ -20,7 +20,9 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const html = readFileSync(join(ROOT, "web", "index.html"), "utf8").replace("__ENTRY__", `entry-${mode}`);
 writeFileSync(join(out, "index.html"), html);
-cpSync(join(ROOT, "build", "js"), join(out, "js"), { recursive: true });
+// §22: в каждую сборку — только её код. Колледж: без демо-сервера (mock*, demo-учётки, ответы); демо: без HttpApi.
+const OTHER = mode === "college" ? /[\\/](entry-demo|api[\\/]mock[^\\/]*|api[\\/]bank)\.js$/ : /[\\/](entry-college|api[\\/]http)\.js$/;
+cpSync(join(ROOT, "build", "js"), join(out, "js"), { recursive: true, filter: (s) => !OTHER.test(s) && !s.endsWith(".map") });
 cpSync(join(ROOT, "web", "styles"), join(out, "styles"), { recursive: true, filter: (s) => !s.endsWith(".source.json") });
 cpSync(join(ROOT, "web", "public"), join(out, "public"), { recursive: true });
 // значок вкладки и в корне (браузер сам запрашивает /favicon.ico)
@@ -38,5 +40,14 @@ if (mode === "college") {
   const leak = files.filter((f) => /bank\.(demo|answers)\.json$/.test(f) || (f.endsWith(".json") && readFileSync(f, "utf8").includes('"answers"')));
   if (leak.length) { console.error("УТЕЧКА ОТВЕТОВ в сборке колледжа:", leak); process.exit(1); }
 }
+// §22: страховка «нет секретов в коде»: ключи, токены, приватные ключи, пароли в явном виде (как gitleaks)
+const SECRET_RX = [/-----BEGIN [A-Z ]*PRIVATE KEY/, /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/, /\bgh[pousr]_[A-Za-z0-9]{36}\b/, /\bgithub_pat_[A-Za-z0-9_]{60,}/,
+  /\bxox[abposr]-[A-Za-z0-9-]{10,}/, /\bAIza[0-9A-Za-z_-]{35}\b/, /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}/, /KSIK_(?:SECRET|ACT_KEY|SALT)\s*=\s*\S/];
+const secretHits = files.filter((f) => /\.(js|html|css|json|txt|svg)$/.test(f)).flatMap((f) => {
+  const t = readFileSync(f, "utf8");
+  return SECRET_RX.filter((rx) => rx.test(t)).map((rx) => `${f.slice(out.length + 1)}: ${rx}`);
+});
+if (secretHits.length) { console.error("ПОХОЖЕ НА СЕКРЕТ в сборке:", secretHits); process.exit(1); }
+if (mode === "college" && files.some((f) => /[\\/]api[\\/]mock/.test(f))) { console.error("демо-сервер попал в сборку колледжа"); process.exit(1); }
 const size = files.reduce((s, f) => s + statSync(f).size, 0);
 console.log(`dist/${mode}: файлов ${files.length}, ${(size / 1024).toFixed(0)} КБ`);

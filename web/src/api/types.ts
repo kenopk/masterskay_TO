@@ -304,13 +304,23 @@ export type AttemptDetail = AttemptRow & {
   actions: (Action & { zoneName: string | null })[];
   neighbors: { prevId: number | null; nextId: number | null };
 };
+// ---------- §22: безопасность — ссылка сброса, журнал подозрительных входов ----------
+export type ResetLink = { login: string; token: string; expiresAt: string; ttlMin: number; account: StudentAccount };
+export type SecurityEventKind = "login_failed" | "login_locked" | "login_after_fails" | "login_new_place" | "login_blocked"
+  | "login_deleted" | "login_unknown" | "ip_many_logins" | "rate_limited" | "reset_link_issued" | "reset_link_used"
+  | "reset_link_bad" | "exam_code_bad";
+export type SecurityEvent = { id: number; at: string; kind: SecurityEventKind; text: string;
+  student: { id: number; login: string; name: Name; group: { id: number; name: string } | null } | null;
+  ip: string | null; device: string | null; details: Record<string, unknown> };
+export type SecurityLog = { events: SecurityEvent[]; kinds: Record<string, string>; days: number };
 // ---------- §12: карточка студента, профиль с оценками, лекции ----------
-/** §12.2: всё о студенте для преподавателя. password.teacherPassword — пароль, заданный преподавателем;
- *  null, когда студент сменил пароль сам (свой пароль студента хранится только как хеш и не виден никому). */
+/** §12.2/§22: всё о студенте для преподавателя. Самого пароля нет: на сервере только scrypt-хеш (раунд «безопасность»
+ *  30.12). source — кто задал пароль; resetLink — действующая одноразовая ссылка сброса (когда выдана и до какого времени). */
 export type StudentAccount = {
   id: number; login: string; name: Name; group: { id: number; name: string } | null;
   blocked: boolean; blockedAt: string | null; createdAt: string; lastLoginAt: string | null;
-  password: { source: "teacher" | "student"; teacherPassword: string | null; setAt: string | null; setBy: string | null };
+  password: { source: "teacher" | "student"; setAt: string | null; setBy: string | null;
+    resetLink: { createdAt: string; expiresAt: string } | null };
   history: { at: string; action: string; text: string; by: string | null; fields?: string[] | null }[];
 };
 export type StudentPatch = { last?: string; first?: string; middle?: string | null; group?: string; login?: string; blocked?: boolean };
@@ -372,6 +382,8 @@ export type ErrorCode =
   | "bad_request" | "unauthorized" | "bad_credentials" | "forbidden" | "csrf" | "must_change_password"
   | "not_found" | "conflict" | "locked" | "code_invalid" | "not_implemented" | "internal" | "network" | "blocked" | "deleted"
   /** §14.3: работа закрыта расписанием (extra: kind, target, state, opensAt, closesAt) */
+  /** §22: лимит запросов (extra: retryAfterSec), недействительная ссылка сброса, слишком большой запрос */
+  | "rate_limited" | "reset_invalid" | "too_large"
   | "closed"
   /** §17: работа зачтена на 80 % и заперта (extra: lock) */
   | "locked_by_score";
@@ -400,6 +412,9 @@ export interface Api {
   logout(): Promise<{ ok: true }>;
   me(): Promise<{ user: Me } | null>;
   changePassword(oldPassword: string, newPassword: string): Promise<{ ok: true }>;
+  /** §22: одноразовая ссылка сброса — проверить (без входа) и задать новый пароль (сразу входит) */
+  resetInfo(token: string): Promise<{ login: string; firstName: string; expiresAt: string }>;
+  resetPassword(token: string, newPassword: string): Promise<{ user: Me }>;
   // §12.3–12.4
   myProfile(): Promise<{ profile: StudentProfile }>;
   lectures(): Promise<{ chapters: LectureChapter[] }>;
@@ -452,8 +467,12 @@ export interface Api {
   tSetTimeLimits(group: number | "all", chapterId: string, limits: { kind: "wo" | "exam"; target: string; minutes: number | null }[]): Promise<{ limits: TimeLimits; changed: number }>;
   /** §12.2: PATCH /t/students/{u} — ФИО, группа (из моих), логин (уникальный), блокировка */
   tUpdateStudent(userId: number, patch: StudentPatch): Promise<{ account: StudentAccount; changed: string[] }>;
-  /** §12.2: свой пароль (8–1024) или сгенерированный (без аргумента, 8 символов); виден в карточке до смены студентом */
-  tSetPassword(userId: number, password?: string): Promise<{ login: string; password: string; account: StudentAccount }>;
+  /** §12.2/§22: пароль, который ввёл преподаватель (8–1024). Хранится только хеш, в ответе пароля нет. */
+  tSetPassword(userId: number, password: string): Promise<{ login: string; account: StudentAccount }>;
+  /** §22: одноразовая ссылка сброса пароля (32 байта, 30 мин, гасит прежние). token показывается ОДИН раз. */
+  tResetLink(userId: number): Promise<ResetLink>;
+  /** §22: журнал подозрительных входов студентов моих групп */
+  tSecurityLog(group: number | "all", days?: number): Promise<SecurityLog>;
   /** §12.3: профиль студента с оценками (тот же, что видит студент) */
   tStudentProfile(userId: number): Promise<{ profile: StudentProfile }>;
   /** §12.3: итоговая оценка главы вручную (после устной защиты); null — снять */
@@ -475,7 +494,8 @@ export interface Api {
   /** Только демо: стереть прогресс этого браузера. */
   resetDemo?(): Promise<void>;
   tBlockStudents(ids: number[], blocked: boolean): Promise<{ updated: number; sessionsClosed?: number }>;
-  tResetPassword(userId: number): Promise<{ login: string; tempPassword: string }>;
+  /** старый путь — с §22 то же, что tResetLink (временного пароля больше нет) */
+  tResetPassword(userId: number): Promise<ResetLink>;
   tAttestationCode(body: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }): Promise<{ examId: number; code: string; closesAt: string }>;
   tActCheck(code: string): Promise<{ valid: boolean; act?: Act }>;
   tOral(examAttemptId: number, ok: boolean, comment?: string): Promise<{ ok: true }>;

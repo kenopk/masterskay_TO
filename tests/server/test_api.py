@@ -158,7 +158,7 @@ class Auth(Base):
         self.assertEqual((js["user"]["role"], js["user"]["group"]), ("teacher", None))
         self.assertIn("ksik_sid", c.jar)
         self.assertIn("HttpOnly", c.header("Set-Cookie"))
-        self.assertIn("SameSite=Lax", c.header("Set-Cookie"))
+        self.assertIn("SameSite=Strict", c.header("Set-Cookie"))  # §22
         self.assertEqual(c.post("/api/auth/logout")[0], 200)
         self.assertNotIn("ksik_sid", c.jar)
         self.assertEqual(c.get("/api/auth/me")[0], 401)
@@ -655,13 +655,16 @@ class Teacher(Base):
     def test_reset_password_variant_reset_run(self):
         t, ids = self.make_group()
         s = login("52-55", "elkina.a")
+        # §22: старый путь reset-password выдаёт одноразовую ссылку сброса (временного пароля больше нет)
         r = t.ok("POST", f"/api/t/students/{ids['elkina.a']}/reset-password")
         self.assertEqual(r["login"], "elkina.a")
-        self.assertEqual(s.get("/api/auth/me")[0], 401)  # сессии закрыты
-        s = Client()
-        js = s.post("/api/auth/login", {"login": "elkina.a", "password": r["tempPassword"]})[1]
-        self.assertEqual((js["user"]["mustChangePassword"], js["user"]["passwordFromTeacher"]), (False, True))
-        s.ok("POST", "/api/auth/change-password", {"oldPassword": r["tempPassword"], "newPassword": PW})
+        self.assertNotIn("tempPassword", r)
+        self.assertEqual(s.get("/api/auth/me")[0], 200)  # до использования ссылки сессии живы
+        s2 = Client()
+        js = s2.ok("POST", "/api/auth/reset", {"token": r["token"], "newPassword": PW})
+        self.assertEqual((js["user"]["mustChangePassword"], js["user"]["passwordFromTeacher"]), (False, False))
+        self.assertEqual(s.get("/api/auth/me")[0], 401)  # по ссылке сменили пароль — прежние сессии закрыты
+        s = s2
         t.ok("PUT", f"/api/t/students/{ids['elkina.a']}/variant", {"chapterId": "ch1", "variant": 42})
         self.assertEqual(t.call("PUT", f"/api/t/students/{ids['elkina.a']}/variant",
                                 {"chapterId": "ch1", "variant": 101})[0], 400)

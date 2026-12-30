@@ -4,7 +4,7 @@
 import { ApiError } from "./types.ts";
 import type { Action, Api, EventKind, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
 import type { DemoBank } from "./bank.ts";
-import { DemoServer, compactStore, emptyStore, expandStore, sha256hex } from "./mock-server.ts";
+import { DemoServer, compactStore, emptyStore, expandStore, pwCheck, pwHash } from "./mock-server.ts";
 import type { Store } from "./mock-server.ts";
 import { seedDemo, DEMO_STUDENT, DEMO_TEACHER } from "./mock-seed.ts";
 import { toCsv } from "../core/csv.ts";
@@ -106,9 +106,10 @@ export class MockApi implements Api {
     return this.exec(async (s) => {
       const u = s.sessionUser();
       if (newPassword.length < 8) throw new ApiError(400, "bad_request", "Новый пароль — не короче 8 символов");
-      if (u.pw !== null && u.pw !== (await sha256hex(_old))) throw new ApiError(401, "bad_credentials", "Старый пароль неверный");
-      u.pw = await sha256hex(newPassword); u.mustChange = false;
-      u.teacherPw = null; u.teacherPwAt = null; u.teacherPwBy = null; // §12.2: свой пароль студента не виден никому
+      if (u.pw !== null && !(await pwCheck(_old, u.pw))) throw new ApiError(401, "bad_credentials", "Старый пароль неверный");
+      u.pw = await pwHash(newPassword); u.mustChange = false;
+      u.teacherPwAt = null; u.teacherPwBy = null; // §12.2/§22: только хеш; отметка «задал преподаватель» снимается
+      s.st.resets = (s.st.resets ?? []).filter((r) => r.userId !== u.id);
       s.history(u.id, "change_password", u.id);
       return { ok: true as const };
     });
@@ -151,6 +152,10 @@ export class MockApi implements Api {
     return this.exec(async (s) => new Blob([toCsv(await s.exportRows(g, sc, kind, ids))], { type: "text/csv;charset=utf-8" }));
   }
   tResetPassword(u: number) { return this.exec((s) => s.tResetPassword(u)); }
+  tResetLink(u: number) { return this.exec((s) => s.tResetLink(u)); }
+  tSecurityLog(group: number | "all", days?: number) { return this.exec((s) => s.tSecurityLog(group, days)); }
+  resetInfo(token: string) { return this.exec((s) => s.resetInfo(token)); }
+  resetPassword(token: string, newPassword: string) { return this.exec((s) => s.resetPassword(token, newPassword)); }
   tAttestationCode(body: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }) { return this.exec((s) => s.tAttestationCode(body)); }
   tActCheck(code: string) { return this.exec((s) => s.tActCheck(code)); }
   tOral(id: number, ok: boolean, comment?: string) { return this.exec((s) => s.tOral(id, ok, comment)); }
@@ -161,7 +166,7 @@ export class MockApi implements Api {
   tSetVariant(u: number, chapterId: string, variant: number) { return this.exec((s) => s.tSetVariant(u, chapterId, variant)); }
   tAddStudents(g: number, students: { last: string; first: string; middle?: string }[]) { return this.exec((s) => s.tAddStudents(g, students)); }
   tUpdateStudent(u: number, patch: StudentPatch) { return this.exec((s) => s.tUpdateStudent(u, patch)); }
-  tSetPassword(u: number, password?: string) { return this.exec((s) => s.tSetPassword(u, password)); }
+  tSetPassword(u: number, password: string) { return this.exec((s) => s.tSetPassword(u, password)); }
   tStudentProfile(u: number) { return this.exec((s) => s.tStudentProfile(u)); }
   tTimeLimits(group: number | "all", chapterId: string) { return this.exec((s) => s.tTimeLimits(group, chapterId)); }
   tSetTimeLimits(group: number | "all", chapterId: string, limits: { kind: "wo" | "exam"; target: string; minutes: number | null }[]) { return this.exec((s) => s.tSetTimeLimits(group, chapterId, limits)); }

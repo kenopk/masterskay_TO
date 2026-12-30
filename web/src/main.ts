@@ -5,16 +5,28 @@ import { applyPrefs, homeOf, isStaff, shell } from "./ui/shell.ts";
 import type { Ctx, ScreenDef } from "./screens/ctx.ts";
 import { errorBox } from "./screens/ctx.ts";
 import { h, link } from "./ui/dom.ts";
-import { loginScreen, registerScreen } from "./screens/auth.ts";
+import { loginScreen, registerScreen, resetScreen } from "./screens/auth.ts";
 import { accessibilityScreen, chapterScreen, chaptersScreen, creditsScreen, lectureScreen, profileScreen } from "./screens/student.ts";
 import { actScreen, attestationCodeScreen, examScreen, resultScreen, runScreen, startEndlessScreen, startWoScreen } from "./screens/play.ts";
-import { teacherAttestScreen, teacherErrorsScreen, teacherExportScreen, teacherGroupScreen, teacherStudentScreen } from "./screens/teacher.ts";
+import type * as TeacherScreens from "./screens/teacher.ts";
+
+// §22: код кабинета грузится лениво и только для роли teacher/admin (сервер отдаёт js/screens/teacher*.js лишь по
+// сессии преподавателя, студенту — 404): в браузере студента кабинета нет вовсе.
+type TeacherKey = "teacherAttestScreen" | "teacherErrorsScreen" | "teacherExportScreen" | "teacherGroupScreen" | "teacherStudentScreen";
+let teacherMod: Promise<typeof TeacherScreens> | null = null;
+const cab = (name: TeacherKey): ScreenDef["render"] => async (c) => {
+  teacherMod ??= import("./screens/teacher.ts");
+  let m: typeof TeacherScreens;
+  try { m = await teacherMod; } catch (e) { teacherMod = null; throw e; }   // сеть/сессия — при следующем заходе ещё раз
+  return m[name](c);
+};
 
 const redirect = (to: string): ScreenDef["render"] => () => { location.replace(to); };
 
 const SCREENS: Record<string, ScreenDef> = {
   "login": { title: "Вход", auth: "none", bare: true, render: loginScreen },
   "register": { title: "Регистрация", auth: "none", bare: true, render: registerScreen },
+  "reset/:token": { title: "Новый пароль", auth: "none", bare: true, render: resetScreen },   // §22 одноразовая ссылка
   "chapters": { title: "Главы", auth: "any", active: "chapters", render: chaptersScreen },
   // старые адреса — синонимы (spec п. 1, 3, 4, 11)
   "map": { title: "Главы", auth: "any", render: redirect("#/chapters") },
@@ -31,12 +43,12 @@ const SCREENS: Record<string, ScreenDef> = {
   "result/:id": { title: "Итог аттестации", auth: "student", active: "chapters", render: resultScreen },
   "act/:id": { title: "Акт выполненных работ", auth: "any", active: "profile", render: actScreen },
   "profile": { title: "Профиль", auth: "any", active: "profile", render: profileScreen },
-  "t": { title: "Кабинет: студенты", auth: "teacher", active: "cab", render: teacherGroupScreen },
-  "t/student/:u": { title: "Кабинет: студент", auth: "teacher", active: "cab", render: teacherStudentScreen },
-  "t/student/:u/a/:a": { title: "Кабинет: разбор попытки", auth: "teacher", active: "cab", render: teacherStudentScreen },
-  "t/attestation": { title: "Кабинет: аттестация", auth: "teacher", active: "cab", render: teacherAttestScreen },
-  "t/errors": { title: "Кабинет: ошибки", auth: "teacher", active: "cab", render: teacherErrorsScreen },
-  "t/export": { title: "Кабинет: выгрузка", auth: "teacher", active: "cab", render: teacherExportScreen },
+  "t": { title: "Кабинет: студенты", auth: "teacher", active: "cab", render: cab("teacherGroupScreen") },
+  "t/student/:u": { title: "Кабинет: студент", auth: "teacher", active: "cab", render: cab("teacherStudentScreen") },
+  "t/student/:u/a/:a": { title: "Кабинет: разбор попытки", auth: "teacher", active: "cab", render: cab("teacherStudentScreen") },
+  "t/attestation": { title: "Кабинет: аттестация", auth: "teacher", active: "cab", render: cab("teacherAttestScreen") },
+  "t/errors": { title: "Кабинет: ошибки", auth: "teacher", active: "cab", render: cab("teacherErrorsScreen") },
+  "t/export": { title: "Кабинет: выгрузка", auth: "teacher", active: "cab", render: cab("teacherExportScreen") },
   "credits": { title: "Источники фото", auth: "none", render: creditsScreen },
   "accessibility": { title: "Доступность", auth: "none", render: accessibilityScreen },
 };
@@ -64,6 +76,7 @@ export async function start(api: Api): Promise<void> {
   applyPrefs();
   let leave: (() => void)[] = [];
   let token = 0;
+  let lastView = "";   // B (30.12): плавное появление только при смене экрана, не при перерисовке того же
   const render = async () => {
     const my = ++token;
     leave.forEach((f) => { try { f(); } catch { /* ничего */ } });
@@ -86,6 +99,9 @@ export async function start(api: Api): Promise<void> {
       return;
     }
     document.title = `${scr.title} · Мастерская КСиК`;
+    const view = `${m.key}|${JSON.stringify(m.params)}`;
+    if (view !== lastView) root.dataset.enter = "1";   // атрибут, а не класс: экраны сами задают root.className
+    lastView = view;
     const ctx: Ctx = {
       api, me, params: m.params, query: m.query, root,
       rerender: () => void render(),

@@ -62,6 +62,7 @@ const ICONS: Record<string, string> = {
   check: "M4 12.5l5 5L20 6.5",
   cross: "M6 6l12 12M18 6L6 18",
   lock: "M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z",
+  shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4",
   clock: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2",
   flag: "M5 21V4M5 4h11l-2 4 2 4H5",
   search: "M10.5 4a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM15.5 15.5L21 21",

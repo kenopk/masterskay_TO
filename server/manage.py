@@ -8,7 +8,9 @@
   set-password LOGIN                        новый пароль сотруднику (так же: переменная или getpass)
   create-group NN-NN [--teacher LOGIN]      группа (имя строго NN-NN) и привязка к преподавателю
   assign-group NN-NN LOGIN                  привязать существующую группу к преподавателю
-  backup [ПАПКА]                            онлайн-копия БД (sqlite3 Connection.backup) + SHA-256 рядом
+  backup [ПАПКА] [--keep N]                 онлайн-копия БД (sqlite3 Connection.backup) + SHA-256 рядом;
+                                            права 600 (папка 700), проверка integrity_check копии, хранится
+                                            N последних копий (по умолчанию 30). Для cron — README_SERVER.md §7
   set-login ID NEW_LOGIN                    переименовать пользователя (логин уникален для всех, §12)
   fix-logins                                перед миграцией v2: к повторяющимся логинам студентов добавить
                                             номер группы (ivanov → ivanov-5255); печатает, кого переименовал
@@ -174,18 +176,36 @@ def fix_logins(con) -> int:
     return n
 
 
-def backup(con, folder: Path) -> Path:
-    """Онлайн-копия: «Works even if the database is being accessed by other clients» (docs.python.org, sqlite3)."""
+def backup(con, folder: Path, keep: int = 30) -> Path:
+    """Онлайн-копия: «Works even if the database is being accessed by other clients» (docs.python.org, sqlite3).
+    §22: копия — такие же личные данные, как сама БД: папка 700, файл 600, проверка целостности, ротация."""
     import sqlite3
     folder.mkdir(parents=True, exist_ok=True)
-    out = folder / f"ksik-{datetime.now().strftime('%Y-%m-%d-%H%M')}.db"
+    if os.name == "posix":
+        os.chmod(folder, 0o700)
+    stamp = datetime.now().strftime('%Y-%m-%d-%H%M%S')
+    out, n = folder / f"ksik-{stamp}.db", 1
+    while out.exists():
+        n += 1
+        out = folder / f"ksik-{stamp}-{n}.db"
+    os.close(os.open(out, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600))
     dst = sqlite3.connect(out)
     with dst:
         con.backup(dst)
+    ok = dst.execute("PRAGMA integrity_check").fetchone()[0]
     dst.close()
+    if ok != "ok":
+        raise SystemExit(f"копия {out} повреждена: {ok}")
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
-    (out.parent / (out.name + ".sha256")).write_text(f"{digest}  {out.name}\n", encoding="ascii")
-    print(f"копия: {out} · sha256 {digest}")
+    side = out.parent / (out.name + ".sha256")
+    side.write_text(f"{digest}  {out.name}\n", encoding="ascii")
+    if os.name == "posix":
+        os.chmod(side, 0o600)
+    old = sorted(folder.glob("ksik-*.db"))[:-keep] if keep > 0 else []
+    for f in old:
+        f.unlink(missing_ok=True)
+        (f.parent / (f.name + ".sha256")).unlink(missing_ok=True)
+    print(f"копия: {out} · sha256 {digest} · integrity ok · удалено старых: {len(old)}")
     return out
 
 
@@ -238,7 +258,12 @@ def main(argv: list[str]) -> int:
         elif cmd == "fix-logins":
             fix_logins(con)
         elif cmd == "backup":
-            backup(con, Path(args[0]) if args else ROOT / "var" / "backup")
+            keep = 30
+            if "--keep" in args:
+                i = args.index("--keep")
+                keep = int(args[i + 1])
+                args = args[:i] + args[i + 2:]
+            backup(con, Path(args[0]) if args else ROOT / "var" / "backup", keep)
         elif cmd == "purge-trash":   # правка 30.12: автоочистка корзины (работает, только если config.TRASH_AUTOPURGE = True)
             from . import config
             from .teacher import purge_expired

@@ -180,13 +180,19 @@ def clear_cache() -> None:
 
 # ---------- настройки сервера: соль вариантов и ключ актов ----------
 def setting(con, key: str, env: str) -> str:
-    """Значение из окружения или из таблицы setting (создаётся один раз случайным)."""
+    """Значение: окружение (env) → уже записанное в таблице setting (обратная совместимость: прежние акты и варианты
+    не меняются) → §22 выведенное из KSIK_SECRET (HMAC, в БД не пишется: утечка файла БД не даёт подделать акт) →
+    в разработке без секрета — случайное, один раз в таблицу setting."""
     v = os.environ.get(env)
     if v:
         return v
     row = con.execute("SELECT value FROM setting WHERE key = ?", (key,)).fetchone()
     if row:
         return row["value"]
+    from . import settings
+    d = settings.derived(key)
+    if d:
+        return d
     v = secrets.token_hex(32)
     con.execute("INSERT OR IGNORE INTO setting(key, value) VALUES (?, ?)", (key, v))
     return con.execute("SELECT value FROM setting WHERE key = ?", (key,)).fetchone()["value"]

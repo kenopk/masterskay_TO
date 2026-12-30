@@ -10,6 +10,7 @@ import type {
   TaskBundle, TaskStat, TimeLimits, Timer, WorkOrderCard, WorkOrderProfile, WorkTime,
   Access, PhotoStats, PhotoView, Retake, Schedule, ScheduleChange, ScheduleRule, WoLock, ReopenRow, Coincidence, CoincidencePair,
   MandatorySummary, DeletedStudent, DeletedStudents,
+  ResetLink as ResetLinkT, SecurityEvent, SecurityEventKind, SecurityLog,
 } from "./types.ts";
 import { toScope } from "./types.ts";
 import type { BankChapter, BankInstance, BankTask, DemoBank } from "./bank.ts";
@@ -35,11 +36,13 @@ export const DEFAULT_TOL = 0.006;
 
 export type User = {
   id: number; login: string; role: Me["role"]; name: Name; groupId: number | null;
-  pw: string | null; // SHA-256 hex; null — встроенная демо-учётка, принимает любой пароль
+  pw: string | null; // §22: pbkdf2$итерации$соль$хеш (старые хранилища — SHA-256 hex); null — встроенная демо-учётка, любой пароль
   blocked: boolean; createdAt: string; lastLoginAt: string | null; failed: number; lockedUntil: string | null;
   variants: Record<string, number>; mustChange: boolean;
-  /** §12.2: пароль, заданный преподавателем (виден в карточке), пока студент не сменит его сам; иначе null */
-  teacherPw: string | null; teacherPwAt: string | null; teacherPwBy: number | null;
+  /** §12.2/§22: пароль задал преподаватель (кто и когда; самого пароля нет — только хеш в pw), пока студент не сменит его сам */
+  teacherPwAt: string | null; teacherPwBy: number | null;
+  /** §22: неверных паролей подряд до успешного входа (событие «вход после нескольких неверных паролей») */
+  failStreak?: number;
   /** правка 30.12: в корзине «Удалённые студенты» (как user.deleted_at / deleted_by сервера) */
   deletedAt?: string | null; deletedBy?: number | null;
 };
@@ -106,7 +109,10 @@ export type Store = {
   photoSeen: SeenRow[]; schedule: ScheduleRow[]; retakes: RetakeRow[];
   /** §17 (необязательно: старые хранилища браузера без поля) */
   reopens?: ReopenStore[];
+  /** §22: одноразовые ссылки сброса (только SHA-256 токена) и журнал подозрительных входов */
+  resets?: ResetRow[]; security?: SecurityEvent[];
 };
+export type ResetRow = { sha: string; userId: number; by: number; createdAt: string; expiresAt: string; usedAt: string | null };
 
 /** Превышение в минутах (вверх), как timing.over_min сервера. */
 export function overMin(end: Date, dl: Date): number {
@@ -145,6 +151,9 @@ export function compactStore(st: Store): unknown {
 }
 /** Обратное к compactStore (на месте). */
 export function expandStore(st: Store): Store {
+  // §22: старые хранилища — открытый пароль от преподавателя стираем (остаётся только хеш и отметка «кто задал»)
+  for (const u of st.users ?? []) delete (u as { teacherPw?: unknown }).teacherPw;
+  st.resets ??= []; st.security ??= [];
   for (const r of st.runs ?? []) r.items = r.items.map((i) => fill<Item>(i as unknown as Record<string, unknown>, ITEM_DEF));
   st.attempts = (st.attempts ?? []).map((a) => {
     const x = fill<Attempt>(a as unknown as Record<string, unknown>, ATT_DEF);
@@ -157,7 +166,7 @@ export function expandStore(st: Store): Store {
 
 export function emptyStore(): Store {
   return { v: 5, seq: 100, session: null, seeded: false, users: [], groups: [], runs: [], attempts: [], codes: [], examAttempts: [], acts: [], flags: [], audit: [],
-    grades: [], history: [], limits: [], photoSeen: [], schedule: [], retakes: [] };
+    grades: [], history: [], limits: [], photoSeen: [], schedule: [], retakes: [], resets: [], security: [] };
 }
 
 /** Правила оценивания — зеркало server/config.py (§12.3). */
@@ -188,6 +197,7 @@ const HISTORY_TEXT: Record<string, string> = {
   change_password: "Сменил пароль сам", student_update: "Данные изменены преподавателем", grade_set: "Итоговая оценка",
   set_variant: "Вариант назначен", wo_reopen: "Работа открыта снова",
   student_deleted: "Удалён в корзину", student_restored: "Восстановлен из корзины",
+  reset_link_issued: "Выдана ссылка сброса пароля", reset_link_used: "Пароль сброшен по ссылке",
 };
 const LOGIN_RX = /^[A-Za-z0-9][A-Za-z0-9._-]{2,39}$/;
 
@@ -201,6 +211,48 @@ export async function sha256hex(s: string): Promise<string> {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
   return [...d].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+const hex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+/** §22: пароль в демо — PBKDF2-SHA-256 с солью 16 байт (WebCrypto; scrypt в браузере нет). Демо — не граница безопасности
+ *  (ответы видны в браузере), но открытых паролей и несолёных хешей больше нет. */
+export const PW_ITER = 20_000;
+async function pbkdf2(pw: string, salt: Uint8Array, iter: number): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations: iter }, key, 256)));
+}
+export async function pwHash(pw: string): Promise<string> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return `pbkdf2$${PW_ITER}$${hex(salt)}$${await pbkdf2(pw, salt, PW_ITER)}`;
+}
+export async function pwCheck(pw: string, stored: string): Promise<boolean> {
+  const m = /^pbkdf2\$(\d{1,7})\$([0-9a-f]{32})\$([0-9a-f]{64})$/.exec(stored);
+  if (!m) return stored === (await sha256hex(pw));   // старое хранилище браузера (SHA-256)
+  const salt = new Uint8Array(m[2]!.match(/../g)!.map((x) => parseInt(x, 16)));
+  return (await pbkdf2(pw, salt, Number(m[1]))) === m[3];
+}
+/** §22: токен ссылки сброса — 32 случайных байта (base64url, 43 символа), как secrets.token_urlsafe(32) */
+export function resetToken(): string {
+  const b = crypto.getRandomValues(new Uint8Array(32));
+  let bin = "";
+  for (const x of b) bin += String.fromCharCode(x);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+/** = server/guard.py EVENTS */
+export const SEC_TEXT: Record<SecurityEventKind, string> = {
+  login_failed: "Неверный пароль", login_locked: "5 неверных паролей подряд — вход закрыт на 5 минут",
+  login_after_fails: "Вход после нескольких неверных паролей", login_new_place: "Вход с нового адреса или устройства",
+  login_blocked: "Попытка входа в заблокированную учётку", login_deleted: "Попытка входа в удалённую учётку",
+  login_unknown: "Попытка входа с несуществующим логином", ip_many_logins: "С одного адреса пробуют много разных логинов",
+  rate_limited: "Сработал лимит запросов (ответ 429)", reset_link_issued: "Выдана одноразовая ссылка сброса пароля",
+  reset_link_used: "Пароль сброшен по одноразовой ссылке", reset_link_bad: "Неверная или просроченная ссылка сброса",
+  exam_code_bad: "Неверный код аттестации",
+};
+/** = server/guard.py device_label: «Chrome · Windows» (сам User-Agent не храним) */
+export function deviceLabel(ua: string): string {
+  const b = ([["Edg/", "Edge"], ["YaBrowser/", "Яндекс Браузер"], ["OPR/", "Opera"], ["Firefox/", "Firefox"], ["Chrome/", "Chrome"], ["Safari/", "Safari"]] as const).find(([k]) => ua.includes(k))?.[1] ?? "браузер?";
+  const o = ([["Android", "Android"], ["iPhone", "iOS"], ["iPad", "iPadOS"], ["Windows", "Windows"], ["Mac OS X", "macOS"], ["CrOS", "ChromeOS"], ["Linux", "Linux"]] as const).find(([k]) => ua.includes(k))?.[1] ?? "система?";
+  return `${b} · ${o}`;
+}
+const RESET_TTL_MIN = 30;
 
 /** Текст «Чем: … · Должно быть: … · Есть: … · Почему: …» → поля таблицы (≥ 3 части). Как split_fact сервера. */
 export function splitFact(text: string): Partial<Fact> {
@@ -241,7 +293,7 @@ export class DemoServer {
   me(u: User): Me {
     const g = u.groupId != null ? this.st.groups.find((x) => x.id === u.groupId) : undefined;
     return { id: u.id, login: u.login, role: u.role, name: u.name, group: g ? { id: g.id, name: g.name } : null, mustChangePassword: u.mustChange,
-      passwordFromTeacher: u.teacherPw != null };
+      passwordFromTeacher: u.teacherPwAt != null };
   }
   sessionUser(): User {
     const u = this.st.users.find((x) => x.id === this.st.session);
@@ -265,22 +317,34 @@ export class DemoServer {
     const lg = login.trim().toLowerCase();
     return this.st.users.find((x) => x.login.toLowerCase() === lg);
   }
+  /** §22: событие в журнал подозрительных входов (как guard.event сервера; адреса в демо нет — «этот браузер») */
+  secEvent(kind: SecurityEventKind, userId: number | null, details: Record<string, unknown> = {}) {
+    const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+    (this.st.security ??= []).push({ id: this.id(), at: this.iso(), kind, text: SEC_TEXT[kind], student: null, ip: "этот браузер (демо)",
+      device: deviceLabel(ua), details: { ...details, userId } });
+    if (this.st.security.length > 300) this.st.security.splice(0, this.st.security.length - 300);
+  }
   async login(login: string, password: string): Promise<{ user: Me }> {
     if (!login?.trim() || !password) throw err(400, "bad_request", "Введи логин и пароль");
     const u = this.byLogin(login);
     const bad = () => err(401, "bad_credentials", "Неверный логин или пароль");
-    if (!u) throw bad();
+    if (!u) { this.secEvent("login_unknown", null); throw bad(); }
     if (u.lockedUntil && new Date(u.lockedUntil) > this.now()) {
       const sec = Math.ceil((new Date(u.lockedUntil).getTime() - this.now().getTime()) / 1000);
       throw err(423, "locked", `Слишком много попыток. Подожди ${Math.ceil(sec / 60)} мин.`, { retryAfterSec: sec });
     }
-    if (u.pw !== null && u.pw !== (await sha256hex(password))) {
+    if (u.pw !== null && !(await pwCheck(password, u.pw))) {
       u.failed++;
-      if (u.failed >= 5) { u.lockedUntil = new Date(this.now().getTime() + 5 * 60_000).toISOString(); u.failed = 0; }
+      u.failStreak = (u.failStreak ?? 0) + 1;
+      this.secEvent("login_failed", u.id, { inARow: u.failStreak });
+      if (u.failed >= 5) { u.lockedUntil = new Date(this.now().getTime() + 5 * 60_000).toISOString(); u.failed = 0; this.secEvent("login_locked", u.id, { minutes: 5 }); }
       throw bad();
     }
-    if (u.deletedAt) throw err(403, "deleted", DELETED_MSG);
-    if (u.blocked) throw err(403, "blocked", BLOCKED_MSG);
+    if (u.deletedAt) { this.secEvent("login_deleted", u.id); throw err(403, "deleted", DELETED_MSG); }
+    if (u.blocked) { this.secEvent("login_blocked", u.id); throw err(403, "blocked", BLOCKED_MSG); }
+    if ((u.failStreak ?? 0) >= 3) this.secEvent("login_after_fails", u.id, { fails: u.failStreak });
+    u.failStreak = 0;
+    if (u.pw !== null && !u.pw.startsWith("pbkdf2$")) u.pw = await pwHash(password);   // старый SHA-256 → PBKDF2
     u.failed = 0; u.lockedUntil = null; u.lastLoginAt = this.iso();
     this.st.session = u.id;
     return { user: this.me(u) };
@@ -298,9 +362,9 @@ export class DemoServer {
     if (taken?.deletedAt) throw err(409, "conflict", `Логин «${login}» занят удалённым профилем. Если это твой профиль, попроси преподавателя восстановить его (Кабинет → Ещё → Удалённые студенты).`, { field: "login" });
     if (taken) throw err(409, "conflict", `Логин «${login}» уже занят — придумай другой`, { field: "login" });
     const u: User = {
-      id: this.id(), login, role: "student", name: { last, first, middle }, groupId: g.id, pw: await sha256hex(b.password),
+      id: this.id(), login, role: "student", name: { last, first, middle }, groupId: g.id, pw: await pwHash(b.password),
       blocked: false, createdAt: this.iso(), lastLoginAt: this.iso(), failed: 0, lockedUntil: null, variants: {}, mustChange: false,
-      teacherPw: null, teacherPwAt: null, teacherPwBy: null,
+      teacherPwAt: null, teacherPwBy: null,
     };
     this.st.users.push(u);
     this.history(u.id, "register", u.id);
@@ -1741,10 +1805,8 @@ export class DemoServer {
     return out;
   }
 
-  async tResetPassword(userId: number): Promise<{ login: string; tempPassword: string }> {
-    const r = await this.tSetPassword(userId);
-    return { login: r.login, tempPassword: r.password };
-  }
+  /** старый путь — с §22 то же, что ссылка сброса */
+  async tResetPassword(userId: number): Promise<ResetLinkT> { return this.tResetLink(userId); }
   tAttestationCode(b: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }) {
     this.teacher();
     this.chapterOf(b.chapterId);
@@ -1873,9 +1935,9 @@ export class DemoServer {
       while (this.byLogin(login)) login = `${base}${++k}`; // §12.1: логин уникален для всех
       const temp = tempPassword();
       const me = this.st.session ?? 0;
-      const u: User = { id: this.id(), login, role: "student", name: { last: s.last, first: s.first, middle: s.middle ?? null }, groupId: g.id, pw: await sha256hex(temp),
+      const u: User = { id: this.id(), login, role: "student", name: { last: s.last, first: s.first, middle: s.middle ?? null }, groupId: g.id, pw: await pwHash(temp),
         blocked: false, createdAt: this.iso(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false,
-        teacherPw: temp, teacherPwAt: this.iso(), teacherPwBy: me };
+        teacherPwAt: this.iso(), teacherPwBy: me };   // §22: первичный пароль — только в ответе, один раз
       this.st.users.push(u);
       this.history(u.id, "student_created", me);
       created.push({ id: u.id, login, tempPassword: temp });
@@ -1984,21 +2046,96 @@ export class DemoServer {
     return {
       id: u.id, login: u.login, name: u.name, group: g ? { id: g.id, name: g.name } : null,
       blocked: u.blocked, blockedAt: null, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt,
-      password: { source: u.teacherPw != null ? "teacher" : "student", teacherPassword: u.teacherPw ?? null,
-        setAt: u.teacherPw != null ? u.teacherPwAt : null, setBy: u.teacherPw != null ? this.fio(u.teacherPwBy) : null },
+      password: { source: u.teacherPwAt != null ? "teacher" : "student",
+        setAt: u.teacherPwAt ?? null, setBy: u.teacherPwAt != null ? this.fio(u.teacherPwBy) : null, resetLink: this.resetState(u.id) },
       history: hist,
     };
   }
-  async tSetPassword(userId: number, password?: string): Promise<{ login: string; password: string; account: StudentAccount }> {
+  /** §22: пароль, который ввёл преподаватель (хранится только хеш, в ответе пароля нет) */
+  async tSetPassword(userId: number, password: string): Promise<{ login: string; account: StudentAccount }> {
     const t = this.teacher();
     const u = this.studentOf(userId);
-    if (password != null && password !== "" && (password.length < 8 || password.length > 1024 || password !== password.trim()))
+    if (typeof password !== "string" || !password) throw err(400, "bad_request", "Введите пароль или выдайте ссылку сброса", { field: "password" });
+    if (password.length < 8 || password.length > 1024 || password !== password.trim())
       throw err(400, "bad_request", "Пароль — от 8 до 1024 символов, без пробелов по краям", { field: "password" });
-    const pw = password ? password : tempPassword();
-    u.pw = await sha256hex(pw); u.mustChange = false; u.failed = 0; u.lockedUntil = null;
-    u.teacherPw = pw; u.teacherPwAt = this.iso(); u.teacherPwBy = t.id;
+    u.pw = await pwHash(password); u.mustChange = false; u.failed = 0; u.lockedUntil = null; u.failStreak = 0;
+    u.teacherPwAt = this.iso(); u.teacherPwBy = t.id;
+    this.st.resets = (this.st.resets ?? []).filter((r) => r.userId !== u.id);
     this.history(u.id, "set_password", t.id);
-    return { login: u.login, password: pw, account: this.account(u) };
+    return { login: u.login, account: this.account(u) };
+  }
+  // ================= §22: одноразовая ссылка сброса, журнал подозрительных входов =================
+  private resetState(userId: number): { createdAt: string; expiresAt: string } | null {
+    const now = this.iso();
+    const r = (this.st.resets ?? []).filter((x) => x.userId === userId && !x.usedAt && x.expiresAt > now).at(-1);
+    return r ? { createdAt: r.createdAt, expiresAt: r.expiresAt } : null;
+  }
+  private recent(kind: SecurityEventKind, minutes: number, f: (e: SecurityEvent) => boolean): number {
+    const since = new Date(this.now().getTime() - minutes * 60_000).toISOString();
+    return (this.st.security ?? []).filter((e) => e.kind === kind && e.at >= since && f(e)).length;
+  }
+  async tResetLink(userId: number): Promise<ResetLinkT> {
+    const t = this.teacher();
+    const u = this.studentOf(userId);
+    const by = (e: SecurityEvent) => (e.details as { by?: number }).by === t.id;
+    const of = (e: SecurityEvent) => (e.details as { userId?: number }).userId === u.id;
+    if (this.recent("reset_link_issued", 60, by) >= 60) throw err(429, "rate_limited", "Слишком много ссылок сброса за час. Подождите.", { retryAfterSec: 3600 });
+    if (this.recent("reset_link_issued", 60, of) >= 5) throw err(429, "rate_limited", "Для этого студента уже выдано 5 ссылок за час. Подождите.", { retryAfterSec: 3600 });
+    const token = resetToken();
+    const at = this.iso();
+    const exp = new Date(this.now().getTime() + RESET_TTL_MIN * 60_000).toISOString();
+    this.st.resets = [...(this.st.resets ?? []).filter((r) => r.userId !== u.id), { sha: await sha256hex(token), userId: u.id, by: t.id, createdAt: at, expiresAt: exp, usedAt: null }];
+    this.secEvent("reset_link_issued", u.id, { by: t.id, ttlMin: RESET_TTL_MIN });
+    this.history(u.id, "reset_link_issued", t.id);
+    return { login: u.login, token, expiresAt: exp, ttlMin: RESET_TTL_MIN, account: this.account(u) };
+  }
+  private async resetRow(token: string): Promise<{ r: ResetRow; u: User }> {
+    if (this.recent("reset_link_bad", 10, () => true) >= 30) throw err(429, "rate_limited", "Слишком много попыток. Подожди и попробуй снова.", { retryAfterSec: 600 });
+    const sha = typeof token === "string" && token.length >= 20 && token.length <= 100 ? await sha256hex(token) : "";
+    const now = this.iso();
+    const r = (this.st.resets ?? []).find((x) => x.sha === sha && !x.usedAt && x.expiresAt > now);
+    const u = r ? this.st.users.find((x) => x.id === r.userId) : undefined;
+    if (!r || !u || u.deletedAt || u.blocked) {
+      this.secEvent("reset_link_bad", u?.id ?? null);
+      throw err(400, "reset_invalid", "Ссылка недействительна: она уже использована, устарела или набрана с ошибкой. Попроси у преподавателя новую.");
+    }
+    return { r, u };
+  }
+  async resetInfo(token: string): Promise<{ login: string; firstName: string; expiresAt: string }> {
+    const { r, u } = await this.resetRow(token);
+    return { login: u.login, firstName: u.name.first, expiresAt: r.expiresAt };
+  }
+  async resetPassword(token: string, newPassword: string): Promise<{ user: Me }> {
+    if (typeof newPassword !== "string" || newPassword.length < 8 || newPassword.length > 1024)
+      throw err(400, "bad_request", "Пароль — от 8 до 1024 символов", { field: "newPassword" });
+    const { r, u } = await this.resetRow(token);
+    r.usedAt = this.iso();
+    this.st.resets = (this.st.resets ?? []).filter((x) => x === r);
+    u.pw = await pwHash(newPassword); u.mustChange = false; u.failed = 0; u.lockedUntil = null; u.failStreak = 0;
+    u.teacherPwAt = null; u.teacherPwBy = null;
+    this.secEvent("reset_link_used", u.id);
+    this.history(u.id, "reset_link_used", u.id);
+    u.lastLoginAt = this.iso();
+    this.st.session = u.id;
+    return { user: this.me(u) };
+  }
+  tSecurityLog(group: number | "all", days = 7): SecurityLog {
+    this.teacher();
+    const since = new Date(this.now().getTime() - Math.min(90, Math.max(1, days)) * 86400_000).toISOString();
+    const out: SecurityEvent[] = [];
+    for (const e of (this.st.security ?? []).slice().reverse()) {
+      if (e.at < since) continue;
+      const uid = (e.details as { userId?: number | null }).userId ?? null;
+      const u = uid != null ? this.st.users.find((x) => x.id === uid) : undefined;
+      if (uid != null && (!u || u.role !== "student" || (group !== "all" && u.groupId !== group))) continue;
+      if (uid == null && !["ip_many_logins", "rate_limited", "login_unknown", "reset_link_bad"].includes(e.kind)) continue;
+      const g = u ? this.st.groups.find((x) => x.id === u.groupId) : undefined;
+      const { userId: _u, by: _b, ...rest } = e.details as Record<string, unknown>;
+      out.push({ ...e, text: SEC_TEXT[e.kind], details: rest,
+        student: u ? { id: u.id, login: u.login, name: u.name, group: g ? { id: g.id, name: g.name } : null } : null });
+      if (out.length >= 500) break;
+    }
+    return { events: out, kinds: { ...SEC_TEXT }, days };
   }
   async tUpdateStudent(userId: number, patch: StudentPatch & { name?: Partial<Name> }): Promise<{ account: StudentAccount; changed: string[] }> {
     const t = this.teacher();

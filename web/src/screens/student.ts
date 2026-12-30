@@ -271,7 +271,7 @@ function passwordBlock(c: Ctx): HTMLElement {
   const box = h("section", { class: "pf-box", id: "password", "aria-labelledby": "pw-h" }, h("h2", { id: "pw-h" }, "Пароль"));
   const fromTeacher = !isStaff(me) && me.passwordFromTeacher;
   box.append(fromTeacher ? h("p", { class: "soft-note" }, icon("key"), h("span", {}, "Сейчас у тебя пароль, который задал преподаватель. Смени его на свой — тогда его будешь знать только ты."))
-    : h("p", { class: "muted" }, isStaff(me) ? "Пароль хранится зашифрованным." : "После смены пароль знаешь только ты. Забудешь — преподаватель задаст новый."));
+    : h("p", { class: "muted" }, isStaff(me) ? "В базе хранится только хеш пароля — сам пароль не видит никто." : "После смены пароль знаешь только ты (в базе — только его хеш). Забудешь — преподаватель выдаст одноразовую ссылку, по ней задашь новый."));
   const open = btn("Сменить пароль", { kind: "secondary", icon: "key", cls: "wide" });
   const old = passwordInput("pw-old", "current-password"), n1 = passwordInput("pw-new1", "new-password"), n2 = passwordInput("pw-new2", "new-password");
   const err = h("p", { class: "form-error", role: "alert", hidden: true });

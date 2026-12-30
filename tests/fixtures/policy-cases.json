@@ -1,0 +1,368 @@
+{
+ "passwords": [
+  {
+   "pw": "Гайка-Шпиль-7",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "Qwerty123!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common",
+    "sequence"
+   ]
+  },
+  {
+   "pw": "Password1!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common"
+   ]
+  },
+  {
+   "pw": "Aa1!Aa1!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "repeat"
+   ]
+  },
+  {
+   "pw": "Ivanov2007!",
+   "login": "ivanov",
+   "names": [
+    "Иванов",
+    "Иван",
+    null
+   ],
+   "problems": [
+    "personal"
+   ]
+  },
+  {
+   "pw": "Petrov-2007!",
+   "login": "p.sidorov",
+   "names": [
+    "Петров",
+    "Пётр",
+    null
+   ],
+   "problems": [
+    "personal"
+   ]
+  },
+  {
+   "pw": "Kot2024!x",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "Abc12345!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common",
+    "sequence"
+   ]
+  },
+  {
+   "pw": "Йцукен12#",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common",
+    "sequence"
+   ]
+  },
+  {
+   "pw": "Dragon2024!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common"
+   ]
+  },
+  {
+   "pw": "student",
+   "login": null,
+   "names": [],
+   "problems": [
+    "length",
+    "upper",
+    "digit",
+    "special",
+    "common"
+   ]
+  },
+  {
+   "pw": "ksik-demo",
+   "login": null,
+   "names": [],
+   "problems": [
+    "upper",
+    "digit"
+   ]
+  },
+  {
+   "pw": "12345678",
+   "login": null,
+   "names": [],
+   "problems": [
+    "lower",
+    "upper",
+    "special",
+    "common",
+    "sequence"
+   ]
+  },
+  {
+   "pw": "qwertyui",
+   "login": null,
+   "names": [],
+   "problems": [
+    "upper",
+    "digit",
+    "special",
+    "common",
+    "sequence"
+   ]
+  },
+  {
+   "pw": "ЙЦУКЕН-фыва1",
+   "login": null,
+   "names": [],
+   "problems": [
+    "sequence"
+   ]
+  },
+  {
+   "pw": "Zz9!zzzz",
+   "login": null,
+   "names": [],
+   "problems": [
+    "repeat"
+   ]
+  },
+  {
+   "pw": " Гайка-7Шпиль",
+   "login": null,
+   "names": [],
+   "problems": [
+    "edges"
+   ]
+  },
+  {
+   "pw": "Ёжик-в-тумане-5",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "Ksik-Ucheba-26",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "Demo-Ksik-2026",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "Ksik-Master-26",
+   "login": "teacher",
+   "names": [
+    "Демо",
+    "Преподаватель"
+   ],
+   "problems": []
+  },
+  {
+   "pw": "Abcdef1!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common",
+    "sequence"
+   ]
+  },
+  {
+   "pw": "Ромашка_19",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "ЗИМА2026!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "lower"
+   ]
+  },
+  {
+   "pw": "Ab1!",
+   "login": null,
+   "names": [],
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "pw": "Пароль-123",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common"
+   ]
+  },
+  {
+   "pw": "Gfhjkm-777",
+   "login": null,
+   "names": [],
+   "problems": [
+    "common"
+   ]
+  },
+  {
+   "pw": "Мой-Секрет-1",
+   "login": null,
+   "names": [],
+   "problems": []
+  },
+  {
+   "pw": "Ключ-2026!",
+   "login": null,
+   "names": [],
+   "problems": []
+  }
+ ],
+ "names": [
+  {
+   "in": "Иванов",
+   "norm": "Иванов",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "4545",
+   "norm": "4545",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "Римский - Корсаков",
+   "norm": "Римский-Корсаков",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "О’Нил",
+   "norm": "О'Нил",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "Robert'); DROP TABLE user;--",
+   "norm": "Robert'); DROP TABLE user;--",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "<script>alert(1)</script>",
+   "norm": "<script>alert(1)</script>",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "Ёжиков",
+   "norm": "Ёжиков",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "  Анна   Мария ",
+   "norm": "Анна Мария",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "Анна--Мария",
+   "norm": "Анна--Мария",
+   "ok": false,
+   "message": "Фамилия: буква в начале и в конце, между частями — один пробел, дефис или апостроф"
+  },
+  {
+   "in": "-Анна",
+   "norm": "-Анна",
+   "ok": false,
+   "message": "Фамилия: буква в начале и в конце, между частями — один пробел, дефис или апостроф"
+  },
+  {
+   "in": "Smith",
+   "norm": "Smith",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "Д'Артаньян",
+   "norm": "Д'Артаньян",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "Иванов2",
+   "norm": "Иванов2",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "Анна_Мария",
+   "norm": "Анна_Мария",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "Ли",
+   "norm": "Ли",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "norm": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ok": false,
+   "message": "Фамилия: не длиннее 60 символов"
+  },
+  {
+   "in": "Мария—Тереза",
+   "norm": "Мария-Тереза",
+   "ok": true,
+   "message": null
+  },
+  {
+   "in": "' OR '1'='1",
+   "norm": "'OR'1'='1",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "=HYPERLINK(1)",
+   "norm": "=HYPERLINK(1)",
+   "ok": false,
+   "message": "Фамилия: только буквы, пробел, дефис и апостроф (без цифр и других знаков)"
+  },
+  {
+   "in": "",
+   "norm": "",
+   "ok": false,
+   "message": "Фамилия: заполни поле"
+  }
+ ]
+}

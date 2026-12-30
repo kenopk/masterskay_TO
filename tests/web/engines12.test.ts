@@ -60,7 +60,7 @@ test("провода: группы по проводам, отклик 1-й ст
 
 async function api(login = "petrov"): Promise<MockApi> {
   const a = new MockApi({ bank, kv: new MemoryKV(), seed: false });
-  await a.register({ group: "52-55", last: "Петров", first: "Пётр", middle: null, login, password: "пароль-123" });
+  await a.register({ group: "52-55", last: "Петров", first: "Пётр", middle: null, login, password: "Гайка-Шпиль-7" });
   return a;
 }
 async function open(a: MockApi, no: number): Promise<AttemptView> {

@@ -1,5 +1,6 @@
 // Прохождение (spec п. 5–10): работа (train), тренировка (endless), вход в аттестацию по коду, аттестация, итог, акт.
-import type { ChapterDetail, ExamAttemptState, ExamResult, LectureRef, RunState, Slot, SolvedSlot, WorkOrderProfile } from "../api/types.ts";
+import type { BehaviorEvent, ChapterDetail, EventKind, ExamAttemptState, ExamResult, LectureRef, RunState, ShotVia, Slot, SolvedSlot, WorkOrderProfile } from "../api/types.ts";
+import { ShotDetector, isMacPlatform } from "../core/shot.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, btn, h, icon, link, modal, pad3, rich, toast } from "../ui/dom.ts";
 import { TaskNav, TimerView } from "../ui/tasknav.ts";
@@ -22,15 +23,32 @@ const woOf = (ch: ChapterDetail, id: string | null) => {
   return null;
 };
 
-/** Наблюдение М09 (без санкций): уход со вкладки, копирование, вставка. */
-function watch(c: Ctx, runId: number) {
-  const send = (kind: "tab_hidden" | "tab_visible" | "copy" | "paste") => void c.api.events(runId, [{ kind, at: new Date().toISOString() }]).catch(() => undefined);
+/** Где студент сейчас: попытка на экране и номер задания (§25 — место флага). */
+type Where = () => { attemptId?: number; no?: number };
+
+/** Наблюдение М09 (без санкций, студенту ничего не показывается): уход со вкладки, копирование, вставка и §25 —
+ *  «возможный скриншот» (косвенные признаки, core/shot.ts). У каждого события — место (попытка/номер задания). */
+function watch(c: Ctx, runId: number, where: Where) {
+  const send = (kind: EventKind, data?: { via: ShotVia }) => {
+    const w = where();
+    const ev: BehaviorEvent = { kind, at: new Date().toISOString(), ...(w.attemptId ? { attemptId: w.attemptId } : {}), ...(w.no ? { no: w.no } : {}), ...(data ? { data } : {}) };
+    void c.api.events(runId, [ev]).catch(() => undefined);
+  };
   const vis = () => send(document.hidden ? "tab_hidden" : "tab_visible");
   const copy = () => send("copy"), paste = () => send("paste");
+  const shots = new ShotDetector((via) => send("screenshot", { via }), { mac: isMacPlatform(navigator as Navigator & { userAgentData?: { platform?: string } }) });
+  const kd = (e: KeyboardEvent) => shots.keydown(e), ku = (e: KeyboardEvent) => shots.keyup(e), bl = () => shots.blur();
   document.addEventListener("visibilitychange", vis);
   document.addEventListener("copy", copy);
   document.addEventListener("paste", paste);
-  c.onLeave(() => { document.removeEventListener("visibilitychange", vis); document.removeEventListener("copy", copy); document.removeEventListener("paste", paste); });
+  // только слушаем (passive, без preventDefault): ни ввод, ни системные сочетания не блокируются
+  window.addEventListener("keydown", kd, { capture: true, passive: true });
+  window.addEventListener("keyup", ku, { capture: true, passive: true });
+  window.addEventListener("blur", bl);
+  c.onLeave(() => {
+    document.removeEventListener("visibilitychange", vis); document.removeEventListener("copy", copy); document.removeEventListener("paste", paste);
+    window.removeEventListener("keydown", kd, { capture: true }); window.removeEventListener("keyup", ku, { capture: true }); window.removeEventListener("blur", bl);
+  });
 }
 
 // ======================= §14.3: работа закрыта расписанием =======================
@@ -80,7 +98,8 @@ export async function runScreen(c: Ctx): Promise<void> {
   let { run } = await c.api.run(runId);
   const { chapter: ch } = await c.api.chapter(run.chapterId);
   if (run.mode === "exam") { location.replace("#/chapters"); return; }
-  watch(c, runId);
+  let curAttempt: number | undefined;   // §25: попытка на экране (место флага); у решённого задания — только номер
+  watch(c, runId, () => ({ attemptId: curAttempt, no: current ?? undefined }));
   const endless = run.mode === "endless";
   const found = woOf(ch, run.workOrderId);
   const lecture: LectureRef | null = found?.s.lecture ?? null;
@@ -129,6 +148,7 @@ export async function runScreen(c: Ctx): Promise<void> {
     busy = true;
     try {
       if (view) { await view.flush(); view.destroy(); view = null; }
+      curAttempt = undefined;
       let res;
       try { res = await c.api.openTask(runId, no); } catch (e) {
         // §14.3: работу закрыли — задания не показываем, прогресс сохранён на сервере
@@ -146,9 +166,10 @@ export async function runScreen(c: Ctx): Promise<void> {
       current = no;
       refresh(res.run);
       if ("solved" in res) { area.className = "task-area"; area.replaceChildren(solvedCard(res, () => { const nx = nextOpen(res.run.slots ?? [], no); void go(nx ?? no); })); area.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); return; }
+      curAttempt = res.attempt.id;
       view = new TaskView({
         api: c.api, bundle: res, container: area, lecture,
-        onAnswered: (r) => refresh(r.run), onRun: refresh,
+        onAnswered: (r) => { if (r.retry) curAttempt = r.retry.attemptId; refresh(r.run); }, onRun: refresh,
         onNext: () => { const nx = nextOpen(run.slots ?? [], no); void go(nx ?? no); },
       });
       area.querySelector<HTMLElement>(".task-title")?.focus?.({ preventScroll: true });
@@ -330,7 +351,8 @@ export async function examScreen(c: Ctx): Promise<void> {
   const id = Number(c.params.id);
   const st = await c.api.attestation(id);
   if (st.result) { location.replace(`#/result/${id}`); return; }
-  watch(c, st.exam.runId);
+  let curAttempt: number | undefined;   // §25: место флага
+  watch(c, st.exam.runId, () => ({ attemptId: curAttempt, no: current ?? undefined }));
   const total = st.exam.total;
   const area = h("div", { class: "task-area" });
   let slots: Slot[] = st.exam.slots ?? Array.from({ length: total }, (_, i) => ({ no: i + 1, status: "todo" as const }));
@@ -382,9 +404,11 @@ export async function examScreen(c: Ctx): Promise<void> {
     try {
       if (view) { await view.flush(); view.destroy(); view = null; }
       let res;
+      curAttempt = undefined;
       try { res = await c.api.openTask(st.exam.runId, no); } catch (e) { area.replaceChildren(errorBox(e)); return; }
       if ("done" in res || "solved" in res) { location.replace(`#/result/${id}`); return; }  // время вышло — сдано
       current = no;
+      curAttempt = res.attempt.id;
       refresh(res.run);
       view = new TaskView({ api: c.api, bundle: res, container: area, lecture: null, examLast: no === total,
         onRun: refresh, onNext: () => void go(Math.min(total, no + 1)), onSubmit: () => void submit() });

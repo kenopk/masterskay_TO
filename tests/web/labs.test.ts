@@ -68,8 +68,18 @@ function instOf(a: AttemptView): number {
 
 async function student(login = "petrov.p") {
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
-  await api.register({ group: "52-55", last: "Петров", first: "Пётр", middle: null, login, password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Петров", first: "Пётр", middle: null, login, password: "Гайка-Шпиль-7" });
   return api;
+}
+
+/** правка 30.12 (§23.1): прежний ключ «wo-1.2/t1» → его место после слияния работ (по карте переноса банка) → [работа, №]. */
+function moved(old: string): [string, number] {
+  const key = `ch1/${old}`;
+  const ch = bank.chapters.find((c) => c.id === "ch1")!;
+  const k = bank.tasks[key] ? key : ch.merge?.tasks[key] ?? key;
+  const w = ch.workOrders.find((x) => x.tasks.includes(k))!;
+  assert.ok(w, `задание ${old} есть в банке`);
+  return [w.id, w.tasks.indexOf(k) + 1];
 }
 
 async function openNo(api: MockApi, wo: string, no: number): Promise<AttemptView> {
@@ -87,7 +97,7 @@ test("демо: стенд — клик мимо «Здесь ошибки не�
   // ищем сценарий с местом неисправности на фото (у «скорость в программе» его нет)
   for (let k = 0; k < 30; k++) {
     const api = await student(`stud${k}`);
-    const a = await openNo(api, "wo-1.2", 1);
+    const a = await openNo(api, ...moved("wo-1.2/t1"));
     const key = bank.answers[a.task.key]![instOf(a)]!;
     if (!key.faultZones?.length) continue;
     for (const p of key.mustInspect) await api.inspect(a.id, p);
@@ -135,7 +145,7 @@ test("демо: порядок и построй кадр UART", async () => {
   const r = await api.answer(o.id, { order: [...ok.order].reverse() }, []) as AnswerResult;
   assert.notEqual(r.result, "correct");
   const api2 = await student();
-  const u = await openNo(api2, "wo-1.2", noOf("wo-1.2", "uartbuild"));
+  const u = await openNo(api2, ...moved("wo-1.2/uartbuild"));
   assert.equal(u.task.engine, "uartbuild");
   assert.match(u.task.title, /\*\*0x[0-9A-F]{2}\*\*/);
   const k = bank.answers[u.task.key]![instOf(u)]!;
@@ -154,7 +164,7 @@ test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 
   // выбран именно такой (значит, первое фото новое); когда таких нет — экземпляр с наименьшим числом виденных фото.
   const kv = new MemoryKV();
   const api = new MockApi({ bank, kv, seed: false });
-  await api.register({ group: "52-55", last: "Сидоров", first: "Семён", middle: null, login: "sidorov.s", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Сидоров", first: "Семён", middle: null, login: "sidorov.s", password: "Гайка-Шпиль-7" });
   const seenNow = (): Set<string> => {
     const st = JSON.parse(kv.getItem("ksik-demo-v1") ?? "{}") as { photoSeen?: { photoId: string }[] };
     return new Set((st.photoSeen ?? []).map((x) => x.photoId));
@@ -227,8 +237,10 @@ test("правка 30.12 демо: 10 входов в Лабу 1 и Лабу 2 �
         if (!("attempt" in o) || o.attempt.task.engine !== "series") continue;
         nSeries++;
         const ids = (o.attempt.photos ?? []).map((p) => p.id);
-        const want = wo === "wo-1.10" && !/diesr$/.test(o.attempt.task.key) ? 5 : 4;   // серия кристаллов — 4 снимка
-        assert.equal(ids.length, want, `${wo} №${no}`);
+        // правка 30.12: в слитых работах серии по 4 и по 5 фото (Лаба 2 — 5 плат, новые серии 1.2 — 4 платы) — главное: все разные и по каждому вопрос
+        const want = ids.length;
+        assert.ok(want >= 4, `${wo} №${no}: фото в серии ${want}`);
+        if (/\/lab2$/.test(o.attempt.task.key)) assert.equal(want, 5, `${wo} №${no}: Лаба 2 — 5 плат`);
         assert.equal(new Set(ids).size, want, `${wo} №${no}: ${ids.join(", ")}`);
         const asked = new Set((o.attempt.payload as { steps: { photo: number }[] }).steps.map((st) => st.photo));
         assert.equal(asked.size, want, `${wo} №${no}: вопросы не по всем фото`);

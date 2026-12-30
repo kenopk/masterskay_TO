@@ -22,7 +22,7 @@ before(() => {
 });
 const fresh = (seed = false) => new MockApi({ bank, kv: new MemoryKV(), seed });
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;
-const reg = (api: MockApi, login: string, group = "52-55") => api.register({ group, last: login, first: "Тест", middle: null, login, password: "пароль-123" });
+const reg = (api: MockApi, login: string, group = "52-55") => api.register({ group, last: login.replace(/[^A-Za-z]/g, "") || "Тестов", first: "Тест", middle: null, login, password: "Гайка-Шпиль-7" });
 function inst(a: AttemptView): number {
   const t = bank.tasks[a.task.key]!;
   return t.instances.findIndex((x) => samePayload(x.payload, a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title);
@@ -101,7 +101,8 @@ test("§16 демо: расставь — эквиваленты (любой COM
 test("§17 демо: ≥ 80 % с первой попытки — работа закрыта; открыть снова может только преподаватель; журнал", async () => {
   const api = fresh(true);
   await reg(api, "strong");
-  const wo = bank.chapters[0]!.workOrders.find((w) => w.id === "wo-1.2")!;
+  // правка 30.12: в главе 1 две работы — берём самую короткую
+  const wo = bank.chapters[0]!.workOrders.filter((w) => w.tasks.length).sort((x, y) => x.tasks.length - y.tasks.length)[0]!;
   const { run } = await api.startWorkOrder(wo.id);
   const closed = await playAll(api, run.id);
   assert.equal(closed.status, "closed");
@@ -122,7 +123,7 @@ test("§17 демо: ≥ 80 % с первой попытки — работа з
   assert.ok(log.rows[0]!.by);
   assert.equal(log.rows[0]!.reason, "пересдача");
   await api.logout();
-  await api.login("strong", "пароль-123");
+  await api.login("strong", "Гайка-Шпиль-7");
   card = (await api.chapter("ch1")).chapter.sections.flatMap((s) => s.workOrders).find((w) => w.id === wo.id)!;
   assert.equal(card.lock?.locked, false);
   assert.equal(card.lock?.reopens, 1);
@@ -140,7 +141,7 @@ test("§17 демо: свой порядок вариантов у студен�
   assert.deepEqual(shufflePayload("choice", { options: opts, photos: ["x"] }, 2, "k", 0).options, opts);
   const api = fresh(true);
   // задание без фото: экземпляр — по варианту; преподаватель ставит троим один вариант → один и тот же экземпляр
-  const key = "ch1/wo-1.2/t5";
+  const key = bank.chapters[0]!.merge?.tasks["ch1/wo-1.2/t5"] ?? "ch1/wo-1.2/t5";   // правка 30.12: место задания после слияния работ
   const wo = bank.chapters[0]!.workOrders.find((w) => w.tasks.includes(key))!;
   const no = wo.tasks.indexOf(key) + 1;
   const ppl = [["sov1", "52-55"], ["sov2", "52-55"], ["sov3", "53-55"]] as const;
@@ -150,7 +151,7 @@ test("§17 демо: свой порядок вариантов у студен�
   for (const id of ids) await api.tSetVariant(id, "ch1", 7);
   await api.logout();
   for (const [login] of ppl) {
-    await api.login(login, "пароль-123");
+    await api.login(login, "Гайка-Шпиль-7");
     const { run } = await api.startWorkOrder(wo.id);
     const bdl = (await api.openTask(run.id, no)) as TaskBundle;
     // один и тот же неверный вариант (по id: у каждого студента свой порядок вариантов на экране)

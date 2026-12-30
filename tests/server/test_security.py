@@ -71,13 +71,13 @@ class Sec(Base):
         c = Client()
         st, js = c.post("/api/auth/reset", {"token": tok2, "newPassword": "123"})
         self.assertEqual((st, js["error"]["field"]), (400, "newPassword"))
-        js = c.ok("POST", "/api/auth/reset", {"token": tok2, "newPassword": "новый-пароль-9"})
+        js = c.ok("POST", "/api/auth/reset", {"token": tok2, "newPassword": "Новый-Пароль-9"})
         self.assertEqual(js["user"]["login"], "elkina")
         self.assertEqual(c.get("/api/auth/me")[0], 200)                 # сразу вошёл
         self.assertEqual(s_old.get("/api/auth/me")[0], 401)              # старые сессии закрыты
         st, js = Client().post("/api/auth/reset", {"token": tok2, "newPassword": "ещё-пароль-9"})
         self.assertEqual((st, js["error"]["code"]), (400, "reset_invalid"))   # одноразовая
-        login("", "elkina", "новый-пароль-9")
+        login("", "elkina", "Новый-Пароль-9")
         self.assertEqual(Client().post("/api/auth/login", {"login": "elkina", "password": self.temp})[0], 401)
         # срок: через 31 минуту ссылка не работает
         tok3 = self.t.ok("POST", f"/api/t/students/{self.sid}/reset-link")["token"]
@@ -278,8 +278,24 @@ class Sec(Base):
         for p in SQLI:
             st, _ = self.t.call("GET", f"/api/t/groups/all/table?chapter=ch1&q={p}")
             self.assertEqual(st, 200, p)
+        # §24: полезная нагрузка в ФИО отклоняется проверкой (только буквы, пробел, дефис, апостроф) — и у преподавателя,
+        # и при регистрации; таблица цела, запись не изменилась
+        before = self.w.q("SELECT last_name FROM user WHERE id = ?", self.sid)[0][0]
+        for p in SQLI:
+            st, js = self.t.call("PATCH", f"/api/t/students/{self.sid}", {"name": {"last": p, "first": "Анна"}})
+            self.assertEqual((st, js["error"]["field"]), (400, "name.last"), p)
+            st, js = Client().post("/api/auth/register", {"group": "52-55", "name": {"last": "Иванов", "first": p},
+                                                         "login": "sqli.test", "password": "Гайка-Шпиль-7"})
+            self.assertEqual((st, js["error"]["field"]), (400, "name.first"), p)
+        self.assertEqual(self.w.q("SELECT last_name FROM user WHERE id = ?", self.sid)[0][0], before)
+        self.assertEqual(self.w.q("SELECT COUNT(*) FROM user WHERE login = 'sqli.test'")[0][0], 0)
+        # апостроф в ФИО допустим (О'Нил) и уходит в БД параметром — как данные
+        self.t.ok("PATCH", f"/api/t/students/{self.sid}", {"name": {"last": "О’Нил", "first": "Анна"}})
+        self.assertEqual(self.w.q("SELECT last_name FROM user WHERE id = ?", self.sid)[0][0], "О'Нил")
+        # старая запись с полезной нагрузкой (до §24) читается как данные
         name = SQLI[2]
-        self.t.ok("PATCH", f"/api/t/students/{self.sid}", {"name": {"last": name, "first": "Анна"}})
+        self.w.con.execute("UPDATE user SET last_name = ? WHERE id = ?", (name, self.sid))
+        self.w.con.commit()
         self.assertEqual(self.w.q("SELECT last_name FROM user WHERE id = ?", self.sid)[0][0], name)
         self.assertGreater(self.w.q("SELECT COUNT(*) FROM user")[0][0], 3)     # таблица цела
         st, js = self.t.call("GET", "/api/t/students/1%20OR%201=1")
@@ -304,9 +320,18 @@ class Sec(Base):
 
     # ---------- п. 9: XSS — полезная нагрузка хранится как данные, CSV/Excel без формул ----------
     def test_xss_payloads_stored_as_text_and_exports_escaped(self):
-        for i, p in enumerate(XSS):
-            self.t.ok("POST", f"/api/t/groups/{self.w.g1}/students", {"students": [{"last": p, "first": f"Х{i}"}]})
-        self.t.ok("POST", f"/api/t/groups/{self.w.g1}/students", {"students": [{"last": "=HYPERLINK(\"http://x\")", "first": "+Ф"}]})
+        # §24: в ФИО такие строки не пройдут проверку (400) — сервер их не сохраняет …
+        for i, p in enumerate(XSS + ["=HYPERLINK(\"http://x\")"]):
+            st, js = self.t.call("POST", f"/api/t/groups/{self.w.g1}/students", {"students": [{"last": p, "first": "Ханна"}]})
+            self.assertEqual((st, js["error"]["field"]), (400, "students.0.last"), p)
+        # … а старые записи (до §24) хранятся и отдаются как текст, выгрузки без формул
+        legacy = XSS + ["=HYPERLINK(\"http://x\")"]
+        made = self.t.ok("POST", f"/api/t/groups/{self.w.g1}/students",
+                         {"students": [{"last": "Старов", "first": "Хан"} for _ in legacy]})["created"]
+        for c, p in zip(made, legacy):
+            self.w.con.execute("UPDATE user SET last_name = ?, first_name = ? WHERE id = ?",
+                               (p, "+Ф" if p.startswith("=") else "Х", c["id"]))
+        self.w.con.commit()
         tab = self.t.ok("GET", f"/api/t/groups/{self.w.g1}/table?chapter=ch1")
         lasts = {r["student"]["name"]["last"] for r in tab["rows"]}
         for p in XSS:

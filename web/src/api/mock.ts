@@ -2,11 +2,12 @@
 // Тот же интерфейс Api и тот же JSON, что у сервера. Логика — DemoServer (mock-server.ts), данные — localStorage
 // (ключ ksik-demo-v1), банк — content/bank.demo.json (С ОТВЕТАМИ: демо, не аттестация).
 import { ApiError } from "./types.ts";
-import type { Action, Api, EventKind, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
+import type { Action, Api, BehaviorEvent, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
 import type { DemoBank } from "./bank.ts";
-import { DemoServer, compactStore, emptyStore, expandStore, pwCheck, pwHash } from "./mock-server.ts";
+import { DemoServer, applyMerges, checkNewPassword, compactStore, emptyStore, expandStore, pwCheck, pwHash, reconcileRuns } from "./mock-server.ts";
 import type { Store } from "./mock-server.ts";
-import { seedDemo, DEMO_STUDENT, DEMO_TEACHER } from "./mock-seed.ts";
+import { seedDemo, DEMO_STUDENT, DEMO_TEACHER, LEGACY_DEMO_PASSWORDS } from "./mock-seed.ts";
+import { ensureCommonPasswords, setCommonPasswords } from "../core/policy.ts";
 import { toCsv } from "../core/csv.ts";
 import { renderParts, toXlsx } from "../core/xlsx.ts";
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -35,7 +36,8 @@ export class MockApi implements Api {
   private seed: boolean;
   private chain: Promise<unknown> = Promise.resolve();
 
-  constructor(opts: { bankUrl?: string; bank?: DemoBank; kv?: KV; now?: () => Date; seed?: boolean } = {}) {
+  constructor(opts: { bankUrl?: string; bank?: DemoBank; kv?: KV; now?: () => Date; seed?: boolean; commonPasswords?: string | string[] } = {}) {
+    if (opts.commonPasswords) setCommonPasswords(opts.commonPasswords);
     this.kv = opts.kv ?? globalThis.localStorage;
     this.now = opts.now ?? (() => new Date());
     this.seed = opts.seed ?? true;
@@ -59,12 +61,15 @@ export class MockApi implements Api {
   private exec<T>(fn: (srv: DemoServer) => T | Promise<T>): Promise<T> {
     const run = async () => {
       const bank = await this.bankP;
+      if (typeof location !== "undefined") await ensureCommonPasswords();   // §24: список распространённых паролей
       let st = this.load();
       if (!st) {
         st = emptyStore();
         if (this.seed) await seedDemo(st, bank, this.now());
         else st.seeded = true;
       }
+      applyMerges(st, bank, this.now());   // правка 30.12 (§23.1): работы главы слиты — прежние прохождения в архив, вход не ломается
+      reconcileRuns(st, bank, this.now()); // §24: ссылки на исчезнувшие задания — по карте переноса или тихо в архив
       const srv = new DemoServer(st, bank, this.now);
       try {
         return await fn(srv);
@@ -97,7 +102,12 @@ export class MockApi implements Api {
   }
   demoLogin(role: "student" | "teacher") {
     const d = role === "teacher" ? DEMO_TEACHER : DEMO_STUDENT;
-    return this.login(d.login, d.password);
+    // §24: в хранилище до смены демо-паролей — прежний пароль принимается один раз и заменяется новым (без промаха входа)
+    return this.exec(async (s) => {
+      const u = s.st.users.find((x) => x.login === d.login);
+      if (u?.pw && !(await pwCheck(d.password, u.pw)) && (await pwCheck(LEGACY_DEMO_PASSWORDS[role], u.pw))) u.pw = await pwHash(d.password);
+      return s.login(d.login, d.password);
+    });
   }
   register(body: RegisterBody) { return this.exec((s) => s.register(body)); }
   logout() { return this.exec((s) => { s.st.session = null; return { ok: true as const }; }); }
@@ -105,7 +115,7 @@ export class MockApi implements Api {
   changePassword(_old: string, newPassword: string) {
     return this.exec(async (s) => {
       const u = s.sessionUser();
-      if (newPassword.length < 8) throw new ApiError(400, "bad_request", "Новый пароль — не короче 8 символов");
+      checkNewPassword(newPassword, "newPassword", u.login, [u.name.last, u.name.first, u.name.middle]);   // §24
       if (u.pw !== null && !(await pwCheck(_old, u.pw))) throw new ApiError(401, "bad_credentials", "Старый пароль неверный");
       u.pw = await pwHash(newPassword); u.mustChange = false;
       u.teacherPwAt = null; u.teacherPwBy = null; // §12.2/§22: только хеш; отметка «задал преподаватель» снимается
@@ -131,7 +141,7 @@ export class MockApi implements Api {
   answer(attemptId: number, response: Response, actions: Action[]) { return this.exec((s) => s.answer(attemptId, response as Record<string, any>, actions)); }
   inspect(attemptId: number, pointId: string) { return this.exec((s) => s.inspect(attemptId, pointId)); }
   locate(attemptId: number, x: number, y: number) { return this.exec((s) => s.locate(attemptId, x, y)); }
-  events(runId: number, events: { kind: EventKind; at: string; data?: object }[]) { return this.exec((s) => s.events(runId, events)); }
+  events(runId: number, events: BehaviorEvent[]) { return this.exec((s) => s.events(runId, events)); }
   // 4.3
   attestationJoin(code: string) { return this.exec((s) => s.attestationJoin(code)); }
   attestationFinish(id: number) { return this.exec((s) => s.attestationFinish(id)); }

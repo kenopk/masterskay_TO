@@ -92,20 +92,20 @@ before(() => {
   rmSync(out, { recursive: true, force: true });
 });
 
-test("кристаллы: процессоры — в работе 1.1 (wo-1.9), остальные — в 1.2 (wo-1.10), из wo-1.1 перенесены", () => {
-  const reg = JSON.parse(readFileSync(new URL("../../content/media/photos.json", import.meta.url), "utf8"));
-  const all = (reg.photos ?? reg) as Record<string, { attrs?: { type?: string } }>;
-  const type = (p: string) => all[p]?.attrs?.type;
+test("кристаллы (правка 30.12): «Что на кристалле» целиком в работе 1.1 (wo-1.9), дублей split_dies нет; в главе две работы", () => {
+  // раунд B делил кристаллы: cpu-* → wo-1.9, chip-* → wo-1.10 (tools/split_dies.py). В раунде «структура главы» МЕТОДИСТ
+  // слил главу в две работы и вернул кристаллы одним блоком в 1.1 (w1-*, все типы) — дубли cpu-/chip- убраны.
   const photosOf = (key: string) => bank.tasks[key]!.instances.flatMap((i) => [i.photo, ...((i as { photos?: string[] }).photos ?? [])]).filter(Boolean) as string[];
-  const cpu = Object.keys(bank.tasks).filter((k) => k.startsWith("ch1/wo-1.9/cpu-"));
-  const chip = Object.keys(bank.tasks).filter((k) => k.startsWith("ch1/wo-1.10/chip-"));
-  assert.ok(cpu.length >= 5 && chip.length >= 6, `${cpu.length} / ${chip.length}`);
-  for (const k of cpu) { assert.ok(photosOf(k).length > 0, k); for (const p of photosOf(k)) assert.equal(type(p), "cpu", `${k}: ${p}`); }
-  for (const k of chip) for (const p of photosOf(k)) assert.notEqual(type(p), "cpu", `${k}: ${p}`);
   const die = (k: string) => photosOf(k).some((p) => p.startsWith("die-"));
-  assert.deepEqual(Object.keys(bank.tasks).filter((k) => k.startsWith("ch1/wo-1.1/") && die(k)), [], "в работе 1.3 не осталось кристаллов");
-  const wos = bank.chapters[0]!.workOrders;
-  assert.deepEqual([wos[0]!.id, wos[1]!.id, wos[2]!.id], ["wo-1.9", "wo-1.10", "wo-1.1"]);
+  const ch = bank.chapters[0]!;
+  const in19 = ch.workOrders.find((w) => w.id === "wo-1.9")!.tasks.filter(die);
+  assert.ok(in19.length >= 5, `в 1.1 заданий на кристаллах: ${in19.length}`);
+  assert.deepEqual(Object.keys(bank.tasks).filter((k) => /^ch1\/wo-1\.9\/cpu-|^ch1\/wo-1\.10\/chip-/.test(k)), [], "дублей split_dies нет");
+  // карта переноса: прежние cpu-*/chip-*/wo-1.1 — на задания 1.1
+  for (const [o, n] of Object.entries(ch.merge?.tasks ?? {}))
+    if (/\/wo-1\.(9\/cpu-|10\/chip-)/.test(o)) assert.ok(n.startsWith("ch1/wo-1.9/"), `${o} → ${n}`);
+  const wos = ch.workOrders;
+  assert.deepEqual(wos.map((w) => w.id), ["wo-1.9", "wo-1.10"]);
   assert.deepEqual([wos[0]!.no, wos[1]!.no], ["1.1", "1.2"]);
   // обязательные — по-прежнему в конце работы 1.1
   const nos = wos[0]!.tasks.map((k) => [k, bank.tasks[k]!.mandatory === true] as const);

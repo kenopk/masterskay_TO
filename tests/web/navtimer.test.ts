@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MockApi, MemoryKV, DEMO_CODE, DEMO_TEACHER } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
+import { legacyBank } from "./legacy.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, Response, SolvedSlot, TaskBundle } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
@@ -16,7 +17,7 @@ let bank: DemoBank;
 before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
   execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
-  bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
+  bank = legacyBank(JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8")));   // правка 30.12: механика §13 — на живом банке, разложенном в прежние работы (tests/web/legacy.ts)
   rmSync(out, { recursive: true, force: true });   // раунд C: не оставлять папки в /tmp
 });
 
@@ -33,7 +34,7 @@ const bundle = (x: unknown) => { assert.ok(x && typeof x === "object" && "attemp
 
 test("§13.1 наряд: Назад/Вперёд, черновик до проверки, ошибка → тот же номер, решённое закрыто", async () => {
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
-  await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
   const { run } = await api.startWorkOrder("wo-1.3");
   assert.ok(run.slots!.every((x) => x.status === "todo"));
   assert.equal(run.timer, null, "у 52-55 лимита нет");
@@ -76,7 +77,7 @@ test("§13.1 наряд: Назад/Вперёд, черновик до пров
 
 test("§13.1 аттестация: свободная навигация, ответы — черновики, проверка только при сдаче, после сдачи не изменить", async () => {
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
-  await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
   const { exam } = await api.attestationJoin(DEMO_CODE);
   const n = exam.total;
   assert.equal(exam.slots!.length, n);
@@ -130,7 +131,7 @@ test("§13.2 лимиты: демо-пример 53-55, по умолчанию 
   const tab = await api.tGroupTable(g.id, "ch1");
   assert.ok(tab.rows.some((r) => (r.cells["wo-1.3"]?.time?.overMin ?? 0) > 0), "есть «превышено на N мин»");
   await api.logout();
-  await api.register({ group: "53-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "пароль-123" });
+  await api.register({ group: "53-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   await assert.rejects(api.tTimeLimits(g.id, "ch1"), isErr("forbidden"));
   const { run } = await api.startWorkOrder("wo-1.3");
   assert.equal(run.timer!.limitMin, 15);
@@ -158,7 +159,7 @@ test("§13.2 лимиты: демо-пример 53-55, по умолчанию 
 test("§13.2 аттестация: по истечении времени сдаётся автоматически с теми ответами, что есть", async () => {
   let now = new Date("2026-12-23T09:00:00Z");
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
-  await api.register({ group: "53-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "пароль-123" });
+  await api.register({ group: "53-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   const { exam } = await api.attestationJoin(DEMO_CODE);
   assert.equal(exam.timer!.limitMin, 20);
   assert.equal(exam.timer!.leftSec, 1200);
@@ -201,7 +202,7 @@ async function closeWo(api: MockApi, woId: string) {
 
 test("«Дальше» после наряда: первый незакрытый по порядку (1.3 закрыт, 1.2 нет → 1.2), затем аттестация", async () => {
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
-  await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
   const ws = (ch: ChapterDetail) => ch.sections.flatMap((s) => s.workOrders).filter((w) => w.taskCount > 0);
   // наряды Лаб (order-v3 МЕТОДИСТА) стоят первыми — закрываем их, дальше порядок 1.1 → 1.2 → 1.3
   const labs: string[] = ws((await api.chapter("ch1")).chapter).map((w) => w.id).filter((id) => id === "wo-1.9" || id === "wo-1.10");

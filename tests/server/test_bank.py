@@ -71,10 +71,13 @@ class Bank(unittest.TestCase):
         self.assertNotIn("lga1700", {o["id"] for o in q})
 
     def test_uart_generator(self):
-        t = self.pub["tasks"]["ch1/wo-1.2/t2"]
+        # правка 30.12 (§23.1): задание прежней wo-1.2/t2 — на своём месте после слияния работ (карта chapter.merge)
+        ch1 = next(c for c in self.pub["chapters"] if c["id"] == "ch1")
+        key = (ch1.get("merge") or {}).get("tasks", {}).get("ch1/wo-1.2/t2", "ch1/wo-1.2/t2")
+        t = self.pub["tasks"][key]
         i = next(n for n, inst in enumerate(t["instances"]) if inst["id"] == "b41")
         self.assertEqual(t["instances"][i]["payload"]["bits"], [1, 0, 0, 0, 0, 0, 1, 0])
-        self.assertEqual(self.ans["answers"]["ch1/wo-1.2/t2"][i]["byte"], 0x41)
+        self.assertEqual(self.ans["answers"][key][i]["byte"], 0x41)
 
     def test_load_into_sqlite(self):
         con = db.connect(":memory:")

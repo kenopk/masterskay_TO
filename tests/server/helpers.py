@@ -25,7 +25,7 @@ from tools.build_bank import main as build_main
 ROOT = Path(__file__).resolve().parent.parent.parent
 security.SCRYPT_N = 2 ** 12  # быстрее в тестах; параметры хранятся в строке хеша, проверка честная
 _BANK_DIR = None
-PW = "пароль-123456"
+PW = "Гайка-Шпиль-7"
 
 
 def bank_dir() -> Path:

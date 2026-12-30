@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MockApi, MemoryKV, DEMO_CODE, DEMO_TEACHER } from "../../web/src/api/mock.ts";
+import { MockApi, MemoryKV, DEMO_CODE, DEMO_TEACHER, SEED_PASSWORD } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, ExamAccepted } from "../../web/src/api/types.ts";
@@ -34,7 +34,7 @@ function respond(a: AttemptView, ok: boolean) {
 }
 
 async function registerStudent(api: MockApi, login = "ivanov.ii") {
-  return api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: "Иванович", login, password: "пароль-123" });
+  return api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: "Иванович", login, password: "Гайка-Шпиль-7" });
 }
 
 test("§12.1: группа только при регистрации, вход = логин + пароль, логин уникален для всех", async () => {
@@ -44,14 +44,14 @@ test("§12.1: группа только при регистрации, вход 
   assert.equal(user.group?.name, "52-55");
   assert.equal(user.passwordFromTeacher, false);
   await assert.rejects(registerStudent(api), isErr("conflict"));
-  await assert.rejects(api.register({ group: "53-55", last: "Другой", first: "Иван", middle: null, login: "IVANOV.II", password: "пароль-123" }), isErr("conflict"));
+  await assert.rejects(api.register({ group: "53-55", last: "Другой", first: "Иван", middle: null, login: "IVANOV.II", password: "Гайка-Шпиль-7" }), isErr("conflict"));
   await api.logout();
   await assert.rejects(api.login("ivanov.ii", "не тот"), isErr("bad_credentials"));
-  const r = await api.login("IVANOV.II", "пароль-123");
+  const r = await api.login("IVANOV.II", "Гайка-Шпиль-7");
   assert.equal(r.user.login, "ivanov.ii");
   assert.equal(r.user.group?.name, "52-55");
   await api.logout();
-  const old = await api.login("53-55", "ivanov.ii", "пароль-123"); // старая форма экрана: группа игнорируется
+  const old = await api.login("53-55", "ivanov.ii", "Гайка-Шпиль-7"); // старая форма экрана: группа игнорируется
   assert.equal(old.user.login, "ivanov.ii");
 });
 
@@ -220,7 +220,7 @@ test("кабинет: демо-группы, все группы, удалени
   // блокировка
   const victim = all.rows.find((r) => !r.student.blocked)!;
   assert.equal((await api.tBlockStudents([victim.student.id], true)).updated, 1);
-  const victimPw = "demo12345";   // §22: пароли в демо только хешами; у сидов — общий демо-пароль
+  const victimPw = SEED_PASSWORD;   // §22: пароли в демо только хешами; у сидов — общий демо-пароль
   await api.logout();
   await assert.rejects(api.login(victim.student.login, victimPw), isErr("blocked"));
   await api.login(null, DEMO_TEACHER.login, DEMO_TEACHER.password);
@@ -241,7 +241,7 @@ test("§11.6: преподаватель создаёт группу, студе
   assert.equal(group.name, "57-55");
   await assert.rejects(api.tCreateGroup("57-55"), isErr("conflict"));
   await api.logout();
-  const { user } = await api.register({ group: "57-55", last: "Петров", first: "Пётр", middle: null, login: "petrov.p", password: "пароль-123" });
+  const { user } = await api.register({ group: "57-55", last: "Петров", first: "Пётр", middle: null, login: "petrov.p", password: "Гайка-Шпиль-7" });
   assert.equal(user.group?.name, "57-55");
 });
 
@@ -257,9 +257,9 @@ test("§11.7 единый кабинет: область глава → наря
   const o = await api.tOutline();
   const ch = o.chapters[0]!;
   assert.equal(ch.id, "ch1");
-  assert.ok(ch.workOrders.length >= 3 && ch.workOrders[0]!.tasks.length > 0);
+  assert.ok(ch.workOrders.length >= 2 && ch.workOrders[0]!.tasks.length > 0);   // правка 30.12: в главе 1 две работы
   assert.ok(o.soon.length > 0, "будущие главы — «скоро»");
-  const wo = ch.workOrders.find((w) => w.id === "wo-1.1")!;
+  const wo = ch.workOrders[0]!;   // работа 1.1 (wo-1.9)
   const chapter = await api.tGroupTable("all", { chapter: "ch1" });
   assert.equal(chapter.level, "chapter");
   const t = await api.tGroupTable("all", { chapter: "ch1", wo: wo.id });
@@ -292,7 +292,7 @@ test("§11.7 единый кабинет: область глава → наря
   assert.equal((await api.tGroupTable("all", { chapter: "ch1", from: "2099-01-01" })).rows.length, 0);
   // неверная область — 400, как на сервере
   await assert.rejects(api.tGroupTable("all", { chapter: "ch1", wo: "wo-9" }), isErr("bad_request"));
-  await assert.rejects(api.tGroupTable("all", { chapter: "ch1", wo: "wo-1.2", task: key }), isErr("bad_request"));
+  await assert.rejects(api.tGroupTable("all", { chapter: "ch1", wo: ch.workOrders[1]!.id, task: key }), isErr("bad_request"));
   await assert.rejects(api.tGroupTable("all", { chapter: "ch1", from: "2026-02-30" }), isErr("bad_request"));
   await assert.rejects(api.tGroupTable("all", { chapter: "ch1", from: "2026-12-22", to: "2026-12-01" }), isErr("bad_request"));
   // CSV по области
@@ -313,17 +313,17 @@ test("§12.2/§22 карточка: преподаватель правит ФИ
   assert.ok(withPw.length > 0, "в демо есть студенты с паролем от преподавателя");
   assert.ok(withPw.every((a) => !("teacherPassword" in a.password)), "§22: самого пароля в карточке нет");
   const created = (await api.tAddStudents(all.groups![0]!.id, [{ last: "Ёлкина", first: "Анна" }])).created[0]!;
-  assert.match(created.tempPassword, /^[a-hjkmnp-z2-9]{8}$/);
+  assert.match(created.tempPassword, /^[a-hjkmnp-zA-HJKMNP-Z2-9!#%+=?@_-]{10}$/);   // §24
   let acc = (await api.tStudent(created.id, "ch1")).account!;
   assert.equal(acc.password.source, "teacher");
   assert.ok(!JSON.stringify(acc).includes(created.tempPassword));
   assert.equal(acc.password.setBy, "Демо Преподаватель");
   assert.equal(acc.history[0]!.text, "Создан преподавателем");
-  const own = await api.tSetPassword(created.id, "ключ-2026");
-  assert.ok(!JSON.stringify(own).includes("ключ-2026"), "в ответе пароля нет");
+  const own = await api.tSetPassword(created.id, "Ключ-2026!");
+  assert.ok(!JSON.stringify(own).includes("Ключ-2026!"), "в ответе пароля нет");
   await assert.rejects(api.tSetPassword(created.id, "short"), isErr("bad_request"));
   await assert.rejects(api.tSetPassword(created.id, ""), isErr("bad_request"));
-  const gen = { password: "ключ-2026" };
+  const gen = { password: "Ключ-2026!" };
   // правка карточки
   const taken = all.rows[0]!.student.login;
   await assert.rejects(api.tUpdateStudent(created.id, { login: taken.toUpperCase() }), isErr("conflict"));
@@ -340,8 +340,8 @@ test("§12.2/§22 карточка: преподаватель правит ФИ
   const me = await api.login("elkina.as", gen.password);
   assert.equal(me.user.passwordFromTeacher, true);
   assert.equal(me.user.mustChangePassword, false);
-  await assert.rejects(api.changePassword("не тот", "мой-пароль-1"), isErr("bad_credentials"));
-  await api.changePassword(gen.password, "мой-пароль-1");
+  await assert.rejects(api.changePassword("не тот", "Мой-Пароль-1"), isErr("bad_credentials"));
+  await api.changePassword(gen.password, "Мой-Пароль-1");
   assert.equal((await api.me())!.user.passwordFromTeacher, false);
   await api.logout();
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
@@ -351,7 +351,7 @@ test("§12.2/§22 карточка: преподаватель правит ФИ
   // блокировка из карточки
   assert.equal((await api.tUpdateStudent(created.id, { blocked: true })).account.blocked, true);
   await api.logout();
-  await assert.rejects(api.login("elkina.as", "мой-пароль-1"), isErr("blocked"));
+  await assert.rejects(api.login("elkina.as", "Мой-Пароль-1"), isErr("blocked"));
 });
 
 test("§12.3 профиль с оценками: наряд, аттестация, итог главы", async () => {
@@ -362,7 +362,7 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
   for (const [n, wo] of wos.entries()) {
     const { run } = await api.startWorkOrder(wo.id);
     let wrongOnce = n === 0;
-    for (let g = 0; g < 200; g++) {
+    for (let g = 0; g < 1000; g++) {   // правка 30.12: работы по 280–340 заданий
       const nx = await api.next(run.id);
       if ("done" in nx) break;
       const { response, inspect, locate } = respond(nx.attempt, !wrongOnce);
@@ -385,13 +385,14 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
   assert.equal(c1.workOrders.length, wos.length);
   assert.ok(c1.workOrders.every((w) => w.status === "closed" && w.passed && w.grade !== null && w.closedAt));
   const w0 = c1.workOrders[0]!;
-  assert.ok(w0.firstTryPct! < 100, "первое задание первого наряда — со второй попытки");
+  // правка 30.12: в работе 1.1 ≈ 245 обычных заданий — одна ошибка из них даёт 99,6 %, а firstTryPct округлён до 100
+  assert.ok(w0.firstTryPct! <= 100, "первое задание первого наряда — со второй попытки (ниже — firstTry === false)");
   assert.ok(w0.tasks.some((t) => t.firstTry === false && t.grade === 2));
   assert.equal(c1.workOrders[1]!.grade, 5);
   // 24.12.2026: номер наряда позиционный («1.1» — Лаба 1), лекция — лекция участка (у лаб её нет)
   assert.equal(w0.lectureId, wos[0]!.lectureId ?? null);
   assert.deepEqual(wos.map((w) => w.no), wos.map((_, i) => `${ch.no}.${i + 1}`));
-  assert.equal(wos.find((w) => w.id === "wo-1.1")?.lectureId, "1.1");
+  assert.equal(wos[0]!.lectureId, "1.1");   // правка 30.12: работа 1.1 (wo-1.9) ↔ лекция 1.1
   assert.equal(c1.attestation.scorePct, null);
   assert.equal(c1.total.passed, false);
   // аттестация
@@ -430,7 +431,7 @@ test("§12.3 ручная оценка у преподавателя видна 
   assert.equal(back.source, "auto");
   // студент видит свою ручную оценку
   await api.tSetGrade(done.student.id, "ch1", 4);
-  const pw = "ручной-пароль-1";
+  const pw = "Ручной-Пароль-1";
   await api.tSetPassword(done.student.id, pw);
   await api.logout();
   await api.login(done.student.login, pw);

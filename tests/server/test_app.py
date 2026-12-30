@@ -95,8 +95,11 @@ class Passwords(unittest.TestCase):
         tok, sha = security.new_session_token()
         self.assertEqual(security.token_hash(tok), sha)
         tp = security.temp_password()
-        self.assertEqual(len(tp), 8)  # §12.2: 8 символов без похожих букв
-        self.assertFalse(set(tp) & set("0o1li"))
+        self.assertEqual(len(tp), 10)  # §24: 10 символов, все классы, без похожих букв
+        self.assertFalse(set(tp) & set("0Oo1lIi"))
+        from server.policy import password_problems
+        for _ in range(50):
+            self.assertEqual(password_problems(security.temp_password()), [])
 
 
 if __name__ == "__main__":

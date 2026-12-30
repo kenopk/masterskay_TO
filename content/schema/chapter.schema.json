@@ -3,32 +3,186 @@
  "$id": "chapter.schema.json",
  "title": "Глава",
  "type": "object",
- "required": ["id", "no", "title", "room", "pk", "sections", "workOrders"],
+ "required": [
+  "id",
+  "no",
+  "title",
+  "room",
+  "pk",
+  "sections",
+  "workOrders"
+ ],
  "properties": {
-  "$schema": {"type": "string"},
-  "id": {"type": "string", "pattern": "^ch[0-9]+$"},
-  "no": {"type": "integer", "minimum": 1},
-  "title": {"type": "string"},
-  "room": {"type": "string", "description": "Помещение на плане здания"},
-  "pk": {"type": "array", "items": {"type": "string"}},
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^ch[0-9]+$"
+  },
+  "no": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "title": {
+   "type": "string"
+  },
+  "room": {
+   "type": "string",
+   "description": "Помещение на плане здания"
+  },
+  "pk": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
   "sections": {
    "type": "array",
    "items": {
     "type": "object",
-    "required": ["id", "title", "lecture"],
+    "required": [
+     "id",
+     "title",
+     "lecture"
+    ],
     "properties": {
-     "id": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
-     "title": {"type": "string"},
-     "lecture": {"oneOf": [{"type": "null"}, {"$ref": "task.schema.json#/$defs/lecture"}]}
+     "id": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "lecture": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "$ref": "task.schema.json#/$defs/lecture"
+       }
+      ]
+     }
     },
     "additionalProperties": false
    }
   },
-  "workOrders": {"type": "array", "items": {"type": "string", "pattern": "^wo-[0-9.]+\\.json$"}},
-  "endless": {"type": "string"},
-  "attestation": {"type": "string"},
-  "draft": {"type": "string", "description": "Глава — черновик на проверку заказчика (текст пометки); клиент показывает плашку «Черновик на проверку»"},
-  "preview": {"type": "boolean", "description": "Глава открыта для просмотра без допуска по аттестации предыдущей главы (демо и колледж)"}
+  "workOrders": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^wo-[0-9.]+\\.json$"
+   }
+  },
+  "endless": {
+   "type": "string"
+  },
+  "attestation": {
+   "type": "string"
+  },
+  "draft": {
+   "type": "string",
+   "description": "Глава — черновик на проверку заказчика (текст пометки); клиент показывает плашку «Черновик на проверку»"
+  },
+  "preview": {
+   "type": "boolean",
+   "description": "Глава открыта для просмотра без допуска по аттестации предыдущей главы (демо и колледж)"
+  },
+  "headerPhoto": {
+   "type": "object",
+   "description": "Правка 30.12: предмет в крупной цифре шапки главы (вырезка с прозрачностью). Нет поля — общий модуль DDR4. Кредит — из photos.json (photo) и/или полей ниже; подпись под шапкой обязательна (автор, лицензия).",
+   "required": [
+    "src"
+   ],
+   "properties": {
+    "photo": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "id исходного фото в media/photos.json (кредит берётся оттуда); null — снимок только для шапки, кредит в полях author/license/…"
+    },
+    "src": {
+     "type": "string",
+     "pattern": "^(content/media/)?[A-Za-z0-9_./-]+\\.(png|webp|jpe?g)$",
+     "description": "файл вырезки в content/media (копируется в dist/bank/media)"
+    },
+    "fit": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 2,
+       "description": "левый край вырезки, доля ширины цифр (0,30)"
+      },
+      "y": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1,
+       "description": "нижний край, доля высоты (−0,10 = на 10 % ниже)"
+      },
+      "h": {
+       "type": "number",
+       "minimum": 0.2,
+       "maximum": 3,
+       "description": "высота вырезки, доля высоты цифр (1,20)"
+      },
+      "rotate": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180,
+       "description": "поворот, градусы"
+      },
+      "band": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minItems": 4,
+       "maxItems": 4,
+       "description": "полоса цифр поверх фото: inset [верх, право, низ, лево] в % (по умолчанию 30 0 46 48)"
+      },
+      "scale": {
+       "type": "number",
+       "minimum": 0.2,
+       "maximum": 3,
+       "description": "то же, что h"
+      }
+     },
+     "additionalProperties": false
+    },
+    "caption": {
+     "type": "string",
+     "description": "что на фото (подпись)"
+    },
+    "title": {
+     "type": "string"
+    },
+    "author": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "licenseUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "sourceUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "note": {
+     "type": "string",
+     "description": "комментарий (не показывается)"
+    }
+   },
+   "additionalProperties": false
+  }
  },
  "additionalProperties": false
 }

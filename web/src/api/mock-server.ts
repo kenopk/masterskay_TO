@@ -5,7 +5,7 @@
 import { ApiError } from "./types.ts";
 import type {
   Act, Action, AnswerResult, AttemptDetail, AttemptRow, AttemptView, Cell, ChapterCard, ChapterDetail, ExamAccepted,
-  ExamAttemptState, ExamResult, Fact, FlagRow, FrequentError, Grade, GradeRules, GroupTable, Lecture, LectureChapter, LectureRef, Me, Mode,
+  BehaviorEvent, ExamAttemptState, ExamResult, Fact, FlagCounts, FlagPlace, FlagRow, FrequentError, ShotVia, Grade, GradeRules, GroupTable, Lecture, LectureChapter, LectureRef, Me, Mode,
   Name, Outline, RunDone, RunState, Scope, ScopeLevel, Slot, SolvedSlot, StudentAccount, StudentPatch, StudentProfile, ChapterProfile, StudentRef,
   TaskBundle, TaskStat, TimeLimits, Timer, WorkOrderCard, WorkOrderProfile, WorkTime,
   Access, PhotoStats, PhotoView, Retake, Schedule, ScheduleChange, ScheduleRule, WoLock, ReopenRow, Coincidence, CoincidencePair,
@@ -13,6 +13,8 @@ import type {
   ResetLink as ResetLinkT, SecurityEvent, SecurityEventKind, SecurityLog,
 } from "./types.ts";
 import { toScope } from "./types.ts";
+import { FLAG_VIEW_ORDER, placeLabel, whereLabel } from "../core/flags.ts";
+import type { JournalFlag } from "../core/flags.ts";
 import type { BankChapter, BankInstance, BankTask, DemoBank } from "./bank.ts";
 import { errorLabel, locateTask } from "./bank.ts";
 import { check, locate, zoneAt } from "../core/check.ts";
@@ -28,6 +30,7 @@ import { isGroup } from "../core/group.ts";
 import { actCanon, actCode } from "../core/actcode.ts";
 import { choosePhoto } from "../core/photos.ts";
 import { fmtMskAt } from "../core/msk.ts";
+import { nameProblem, normalizeName, passwordMessage, passwordProblems, tempPassword as policyTempPassword } from "../core/policy.ts";   // §24
 
 export const DEMO_SALT = "demo";
 export const DEMO_CODE = "DEMO-0000";
@@ -94,9 +97,15 @@ export const RETAKES_MAX = 10;
 const isoS = (d: Date) => d.toISOString().replace(".000Z", "Z");
 export type Flag = { userId: number; kind: FlagRow["kind"]; at: string; count: number; attemptId: number | null;
   /** §17 same_errors: с кем совпало */
-  with?: number[] };
+  with?: number[];
+  /** §25: место — прохождение и номер задания, как видел студент (нет у флагов до 31.12 — «место неизвестно»); признак скриншота */
+  runId?: number | null; no?: number | null; via?: ShotVia };
+/** §25: = server/flags.py (лимиты событий поведения) */
+export const FLAG_LIMITS = { perRun: 3000, perUserWindow: 300, windowMin: 10, shotDedupMs: 2000 };
+const SHOT_VIA: ShotVia[] = ["printscreen", "win_shift_s", "mac_shift_3", "mac_shift_4", "mac_shift_5", "meta_shift_blur"];
+const CLIENT_KINDS = ["tab_hidden", "tab_visible", "copy", "paste", "screenshot"];
 export type GradeOverride = { userId: number; chapterId: string; grade: Grade; comment: string | null; by: number; at: string };
-export type HistoryRow = { userId: number; at: string; action: string; by: number; fields?: string[] };
+export type HistoryRow = { userId: number; at: string; action: string; by: number; fields?: string[]; /** правка 30.12: готовый текст (wo_merge) */ text?: string };
 export type Store = {
   v: 5; seq: number; session: number | null; seeded: boolean;
   users: User[]; groups: Group[]; runs: Run[]; attempts: Attempt[]; codes: ExamCode[];
@@ -111,6 +120,8 @@ export type Store = {
   reopens?: ReopenStore[];
   /** §22: одноразовые ссылки сброса (только SHA-256 токена) и журнал подозрительных входов */
   resets?: ResetRow[]; security?: SecurityEvent[];
+  /** правка 30.12 (§23.1): применённые слияния работ (chapter.merge.id), как setting merge:<id> сервера */
+  merges?: string[];
 };
 export type ResetRow = { sha: string; userId: number; by: number; createdAt: string; expiresAt: string; usedAt: string | null };
 
@@ -169,6 +180,118 @@ export function emptyStore(): Store {
     grades: [], history: [], limits: [], photoSeen: [], schedule: [], retakes: [], resets: [], security: [] };
 }
 
+/** Правка 30.12 (§23.1, зеркало server/merge.py): работы главы слиты — один раз на merge.id прохождения затронутых работ,
+ *  начатые на прежнем банке, уходят в архив (ничего не удаляется), в историю карточки — что было закрыто и зачтено.
+ *  «Прежний банк» в демо = прохождение работы, которой нет в банке, или с другим набором заданий. Возвращает число прохождений в архив. */
+export function applyMerges(st: Store, bank: DemoBank, now: Date = new Date()): number {
+  let moved = 0;
+  st.merges ??= [];
+  for (const ch of bank.chapters) {
+    const m = ch.merge;
+    if (!m || st.merges.includes(m.id)) continue;
+    const targets = new Map(ch.workOrders.map((w) => [w.id, new Set(w.tasks)]));
+    const affected = new Set([...Object.keys(m.workOrders), ...Object.values(m.workOrders)]);
+    const stale = (r: Run) => {
+      const cur = targets.get(r.workOrderId!);
+      if (!cur) return true;
+      const keys = new Set(r.items.map((i) => i.taskKey));
+      return keys.size !== cur.size || [...keys].some((k) => !cur.has(k));
+    };
+    const runs = st.runs.filter((r) => r.mode === "train" && !r.archived && r.workOrderId && affected.has(r.workOrderId) && stale(r));
+    const byUser = new Map<number, Map<string, Run[]>>();
+    for (const r of runs.sort((a, z) => a.id - z.id)) {
+      const u = byUser.get(r.userId) ?? new Map<string, Run[]>();
+      u.set(r.workOrderId!, [...(u.get(r.workOrderId!) ?? []), r]);
+      byUser.set(r.userId, u);
+    }
+    for (const [userId, perWo] of byUser) {
+      const works: MergeWork[] = [];
+      for (const [wo, rs] of perWo) {
+        const closed = rs.filter((r) => r.status === "closed");
+        const pct = (r: Run) => (r.items.length ? (100 * r.items.filter((i) => i.solved && i.firstTry === true).length) / r.items.length : 0);
+        const reopen = Math.max(0, ...(st.reopens ?? []).filter((x) => x.userId === userId && x.woId === wo).map((x) => x.lastRunId));
+        works.push({ workOrder: wo, no: m.old?.[wo]?.no ?? null, to: m.workOrders[wo] ?? wo, status: closed.length ? "closed" : "in_progress",
+          closedAt: closed[0]?.closedAt ?? null, firstTryPct: closed.length ? Math.round(pct(closed[0]!)) : null,
+          locked: closed.some((r) => r.id > reopen && pct(r) >= LOCKS.pct), runs: rs.map((r) => r.id),
+          answers: st.attempts.filter((a) => rs.some((r) => r.id === a.runId) && a.answeredAt).length });
+      }
+      st.history.push({ userId, at: now.toISOString(), action: "wo_merge", by: 0, text: mergeText(works) });
+    }
+    for (const r of runs) r.archived = true;
+    moved += runs.length;
+    st.merges.push(m.id);
+    st.audit.push({ at: now.toISOString(), who: 0, what: `merge_apply ${m.id}`, n: runs.length });
+  }
+  return moved;
+}
+/** §24: текст для человека, когда задания прохождения исчезли из банка (внутренние id — только в console). */
+export const TASK_GONE_TEXT = "Задание обновилось — начнём эту работу заново";
+
+/** §24 (ошибка «Нет задания ch1/wo-1.1/t1» на живом сайте): в localStorage прогресс прежнего банка, а задания в банке
+ *  уже нет. Вызывается при каждой загрузке хранилища (после applyMerges). Задание «на месте», если ключ есть в банке или
+ *  переносится картой merge.tasks и все выданные экземпляры (номера фото) в нём существуют. Иначе:
+ *  работа и тренировка — прохождение тихо в архив (ничего не удаляется; работа начнётся заново, в историю карточки —
+ *  строка), аттестация в процессе — исчезнувшие задания убираются из прохождения (попытки по ним отвязываются).
+ *  Ключи не переписываются: перенесённые задания находит DemoServer.task() по карте. Возвращает число исправленных. */
+export function reconcileRuns(st: Store, bank: DemoBank, now: Date = new Date()): number {
+  const resolve = (k: string): BankTask | null => {
+    const t = bank.tasks[k];
+    if (t) return t;
+    for (const ch of bank.chapters) { const m = ch.merge?.tasks[k]; if (m && bank.tasks[m]) return bank.tasks[m]!; }
+    return null;
+  };
+  const byRun = new Map<number, Attempt[]>();
+  for (const a of st.attempts) { const l = byRun.get(a.runId); if (l) l.push(a); else byRun.set(a.runId, [a]); }
+  let fixed = 0;
+  for (const r of st.runs) {
+    if (r.archived || (r.mode === "exam" && r.status === "closed")) continue;
+    const atts = byRun.get(r.id) ?? [];
+    const woGone = r.mode === "train" && !!r.workOrderId && !bank.chapters.some((c) => c.workOrders.some((w) => w.id === r.workOrderId));
+    const ok = r.items.map((it, i) => {
+      if (woGone) return false;   // работы больше нет в банке (её задания перенесены) — прохождение прежней структуры
+      const t = resolve(it.taskKey);
+      if (!t) return false;
+      const n = t.instances.length;
+      return it.shown.every((x) => x < n) && atts.every((a) => a.itemIdx !== i || (a.instance < n && a.taskKey === it.taskKey));
+    });
+    if (ok.every(Boolean)) continue;
+    const gone = r.items.filter((_, i) => !ok[i]).map((it) => it.taskKey);
+    if (typeof console !== "undefined") console.warn("[ksik] прохождение", r.id, "— нет заданий в банке:", gone.join(", "));
+    fixed++;
+    if (r.mode === "exam") {
+      const map = new Map<number, number>();
+      r.items = r.items.filter((_, i) => { if (ok[i]) map.set(i, map.size); return ok[i]; });
+      r.queue = r.queue.filter((i) => map.has(i)).map((i) => map.get(i)!);
+      for (const a of atts) {
+        if (map.has(a.itemIdx)) a.itemIdx = map.get(a.itemIdx)!;
+        else { a.runId = -r.id; if (r.current === a.id) r.current = null; }   // отвязана, не удалена
+      }
+      st.audit.push({ at: now.toISOString(), who: 0, what: `task_gone exam run ${r.id}`, n: gone.length });
+      continue;
+    }
+    r.archived = true;
+    if (r.mode === "train" && r.workOrderId) {
+      const w = bank.chapters.flatMap((c) => c.workOrders).find((x) => x.id === r.workOrderId);
+      st.history.push({ userId: r.userId, at: now.toISOString(), action: "task_gone", by: 0,
+        text: `Задания работы ${w?.no ?? ""} обновились — прежнее прохождение в архиве, работа начнётся заново`.replace("работы  ", "работы ") });
+    }
+    st.audit.push({ at: now.toISOString(), who: 0, what: `task_gone run ${r.id}`, n: gone.length });
+  }
+  return fixed;
+}
+
+export type MergeWork = { workOrder: string; no: string | null; to: string; status: "closed" | "in_progress"; closedAt: string | null;
+  firstTryPct: number | null; locked: boolean; runs: number[]; answers: number };
+/** = server/teacher.py merge_text */
+export function mergeText(works: MergeWork[]): string {
+  const parts = works.map((w) => {
+    let st = w.status === "closed" ? (w.firstTryPct != null ? `закрыта ${w.firstTryPct} %` : "закрыта") : "начата";
+    if (w.locked) st += ", зачтена 80 %";
+    return `${w.no ?? w.workOrder} ${st}`;
+  });
+  return "Работы главы объединены — прежние прохождения в архиве" + (parts.length ? ` (${parts.join("; ")})` : "");
+}
+
 /** Правила оценивания — зеркало server/config.py (§12.3). */
 export const DEMO_RULES: GradeRules = {
   thresholds: [{ minPct: 90, grade: 5 }, { minPct: 75, grade: 4 }, { minPct: 60, grade: 3 }], minGrade: 2,
@@ -185,17 +308,27 @@ export function chapterGrade(wo: (Grade | null)[], att: Grade | null): Grade | n
   const vals = [...(wo as Grade[]), att];
   return Math.floor(vals.reduce((a, b) => a + b, 0) / vals.length + 0.5) as Grade;
 }
-/** Пароль от преподавателя: 8 символов без похожих букв (0/o, 1/l/i) — как server/security.py. */
-export const TEMP_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
-export function tempPassword(rand: () => number = Math.random): string {
-  let s = "";
-  for (let i = 0; i < 8; i++) s += TEMP_ALPHABET[Math.floor(rand() * TEMP_ALPHABET.length)];
-  return s;
+/** Первичный пароль от преподавателя (§24): 10 символов, все классы, без похожих букв — как server/policy.py. */
+export function tempPassword(rand: () => number = Math.random, login?: string, names: string[] = []): string { return policyTempPassword(rand, login, names); }
+/** §24: проверка нового пароля (то же правило и тот же ответ 400, что check_new_password сервера). */
+export function checkNewPassword(pw: unknown, field: string, login?: string | null, names: (string | null | undefined)[] = []): string {
+  if (typeof pw !== "string") throw err(400, "bad_request", "Введи пароль", { field, problems: ["length"] });
+  const problems = passwordProblems(pw, login, names);
+  if (problems.length) throw err(400, "bad_request", passwordMessage(problems), { field, problems });
+  return pw;
+}
+/** §24: часть ФИО — нормализация и «только буквы, пробел, дефис, апостроф» (= server/auth.py name_part). */
+export function namePart(v: unknown, field: string, label: string, required = true): string | null {
+  if ((v === undefined || v === null) && !required) return null;
+  if (typeof v !== "string") throw err(400, "bad_request", `${label}: нужна строка`, { field });
+  const msg = nameProblem(v, label, required);
+  if (msg) throw err(400, "bad_request", msg, { field });
+  return normalizeName(v) || null;
 }
 const HISTORY_TEXT: Record<string, string> = {
   register: "Зарегистрировался", student_created: "Создан преподавателем", set_password: "Пароль задан преподавателем",
   change_password: "Сменил пароль сам", student_update: "Данные изменены преподавателем", grade_set: "Итоговая оценка",
-  set_variant: "Вариант назначен", wo_reopen: "Работа открыта снова",
+  set_variant: "Вариант назначен", wo_reopen: "Работа открыта снова", wo_merge: "Работы главы объединены", task_gone: "Задания работы обновились",
   student_deleted: "Удалён в корзину", student_restored: "Восстановлен из корзины",
   reset_link_issued: "Выдана ссылка сброса пароля", reset_link_used: "Пароль сброшен по ссылке",
 };
@@ -351,12 +484,12 @@ export class DemoServer {
   }
 
   async register(b: { group: string; last: string; first: string; middle: string | null; login: string; password: string }): Promise<{ user: Me }> {
-    const last = b.last?.trim(), first = b.first?.trim(), middle = b.middle?.trim() || null;
+    const last = namePart(b.last, "name.last", "Фамилия")!, first = namePart(b.first, "name.first", "Имя")!;
+    const middle = namePart(b.middle, "name.middle", "Отчество", false);
     const login = b.login?.trim().toLowerCase();
-    if (!isGroup(b.group)) throw err(400, "bad_request", "Номер группы — 4 цифры, например 52-55");
-    if (!last || !first) throw err(400, "bad_request", "Укажи фамилию и имя");
-    if (!/^[a-z0-9._-]{3,32}$/.test(login ?? "")) throw err(400, "bad_request", "Логин: 3–32 символа, латиница, цифры, точка, дефис");
-    if ((b.password ?? "").length < 8 || b.password.length > 1024) throw err(400, "bad_request", "Пароль — не короче 8 символов");
+    if (!isGroup(b.group)) throw err(400, "bad_request", "Номер группы — 4 цифры, например 52-55", { field: "group" });
+    if (!/^[a-z0-9._-]{3,32}$/.test(login ?? "")) throw err(400, "bad_request", "Логин: 3–32 символа, латиница, цифры, точка, дефис", { field: "login" });
+    checkNewPassword(b.password, "password", login, [last, first, middle]);
     const g = this.ensureGroup(b.group);
     const taken = this.byLogin(login);
     if (taken?.deletedAt) throw err(409, "conflict", `Логин «${login}» занят удалённым профилем. Если это твой профиль, попроси преподавателя восстановить его (Кабинет → Ещё → Удалённые студенты).`, { field: "login" });
@@ -382,10 +515,31 @@ export class DemoServer {
     u.variants[chapterId] ??= await studentVariant(DEMO_SALT, u.login, chapterId);
     return u.variants[chapterId]!;
   }
+  /** §24: прохождение, с которым сейчас работает запрос (для ответа task_gone: что начать заново). */
+  private ctxRun: Run | null = null;
   task(key: string): BankTask {
-    const t = this.bank.tasks[key];
-    if (!t) throw err(404, "not_found", `Нет задания ${key}`);
+    const t = this.bank.tasks[key] ?? this.bank.tasks[this.movedKey(key) ?? ""];
+    if (!t) throw this.taskGone(key);
     return t;
+  }
+  /** §24: задания нет в банке — человеческий текст без id (id — только в console), прохождение студента — в архив
+   *  (сохранится в finally MockApi.exec), extra.restart — адрес, где эта работа начнётся заново. */
+  taskGone(key: string, r: Run | null = this.ctxRun): ApiError {
+    if (typeof console !== "undefined") console.warn("[ksik] нет задания в банке:", key, r ? `(прохождение ${r.id})` : "");
+    const mine = r && r.userId === this.st.session;
+    if (mine && r.mode !== "exam") r.archived = true;
+    // работа прежней структуры (wo-1.1 из 10 работ) → та, куда её перенесла карта слияния (wo-1.9), иначе — глава
+    const wo = r?.workOrderId ? [r.workOrderId, ...this.bank.chapters.map((c) => c.merge?.workOrders[r.workOrderId!])]
+      .find((w) => w && this.bank.chapters.some((c) => c.workOrders.some((x) => x.id === w))) : undefined;
+    const restart = !r ? "#/chapters" : r.mode === "train" && wo ? `#/work-order/${wo}`
+      : r.mode === "endless" ? `#/endless/${r.chapterId}` : `#/chapter/${r.chapterId}`;
+    return err(409, "task_gone", TASK_GONE_TEXT, { restart });
+  }
+  /** правка 30.12 (§23.1): ключ задания после слияния работ (старые попытки в демо показываются на новом месте задания) */
+  movedKey(key: string): string | undefined {
+    if (this.bank.tasks[key]) return key;
+    for (const ch of this.bank.chapters) { const k = ch.merge?.tasks[key]; if (k && this.bank.tasks[k]) return k; }
+    return undefined;
   }
   private liveRuns(u: User): Run[] { return this.st.runs.filter((r) => r.userId === u.id && !r.archived); }
 
@@ -541,6 +695,7 @@ export class DemoServer {
     return {
       id: ch.id, no: ch.no, title: ch.title, room: ch.room, state: this.chapterState(u, ch),
       draft: ch.draft ?? null, preview: !!ch.preview,
+      headerPhoto: ch.headerPhoto ?? null,   // правка 30.12: предмет в цифре шапки (null — общий DDR4)
       progressPct: wos.length ? Math.round((100 * closed) / wos.length) : 0,
       completedAt: fp?.finishedAt ?? null,
       attestation: {
@@ -646,6 +801,7 @@ export class DemoServer {
   }
   /** Таймер; аттестация после срока сдаётся автоматически (как _live_run сервера). */
   async live(r: Run): Promise<Run> {
+    this.ctxRun = r;
     this.syncTimer(r);
     if (r.mode === "exam" && r.status === "in_progress") {
       const ea = this.st.examAttempts.find((e) => e.runId === r.id);
@@ -806,8 +962,10 @@ export class DemoServer {
   }
   ownRun(runId: number): Run {
     const u = this.sessionUser();
-    const r = this.st.runs.find((x) => x.id === runId && x.userId === u.id && !x.archived);
+    const r = this.st.runs.find((x) => x.id === runId && x.userId === u.id);
     if (!r) throw err(404, "not_found", "Нет такого прохождения");
+    if (r.archived) throw this.taskGone(`run ${runId} (в архиве)`, r);   // §24: открыта вкладка с прохождением прежнего банка
+    this.ctxRun = r;
     return r;
   }
   private newRun(u: User, mode: Mode, chapterId: string, woId: string | null, keys: string[], v: number, round = 0, pass = 1): Run {
@@ -883,6 +1041,7 @@ export class DemoServer {
 
   /** §14.1: новая попытка — экземпляр с невиденным фото (core/photos.ts = server/photos.py); same — повтор того же экземпляра. */
   private async makeAttempt(r: Run, idx: number, attemptNo: number, hint: 0 | 1 | 2 | 3, same?: Attempt): Promise<Attempt> {
+    this.ctxRun = r;
     const it = r.items[idx]!;
     const t = this.task(it.taskKey);
     let inst: number, variant = it.variant, repeat = false;
@@ -914,6 +1073,7 @@ export class DemoServer {
    *  ответа на этот номер) получает новый случайный экземпляр с невиденным фото. Как play.refresh_unanswered сервера. */
   private async refreshUnanswered(r: Run): Promise<number> {
     if (r.status !== "in_progress" || r.mode === "exam" || r.archived) return 0;
+    this.ctxRun = r;
     let n = 0;
     for (const a of this.st.attempts.filter((x) => x.runId === r.id && !x.answeredAt && x.draft == null && !x.inspected.length)) {
       if (this.runAttempts(r, a.itemIdx).some((x) => x.answeredAt)) continue;
@@ -1268,16 +1428,101 @@ export class DemoServer {
     return { hit: true, text: "Неисправность здесь", fact: locatedView(z) };
   }
 
-  events(runId: number, events: { kind: string; at: string }[]): { ok: true } {
+  /** §25: как POST /runs/{id}/events сервера — у события место (попытка этого прохождения или номер задания), признак
+   *  скриншота только из списка; лимиты: FLAG_LIMITS (на студента за окно — 429, на прохождение — молча не пишем). */
+  events(runId: number, events: BehaviorEvent[]): { ok: true; stored: number } {
     const r = this.ownRun(runId);
-    const hidden = events.filter((e) => e.kind === "tab_hidden" || e.kind === "copy" || e.kind === "paste");
-    for (const e of hidden) {
-      const kind = e.kind as FlagRow["kind"];
-      const last = this.st.flags.filter((f) => f.userId === r.userId && f.kind === kind).pop();
-      if (last && this.now().getTime() - new Date(last.at).getTime() < 10 * 60_000) last.count++;
-      else this.st.flags.push({ userId: r.userId, kind, at: e.at || this.iso(), count: 1, attemptId: r.current });
+    if (!Array.isArray(events) || events.length > 200) throw err(400, "bad_request", "events — список до 200", { field: "events" });
+    for (const e of events) {
+      if (!e || typeof e !== "object" || !CLIENT_KINDS.includes(e.kind)) throw err(400, "bad_request", `событие: kind ${CLIENT_KINDS.join("|")}`, { field: "events" });
+      for (const f of ["attemptId", "no"] as const) {
+        const v = e[f];
+        if (v != null && (typeof v !== "number" || !Number.isInteger(v) || v < 1)) throw err(400, "bad_request", `событие: ${f} — целое число`, { field: "events" });
+      }
+      if (e.kind === "screenshot" && !SHOT_VIA.includes(e.data?.via as ShotVia)) throw err(400, "bad_request", `событие screenshot: data.via — ${SHOT_VIA.join("|")}`, { field: "events" });
     }
-    return { ok: true };
+    const clean = events.filter((e) => e.kind !== "tab_visible");
+    if (!clean.length) return { ok: true, stored: 0 };
+    const t = this.now().getTime();
+    const recent = this.st.flags.filter((f) => f.userId === r.userId && f.runId != null && t - new Date(f.at).getTime() < FLAG_LIMITS.windowMin * 60_000).length;
+    if (recent + clean.length > FLAG_LIMITS.perUserWindow) throw err(429, "rate_limited", "Слишком много событий — подожди немного.", { retryAfterSec: 60 });
+    let have = this.st.flags.filter((f) => f.runId === r.id).length;
+    let stored = 0;
+    for (const e of clean) {
+      if (have >= FLAG_LIMITS.perRun) break;
+      const started = new Date(r.startedAt).getTime();
+      const et = typeof e.at === "string" ? new Date(e.at).getTime() : NaN;
+      const at = Number.isFinite(et) && et >= started - 60_000 && et <= t + 60_000 ? new Date(Math.floor(et / 1000) * 1000).toISOString().replace(".000Z", "Z") : isoS(this.now());
+      let a = e.attemptId != null ? this.st.attempts.find((x) => x.id === e.attemptId && x.runId === r.id) : undefined;
+      let no: number | null = a ? a.itemIdx + 1 : null;
+      if (!a && e.no != null && e.no >= 1 && e.no <= r.items.length) {   // решённое задание — номер без попытки
+        no = e.no;
+        a = this.st.attempts.filter((x) => x.runId === r.id && x.itemIdx === no! - 1).pop();
+      }
+      if (!a && no == null && r.current != null) { a = this.st.attempts.find((x) => x.id === r.current && !x.answeredAt); no = a ? a.itemIdx + 1 : null; }
+      const kind = e.kind as FlagRow["kind"];
+      if (kind === "screenshot") {
+        const prev = this.st.flags.filter((f) => f.runId === r.id && f.kind === "screenshot").pop();
+        if (prev && Math.abs(new Date(at).getTime() - new Date(prev.at).getTime()) < FLAG_LIMITS.shotDedupMs) continue;
+      }
+      this.st.flags.push({ userId: r.userId, kind, at, count: 1, attemptId: a?.id ?? null, runId: r.id, no,
+        ...(kind === "screenshot" ? { via: e.data!.via } : {}) });
+      have++; stored++;
+    }
+    return { ok: true, stored };
+  }
+
+  /** §25: место флага (= server/flags.py place_json). У флагов до 31.12 — по попытке, иначе «место неизвестно». */
+  private flagPlace(f: Flag): FlagPlace {
+    const att = f.attemptId != null ? this.st.attempts.find((x) => x.id === f.attemptId) : undefined;
+    const runId = f.runId ?? att?.runId ?? null;
+    const r = runId != null ? this.st.runs.find((x) => x.id === runId) : undefined;
+    if (!r) return { known: false, label: f.kind === "two_devices" ? "при входе" : "место неизвестно", mode: null, woId: null, wo: null, chapterId: null, no: null, runId: null, attemptId: null, pass: 1 };
+    const no = f.no ?? (att && att.runId === r.id ? att.itemIdx + 1 : null);
+    const link = att?.id ?? (no != null ? this.st.attempts.filter((x) => x.runId === r.id && x.itemIdx === no - 1).pop()?.id ?? null : null);
+    const wo = this.woNoOf(r.workOrderId);
+    const pass = r.pass ?? 1;
+    return { known: no != null, label: placeLabel(r.mode, wo, this.chNoOf(r.chapterId), no, pass), mode: r.mode, woId: r.workOrderId, wo,
+      chapterId: r.chapterId, no, runId: r.id, attemptId: link, pass };
+  }
+  private woNoOf(woId: string | null): string | null {
+    if (!woId) return null;
+    for (const ch of this.bank.chapters) { const w = ch.workOrders.find((x) => x.id === woId); if (w) return String(w.no); }
+    return null;
+  }
+  private chNoOf(chId: string): string { return String(this.bank.chapters.find((c) => c.id === chId)?.no ?? (chId.replace(/\D/g, "") || "?")); }
+  /** §25: счётчик по видам — всего и по работам (= server/flags.py counts) */
+  private flagCountsOf(u: User): FlagCounts {
+    const all: FlagCounts["all"] = {};
+    const works = new Map<string, FlagCounts["works"][number] & { o: string }>();
+    for (const f of this.st.flags) {
+      if (f.userId !== u.id) continue;
+      const k = this.flagKindOf(f);
+      all[k] = (all[k] ?? 0) + f.count;
+      const p = this.flagPlace(f);
+      const [key, label, o] = p.mode == null ? (f.kind === "two_devices" ? ["login", "При входе", "8"] : ["unknown", "Место неизвестно", "9"])
+        : p.mode === "exam" || p.mode === "endless" ? [`${p.mode}:${p.chapterId}`, whereLabel(p.mode, null, this.chNoOf(p.chapterId!)), `${p.mode === "exam" ? 2 : 3}${p.chapterId}`]
+        : [`wo:${p.woId}`, p.wo ? `Работа ${p.wo}` : "Работа ?", `1${(p.wo ?? "").split(".").map((x) => x.padStart(4, "0")).join(".")}`];
+      const w = works.get(key) ?? { key, label, kinds: {}, total: 0, o };
+      w.kinds[k] = (w.kinds[k] ?? 0) + f.count;
+      w.total += f.count;
+      works.set(key, w);
+    }
+    return { all, works: [...works.values()].sort((a, b) => (a.o < b.o ? -1 : a.o > b.o ? 1 : 0)).map(({ o: _o, ...w }) => w) };
+  }
+  /** §25: флаги работы для примечания ведомости (= server/flags.py journal_flags; too_fast на распиновке — как too_fast) */
+  private journalFlags(u: User, woId: string): JournalFlag[] {
+    const acc = new Map<string, { n: number; nos: Set<number> }>();
+    for (const f of this.st.flags) {
+      if (f.userId !== u.id) continue;
+      const p = this.flagPlace(f);
+      if (p.woId !== woId || p.mode === "exam" || p.mode === "endless") continue;
+      const e = acc.get(f.kind) ?? { n: 0, nos: new Set<number>() };
+      e.n += f.count;
+      if (p.no != null) e.nos.add(p.no);
+      acc.set(f.kind, e);
+    }
+    return FLAG_VIEW_ORDER.filter((k) => acc.has(k)).map((k) => ({ kind: k, n: acc.get(k)!.n, nos: [...acc.get(k)!.nos].sort((a, b) => a - b) }));
   }
 
   // ================= аттестация =================
@@ -1621,10 +1866,12 @@ export class DemoServer {
   }
 
   private attemptRow(a: Attempt): AttemptRow {
-    const t = this.task(a.taskKey);
-    const loc = locateTask(this.bank, a.taskKey);
-    const where = a.mode === "exam" ? `аттестация · ${a.itemIdx + 1}` : a.mode === "endless" ? `тест · ${a.itemIdx + 1}` : loc?.wo ? `${loc.wo.no} · задание ${t.no}` : `задание ${t.no}`;
-    return { id: a.id, taskKey: a.taskKey, label: `${where} · ${t.type}`, mode: a.mode, attemptNo: a.attemptNo, isReturn: a.isReturn,
+    // правка 30.12: попытка по заданию, которого в банке больше нет (работы слиты) — по карте переноса, иначе без номера
+    const k = this.movedKey(a.taskKey);
+    const t = k ? this.bank.tasks[k]! : null;
+    const loc = k ? locateTask(this.bank, k) : null;
+    const where = a.mode === "exam" ? `аттестация · ${a.itemIdx + 1}` : a.mode === "endless" ? `тест · ${a.itemIdx + 1}` : !t ? "задание убрано из банка" : loc?.wo ? `${loc.wo.no} · задание ${t.no}` : `задание ${t.no}`;
+    return { id: a.id, taskKey: a.taskKey, label: t ? `${where} · ${t.type}` : where, mode: a.mode, attemptNo: a.attemptNo, isReturn: a.isReturn,
       result: a.result ?? "wrong", errorCode: a.errorCode, hintLevel: a.hintLevel, shownAt: a.shownAt, answeredAt: a.answeredAt ?? a.shownAt,
       durationMs: a.answeredAt ? new Date(a.answeredAt).getTime() - new Date(a.shownAt).getTime() : 0, variant: a.variant, late: !!a.late,
       pass: this.st.runs.find((r) => r.id === a.runId)?.pass ?? 1, photoRepeat: !!a.photoRepeat };
@@ -1643,11 +1890,13 @@ export class DemoServer {
     await this.variant(u, ch.id);
     const ok = this.inScope(sc);
     const attempts = this.st.attempts.filter((a) => a.userId === u.id && ok(a)).sort((a, z) => (a.answeredAt! < z.answeredAt! ? 1 : -1)).map((a) => this.attemptRow(a));
-    const flags: FlagRow[] = this.st.flags.filter((f) => f.userId === u.id).map((f) => ({ kind: this.flagKindOf(f), at: f.at, count: f.count, attemptId: f.attemptId }));
+    const flags: FlagRow[] = this.st.flags.filter((f) => f.userId === u.id).sort((a, z) => (a.at < z.at ? 1 : a.at > z.at ? -1 : 0)).slice(0, 500)
+      .map((f) => ({ kind: this.flagKindOf(f), at: f.at, count: f.count, attemptId: f.attemptId, place: this.flagPlace(f), ...(f.via ? { via: f.via } : {}) }));
     const exams: ExamResult[] = this.st.examAttempts.filter((e) => e.userId === u.id && e.chapterId === ch.id && e.result)
       .map((e) => ({ ...e.result!, examAttemptId: e.id, oral: { questions: [], ok: e.oralOk, comment: e.oralComment } }));
     const g = this.st.groups.find((x) => x.id === u.groupId);
     return { student: this.studentRef(u, ch.id), account: this.account(u), workOrders: this.woWithTasks(ch).map((w) => this.woCard(u, ch, w.id)), attempts, flags, exams,
+      flagCounts: this.flagCountsOf(u),
       group: g ? { id: g.id, name: g.name } : undefined, blocked: u.blocked, lastLoginAt: u.lastLoginAt, completedAt: this.firstPassed(u, ch.id)?.finishedAt ?? null,
       scope: this.pubScope(sc), times: this.timesOf(u, ch), photos: this.photoStats(u) };
   }
@@ -1661,8 +1910,9 @@ export class DemoServer {
 
   tAttempt(attemptId: number): { attempt: AttemptDetail } {
     this.teacher();
-    const a = this.st.attempts.find((x) => x.id === attemptId && x.answeredAt);
+    const a = this.st.attempts.find((x) => x.id === attemptId);   // §25: по ссылке с флага — и неотвеченная
     if (!a) throw err(404, "not_found", "Нет такой попытки");
+    this.studentOf(a.userId);
     const t = this.task(a.taskKey);
     const inst = t.instances[a.instance]!;
     const key = this.answerKey(a);
@@ -1677,8 +1927,11 @@ export class DemoServer {
       : null }));
     const same = this.st.attempts.filter((x) => x.userId === a.userId && x.answeredAt).sort((x, z) => (x.answeredAt! < z.answeredAt! ? -1 : 1));
     const i = same.findIndex((x) => x.id === a.id);
-    return { attempt: { ...this.attemptRow(a), task: view.task, photo: view.photo, zones, payload: view.payload, response: (a.response ?? {}) as AttemptDetail["response"],
-      answer: key, actions, neighbors: { prevId: same[i - 1]?.id ?? null, nextId: same[i + 1]?.id ?? null } } };
+    const r = this.st.runs.find((x) => x.id === a.runId);
+    const place = r ? placeLabel(r.mode, this.woNoOf(r.workOrderId), this.chNoOf(r.chapterId), a.itemIdx + 1, r.pass ?? 1) : undefined;
+    const nb = i >= 0 ? { prevId: same[i - 1]?.id ?? null, nextId: same[i + 1]?.id ?? null } : { prevId: same[same.length - 1]?.id ?? null, nextId: null };
+    return { attempt: { ...this.attemptRow(a), task: view.task, photo: view.photo, zones, payload: view.payload, response: (a.response ?? null) as AttemptDetail["response"],
+      answer: key, actions, neighbors: nb, place, answered: !!a.answeredAt } };
   }
 
   tFrequentErrors(groupId: number | "all", scope: Scope | string): { rows: FrequentError[]; scope: Scope } {
@@ -1742,6 +1995,8 @@ export class DemoServer {
           const info: JInfo = { score: st === "closed" ? (c.firstTryPct != null ? Math.round(c.firstTryPct) : 0) : blank && st === "not_started" ? null : 0,
             status: st, closedAt: st === "closed" ? c.closedAt ?? null : null, answers: att.length, passes, lastAt: last,
             firstTryPct: c.firstTryPct != null ? Math.round(c.firstTryPct) : null, locked: !!c.lock?.locked, solved: c.correct ?? 0, total: c.total ?? 0 };
+          const jf = this.journalFlags(u, slot.woId);   // §25
+          if (jf.length) info.flags = jf;
           out[kind][String(k + 1)] = info;
         });
       }
@@ -1900,7 +2155,8 @@ export class DemoServer {
       const w = ch.workOrders.find((x) => x.id === a.taskKey.split("/")[1]);
       const g = by.get(k) ?? { taskKey: a.taskKey, label: `${w ? `Работа ${w.no} · ` : ""}№${t.no} ${t.title.replace(/\*\*|_/g, "")}`, group: this.st.groups.find((x) => x.id === u.groupId)?.name ?? "",
         answer: this.answerText(a), mode: r.mode, first: a.answeredAt, last: a.answeredAt, count: 0, students: [] };
-      if (!g.students.some((x) => x.id === u.id)) g.students.push({ id: u.id, login: u.login, name: u.name, at: a.answeredAt, attemptId: a.id });
+      if (!g.students.some((x) => x.id === u.id)) g.students.push({ id: u.id, login: u.login, name: u.name, at: a.answeredAt, attemptId: a.id,
+        place: placeLabel(r.mode, this.woNoOf(r.workOrderId), this.chNoOf(r.chapterId), a.itemIdx + 1, r.pass ?? 1) });
       if (a.answeredAt < g.first) g.first = a.answeredAt;
       if (a.answeredAt > g.last) g.last = a.answeredAt;
       g.count = g.students.length;
@@ -1929,11 +2185,13 @@ export class DemoServer {
     const g = this.st.groups.find((x) => x.id === groupId);
     if (!g) throw err(404, "not_found", "Нет такой группы");
     const created: { id: number; login: string; tempPassword: string }[] = [];
-    for (const s of students) {
+    for (const [i, s0] of students.entries()) {
+      const s = { last: namePart(s0.last, `students.${i}.last`, "Фамилия")!, first: namePart(s0.first, `students.${i}.first`, "Имя")!,
+        middle: namePart(s0.middle ?? null, `students.${i}.middle`, "Отчество", false) ?? undefined };
       const base = translit(`${s.last}.${(s.first[0] ?? "")}${(s.middle?.[0] ?? "")}`).toLowerCase() || "student";
       let login = base, k = 1;
       while (this.byLogin(login)) login = `${base}${++k}`; // §12.1: логин уникален для всех
-      const temp = tempPassword();
+      const temp = tempPassword(Math.random, login, [s.last, s.first, s.middle ?? ""]);
       const me = this.st.session ?? 0;
       const u: User = { id: this.id(), login, role: "student", name: { last: s.last, first: s.first, middle: s.middle ?? null }, groupId: g.id, pw: await pwHash(temp),
         blocked: false, createdAt: this.iso(), lastLoginAt: null, failed: 0, lockedUntil: null, variants: {}, mustChange: false,
@@ -2042,7 +2300,7 @@ export class DemoServer {
   account(u: User): StudentAccount {
     const g = this.st.groups.find((x) => x.id === u.groupId);
     const hist = this.st.history.filter((h) => h.userId === u.id).slice().reverse().slice(0, 30)
-      .map((h) => ({ at: h.at, action: h.action, text: HISTORY_TEXT[h.action] ?? h.action, by: h.by !== u.id ? this.fio(h.by) : null, fields: h.fields ?? null }));
+      .map((h) => ({ at: h.at, action: h.action, text: h.text ?? HISTORY_TEXT[h.action] ?? h.action, by: h.by !== u.id ? this.fio(h.by) : null, fields: h.fields ?? null }));
     return {
       id: u.id, login: u.login, name: u.name, group: g ? { id: g.id, name: g.name } : null,
       blocked: u.blocked, blockedAt: null, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt,
@@ -2056,8 +2314,7 @@ export class DemoServer {
     const t = this.teacher();
     const u = this.studentOf(userId);
     if (typeof password !== "string" || !password) throw err(400, "bad_request", "Введите пароль или выдайте ссылку сброса", { field: "password" });
-    if (password.length < 8 || password.length > 1024 || password !== password.trim())
-      throw err(400, "bad_request", "Пароль — от 8 до 1024 символов, без пробелов по краям", { field: "password" });
+    checkNewPassword(password, "password", u.login, [u.name.last, u.name.first, u.name.middle]);   // §24
     u.pw = await pwHash(password); u.mustChange = false; u.failed = 0; u.lockedUntil = null; u.failStreak = 0;
     u.teacherPwAt = this.iso(); u.teacherPwBy = t.id;
     this.st.resets = (this.st.resets ?? []).filter((r) => r.userId !== u.id);
@@ -2106,9 +2363,9 @@ export class DemoServer {
     return { login: u.login, firstName: u.name.first, expiresAt: r.expiresAt };
   }
   async resetPassword(token: string, newPassword: string): Promise<{ user: Me }> {
-    if (typeof newPassword !== "string" || newPassword.length < 8 || newPassword.length > 1024)
-      throw err(400, "bad_request", "Пароль — от 8 до 1024 символов", { field: "newPassword" });
+    if (typeof newPassword !== "string") checkNewPassword(newPassword, "newPassword");
     const { r, u } = await this.resetRow(token);
+    checkNewPassword(newPassword, "newPassword", u.login, [u.name.last, u.name.first, u.name.middle]);   // §24
     r.usedAt = this.iso();
     this.st.resets = (this.st.resets ?? []).filter((x) => x === r);
     u.pw = await pwHash(newPassword); u.mustChange = false; u.failed = 0; u.lockedUntil = null; u.failStreak = 0;
@@ -2145,13 +2402,11 @@ export class DemoServer {
     const next = { ...u.name };
     for (const k of ["last", "first"] as const) {
       if (p[k] === undefined) continue;
-      const v = String(p[k] ?? "").trim();
-      if (!v || v.length > 60) throw err(400, "bad_request", `${k === "last" ? "Фамилия" : "Имя"}: от 1 до 60 символов`, { field: `name.${k}` });
+      const v = namePart(String(p[k] ?? ""), `name.${k}`, k === "last" ? "Фамилия" : "Имя")!;   // §24
       if (v !== u.name[k]) { next[k] = v; changed.push(k); }
     }
     if (p.middle !== undefined) {
-      const v = (p.middle ?? "").trim() || null;
-      if (v && v.length > 60) throw err(400, "bad_request", "Отчество: до 60 символов", { field: "name.middle" });
+      const v = namePart(p.middle ?? "", "name.middle", "Отчество", false);   // §24
       if (v !== u.name.middle) { next.middle = v; changed.push("middle"); }
     }
     let login = u.login;

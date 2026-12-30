@@ -1,0 +1,102 @@
+{
+ "ch1-tower": {
+  "caption": "Системный блок (корпус Full Tower)",
+  "author": "Dmitry Makeev",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Computer_case_-_Full_Tower.jpg",
+  "photo": null,
+  "origin": "Commons (новое)"
+ },
+ "ch1-pico2": {
+  "caption": "Плата микроконтроллера Raspberry Pi Pico 2 (RP2350)",
+  "author": "Profpcde",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Top_view_of_a_Raspberry_Pi_Pico_2_microcontroller_board.jpg",
+  "photo": "mcu-pico2",
+  "origin": "наша база"
+ },
+ "ch1-cpu": {
+  "caption": "Процессор Intel Core i7-12700K",
+  "author": "Eric Gaba (Sting - fr:Sting)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg",
+  "photo": null,
+  "origin": "наша база (design/photos, вырезка обложки 22.12)"
+ },
+ "ch1-usb": {
+  "caption": "Штекер USB Type-A с кабелем",
+  "author": "Evan-Amos",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:USB-Connector-Standard.jpg",
+  "photo": null,
+  "origin": "Commons (новое)"
+ },
+ "ch1-esp32": {
+  "caption": "Отладочная плата ESP32 DevKit (ESP-WROOM-32)",
+  "author": "Ubahnverleih",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg",
+  "photo": "mcu-esp32-devkit",
+  "origin": "наша база"
+ },
+ "ch1-pico": {
+  "caption": "Плата микроконтроллера Raspberry Pi Pico (RP2040)",
+  "author": "Phiarc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_top.jpg",
+  "photo": "mcu-rpi-pico",
+  "origin": "наша база"
+ },
+ "ch2-gpu": {
+  "caption": "Видеокарта NVIDIA GeForce GTX 1070 Founders Edition",
+  "author": "Evan-Amos",
+  "license": "PD",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:NVIDIA-GTX-1070-FoundersEdition-FL.jpg",
+  "photo": null,
+  "origin": "Commons (новое)"
+ },
+ "ch2-tower": {
+  "caption": "Системный блок (корпус Full Tower)",
+  "author": "Dmitry Makeev",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Computer_case_-_Full_Tower.jpg",
+  "photo": null,
+  "origin": "Commons (новое)"
+ },
+ "ch2-cpu": {
+  "caption": "Процессор Intel Core i7-12700K",
+  "author": "Eric Gaba (Sting - fr:Sting)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg",
+  "photo": null,
+  "origin": "наша база (design/photos)"
+ },
+ "ch3-server": {
+  "caption": "Стоечный сервер HP ProLiant DL380 G6 (2U)",
+  "author": "Servershop24",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:HP_Proliant_DL380_G6_(Generation_6).jpeg",
+  "photo": null,
+  "origin": "Commons (новое)"
+ },
+ "ch3-tesla": {
+  "caption": "Вычислительный ускоритель NVIDIA Tesla C2075",
+  "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:NvidiaTesla2075.JPG",
+  "photo": null,
+  "origin": "Commons (новое)"
+ },
+ "_note": "Вырезки для цифры в шапке главы (АНАЛИТИК ФОТО 30.12): фон убран PIL-ом, ничего не дорисовано; исходники и параметры — research/analyst/headers/ (cut_headers.py, params.json, src/capture-log.json). Не задания: в photos.json не входят."
+}

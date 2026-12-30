@@ -54,6 +54,7 @@ def load_bank(con, folder: Path) -> str:
         con.execute("UPDATE bank_version SET is_current = (id = ?)", (old["id"],))
         con.commit()
         print(f"банк {label} уже загружен (сделан текущим)")
+        _merges(con, old["id"])
         return label
     with con:
         cur = con.execute("INSERT INTO bank_version(label, loaded_at, sha256) VALUES (?, ?, ?)", (label, now(), sha))
@@ -81,17 +82,28 @@ def load_bank(con, folder: Path) -> str:
         con.execute("UPDATE bank_version SET is_current = (id = ?)", (bid,))
         con.execute("INSERT INTO audit_log(at, action, target) VALUES (?, 'load_bank', ?)", (now(), label))
     print(f"банк {label} загружен: заданий {len(pub['tasks'])}")
+    _merges(con, bid)
     return label
+
+
+def _merges(con, bid: int) -> None:
+    """Правка 30.12 (CONTRACT §23.1): работы главы слиты — один раз архивировать прежние прохождения затронутых работ."""
+    from . import bank as bankmod, merge
+    with con:
+        for m in merge.apply_merges(con, bankmod.by_id(con, bid)):
+            print(f"слияние работ {m['id']}: студентов {m['users']}, прохождений в архив {m['runs']}")
 
 
 def ask_password(env: str = "KSIK_TEACHER_PASSWORD") -> str:
     pw = os.environ.get(env)
     if pw is None:
-        pw = getpass.getpass("Пароль (8–1024 символа): ")
+        pw = getpass.getpass("Пароль (от 8 символов: строчная, заглавная, цифра, спецсимвол): ")
         if getpass.getpass("Ещё раз: ") != pw:
             raise SystemExit("пароли не совпадают")
-    if not 8 <= len(pw) <= security.MAX_PASSWORD:
-        raise SystemExit("пароль — от 8 до 1024 символов")
+    from .policy import password_message, password_problems   # §24: то же правило, что у студентов
+    problems = password_problems(pw)
+    if problems:
+        raise SystemExit(password_message(problems))
     return pw
 
 

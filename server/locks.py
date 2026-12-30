@@ -17,10 +17,9 @@ audit_log; следующее прохождение — с другим вар�
 from __future__ import annotations
 
 import hashlib
-import json
 from datetime import timedelta
 
-from . import checks12, config  # checks12 — раунд B 30.12 (перемешивание списков движков 1.2)
+from . import checks12, config, flags  # checks12 — раунд B 30.12 (перемешивание списков движков 1.2)
 from .core import canon, parse_iso, iso
 
 LOCK_PCT = config.LOCK_PCT                # закрыть работу, если с первой попытки решено ≥ 80 % заданий
@@ -200,12 +199,8 @@ def flag_same_errors(con, att, run, sig: str, at: str) -> list[int]:
     if not others:
         return []
     det = {"taskKey": att["task_key"], "instance": att["instance_no"], "sig": sig, "with": others, "windowMin": SAME_WINDOW_MIN}
-    con.execute("INSERT INTO flag(user_id, run_id, attempt_id, kind, at, count, details_json) VALUES (?, ?, ?, 'same_errors', ?, 1, ?)",
-                (att["user_id"], run["id"], att["id"], at, json.dumps(det, ensure_ascii=False)))
-    for r in rows:   # второй стороне — один флаг на её попытку
+    flags.insert(con, att["user_id"], run["id"], att["id"], "same_errors", at, 1, det)
+    for r in rows:   # второй стороне — один флаг на её попытку (место — её прохождение и номер)
         if not con.execute("SELECT 1 FROM flag WHERE attempt_id = ? AND kind = 'same_errors'", (r["id"],)).fetchone():
-            con.execute("INSERT INTO flag(user_id, run_id, attempt_id, kind, at, count, details_json) "
-                        "VALUES (?, ?, ?, 'same_errors', ?, 1, ?)",
-                        (r["user_id"], r["run_id"], r["id"], at,
-                         json.dumps({**det, "with": [att["user_id"]]}, ensure_ascii=False)))
+            flags.insert(con, r["user_id"], r["run_id"], r["id"], "same_errors", at, 1, {**det, "with": [att["user_id"]]})
     return others

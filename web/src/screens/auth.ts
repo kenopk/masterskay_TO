@@ -7,6 +7,8 @@ import { homeOf, logo } from "../ui/shell.ts";
 import { flag } from "../ui/sheet.ts";
 import { creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
 import type { Ctx } from "./ctx.ts";
+import { nameHint, passwordRules } from "../ui/policy-ui.ts";
+import { nameProblem, normalizeName, passwordMessage } from "../core/policy.ts";
 
 export function afterLogin(user: Me): void {
   location.hash = homeOf(user);
@@ -88,34 +90,49 @@ export async function registerScreen(c: Ctx): Promise<void> {
   const loginErr = h("p", { class: "field-error", id: "r-login-err", role: "alert", hidden: true });
   const pw1 = passwordInput("r-pw1", "new-password");
   const pw2 = passwordInput("r-pw2", "new-password");
+  // §24: ФИО — только буквы, пробел, дефис, апостроф (подсказка сразу при вводе); пароль — список требований с галочками
+  const hint = nameHint([last, first, middle]);
+  const rules = passwordRules(pw1.input, () => ({ login: login.value.trim().toLowerCase(), names: [last.value, first.value, middle.value] }));
+  for (const x of [last, first, middle, login]) x.addEventListener("input", rules.update);
+  for (const x of [last, first, middle]) x.addEventListener("blur", () => { if (x.value !== normalizeName(x.value)) x.value = normalizeName(x.value); });
   const invalid = (el: HTMLElement, msg: string) => { el.setAttribute("aria-invalid", "true"); err.textContent = msg; err.hidden = false; el.focus(); return false; };
   const form = h("form", { class: "lf-form", novalidate: true, onsubmit: async (ev: Event) => {
     ev.preventDefault();
     err.hidden = true; loginErr.hidden = true;
     form.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
     const g = grp.value();
-    const ok = !last.value.trim() ? invalid(last, "Укажи фамилию.")
-      : !first.value.trim() ? invalid(first, "Укажи имя.")
+    hint.check();
+    const lastP = nameProblem(last.value, "Фамилия"), firstP = nameProblem(first.value, "Имя"), midP = nameProblem(middle.value, "Отчество", false);
+    const pwP = rules.problems();
+    const ok = lastP ? invalid(last, lastP + ".")
+      : firstP ? invalid(first, firstP + ".")
+      : midP ? invalid(middle, midP + ".")
       : !g ? (grp.focus(), (err.textContent = "Номер группы — 4 цифры, например 52-55."), (err.hidden = false), false)
       : !/^[a-z0-9._-]{3,32}$/.test(login.value.trim().toLowerCase()) ? invalid(login, "Логин: 3–32 символа — латиница, цифры, точка, дефис.")
-      : pw1.input.value.length < 8 ? invalid(pw1.input, "Пароль — не короче 8 символов.")
+      : pwP.length ? invalid(pw1.input, passwordMessage(pwP))
       : pw1.input.value !== pw2.input.value ? invalid(pw2.input, "Пароли не совпадают.") : true;
     if (!ok) return;
     try {
-      const { user } = await c.api.register({ group: g!, last: last.value.trim(), first: first.value.trim(), middle: middle.value.trim() || null, login: login.value.trim().toLowerCase(), password: pw1.input.value });
+      const { user } = await c.api.register({ group: g!, last: normalizeName(last.value), first: normalizeName(first.value), middle: normalizeName(middle.value) || null, login: login.value.trim().toLowerCase(), password: pw1.input.value });
       afterLogin(user);
     } catch (e) {
       if (e instanceof ApiError && e.code === "conflict" && (e.extra as { field?: string }).field === "login") {
         login.setAttribute("aria-invalid", "true"); login.setAttribute("aria-describedby", "r-login-err");
         loginErr.textContent = "Логин занят — выбери другой."; loginErr.hidden = false; login.focus(); return;
       }
+      const f = e instanceof ApiError ? (e.extra as { field?: string }).field : undefined;
+      const target = f === "name.last" ? last : f === "name.first" ? first : f === "name.middle" ? middle : f === "password" ? pw1.input : f === "login" ? login : null;
+      if (target) target.setAttribute("aria-invalid", "true");
       showErr(err, e, "Не удалось зарегистрироваться. Проверь связь.");
+      target?.focus();
     }
   } },
     h("div", { class: "grid3" }, field("Фамилия", last), field("Имя", first), field("Отчество", middle, "необязательно")),
+    hint.el,
     h("div", { class: "field" }, h("label", { class: "field-label", id: "r-group-label", for: "r-group" }, "Группа"), grp.el, h("p", { class: "field-hint", id: "r-group-hint" }, "4 цифры, дефис ставится сам.")),
     h("div", { class: "field" }, h("label", { class: "field-label", for: "r-login" }, "Логин"), login, loginErr),
-    h("div", { class: "grid2" }, field("Пароль", pw1.wrap, "не короче 8 символов"), field("Пароль ещё раз", pw2.wrap)),
+    h("div", { class: "grid2" }, field("Пароль", pw1.wrap), field("Пароль ещё раз", pw2.wrap)),
+    rules.el,
     err, btn("Зарегистрироваться", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
   c.root.className = "login-page";
   c.root.append(poster(), h("section", { class: "login-form" },
@@ -142,12 +159,14 @@ export async function resetScreen(c: Ctx): Promise<void> {
   }
   const pw1 = passwordInput("rs-pw1", "new-password");
   const pw2 = passwordInput("rs-pw2", "new-password");
+  const rules = passwordRules(pw1.input, () => ({ login: info.login, names: [info.firstName] }));   // §24 (фамилию проверит сервер)
   const user = h("input", { type: "text", autocomplete: "username", value: info.login, hidden: true, readonly: true, "aria-hidden": "true", tabindex: "-1" });
   const until = new Date(info.expiresAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
   const form = h("form", { class: "lf-form", novalidate: true, onsubmit: async (ev: Event) => {
     ev.preventDefault();
     err.hidden = true;
-    if (pw1.input.value.length < 8) { err.textContent = "Пароль — не короче 8 символов."; err.hidden = false; pw1.input.focus(); return; }
+    const pwP = rules.problems();
+    if (pwP.length) { err.textContent = passwordMessage(pwP); err.hidden = false; pw1.input.focus(); return; }
     if (pw1.input.value !== pw2.input.value) { err.textContent = "Пароли не совпадают."; err.hidden = false; pw2.input.focus(); return; }
     try {
       const { user: me } = await c.api.resetPassword(token, pw1.input.value);
@@ -157,7 +176,8 @@ export async function resetScreen(c: Ctx): Promise<void> {
   } },
     user,
     h("p", {}, `${info.firstName}, придумай новый пароль для входа под логином `, h("strong", { class: "mono" }, info.login), "."),
-    h("div", { class: "grid2" }, field("Новый пароль", pw1.wrap, "не короче 8 символов"), field("Пароль ещё раз", pw2.wrap)),
+    h("div", { class: "grid2" }, field("Новый пароль", pw1.wrap), field("Пароль ещё раз", pw2.wrap)),
+    rules.el,
     err, btn("Сохранить и войти", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
   panel.append(h("p", { class: "muted small" }, icon("clock"), ` Ссылка одноразовая, действует до ${until}. Прежний пароль перестанет работать, открытые входы на других устройствах закроются.`), form);
   requestAnimationFrame(() => pw1.input.focus());

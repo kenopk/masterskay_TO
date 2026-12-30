@@ -2,16 +2,19 @@
 // История не рисуется руками — она «проигрывается» через тот же DemoServer (те же проверки, лестница, возвраты),
 // поэтому разбор попытки (экран 11) показывает настоящие клики по фото. Все люди вымышлены.
 import { DemoServer, DEMO_CODE, pwHash, SEC_TEXT } from "./mock-server.ts";
-import type { Store, User } from "./mock-server.ts";
+import type { Flag, Store, User } from "./mock-server.ts";
 import type { DemoBank } from "./bank.ts";
 import type { Action, AttemptView } from "./types.ts";
 import { rng, solve } from "../core/solve.ts";
 import { addDays, mskTomorrowAt } from "../core/msk.ts";
 
-export const DEMO_TEACHER = { login: "teacher", password: "ksik-demo" };
+// §24: демо-пароли проходят правило паролей (на экране входа их нет — кнопки «Войти как …»)
+export const DEMO_TEACHER = { login: "teacher", password: "Ksik-Master-26" };
 /** §12.1: вход без группы (group оставлен для старого экрана входа и подсказки «твоя группа 53-55») */
-export const DEMO_STUDENT = { group: "53-55", login: "student", password: "student" };
-export const SEED_PASSWORD = "demo12345";
+export const DEMO_STUDENT = { group: "53-55", login: "student", password: "Ksik-Ucheba-26" };
+export const SEED_PASSWORD = "Demo-Ksik-2026";
+/** прежние демо-пароли (хранилища браузеров до §24): кнопка демо-входа принимает их один раз и меняет на новые */
+export const LEGACY_DEMO_PASSWORDS = { teacher: "ksik-demo", student: "student" } as const;
 
 const MEN = [["Алексеев", "Денис"], ["Васильев", "Максим"], ["Гришин", "Павел"], ["Егоров", "Никита"], ["Ильин", "Тимофей"], ["Морозов", "Илья"], ["Смирнов", "Кирилл"],
   ["Орлов", "Артём"], ["Фёдоров", "Глеб"], ["Ершов", "Роман"], ["Кузнецов", "Матвей"], ["Лебедев", "Даниил"], ["Соколов", "Иван"], ["Зайцев", "Лев"]];
@@ -40,11 +43,18 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
 
   const ch = bank.chapters[0];
   if (!ch) { st.seeded = true; return; }
-  // §13.2: пример лимитов — группе 53-55 на работу 1.3 — 15 минут, на аттестацию главы 1 — 20 минут
   const g5355 = groups[1]!;
-  if (ch.workOrders.some((w) => w.id === "wo-1.3")) st.limits.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: "wo-1.3", minutes: 15, by: teacher.id, at: new Date(clock).toISOString() });
-  if (ch.attestation?.tasks.length) st.limits.push({ groupId: g5355.id, teacherId: null, kind: "exam", target: ch.id, minutes: 20, by: teacher.id, at: new Date(clock).toISOString() });
   const wos = ch.workOrders.filter((w) => w.tasks.length);
+  // правка 30.12: глава из двух больших работ (живой банк); банки с прежними работами (wo-1.3 и т. д.) — сид как раньше
+  const big = !wos.some((w) => w.id === "wo-1.3") && wos.some((w) => w.tasks.length > 120);
+  // правка 30.12: в главе 1 две большие работы — примеры строятся по позиции, а не по старым id (wo-1.3 и т. п.)
+  // §13.2: пример лимитов — группе 53-55 на работу «limWo» (прежде wo-1.3, теперь вторая работа) — ~30 с на задание, на аттестацию главы 1 — 20 минут
+  const limWo = big ? wos[0] : wos.find((w) => w.id === "wo-1.3") ?? wos[1] ?? wos[0];
+  const limMin = big && limWo ? Math.max(15, Math.ceil((limWo.tasks.length * 30) / 60) + 5) : 15;   // прежние работы — 15 минут, как было
+  // правка 30.12: в большой главе лимит на 1.1 — у 54-55 (демо-студент из 53-55 закрывает 1.1, и в полосе итога не было бы «Время вышло»)
+  const limGroup = big ? groups[2]! : g5355;
+  if (limWo) st.limits.push({ groupId: limGroup.id, teacherId: null, kind: "wo", target: limWo.id, minutes: limMin, by: teacher.id, at: new Date(clock).toISOString() });
+  if (ch.attestation?.tasks.length) st.limits.push({ groupId: g5355.id, teacherId: null, kind: "exam", target: ch.id, minutes: 20, by: teacher.id, at: new Date(clock).toISOString() });
   const people: { last: string; first: string; mid: string }[] = [];
   MEN.forEach(([l, f], i) => people.push({ last: l!, first: f!, mid: MID_M[i % MID_M.length]! }));
   WOMEN.forEach(([l, f], i) => people.push({ last: l!, first: f!, mid: MID_W[i % MID_W.length]! }));
@@ -64,9 +74,10 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   }
 
   const photoZones = (inst: { photos?: string[] }) => Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
-  const play = async (u: User, runId: number, skill: number, pauseAfter = -1) => {
-    for (let guard = 0; guard < 600; guard++) {
-      if (guard === pauseAfter) clock += (18 + Math.floor(rnd() * 10)) * 60_000;  // отвлёкся — работа сдана позже срока
+  const play = async (u: User, runId: number, skill: number, pauseAfter = -1, limit = Infinity) => {
+    // правка 30.12: работы по 280–340 заданий — до 2000 ответов на прохождение; limit — ответить на столько и бросить (начатая работа)
+    for (let guard = 0; guard < Math.min(2000, limit); guard++) {
+      if (guard === pauseAfter) clock += (limMin + 3 + Math.floor(rnd() * 10)) * 60_000;  // отвлёкся дольше лимита — работа сдана позже срока
       const nx = await srv.next(runId);
       if ("done" in nx) return;
       const a = nx.attempt;
@@ -94,7 +105,21 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     const level = i % 7; // 0 — ничего, 1..n — сколько работ, 6 — всё + аттестация
     const skill = 0.55 + rnd() * 0.4;
     const nWo = level === 0 ? 0 : Math.min(wos.length, level >= 5 ? wos.length : level);
-    for (let w = 0; w < nWo; w++) {
+    if (big) {
+      // правка 30.12: две большие работы (≈280 и ≈340 заданий). Пройти всё каждым — сид в браузере идёт минутами, а хранилище
+      // не влезает в localStorage. План по уровню: 1–3 — 1.1 начата (8/40/60 ответов); 4 — 1.1 и 1.2 начаты; 5 — 1.1 закрыта,
+      // 1.2 начата; 6 — обе закрыты (+ аттестация). Лимит 54-55 — на 1.1, двое (i = 5, 20) сдали её позже срока.
+      // хранилище демо ≈ 670 символов на ответ, квота localStorage ~5 млн: закрывают обе работы трое, 1.1 — ещё трое
+      const plan: [number, number][] = [[], [[0, 8]], [[0, 40]], [[0, 60]], [[0, 30], [1, 10]], [[0, Infinity], [1, 15]], [[0, Infinity], [1, Infinity]]][level] as [number, number][];
+      for (const [w, limit] of plan) {
+        if (!wos[w]) continue;
+        const { run } = await srv.startWorkOrder(wos[w]!.id);
+        await play(u, run.id, skill, wos[w]!.id === limWo?.id && (i === 5 || i === 20) && limit === Infinity ? 4 : -1, limit);   // двое из 54-55 сдали 1.1 позже срока
+        clock += 86400_000 * (0.3 + rnd());
+        u.lastLoginAt = new Date(Math.min(clock, realNow.getTime() - 3600_000)).toISOString();
+      }
+    }
+    for (let w = 0; w < (big ? 0 : nWo); w++) {
       const { run } = await srv.startWorkOrder(wos[w]!.id);
       const partial = w === nWo - 1 && level < 5 && rnd() < 0.5;
       if (partial) {
@@ -107,19 +132,19 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
           await srv.answer(nx.attempt.id, response, [{ seq: 1, kind: "click", tMs: 5000, ...((response.marks?.[0]) ?? {}) }]);
         }
       } else {
-        // §13.2: двое из 53-55 закрыли работу 1.3 позже срока (лимит 15 мин) — в кабинете видно «превышено на N мин»
-        await play(u, run.id, skill, wos[w]!.id === "wo-1.3" && (i === 4 || i === 13) ? 4 : -1);
+        // §13.2: двое из 53-55 закрыли работу с лимитом позже срока — в кабинете видно «превышено на N мин»
+        await play(u, run.id, skill, wos[w]!.id === limWo?.id && (i === 4 || i === 13) ? 4 : -1);
       }
       clock += 86400_000 * (0.3 + rnd());
       u.lastLoginAt = new Date(Math.min(clock, realNow.getTime() - 3600_000)).toISOString();
     }
-    // §14.2: самые сильные прошли работы 1.1 и 1.2 заново — в карточке видны перепрохождения (и «повтор фото», где фото мало)
+    // §14.2: самые сильные прошли работу заново — в карточке видны перепрохождения (и «повтор фото», где фото мало)
     if (level === 6) {
-      // первый из них прошёл 1.1 заново все 3 раза: у задания 1 фото кристаллов меньше 4 — в карточке «повтор фото»
-      // раунд B: заново — две самые короткие работы из первых четырёх (Лабы выросли до 94–128 заданий, хранилище демо не влезало)
-      const small = wos.slice(0, 4).filter((x) => x.tasks.length > 0).sort((x, y) => x.tasks.length - y.tasks.length).slice(0, 2)
+      // правка 30.12: в главе две большие работы (≈150 и ≈200 заданий) — заново только самая короткая (первый — дважды),
+      // иначе хранилище демо не влезает в localStorage (тест-сторож roundc < 4,6 млн символов)
+      const small = wos.slice(0, 4).filter((x) => x.tasks.length > 0).sort((x, y) => x.tasks.length - y.tasks.length).slice(0, big ? 1 : 2)
         .sort((x, y) => wos.indexOf(x) - wos.indexOf(y));
-      for (const w of i === 6 ? [small[0]!, small[0]!, small[0]!, ...small.slice(1, 2)] : small) {
+      for (const w of big ? (i === 6 ? small : []) : i === 6 ? [small[0]!, small[0]!, small[0]!, ...small.slice(1, 2)] : small) {
         clock += 3600_000;
         // §17: закрыта на 80 % — сначала преподаватель открыл её снова (в журнале «кто открыл» видно)
         const lk = srv.lockState(u, w.id);
@@ -134,7 +159,7 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
         await play(u, run.id, 0.9);
       }
     }
-    if (level >= 5 && wos.length) {
+    if ((big ? level === 6 : level >= 5) && wos.length) {   // правка 30.12: в большой главе аттестация — у закрывших обе работы
       const { exam } = await srv.attestationJoin(DEMO_CODE);
       await play(u, exam.runId, level === 6 ? 0.95 : 0.6);
       const { result } = await srv.attestationFinish(exam.id);
@@ -143,7 +168,17 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
         if (ea) ea.oralOk = true;
       }
     }
-    if (i % 6 === 2) st.flags.push({ userId: u.id, kind: "too_fast", at: new Date(clock).toISOString(), count: 6, attemptId: null });
+    // §25: флаги с местом (прохождение · номер задания, как у студента) — по попыткам этого студента, без rnd()
+    const mine = st.attempts.filter((a) => a.userId === u.id && a.mode === "train" && a.answeredAt);
+    const put = (kind: Flag["kind"], k: number, extra: Partial<Flag> = {}) => {
+      const a = mine.length ? mine[(k * 7 + i * 3) % mine.length]! : null;
+      const at = a ? new Date(new Date(a.shownAt).getTime() + 4000 + k * 1000).toISOString().replace(/\.\d{3}Z$/, "Z") : new Date(clock).toISOString();
+      st.flags.push({ userId: u.id, kind, at, count: 1, attemptId: a?.id ?? null, runId: a?.runId ?? null, no: a ? a.itemIdx + 1 : null, ...extra });
+    };
+    if (i % 6 === 2) put("too_fast", 1, { count: 6 });
+    if (i % 4 === 1) { put("copy", 2); put("copy", 5); put("tab_hidden", 3); }
+    if (i % 5 === 3) { put("screenshot", 4, { via: "printscreen" }); put("screenshot", 9, { via: "win_shift_s" }); put("tab_hidden", 6); }
+    // флаг «до 31.12» без места — в кабинете «место неизвестно»
     if (i % 8 === 5) st.flags.push({ userId: u.id, kind: "tab_hidden", at: new Date(clock).toISOString(), count: 3, attemptId: null });
   }
   // демо-студент: две работы закрыты, работа 1.3 — идёт, в черновой главе 2 начата первая работа (профиль и кабинет не пустые)
@@ -162,21 +197,23 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   };
   st.session = demoStudent.id;
   clock = realNow.getTime() - 6 * 86400_000;
-  // демо-студент: закрыты работы лекций 1.1 и 1.2 (wo-1.1, wo-1.2); лабы (работы 1.1–1.2 по порядку) не начаты —
-  // заказчик проверяет случайные фото при каждом входе (правка 24.12.2026)
-  const demoClosed = ["wo-1.1", "wo-1.2"].map((id) => wos.findIndex((x) => x.id === id)).map((k, j) => (k >= 0 ? k : j));
-  // §17: первая — без ошибок (зачтена и заперта, видно «Открыть снова» у преподавателя), вторая — с ошибками (можно «Пройти заново»)
-  for (const [w, skill] of [[demoClosed[0]!, 1], [demoClosed[1]!, 0.7]] as const) {
-    if (!wos[w]) continue;
+  // правка 30.12: в главе 1 две работы. Демо-студент: работа 1.1 закрыта без ошибок (зачтена на 80 %, у преподавателя —
+  // «Открыть снова»), работа 1.2 начата (5 ответов; нетронутые задания с фото при каждом входе получают новые фото — §14.1а).
+  // В старом банке из 10 работ (мини-банк тестов) — как раньше: закрыты wo-1.1 и wo-1.2, wo-1.3 начата.
+  const two = !wos.some((w) => w.id === "wo-1.3");
+  const demoClosed = two ? [0] : ["wo-1.1", "wo-1.2"].map((id) => wos.findIndex((x) => x.id === id)).map((k, j) => (k >= 0 ? k : j));
+  // §17: первая — без ошибок (зачтена и заперта), вторая (только в старом банке) — с ошибками (можно «Пройти заново»)
+  for (const [w, skill] of [[demoClosed[0], 1], [demoClosed[1], 0.7]] as const) {
+    if (w === undefined || !wos[w]) continue;
     const { run } = await srv.startWorkOrder(wos[w]!.id);
     await play(demoStudent, run.id, skill);
     clock += 86400_000 * 1.2;
   }
-  const wo13 = wos.find((w) => w.id === "wo-1.3") ?? wos[2];
-  if (wo13) {
-    const { run } = await srv.startWorkOrder(wo13.id);
+  const woGoing = two ? wos[1] : wos.find((w) => w.id === "wo-1.3") ?? wos[2];
+  if (woGoing) {
+    const { run } = await srv.startWorkOrder(woGoing.id);
     await partial(run.id, 5, 0.8);
-    // §13.2: отсчёт 15 минут у демо-студента начнётся, когда студент сам откроет работу 1.3 (таймер виден сразу)
+    // §13.2: отсчёт лимита у демо-студента начнётся, когда студент сам откроет работу (таймер виден сразу)
     const r = st.runs.find((x) => x.id === run.id);
     if (r) { r.timerStartedAt = null; r.limitMin = null; r.timeUpAt = null; }
   }
@@ -188,8 +225,11 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   // на три задания без фото (один вариант главы — один экземпляр) с разницей в пару минут → флаги same_errors, «цепочка» из 3
   const idle = students.filter((u) => !st.runs.some((r) => r.userId === u.id));
   const pair = idle.flatMap((a, i) => idle.slice(i + 1).filter((b) => b.groupId === a.groupId).map((b) => [a, b] as const))[0];
-  const w12 = wos.find((w) => w.id === "wo-1.2");
-  const keys = w12 ? ["t5", "t7", "t8"].map((t) => `ch1/wo-1.2/${t}`).filter((k) => w12.tasks.includes(k) && bank.tasks[k]?.engine === "choice") : [];
+  // правка 30.12: задания прежней wo-1.2 (t5, t7, t8) — по карте переноса (moved.json), где бы они ни лежали теперь
+  const moved = (k: string) => ch.merge?.tasks[k] ?? k;
+  const keys0 = ["t5", "t7", "t8"].map((t) => moved(`ch1/wo-1.2/${t}`));
+  const w12 = wos.find((w) => keys0.some((k) => w.tasks.includes(k)));
+  const keys = w12 ? keys0.filter((k) => w12.tasks.includes(k) && bank.tasks[k]?.engine === "choice") : [];
   if (pair && w12 && keys.length) {
     clock = realNow.getTime() - 2 * 86400_000;
     for (const u of pair) u.variants[ch.id] = 7;
@@ -214,12 +254,15 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   const trashed = students[students.length - 3];
   if (trashed) { trashed.deletedAt = new Date(realNow.getTime() - 3 * 86400_000).toISOString(); trashed.deletedBy = teacher.id;
     st.history.push({ userId: trashed.id, at: trashed.deletedAt, action: "student_deleted", by: teacher.id }); }
-  // §14.3: расписание группы 53-55 — работы 1.5–1.8 откроются по одному в 2 дня, с завтрашнего дня в 9:00 по Москве
+  // §14.3: расписание. Старый банк (10 работ): у 53-55 работы 1.5–1.8 откроются по одному в 2 дня с завтрашнего дня в 9:00 МСК.
+  // Правка 30.12 (две работы): у группы 54-55 работа 1.2 откроется завтра в 9:00 МСК (демо-студент в 53-55 — ему ничего не закрыто).
   const first = mskTomorrowAt(realNow, 9);
-  ["wo-1.5", "wo-1.6", "wo-1.7", "wo-1.8"].filter((id) => wos.some((w) => w.id === id)).forEach((id, k) => {
-    st.schedule.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: id, state: "date", opensAt: addDays(first, 2 * k), closesAt: null,
-      by: teacher.id, at: realNow.toISOString().replace(".000Z", "Z").replace(/\.\d+Z$/, "Z") });
+  const schedAt = realNow.toISOString().replace(".000Z", "Z").replace(/\.\d+Z$/, "Z");
+  const later = ["wo-1.5", "wo-1.6", "wo-1.7", "wo-1.8"].filter((id) => wos.some((w) => w.id === id));
+  if (later.length) later.forEach((id, k) => {
+    st.schedule.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: id, state: "date", opensAt: addDays(first, 2 * k), closesAt: null, by: teacher.id, at: schedAt });
   });
+  else if (two && wos[1]) st.schedule.push({ groupId: groups[2]!.id, teacherId: null, kind: "wo", target: wos[1].id, state: "date", opensAt: first, closesAt: null, by: teacher.id, at: schedAt });
   // §22: пример журнала «Подозрительные входы» (в демо адреса нет — «этот браузер»; устройства — для наглядности)
   const sus = students.filter((u) => !u.blocked && !u.deletedAt);
   const ev = (minAgo: number, kind: keyof typeof SEC_TEXT, u: User | undefined, device: string, details: Record<string, unknown> = {}) => {

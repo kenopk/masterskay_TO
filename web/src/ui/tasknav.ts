@@ -39,6 +39,9 @@ export class TaskNav {
     this.prev.disabled = cur == null || this.cur <= 1;
     this.next.disabled = cur == null || this.cur >= n;
     this.segs.classList.toggle("many", n > 12);
+    // правка 30.12: в работах по 280–340 заданий полоса в одну строку растягивала страницу вширь (340 × 6 px) — переносим рядами
+    this.segs.classList.toggle("lots", n > 60);
+    this.el.classList.toggle("lots", n > 60);   // полоса — под кнопками, во всю ширину блока
     this.segs.replaceChildren(...slots.map((s) => {
       const here = cur != null && s.no === this.cur;
       const m = s.mandatory ? ` · обязательный${s.firstOk === false ? ", была ошибка — работа не будет зачтена" : s.firstOk ? ", с первой попытки" : ""}` : "";

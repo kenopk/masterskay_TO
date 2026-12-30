@@ -1,13 +1,33 @@
 // Мотив «320» (постеры 320-летия Петербурга, «чуть-чуть»): гигантские цифры внахлёст и за край,
 // ч/б вырезка детали, переплетённая с цифрами; бегущая строка с кнопкой «Пауза» (WCAG 2.2.2).
 import { btn, h, icon } from "./dom.ts";
+import type { HeaderPhoto } from "../api/types.ts";
 
 /** Цифры + вырезка, переплетённые: цифры за фото → фото → копия цифр перед фото, обрезанная до полосы (clip в CSS). */
-export function posterDigits(opts: { text: string; img?: { src: string; alt: string; cls: string }; outline?: boolean; label: string; cls?: string }): HTMLElement {
-  return h("div", { class: `poster-digits ${opts.cls ?? ""} ${opts.outline ? "outline" : ""}`.trim(), role: "img", "aria-label": opts.label },
+export function posterDigits(opts: { text: string; img?: { src: string; alt: string; cls: string; fit?: HeaderPhoto["fit"] }; outline?: boolean; label: string; cls?: string }): HTMLElement {
+  const fit = opts.img?.fit;
+  const el = h("div", { class: `poster-digits ${opts.cls ?? ""} ${opts.outline ? "outline" : ""} ${fit?.band ? "hp-band" : ""}`.replace(/\s+/g, " ").trim(), role: "img", "aria-label": opts.label },
     h("span", { class: "pd-back", "aria-hidden": "true" }, opts.text),
     opts.img ? h("img", { class: `pd-img ${opts.img.cls}`, src: opts.img.src, alt: "", "aria-hidden": "true" }) : null,
     opts.img ? h("span", { class: "pd-front", "aria-hidden": "true" }, opts.text) : null);
+  if (fit) {   // правка 30.12: своё кадрирование предмета главы (CSSOM — разрешено CSP, без style="")
+    el.style.setProperty("--hp-x", `${fit.x * 100}%`);
+    el.style.setProperty("--hp-y", `${fit.y * 100}%`);
+    el.style.setProperty("--hp-h", `${fit.h * 100}%`);
+    el.style.setProperty("--hp-rot", `${fit.rotate}deg`);
+    if (fit.band) fit.band.forEach((v, i) => el.style.setProperty(`--hp-b${i + 1}`, `${v}%`));
+  }
+  return el;
+}
+
+/** Правка 30.12 (structure-round п. 4): предмет в цифре главы — headerPhoto главы или общий модуль DDR4 (как было). */
+export const DEFAULT_HEADER: HeaderPhoto & { cls: string } = {
+  src: "public/img/cutout-dimm-up.png", cls: "cut-dimm", fit: { x: 0.3, y: -0.1, h: 1.2, rotate: 0 },
+  credit: { title: "Модуль памяти DDR4 Crucial Ballistix", author: "ITEagle Europe - Sebastiaan Broekhoven", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg" },
+};
+export function chapterHeader(hp: HeaderPhoto | null | undefined): { img: { src: string; alt: string; cls: string; fit?: HeaderPhoto["fit"] }; credit: HeaderPhoto["credit"] } {
+  if (!hp) return { img: { src: DEFAULT_HEADER.src, alt: "", cls: DEFAULT_HEADER.cls }, credit: DEFAULT_HEADER.credit };
+  return { img: { src: hp.src, alt: "", cls: "cut-hp", fit: hp.fit }, credit: hp.credit };
 }
 
 export function marquee(text: string, onField = false): HTMLElement {

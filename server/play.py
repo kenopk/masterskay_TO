@@ -12,9 +12,10 @@ import hmac
 import json
 import math
 import re
+from datetime import timedelta
 
 from . import bank as bankmod
-from . import checks, config, guard, locks, photos, schedule, timing
+from . import checks, config, flags, guard, locks, photos, schedule, settings, timing
 from . import checks12  # раунд B 30.12: движки работы 1.2
 from .auth import audit, require_user
 from .core import ApiError, Request, bad, canon, dumps, forbidden, iso, ms_between, not_found, now, parse_iso
@@ -222,6 +223,7 @@ def chapter_card(con, b, user, ch: dict) -> dict:
     return {"id": ch["id"], "no": ch["no"], "title": ch["title"], "room": ch["room"],
             "state": chapter_state(con, b, user, ch),
             "draft": ch.get("draft") or None, "preview": bool(ch.get("preview")),
+            "headerPhoto": ch.get("headerPhoto"),   # правка 30.12: предмет в цифре шапки (None — общий DDR4)
             "progressPct": round(100 * closed / len(cards)) if cards else 0, "completedAt": ex["completedAt"],
             "attestation": {"available": _exam_open_for(con, user, ch["id"]) and exam_acc["state"] == "open",
                             "passed": ex["passed"], "scorePct": ex["scorePct"], "access": exam_acc}}
@@ -1023,12 +1025,9 @@ def answer(req: Request):
     if task.get("mandatory"):
         pass   # правка 30.12: обязательный вопрос у всех одинаковый — «слишком быстро» и «совпадения» ничего не говорят
     elif (task["engine"] in PHOTO_ENGINES and duration < TOO_FAST_MS) or (pin_n and duration < 1000 * pin_n):  # §17: распиновка — < 1 с на контакт
-        con.execute("INSERT INTO flag(user_id, run_id, attempt_id, kind, at, count, details_json) "
-                    "VALUES (?, ?, ?, 'too_fast', ?, 1, ?)", (run["user_id"], run["id"], att["id"], t_now,
-                                                              dumps({"ms": duration})))
+        flags.insert(con, run["user_id"], run["id"], att["id"], "too_fast", t_now, 1, {"ms": duration})
     if misses >= SPRAY_MISSES:
-        con.execute("INSERT INTO flag(user_id, run_id, attempt_id, kind, at, count, details_json) "
-                    "VALUES (?, ?, ?, 'spray', ?, ?, NULL)", (run["user_id"], run["id"], att["id"], t_now, misses))
+        flags.insert(con, run["user_id"], run["id"], att["id"], "spray", t_now, misses)
     marks_json = None
     if task["engine"] == "find":
         marks_json = dumps([{"index": m["index"], "x": resp["marks"][m["index"] - 1]["x"],
@@ -1158,27 +1157,75 @@ def locate(req: Request):
 
 
 def events(req: Request):
-    require_user(req)
+    """POST /runs/{runId}/events — флаги поведения (М09, без санкций, студенту не видны). §25: у события есть место —
+    attemptId (попытка этого прохождения) или no (номер задания в прохождении); номер считает сервер. Лимиты:
+    settings.LIMITS["events_user"] (событий на студента за окно, сверх — 429), FLAGS_PER_RUN_MAX на прохождение
+    (сверх — молча не пишем), два сигнала скриншота ближе SHOT_DEDUP_MS — один флаг."""
+    u = require_user(req)
     con = req.con
     run = _own_run(req, req.int_param("runId"))
     evs = req.json().get("events")
     if not isinstance(evs, list) or len(evs) > 200:
         raise bad("events — список до 200", field="events")
-    att = con.execute("SELECT id FROM attempt WHERE run_id = ? AND answered_at IS NULL ORDER BY id DESC LIMIT 1",
-                      (run["id"],)).fetchone()
-    n = 0
+    clean = []
     for e in evs:
-        if not isinstance(e, dict) or e.get("kind") not in ("tab_hidden", "tab_visible", "copy", "paste"):
-            raise bad("событие: kind tab_hidden|tab_visible|copy|paste", field="events")
-        if e["kind"] == "tab_visible":
-            continue
-        at = e.get("at") if isinstance(e.get("at"), str) and parse_iso(e.get("at")) else now()
-        data = e.get("data")
-        con.execute("INSERT INTO flag(user_id, run_id, attempt_id, kind, at, count, details_json) VALUES (?, ?, ?, ?, ?, 1, ?)",
-                    (run["user_id"], run["id"], att["id"] if att else None, e["kind"], at,
-                     dumps(data)[:500] if isinstance(data, dict) else None))
-        n += 1
-    return 200, {"ok": True}
+        if not isinstance(e, dict) or e.get("kind") not in flags.CLIENT_KINDS:
+            raise bad("событие: kind " + "|".join(flags.CLIENT_KINDS), field="events")
+        for f in ("attemptId", "no"):
+            v = e.get(f)
+            if v is not None and (not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 10**12):
+                raise bad(f"событие: {f} — целое число", field="events")
+        if e["kind"] == "screenshot" and flags.clean_details("screenshot", e.get("data")) is None:
+            raise bad("событие screenshot: data.via — " + "|".join(flags.SHOT_VIA), field="events")
+        if e["kind"] != "tab_visible":
+            clean.append(e)
+    if not clean:
+        return 200, {"ok": True, "stored": 0}
+    if guard.add(con, "events_user", str(u["id"]), len(clean)) > settings.LIMITS["events_user"][0]:
+        raise guard.too_many(req, "events_user", str(u["id"]), "Слишком много событий — подожди немного.")
+    have = con.execute("SELECT COUNT(*) FROM flag WHERE run_id = ?", (run["id"],)).fetchone()[0]
+    t_now = now()
+    lo = parse_iso(run["started_at"])
+    hi = parse_iso(t_now)
+    slot_cache: dict = {}
+    keys = None
+    stored = 0
+    for e in clean:
+        if have + stored >= flags.FLAGS_PER_RUN_MAX:
+            break
+        at = t_now
+        raw = e.get("at") if isinstance(e.get("at"), str) else ""
+        p = parse_iso(re.sub(r"\.\d{1,3}Z$", "Z", raw)) if len(raw) <= 30 else None   # toISOString() — с мс
+        if p is not None and lo is not None and (lo - timedelta(minutes=1)) <= p <= (hi + timedelta(minutes=1)):
+            at = iso(p)   # время события — только в пределах прохождения (иначе — время сервера)
+        att, task_key, no = None, None, None
+        if e.get("attemptId") is not None:
+            a = con.execute("SELECT id, task_key FROM attempt WHERE id = ? AND run_id = ?", (e["attemptId"], run["id"])).fetchone()
+            if a:
+                att, task_key = a["id"], a["task_key"]
+        if task_key is None and e.get("no") is not None:   # решённое задание (карточка «Решено») — номер без попытки
+            if keys is None:
+                keys = slot_keys(_queue(con, run["id"]))
+            if 1 <= e["no"] <= len(keys):
+                task_key, no = keys[e["no"] - 1], e["no"]
+                a = con.execute("SELECT MAX(id) FROM attempt WHERE run_id = ? AND task_key = ?", (run["id"], task_key)).fetchone()
+                att = a[0] if a and a[0] else None
+        if task_key is None:   # прежнее поведение: текущая (последняя неотвеченная) попытка
+            a = con.execute("SELECT id, task_key FROM attempt WHERE run_id = ? AND answered_at IS NULL ORDER BY id DESC LIMIT 1",
+                            (run["id"],)).fetchone()
+            if a:
+                att, task_key = a["id"], a["task_key"]
+        if no is None and task_key is not None:
+            no = flags.slot_no(con, run["id"], task_key, slot_cache)
+        details = flags.clean_details(e["kind"], e.get("data"))
+        if e["kind"] == "screenshot":
+            prev = con.execute("SELECT at FROM flag WHERE run_id = ? AND kind = 'screenshot' ORDER BY id DESC LIMIT 1",
+                               (run["id"],)).fetchone()
+            if prev and abs(ms_between(prev["at"], at)) < flags.SHOT_DEDUP_MS:
+                continue
+        flags.insert(con, run["user_id"], run["id"], att, e["kind"], at, 1, details, task_key, no)
+        stored += 1
+    return 200, {"ok": True, "stored": stored}
 
 
 # ---------- аттестация ----------

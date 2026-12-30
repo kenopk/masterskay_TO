@@ -7,4 +7,3 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
-content/photos/_check/

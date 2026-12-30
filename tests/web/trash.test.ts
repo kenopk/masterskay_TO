@@ -22,7 +22,7 @@ before(() => {
 });
 const fresh = (seed = false) => new MockApi({ bank, kv: new MemoryKV(), seed });
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;
-const reg = (api: MockApi, login: string, group = "52-55") => api.register({ group, last: login, first: "Тест", middle: null, login, password: "пароль-123" });
+const reg = (api: MockApi, login: string, group = "52-55") => api.register({ group, last: login.replace(/[^A-Za-z]/g, "") || "Тестов", first: "Тест", middle: null, login, password: "Гайка-Шпиль-7" });
 function inst(a: AttemptView): number {
   const t = bank.tasks[a.task.key]!;
   return t.instances.findIndex((x) => samePayload(x.payload, a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title);
@@ -166,7 +166,7 @@ test("правка 30.12 демо: удалённый студент не вхо
   const id = (await api.tGroupTable("all", { chapter: "ch1" })).rows.find((r) => r.student.login === "gone.s")!.student.id;
   await api.tDeleteStudents([id]);
   await api.logout();
-  await assert.rejects(api.login("gone.s", "пароль-123"), isErr("deleted"));
+  await assert.rejects(api.login("gone.s", "Гайка-Шпиль-7"), isErr("deleted"));
   await assert.rejects(reg(api, "gone.s"), (e: unknown) => e instanceof ApiError && e.code === "conflict" && /восстановить/.test(e.message));
 });
 

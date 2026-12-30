@@ -15,11 +15,21 @@ export type LectureRef = { label: string; url: string | null; lectureId?: string
 export type Mode = "train" | "endless" | "exam";
 export type WoStatus = "not_started" | "in_progress" | "closed";
 
+/** правка 30.12: вырезка предмета для цифры главы: где стоит (доли размера цифр) и подпись с лицензией */
+export type HeaderPhoto = {
+  src: string;
+  fit: { x: number; y: number; h: number; rotate: number; band?: [number, number, number, number] };
+  credit: { title?: string; author: string; license: string; licenseUrl?: string; sourceUrl?: string };
+};
+/** правка 30.12: работы главы слиты — карта переноса (миграция прогресса, CONTRACT §23.1) */
+export type ChapterMerge = { id: string; workOrders: Record<string, string>; tasks: Record<string, string>; old?: Record<string, { no?: string; title?: string }> };
 export type ChapterCard = {
   id: string; no: number; title: string; room: string;
   state: "open" | "locked" | "soon"; progressPct: number;
   /** §12.6: глава — черновик на проверку заказчика (текст пометки) / открыта без допуска */
   draft?: string | null; preview?: boolean;
+  /** правка 30.12: предмет в крупной цифре шапки главы (null — общий модуль DDR4), CONTRACT §23.3 */
+  headerPhoto?: HeaderPhoto | null;
   /** §11.3: дата «допуск получен» (аттестация ≥ passPct) или null */
   completedAt?: string | null;
   attestation: { available: boolean; passed: boolean | null; scorePct: number | null;
@@ -52,7 +62,7 @@ export type ReopenRow = { at: string; student: StudentRef | { id: number; login:
 export type CoincidencePair = { a: { id: number; login: string; name: Name }; b: { id: number; login: string; name: Name }; count: number; tasks: string[]; high: boolean };
 /** §17: одинаковые неверные ответы одногруппников на одно задание за короткое время */
 export type Coincidence = { taskKey: string; label: string; group: string; answer: string; mode: "train" | "endless" | "exam";
-  first: string; last: string; count: number; students: { id: number; login: string; name: Name; at: string; attemptId: number }[] };
+  first: string; last: string; count: number; students: { id: number; login: string; name: Name; at: string; attemptId: number; /** §25 */ place?: string }[] };
 export type WoPass = { no: number; status: "in_progress" | "closed"; startedAt: string; closedAt: string | null; firstTryPct: number | null };
 export type WorkOrderCard = {
   id: string; no: string; title: string; client: string; request: string; types: string[];
@@ -219,7 +229,11 @@ export type RunDone = { done: true; run: RunState };
 /** Факт осмотра (стенд). Новый табличный вид — tool · expect · actual · why; located — найденное на фото место неисправности. */
 export type Fact = { pointId: string; label: string; text: string; norm: boolean; extra: string | null;
   tool?: string; expect?: string; actual?: string; why?: string; located?: boolean; at?: Pt | null };
-export type EventKind = "tab_hidden" | "tab_visible" | "copy" | "paste";
+export type EventKind = "tab_hidden" | "tab_visible" | "copy" | "paste" | "screenshot";
+/** §25: косвенный признак снимка экрана (флаг «возможный скриншот») — = server/flags.py SHOT_VIA */
+export type ShotVia = "printscreen" | "win_shift_s" | "mac_shift_3" | "mac_shift_4" | "mac_shift_5" | "meta_shift_blur";
+/** §25: событие поведения с местом: attemptId — попытка на экране; no — номер задания (решённое задание без попытки) */
+export type BehaviorEvent = { kind: EventKind; at: string; attemptId?: number; no?: number; data?: { via: ShotVia } };
 
 export type ExamAttemptState = { id: number; runId: number; chapterId: string; total: number; answered: number; startedAt: string; closesAt: string; timePerTaskSec: number | null;
   /** §13.2 */ timer?: Timer | null; /** §13.1 */ slots?: Slot[] };
@@ -295,12 +309,21 @@ export type Schedule = { group: { id: number; name: string } | null; chapter: { 
   retakes: { value: number | null; default: number; effective: number; max: number } };
 export type ScheduleChange = { kind: "wo" | "exam"; target: string; state: ScheduleRule["state"] | null; opensAt?: string | null; closesAt?: string | null };
 /** Вид флага поведения. too_fast_pin — «слишком быстро» на распиновке (раунд C: свой цвет в кабинете; в БД это too_fast). */
-export type FlagKind = "tab_hidden" | "copy" | "paste" | "too_fast" | "too_fast_pin" | "spray" | "same_errors" | "two_devices";
-export type FlagRow = { kind: FlagKind; at: string; count: number; attemptId: number | null };
+export type FlagKind = "tab_hidden" | "copy" | "paste" | "too_fast" | "too_fast_pin" | "spray" | "same_errors" | "two_devices" | "screenshot";
+/** §25: где был флаг. label — «1.1 · задание 15» / «Аттестация гл. 1 · вопрос 7» / «место неизвестно» / «при входе»;
+ *  attemptId — попытка для ссылки «открыть задание» (null — открывать нечего); no — номер задания, как видел студент. */
+export type FlagPlace = { known: boolean; label: string; mode: Mode | null; woId: string | null; wo: string | null; chapterId: string | null;
+  no: number | null; runId: number | null; attemptId: number | null; pass: number };
+export type FlagRow = { kind: FlagKind; at: string; count: number; attemptId: number | null;
+  /** §25 (нет у очень старых ответов демо) */ place?: FlagPlace; /** §25: признак скриншота */ via?: ShotVia };
+/** §25: счётчик флагов по видам — всего и по работам (key: "wo:<id>" | "exam:<ch>" | "endless:<ch>" | "login" | "unknown") */
+export type FlagCounts = { all: Partial<Record<FlagKind, number>>; works: { key: string; label: string; kinds: Partial<Record<FlagKind, number>>; total: number }[] };
 export type AttemptDetail = AttemptRow & {
+  /** §25: «1.1 · задание 15» и есть ли ответ (по ссылке с флага открывается и неотвеченная попытка) */
+  place?: string; answered?: boolean;
   task: AttemptView["task"]; photo: PhotoView | null;
   zones: { id: string; name: string; poly: [number, number][]; target: boolean }[];
-  payload: Payload; response: Response; answer: object;
+  payload: Payload; response: Response | null; answer: object;
   actions: (Action & { zoneName: string | null })[];
   neighbors: { prevId: number | null; nextId: number | null };
 };
@@ -386,7 +409,9 @@ export type ErrorCode =
   | "rate_limited" | "reset_invalid" | "too_large"
   | "closed"
   /** §17: работа зачтена на 80 % и заперта (extra: lock) */
-  | "locked_by_score";
+  | "locked_by_score"
+  /** §24: задание прохождения убрано из банка (демо: прогресс на прежнем банке) — extra.restart: адрес «Начать заново» */
+  | "task_gone";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -436,7 +461,7 @@ export interface Api {
   inspect(attemptId: number, pointId: string): Promise<{ fact: Fact }>;
   /** стенд: клик по фото — попал в место неисправности или «Здесь ошибки нет» */
   locate(attemptId: number, x: number, y: number): Promise<{ hit: boolean; text: string; fact?: Fact }>;
-  events(runId: number, events: { kind: EventKind; at: string; data?: object }[]): Promise<{ ok: true }>;
+  events(runId: number, events: BehaviorEvent[]): Promise<{ ok: true; stored?: number }>;
   // 4.3
   attestationJoin(code: string): Promise<{ exam: ExamAttemptState }>;
   attestationFinish(examAttemptId: number): Promise<{ result: ExamResult }>;
@@ -452,6 +477,7 @@ export interface Api {
   /** §11.7: дерево глав/работ/заданий для панели области */
   tOutline(): Promise<Outline>;
   tStudent(userId: number, scope: Scope | string): Promise<{ student: StudentRef; workOrders: WorkOrderCard[]; attempts: AttemptRow[]; flags: FlagRow[]; exams: ExamResult[];
+    /** §25 */ flagCounts?: FlagCounts;
     group?: { id: number; name: string }; blocked?: boolean; lastLoginAt?: string | null; completedAt?: string | null; scope?: Scope;
     /** §12.2: карточка (ФИО, группа, логин, пароль от преподавателя, история) */
     account?: StudentAccount;

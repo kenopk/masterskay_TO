@@ -266,6 +266,21 @@
   .soft-note > span { flex: 1; }
   .x-btn { border: 0; background: none; cursor: pointer; color: var(--text-secondary); min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
   .field-error { color: var(--error-fg); font-size: .85rem; font-weight: 600; }
+  /* §24: ФИО только буквами — подсказка при вводе; требования к паролю списком с галочками; «задание обновилось» */
+  .name-hint:empty { display: none; }
+  .name-hint.on { animation: ksik-fade-in .18s ease-out backwards; }
+  .pw-rules { border-left: 3px solid var(--border-control); padding: 8px 12px; background: var(--surface-default); }
+  .pw-rules.all-ok { border-left-color: var(--success-fg); }
+  .pr-title { font-size: .8rem; font-weight: 600; color: var(--text-secondary); margin: 0 0 4px; }
+  .pr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: .85rem; }
+  .pr-item { display: flex; align-items: flex-start; gap: 6px; color: var(--text-secondary); }
+  .pr-item .pr-mark { flex: 0 0 18px; display: inline-flex; padding-top: 1px; }
+  .pr-item .pr-mark svg { width: 16px; height: 16px; }
+  .pr-item.ok { color: var(--success-fg); }
+  .pr-item.bad { color: var(--error-fg); }
+  .pr-item .pr-mark svg path { transition: stroke .15s ease; }
+  .alert.task-gone { background: var(--info-subtle); border-left: 4px solid var(--info-fg); padding: 14px 16px; display: grid; gap: 12px; justify-items: start; }
+  .alert.task-gone p { margin: 0; font-weight: 600; color: var(--text-primary, inherit); }
   /* меню «⋯» и «Ещё ▾» */
   .row-menu, .more { position: relative; display: inline-block; }
   .row-menu summary, .more summary { list-style: none; cursor: pointer; }
@@ -373,6 +388,9 @@
   .rb-digits { font-size: 15rem; align-self: end; margin: 0 0 -56px; display: flex; }
   .rb-digits .pd-img.cut-dimm { height: 120%; left: 30%; bottom: -10%; }
   .rb-digits .pd-front { clip-path: inset(30% 0 46% 48%); }
+  /* правка 30.12: свой предмет главы (headerPhoto.fit → --hp-*, по умолчанию — как DDR4) */
+  .rb-digits .pd-img.cut-hp { height: var(--hp-h, 120%); width: auto; left: var(--hp-x, 30%); bottom: var(--hp-y, -10%); transform: rotate(var(--hp-rot, 0deg)); transform-origin: 50% 100%; }
+  .rb-digits.hp-band .pd-front { clip-path: inset(var(--hp-b1, 30%) var(--hp-b2, 0%) var(--hp-b3, 46%) var(--hp-b4, 48%)); }
   .rb-credit { position: absolute; left: var(--pad); right: var(--pad); bottom: 4px; z-index: 4; }
   .rb-credit .credit { color: var(--poster-ink); margin: 0; font-size: .65rem; opacity: .9; }
   .ch-sec { max-width: 980px; }
@@ -1168,6 +1186,13 @@
   .nav-step:focus-visible, .nseg:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
   .nav-segs { display: flex; gap: 4px; width: 100%; min-width: 0; }
   .nav-segs.many { gap: 2px; }
+  /* правка 30.12: > 60 заданий — сегменты рядами фиксированной ширины, страница не растягивается вширь */
+  .nav-segs.lots { flex-wrap: wrap; gap: 6px 2px; max-height: 8.5rem; overflow-y: auto; }
+  .nav-segs.lots .nseg { flex: 0 0 10px; min-width: 0; height: 18px; }
+  .nav-segs.lots .nseg::before { height: 8px; }
+  .nav-segs.lots .nseg-cur::before { height: 14px; }
+  .run-prog.nav.lots { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .run-prog.nav.lots .nav-row { justify-content: flex-start; }
   .nseg { flex: 1 1 0; min-width: 6px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
   .nseg::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); border: 1.5px solid var(--border-strong); background: var(--surface-default); box-sizing: border-box; }
   .nseg-todo::before { opacity: .55; }
@@ -1641,6 +1666,24 @@
   .flag-same_errors { background: #2E7F7E; }   /* одинаковые ошибки — бирюза брендбука (темнее), 4.9:1 */
   .flag-spray { background: #545565; }         /* наугад — графит, 7.5:1 */
   .flag-two_devices { background: #242538; }   /* два устройства — ночь брендбука, 15:1 */
+  .flag-screenshot { background: #4D6B12; }    /* §25 возможный скриншот — оливковый (единственный зелёный тон), 6.1:1 */
+  /* §25: панель флагов в карточке студента — счётчик и список «1.1 · задание 15 · 14:32» со ссылкой на задание */
+  .flags-panel { display: grid; gap: 8px; margin-top: 12px; }
+  .flag-tally { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0; font-weight: 600; }
+  .flag-tally .flag-set { margin-left: 0; }
+  .flag-works { margin: 0; display: grid; gap: 2px; font-size: .9rem; }
+  .flag-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  /* узкая левая колонка карточки (~280 px): строка 1 — плашка, вид, дата; строка 2 — место-ссылка; строка 3 — уточнение */
+  .flag-row { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "b n d" "b p p" "b e e"; gap: 2px 8px;
+    align-items: baseline; padding: 6px 8px; background: var(--warning-subtle); border-left: 3px solid transparent; }
+  .flag-row .flag-b { margin: 0; grid-area: b; align-self: start; }
+  .flag-row .fr-name { grid-area: n; font-size: .9rem; }
+  .flag-row .fr-day { grid-area: d; white-space: nowrap; }
+  .flag-row .fr-place { grid-area: p; font-size: .9rem; overflow-wrap: break-word; }
+  .flag-row a.fr-place { font-weight: 600; }
+  .flag-row .fr-extra { grid-area: e; }
+  .flag-row.fc-screenshot { border-left-color: #4D6B12; }
+  .att-place { margin: 0 0 4px; }
   .flag-other { background: var(--warning-fg); }
   .flag-legend { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
   .flag-legend li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; font-size: .9rem; }

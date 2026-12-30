@@ -9,9 +9,16 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 from server import journal  # noqa: E402
 
-def info(score, status, closed=None, answers=0, passes=0, last=None, ftp=None, locked=False, solved=0, total=0):
-    return {"score": score, "status": status, "closedAt": closed, "answers": answers, "passes": passes, "lastAt": last,
-            "firstTryPct": ftp, "locked": locked, "solved": solved, "total": total}
+def info(score, status, closed=None, answers=0, passes=0, last=None, ftp=None, locked=False, solved=0, total=0, flags=None):
+    out = {"score": score, "status": status, "closedAt": closed, "answers": answers, "passes": passes, "lastAt": last,
+           "firstTryPct": ftp, "locked": locked, "solved": solved, "total": total}
+    if flags:   # §25: флаги с номерами заданий (как у студента) — строки в примечании
+        out["flags"] = flags
+    return out
+
+
+FLAGS = [{"kind": "copy", "n": 3, "nos": [4, 15, 22]}, {"kind": "screenshot", "n": 1, "nos": [15]},
+         {"kind": "tab_hidden", "n": 11, "nos": [1, 2, 3, 5, 8, 9, 10, 12, 14]}, {"kind": "paste", "n": 2, "nos": []}]
 
 MODEL = {
     "title": "Оценочная ведомость — Мастерская КСиК", "generatedAt": "2026-12-30T06:30:00Z", "tzMin": 180,
@@ -25,7 +32,7 @@ MODEL = {
     "groups": [
         {"name": "52-55", "students": [
             {"name": "Студент 1", "pr": {"1": info(87, "closed", "2026-12-29T11:05:00Z", 31, 1, "2026-12-29T11:05:00Z", 87, True, 26, 26),
-                                         "3": info(0, "in_progress", None, 12, 2, "2026-12-30T08:59:30Z", None, False, 7, 50)},
+                                         "3": info(0, "in_progress", None, 12, 2, "2026-12-30T08:59:30Z", None, False, 7, 50, FLAGS)},
              "lab": {"1": info(100, "closed", "2026-12-28T09:00:00Z", 63, 1, "2026-12-28T09:00:00Z", 100, True, 63, 63)},
              "final": {"score": 72, "parts": [{"chapter": "ch1", "no": 1, "title": "Глава 1. Архитектура", "scorePct": 72, "passed": True,
                                                "at": "2026-12-30T07:15:00Z", "attempts": 1}]}},

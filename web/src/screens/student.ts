@@ -4,7 +4,7 @@ import type { ChapterCard, ChapterDetail, LectureChapter, WorkOrderCard } from "
 import { ApiError } from "../api/types.ts";
 import { badge, btn, field, h, icon, link, segments, toast } from "../ui/dom.ts";
 import { isStaff, prefControls } from "../ui/shell.ts";
-import { posterDigits, creditLine, CUTOUT_CREDITS, sourceLabel, sourceName } from "../ui/poster.ts";
+import { posterDigits, chapterHeader, creditLine, CUTOUT_CREDITS, sourceLabel, sourceName } from "../ui/poster.ts";
 import { block, inline, lectureHref } from "../ui/lecture.ts";
 import { worksTable } from "../ui/works.ts";
 import { bigDigits, flag, posterHead } from "../ui/sheet.ts";
@@ -13,6 +13,8 @@ import { fmtDate, fullName, plural, woName } from "../core/text.ts";
 import { fmtMskAt } from "../core/msk.ts";
 import { woOpen } from "../core/next.ts";
 import { passwordInput } from "./auth.ts";
+import { passwordRules } from "../ui/policy-ui.ts";
+import { passwordMessage } from "../core/policy.ts";
 import type { Ctx } from "./ctx.ts";
 
 const allWo = (ch: ChapterDetail) => ch.sections.flatMap((s) => s.workOrders);
@@ -162,6 +164,7 @@ export async function chapterScreen(c: Ctx): Promise<void> {
   const main = locked ? null
     : nw ? link(`${nw.status === "in_progress" ? "Продолжить" : "Начать"} ${woName(nw.no, "acc")}`, `#/work-order/${nw.id}`, { kind: "primary", iconEnd: "arrow" })
     : ch.hasAttestation && !ch.completedAt && !staff ? link("К аттестации", `#/attestation?chapter=${ch.id}`, { kind: "primary", iconEnd: "arrow" }) : null;
+  const head = chapterHeader(ch.headerPhoto);   // правка 30.12: свой предмет в цифре у каждой главы
   const ribbon = h("header", { class: "ch-ribbon" },
     h("div", { class: "rb-text" },
       h("a", { class: "back", href: "#/chapters" }, icon("back"), "Главы"),
@@ -170,8 +173,8 @@ export async function chapterScreen(c: Ctx): Promise<void> {
       h("p", { class: "rb-st" }, locked ? `Закрыто до аттестации главы ${ch.no - 1}` : ws.length ? `Закрыто ${closed} из ${ws.length} ${plural(ws.length, "работы", "работ", "работ")}` : "Работы готовятся"),
       wait ? h("p", { class: "rb-wait" }, icon("lock"), `${woName(wait.no)}: ${accessText(wait.access).toLowerCase()} (МСК)`) : null,
       main ? h("div", { class: "rb-act" }, main) : null),
-    posterDigits({ text: nn2(ch.no), img: { src: "public/img/cutout-dimm-up.png", alt: "", cls: "cut-dimm" }, label: `Глава ${nn2(ch.no)}`, cls: "rb-digits" }),
-    h("div", { class: "rb-credit" }, creditLine(CUTOUT_CREDITS.dimm)));
+    posterDigits({ text: nn2(ch.no), img: head.img, label: `Глава ${nn2(ch.no)}`, cls: "rb-digits" }),
+    h("div", { class: "rb-credit" }, creditLine(head.credit)));
 
   const woRow = (w: WorkOrderCard) => {
     const again = w.passes?.[w.passes.length - 1];
@@ -202,12 +205,13 @@ export async function chapterScreen(c: Ctx): Promise<void> {
   }
   const lectures = lec.chapters.find((x) => x.id === ch.id || x.no === ch.no)?.lectures ?? [];
   c.root.className = "page chapter";
+  // правка 30.12 (structure-round п. 2): сначала лекции, ниже — работы (тот же порядок на телефоне)
   c.root.append(ribbon,
-    h("section", { class: "ch-sec", "aria-labelledby": "wo-h" }, h("h2", { id: "wo-h", class: "sec-title" }, "Работы"),
-      h("ul", { class: "lrows", role: "list" }, ws.map(woRow), allWo(ch).filter((w) => !w.taskCount).map(woRow), extra)),
-    lectures.length ? h("section", { class: "ch-sec", "aria-labelledby": "lec-h" }, h("h2", { id: "lec-h", class: "sec-title" }, "Лекции"),
+    lectures.length ? h("section", { class: "ch-sec ch-lec", "aria-labelledby": "lec-h" }, h("h2", { id: "lec-h", class: "sec-title" }, "Лекции"),
       h("ul", { class: "lrows", role: "list" }, lectures.map((l) => h("li", {}, h("a", { class: "lrow", href: lectureHref(l.id) },
-        h("span", { class: "lr-no mono" }, l.no), h("span", { class: "lr-body" }, h("strong", {}, l.title), l.status ? h("span", { class: "muted" }, shortStatus(l.status)) : null), h("span", {}), icon("arrow", "lr-arrow")))))) : "");
+        h("span", { class: "lr-no mono" }, l.no), h("span", { class: "lr-body" }, h("strong", {}, l.title), l.status ? h("span", { class: "muted" }, shortStatus(l.status)) : null), h("span", {}), icon("arrow", "lr-arrow")))))) : "",
+    h("section", { class: "ch-sec ch-wo", "aria-labelledby": "wo-h" }, h("h2", { id: "wo-h", class: "sec-title" }, "Работы"),
+      h("ul", { class: "lrows", role: "list" }, ws.map(woRow), allWo(ch).filter((w) => !w.taskCount).map(woRow), extra)));
 }
 
 /** В списке — только начало пометки («черновик на проверку»); полный текст — на странице лекции. */
@@ -275,15 +279,17 @@ function passwordBlock(c: Ctx): HTMLElement {
   const open = btn("Сменить пароль", { kind: "secondary", icon: "key", cls: "wide" });
   const old = passwordInput("pw-old", "current-password"), n1 = passwordInput("pw-new1", "new-password"), n2 = passwordInput("pw-new2", "new-password");
   const err = h("p", { class: "form-error", role: "alert", hidden: true });
+  const rules = passwordRules(n1.input, () => ({ login: me.login, names: [me.name.last, me.name.first, me.name.middle] }));   // §24
   const form = h("form", { class: "form-stack pw-form", hidden: true, novalidate: true, onsubmit: async (e: Event) => {
     e.preventDefault();
     err.hidden = true;
-    if (n1.input.value.length < 8) { err.textContent = "Новый пароль — не короче 8 символов."; err.hidden = false; n1.input.focus(); return; }
+    const pwP = rules.problems();
+    if (pwP.length) { err.textContent = passwordMessage(pwP); err.hidden = false; n1.input.focus(); return; }
     if (n1.input.value !== n2.input.value) { err.textContent = "Новые пароли не совпадают."; err.hidden = false; n2.input.focus(); return; }
     try { await c.api.changePassword(old.input.value, n1.input.value); toast("Пароль сменён. Теперь его знаешь только ты."); c.rerender(); }
     catch (ex) { err.textContent = ex instanceof ApiError ? ex.message : "Не удалось сменить пароль. Проверь связь."; err.hidden = false; }
   } },
-    field("Текущий пароль", old.wrap), field("Новый пароль", n1.wrap, "не короче 8 символов"), field("Новый пароль ещё раз", n2.wrap), err,
+    field("Текущий пароль", old.wrap), field("Новый пароль", n1.wrap), rules.el, field("Новый пароль ещё раз", n2.wrap), err,
     h("div", { class: "row" }, btn("Сохранить", { kind: "primary", type: "submit" }), btn("Отмена", { kind: "link", onclick: () => { form.hidden = true; open.hidden = false; } })));
   open.addEventListener("click", () => { open.hidden = true; form.hidden = false; old.input.focus(); });
   box.append(open, form);
@@ -296,6 +302,10 @@ export async function creditsScreen(c: Ctx): Promise<void> {
   const bank = (c.api as { bank?: () => Promise<{ photos: Record<string, { caption: string; credit: { title: string; author: string; license: string; licenseUrl: string; sourceUrl: string } }> }> }).bank;
   if (bank) for (const [id, p] of Object.entries((await bank.call(c.api)).photos)) items.set(id, p);
   items.set("cut-dimm", { caption: "Вырезка для обложки главы (декор)", credit: CUTOUT_CREDITS.dimm });
+  // правка 30.12: предметы в цифрах шапок глав
+  for (const ch of c.me ? (await c.api.chapters().catch(() => ({ chapters: [] as ChapterCard[] }))).chapters : [])
+    if (ch.headerPhoto) items.set(`head-${ch.id}`, { caption: `Шапка главы ${ch.no}: ${ch.headerPhoto.credit.title ?? "предмет главы"} (декор)`,
+      credit: { title: ch.headerPhoto.credit.title ?? "", author: ch.headerPhoto.credit.author, license: ch.headerPhoto.credit.license, licenseUrl: ch.headerPhoto.credit.licenseUrl ?? "", sourceUrl: ch.headerPhoto.credit.sourceUrl ?? "" } });
   items.set("cut-m2", { caption: "Вырезка для итога аттестации (декор)", credit: CUTOUT_CREDITS.m2 });
   c.root.className = "page narrow";
   c.root.append(posterHead({ title: "Источники фото" }),

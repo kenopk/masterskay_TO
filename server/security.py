@@ -76,10 +76,8 @@ def token_hash(tok: str) -> str:
     return hashlib.sha256(tok.encode("ascii")).hexdigest()
 
 
-TEMP_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"  # без похожих: 0/o, 1/l/i
-
-
-def temp_password(length: int = 8) -> str:
+def temp_password(length: int = 10, login: str | None = None, names: tuple | list = ()) -> str:
     """Первичный пароль новых учёток, созданных преподавателем списком (показывается ОДИН раз в ответе, хранится только
-    хеш): 8 символов без похожих букв. 31^8 ≈ 8,5·10^11 вариантов; вход защищён блокировкой и лимитами."""
-    return "".join(secrets.choice(TEMP_ALPHABET) for _ in range(length))
+    хеш). §24: 10 символов, строчная, заглавная, цифра, спецсимвол, без похожих букв — проходит правило паролей."""
+    from .policy import temp_password as _tp
+    return _tp(length, login, names)

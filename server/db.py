@@ -12,7 +12,8 @@ v4 — без повторов фото, «Пройти работу занов�
 v5 — закрытие работы на 80 %, совпадения неверных ответов (29.12.2026, §17);
 v6 — мягкое удаление студента, корзина и восстановление (30.12.2026, §19);
 v7 — раунд «безопасность» (30.12.2026, §22): открытый пароль от преподавателя стёрт и столбец удалён (только scrypt-хеш),
-одноразовые ссылки сброса (в БД — SHA-256 токена), счётчики лимитов, «где входил» (HMAC адреса).
+одноразовые ссылки сброса (в БД — SHA-256 токена), счётчики лимитов, «где входил» (HMAC адреса);
+v8 — место флага (task_key, task_no — номер задания как у студента) и вид «возможный скриншот» (31.12.2026, §25).
 Файл БД создаётся с правами 600 (папка — 700), secure_delete=ON: удалённые данные затираются нулями.
 """
 from __future__ import annotations
@@ -404,7 +405,44 @@ def migrate_v7(con: sqlite3.Connection) -> None:
     _exec_script(con, SCHEMA_V7)
 
 
-MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+# ---------- v8 (31.12.2026, CONTRACT §25): место флага (номер задания как у студента), вид «возможный скриншот» ----------
+SCHEMA_V8 = r"""
+-- CHECK вида в SQLite не меняется на месте — таблица пересобирается (sqlite.org/lang_altertable.html, «other kinds of
+-- table schema changes»), данные и id переносятся как есть.
+CREATE TABLE flag_v8 (
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id), run_id INTEGER REFERENCES run(id),
+  attempt_id INTEGER REFERENCES attempt(id),
+  kind TEXT NOT NULL CHECK (kind IN ('tab_hidden','copy','paste','too_fast','spray','same_errors','two_devices','screenshot')),
+  at TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1, details_json TEXT,
+  task_key TEXT,                                                       -- задание (ch1/wo-1.9/t15), NULL — неизвестно
+  task_no INTEGER CHECK (task_no IS NULL OR task_no BETWEEN 1 AND 100000)  -- номер задания в прохождении, как у студента
+);
+INSERT INTO flag_v8(id, user_id, run_id, attempt_id, kind, at, count, details_json)
+  SELECT id, user_id, run_id, attempt_id, kind, at, count, details_json FROM flag;
+DROP TABLE flag;
+ALTER TABLE flag_v8 RENAME TO flag;
+CREATE INDEX flag_user ON flag(user_id, at);
+CREATE INDEX flag_run ON flag(run_id, kind, at);
+"""
+
+
+def migrate_v8(con: sqlite3.Connection) -> None:
+    """Пересборка flag + место у старых флагов, где оно однозначно: у флага есть попытка → её задание и номер в том
+    прохождении (как play.slot_keys). Флаги без попытки остаются «место неизвестно»."""
+    _exec_script(con, SCHEMA_V8)
+    cache: dict = {}
+    rows = con.execute("SELECT f.id, a.run_id, a.task_key FROM flag f JOIN attempt a ON a.id = f.attempt_id").fetchall()
+    for r in rows:
+        keys = cache.get(r["run_id"])
+        if keys is None:
+            q = con.execute("SELECT task_key, is_return FROM queue WHERE run_id = ? ORDER BY pos", (r["run_id"],)).fetchall()
+            keys = cache[r["run_id"]] = list(dict.fromkeys(x["task_key"] for x in q if not x["is_return"]))
+        no = keys.index(r["task_key"]) + 1 if r["task_key"] in keys else None
+        con.execute("UPDATE flag SET task_key = ?, task_no = ?, run_id = COALESCE(run_id, ?) WHERE id = ?",
+                    (r["task_key"], no, r["run_id"], r["id"]))
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7, migrate_v8]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
 
 
 def _private_file(p: Path) -> None:

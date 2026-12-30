@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { crc32, renderParts, toXlsx } from "../../web/src/core/xlsx.ts";
 import type { JournalModel } from "../../web/src/core/xlsx.ts";
-import { MockApi, MemoryKV } from "../../web/src/api/mock.ts";
+import { MockApi, MemoryKV, DEMO_TEACHER } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 
 const golden = JSON.parse(readFileSync(new URL("../fixtures/journal-golden.json", import.meta.url), "utf8")) as { model: JournalModel; parts: Record<string, string> };
@@ -55,7 +55,7 @@ before(() => {
 
 test("демо: Excel-ведомость из кабинета — лист группы, формулы, без посещаемости, примечания", async () => {
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: true });
-  await api.login("teacher", "ksik-demo");
+  await api.login("teacher", DEMO_TEACHER.password);
   const blob = await api.tExportFile!("all", "ch1", "xlsx");
   assert.match(blob.type, /spreadsheetml\.sheet/);
   const z = unzip(new Uint8Array(await blob.arrayBuffer()));

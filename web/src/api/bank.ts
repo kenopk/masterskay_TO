@@ -1,6 +1,6 @@
 // Демо-банк (dist/bank/bank.demo.json): публичная часть + ключи ответов. Формат — tools/build_bank.py, content/SCHEMA.md.
 // Типы описывают только то, что читает клиент; лишние поля банка игнорируются (банк наполняют методист и искатель).
-import type { Credit, Engine, Lecture, LectureChapter, LectureRef, TaskType } from "./types.ts";
+import type { ChapterMerge, Credit, Engine, HeaderPhoto, Lecture, LectureChapter, LectureRef, TaskType } from "./types.ts";
 
 export type BankInstance = { id: string; photo: string | null; payload: Record<string, any>; title?: string; sub?: string; photos?: string[] };
 export type BankTask = {
@@ -23,6 +23,8 @@ export type BankChapter = {
   id: string; no: number; title: string; room: string; pk: string[];
   /** §12.6: глава-черновик (текст пометки) и просмотр без допуска */
   draft?: string | null; preview?: boolean;
+  /** правка 30.12: предмет в цифре шапки и карта слияния работ (CONTRACT §23) */
+  headerPhoto?: HeaderPhoto | null; merge?: ChapterMerge | null;
   sections: { id: string; no: string; title: string; lecture: LectureRef | null; workOrders: string[] }[];
   workOrders: BankWorkOrder[];
   endless?: { tasks: string[]; roundSize?: number };

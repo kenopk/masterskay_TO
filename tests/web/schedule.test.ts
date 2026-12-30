@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MockApi, MemoryKV, DEMO_CODE, DEMO_STUDENT, DEMO_TEACHER } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
+import { legacyBank } from "./legacy.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, ChapterDetail, Response, TaskBundle, WorkOrderCard } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
@@ -20,7 +21,7 @@ let bank: DemoBank;
 before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
   execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
-  bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
+  bank = legacyBank(JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8")));   // правка 30.12: механика §14 — на живом банке, разложенном в прежние работы (tests/web/legacy.ts)
   rmSync(out, { recursive: true, force: true });   // раунд C: не оставлять папки в /tmp
 });
 
@@ -108,7 +109,7 @@ test("§14.1–14.2 «Пройти заново»: ни одного повто�
   });
   let now = new Date("2026-12-23T09:00:00Z");
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
-  await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   const seenAll: string[] = [];
   // наряд 1.3: пять заданий на фото (общие базы mb/socket) — 4 прохождения без единого повтора
   const r1 = (await api.startWorkOrder("wo-1.3")).run;
@@ -164,7 +165,7 @@ test("§14.1–14.2 «Пройти заново»: ни одного повто�
   assert.equal((await api.tSetSchedule(g.id, "ch1", [], 5)).schedule.retakes.effective, 5);
   await assert.rejects(api.tSetSchedule(g.id, "ch1", [], 11), isErr("bad_request"));
   await api.logout();
-  await api.login("novy", "пароль-123");
+  await api.login("novy", "Гайка-Шпиль-7");
   assert.equal((await api.retakeWorkOrder("wo-1.3")).run.pass, 5);
 });
 
@@ -186,7 +187,7 @@ test("§14.3 расписание: откроется/закрыт, 403 closed, 
   const g53 = (await api.tGroups()).groups.find((x) => x.name === "53-55")!;
   await api.tSetSchedule(g53.id, "ch1", [{ kind: "wo", target: "wo-1.1", state: "open" }]);
   await api.logout();
-  await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   await assert.rejects(api.tSchedule("all", "ch1"), isErr("forbidden"));
   let ch = (await api.chapter("ch1")).chapter;
   assert.deepEqual(woCard(ch, "wo-1.3").access, { state: "locked", opensAt: "2026-12-25T06:00:00Z", closesAt: "2026-12-26T15:00:00Z" });
@@ -213,7 +214,7 @@ test("§14.3 расписание: откроется/закрыт, 403 closed, 
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   await api.tSetSchedule(g.id, "ch1", [{ kind: "wo", target: "wo-1.3", state: "open" }]);
   await api.logout();
-  await api.login("novy", "пароль-123");
+  await api.login("novy", "Гайка-Шпиль-7");
   const back = bundle(await api.openTask(run.id, 1));
   assert.equal(back.attempt.id, o.attempt.id);
   assert.deepEqual(back.draft, wrong);
@@ -226,7 +227,7 @@ test("§14.3 аттестация: закрыта — не войти по ко�
   const g = (await api.tGroups()).groups.find((x) => x.name === "52-55")!;
   await api.tSetSchedule(g.id, "ch1", [{ kind: "exam", target: "ch1", state: "closed" }]);
   await api.logout();
-  await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "пароль-123" });
+  await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   await assert.rejects(api.attestationJoin(DEMO_CODE), isErr("closed"));
   const card = (await api.chapters()).chapters.find((c) => c.id === "ch1")!;
   assert.equal(card.attestation.access!.state, "closed");
@@ -234,7 +235,7 @@ test("§14.3 аттестация: закрыта — не войти по ко�
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   await api.tSetSchedule(g.id, "ch1", [{ kind: "exam", target: "ch1", state: "open" }]);
   await api.logout();
-  await api.login("novy", "пароль-123");
+  await api.login("novy", "Гайка-Шпиль-7");
   const { exam } = await api.attestationJoin(DEMO_CODE);
   const o = bundle(await api.openTask(exam.runId, 1));
   const ok = respond(o.attempt, true);
@@ -248,7 +249,7 @@ test("§14.3 аттестация: закрыта — не войти по ко�
   now = new Date("2026-12-23T09:07:00Z");
   await api.tGroupTable(g.id, "ch1");                     // любой запрос — и кабинет тоже
   await api.logout();
-  await api.login("novy", "пароль-123");
+  await api.login("novy", "Гайка-Шпиль-7");
   const st = await api.attestation(exam.id);
   assert.ok(st.result);
   assert.equal(st.result!.correct, 1);

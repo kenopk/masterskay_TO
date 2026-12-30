@@ -198,26 +198,26 @@ class Auth(Base):
         created = t.ok("POST", f"/api/t/groups/{self.w.g1}/students",
                        {"students": [{"last": "Петрова", "first": "Мария", "middle": "Ивановна"}]})["created"][0]
         self.assertEqual(created["login"], "petrova.mi")
-        self.assertEqual(len(created["tempPassword"]), 8)
+        self.assertEqual(len(created["tempPassword"]), 10)   # §24: проходит правило паролей
         # §12: пароль от преподавателя — сменить предлагается, но не обязательно
         s = Client()
         st, js = s.post("/api/auth/login", {"login": created["login"], "password": created["tempPassword"]})
         self.assertFalse(js["user"]["mustChangePassword"])
         self.assertTrue(js["user"]["passwordFromTeacher"])
         self.assertEqual(s.get("/api/chapters")[0], 200)
-        st, js = s.post("/api/auth/change-password", {"oldPassword": "bad", "newPassword": "новый-пароль-1"})
+        st, js = s.post("/api/auth/change-password", {"oldPassword": "bad", "newPassword": "Новый-Пароль-1"})
         self.assertEqual(st, 401)
         st, js = s.post("/api/auth/change-password", {"oldPassword": created["tempPassword"], "newPassword": "123"})
         self.assertEqual((st, js["error"]["field"]), (400, "newPassword"))
-        s.ok("POST", "/api/auth/change-password", {"oldPassword": created["tempPassword"], "newPassword": "новый-пароль-1"})
+        s.ok("POST", "/api/auth/change-password", {"oldPassword": created["tempPassword"], "newPassword": "Новый-Пароль-1"})
         self.assertFalse(s.get("/api/auth/me")[1]["user"]["passwordFromTeacher"])
-        login("52-55", created["login"], "новый-пароль-1")
+        login("52-55", created["login"], "Новый-Пароль-1")
         # шлюз mustChangePassword остаётся для учёток с флагом (сотрудник с первичным паролем)
         self.w.con.execute("UPDATE user SET must_change_pw = 1 WHERE login = 'petrova.mi'")
         self.w.con.commit()
         st, js = s.get("/api/chapters")
         self.assertEqual((st, js["error"]["code"]), (403, "must_change_password"))
-        s.ok("POST", "/api/auth/change-password", {"oldPassword": "новый-пароль-1", "newPassword": "новый-пароль-2"})
+        s.ok("POST", "/api/auth/change-password", {"oldPassword": "Новый-Пароль-1", "newPassword": "Новый-Пароль-2"})
         self.assertEqual(s.get("/api/chapters")[0], 200)
 
     def test_csrf_on_every_mutation(self):
@@ -648,7 +648,12 @@ class Teacher(Base):
 
     def test_csv_formula_injection_escaped(self):
         t = self.teacher()
-        t.ok("POST", f"/api/t/groups/{self.w.g1}/students", {"students": [{"last": "=HYPERLINK(1)", "first": "-Х"}]})
+        # §24: «=…» в ФИО больше не пройдёт проверку; экранирование CSV проверяем на старой записи в БД
+        st, js = t.call("POST", f"/api/t/groups/{self.w.g1}/students", {"students": [{"last": "=HYPERLINK(1)", "first": "-Х"}]})
+        self.assertEqual((st, js["error"]["field"]), (400, "students.0.last"))
+        sid = t.ok("POST", f"/api/t/groups/{self.w.g1}/students", {"students": [{"last": "Формулов", "first": "Хаим"}]})["created"][0]["id"]
+        self.w.con.execute("UPDATE user SET last_name = ?, first_name = ? WHERE id = ?", ("=HYPERLINK(1)", "-Х", sid))
+        self.w.con.commit()
         st, raw = t.call("GET", f"/api/t/groups/{self.w.g1}/export.csv", raw=True)
         self.assertIn("'=HYPERLINK(1) -Х", raw.decode("utf-8-sig"))
 
@@ -800,7 +805,7 @@ class Misc(Base):
         self.assertEqual(c.call("POST", "/index.html", {}, raw=True)[0], 405)
 
     def test_manage_commands(self):
-        os.environ["KSIK_TEACHER_PASSWORD"] = "секретный-пароль"
+        os.environ["KSIK_TEACHER_PASSWORD"] = "Секретный-Пароль-9"
         self.addCleanup(os.environ.pop, "KSIK_TEACHER_PASSWORD")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -815,10 +820,10 @@ class Misc(Base):
             self.assertEqual(manage_main(["backup", d.name]), 0)
             self.assertEqual(len(list(Path(d.name).glob("*.db"))), 1)
             self.assertEqual(len(list(Path(d.name).glob("*.sha256"))), 1)
-        c = login("", "ivanova", "секретный-пароль")
+        c = login("", "ivanova", "Секретный-Пароль-9")
         self.assertEqual([g["name"] for g in c.ok("GET", "/api/t/groups")["groups"]], ["52-55", "56-57"])
-        self.assertNotIn("секретный-пароль", out.getvalue())
-        self.assertNotIn("секретный-пароль", Path(db.DB_PATH).read_bytes().decode("latin-1"))
+        self.assertNotIn("Секретный-Пароль-9", out.getvalue())
+        self.assertNotIn("Секретный-Пароль-9", Path(db.DB_PATH).read_bytes().decode("latin-1"))
 
 
 if __name__ == "__main__":

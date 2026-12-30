@@ -1,13 +1,15 @@
 // Кабинет преподавателя: 10 таблица группы (§11: фильтр по группе, поиск, сортировки, «Пройдено», массовые действия),
 // 11 разбор студента (клики на фото, даты), аттестация (код на пару, проверка акта, защита), частые ошибки, выгрузка.
 import { plainRich, woName } from "../core/text.ts";
-import type { Access, Act, Api, AttemptDetail, AttemptRow, Cell, DeletedStudent, Grade, GroupTable, Outline, Schedule, ScheduleChange, ScheduleRow, ScheduleRule, StudentPatch } from "../api/types.ts";
+import type { Access, Act, Api, AttemptDetail, AttemptRow, Cell, DeletedStudent, FlagCounts, FlagKind, FlagRow, Grade, ShotVia, GroupTable, Outline, Schedule, ScheduleChange, ScheduleRow, ScheduleRule, StudentPatch } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, btn, css, field, h, icon, link, modal, nn, pad3, rowMenu, s, toast } from "../ui/dom.ts";
 import type { Kid } from "../ui/dom.ts";
 import { PhotoStage } from "../ui/photo.ts";
 import { passwordInput } from "../ui/password.ts";
-import { flagBadge, flagBadges } from "../ui/flags.ts";
+import { nameHint, passwordRules } from "../ui/policy-ui.ts";
+import { nameProblem, normalizeName, passwordMessage } from "../core/policy.ts";
+import { FLAG_META, flagBadge, flagBadges, flagTally } from "../ui/flags.ts";
 import { codeHelp, coincHelp, exportHelp, flagsHelp, mandatoryHelp, reopenHelp, tableHelp, trashHelp } from "./teacher-help.ts";
 import { groupField } from "../ui/group-field.ts";
 import { timeCell, worksTable } from "../ui/works.ts";
@@ -379,7 +381,10 @@ async function coincidencesDialog(c: Ctx, g: number | "all", chId: string, href:
       h("tbody", {}, rows.map((r) => h("tr", {},
         h("td", {}, r.label, r.mode === "exam" ? h("span", { class: "res-tag wrong" }, "аттестация") : null),
         h("td", { class: "ans-text" }, r.answer || "—"),
-        h("td", {}, h("ul", { class: "plain" }, r.students.map((x) => h("li", {}, h("a", { href: href(x.id, x.attemptId) }, fullName(x.name)), h("span", { class: "mono muted" }, ` ${fmtDate(x.at, true)}`))))),
+        h("td", {}, h("ul", { class: "plain" }, r.students.map((x) => h("li", {}, h("a", { href: href(x.id, x.attemptId) }, fullName(x.name)), " · ",
+          // §25: место и время — ссылка на это задание с ответом студента
+          h("a", { class: "mono", href: href(x.id, x.attemptId), title: "Открыть это задание с ответом студента" }, `${x.place ?? r.label} · ${fmtMsk(x.at).split(" ")[1] ?? ""}`),
+          h("span", { class: "mono muted small" }, ` ${fmtMsk(x.at).split(" ")[0] ?? ""}`))))),
         h("td", { class: "mono" }, r.group))))))
     : h("p", {}, "Совпадений нет."));
   await modal({ title: "Совпадения неверных ответов", cls: "wide-modal", body, actions: [{ label: "Закрыть", value: "cancel", kind: "primary" }] });
@@ -764,9 +769,9 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
   const save = btn("Сохранить", { kind: "primary", type: "submit", cls: "wide", disabled: true });
   const patch = () => {
     const p: StudentPatch = {};
-    if (last.value.trim() !== st.name.last) p.last = last.value.trim();
-    if (first.value.trim() !== st.name.first) p.first = first.value.trim();
-    if ((middle.value.trim() || null) !== (st.name.middle ?? null)) p.middle = middle.value.trim() || null;
+    if (normalizeName(last.value) !== st.name.last) p.last = normalizeName(last.value);
+    if (normalizeName(first.value) !== st.name.first) p.first = normalizeName(first.value);
+    if ((normalizeName(middle.value) || null) !== (st.name.middle ?? null)) p.middle = normalizeName(middle.value) || null;
     const g = grp.value();
     if (g && g !== st.group?.name) p.group = g;
     if (login.value.trim().toLowerCase() !== st.login) p.login = login.value.trim().toLowerCase();
@@ -774,12 +779,16 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
   };
   const dirty = () => { save.disabled = Object.keys(patch()).length === 0; };
   [last, first, middle, login].forEach((x) => x.addEventListener("input", dirty));
+  const nh = nameHint([last, first, middle]);   // §24: ФИО только буквами — подсказка при вводе
   const form = h("form", { class: "sc-form", novalidate: true, onsubmit: async (e: Event) => {
     e.preventDefault();
     err.hidden = true;
     form.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
     const p = patch();
     if (!Object.keys(p).length) return;
+    const bad = ([[last, "Фамилия", true], [first, "Имя", true], [middle, "Отчество", false]] as const)
+      .map(([el, lb, req]) => [el, nameProblem(el.value, lb, req)] as const).find((x) => x[1]);
+    if (bad) { bad[0].setAttribute("aria-invalid", "true"); err.textContent = `${bad[1]}.`; err.hidden = false; bad[0].focus(); return; }
     try {
       const r = await c.api.tUpdateStudent(uid, p);
       toast(`Сохранено: ${r.changed.length ? r.changed.map((x) => FIELD_RU[x] ?? x).join(", ") : "без изменений"}.`);
@@ -794,7 +803,7 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
   } },
     h("div", { class: "grid2" }, field("Фамилия", last), field("Имя", first)),
     h("div", { class: "grid2" }, field("Отчество", middle), h("div", { class: "field" }, h("span", { class: "field-label", id: "s-group-label" }, "Группа"), grp.el)),
-    field("Логин", login), err, save);
+    nh.el, field("Логин", login), err, save);
 
   // §22 (заказчик 30.12): пароль не виден никому — в базе только хеш. Забыл — одноразовая ссылка сброса (показывается один раз).
   const pw = acc?.password;
@@ -822,13 +831,15 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
   const setPw = async () => {
     const ownF = passwordInput("own-pw", "new-password", "", { required: true, minlength: 8, cls: "mono" });
     const own = ownF.input;
+    const rules = passwordRules(own, () => ({ login: st.login, names: [st.name.last, st.name.first, st.name.middle] }));   // §24: то же правило
     const v = await modal({ title: "Задать пароль вручную?", body: h("div", { class: "form-stack" },
       h("p", {}, "Пароль, который вы введёте, сообщите студенту сами. Он сохранится только в виде хеша — посмотреть его потом нельзя. Открытые входы студента закроются."),
-      field("Новый пароль", ownF.wrap, "не короче 8 символов")),
+      field("Новый пароль", ownF.wrap), rules.el),
       actions: [{ label: "Отмена", value: "cancel" }, { label: "Задать пароль", value: "ok", kind: "primary", icon: "key" }] });
     if (v !== "ok") return;
-    if (own.value.trim().length < 8) { toast("Пароль — не короче 8 символов.", "error"); return; }
-    try { const r = await c.api.tSetPassword(uid, own.value.trim()); toast(`Новый пароль для ${r.login} задан.`); c.rerender(); }
+    const pwP = rules.problems();
+    if (pwP.length) { toast(passwordMessage(pwP), "error"); return; }
+    try { const r = await c.api.tSetPassword(uid, own.value); toast(`Новый пароль для ${r.login} задан.`); c.rerender(); }
     catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось задать пароль", "error"); }
   };
   const rl = pw?.resetLink;
@@ -975,14 +986,43 @@ async function errorsTab(c: Ctx, uid: number, data: Awaited<ReturnType<Api["tStu
     })) : h("p", { class: "muted" }, "Ошибок нет."),
     exam ? h("div", { class: "err-card static" }, h("p", { class: "small" }, "Аттестация"), h("p", {}, `${exam.correct} из ${exam.total} · ${exam.scorePct} %${exam.wrong.length ? `. Ошибки: ${exam.wrong.map((w) => `№${w.no}`).join(", ")}` : ""}`),
       h("p", { class: "muted small" }, `${exam.passed ? "зачёт" : "не зачёт"} · ${fmtDate(exam.finishedAt ?? exam.at, true)}`)) : null,
-    data.flags.length ? h("p", { class: "help-line small" }, "Флаги поведения", flagsHelp()) : null,
-    data.flags.map((f) => h("div", { class: `flag-card fc-${f.kind}` }, h("p", { class: "small" }, flagBadge(f.kind), ` Флаг · ${fmtDate(f.at, true)}`),
-      h("p", {}, { too_fast: `${f.count} ответов подряд быстрее 3 секунд.`, too_fast_pin: `Распиновка: быстрее секунды на контакт (${f.count}).`, tab_hidden: `Уходил со вкладки: ${f.count} раз.`, copy: `Копирование текста: ${f.count}.`, paste: `Вставка текста: ${f.count}.`, spray: "Много отметок наугад.", same_errors: "Одинаковые ошибки с другим студентом.", two_devices: "Два устройства одновременно." }[f.kind] ?? f.kind),
-      h("p", { class: "muted small" }, "Проверить на паре. Без санкций."))));
+    data.flags.length ? flagsPanel(uid, data.flags, data.flagCounts, sc) : null);
   const box = h("div", { class: "ts-body" }, left, detailBox);
   if (selId) await renderAttempt(c, selId, detailBox, data.attempts, uid, sc);
   else detailBox.append(h("p", { class: "muted" }, "Попыток пока нет."));
   return box;
+}
+
+const SHOT_VIA_RU: Record<ShotVia, string> = { printscreen: "клавиша PrintScreen", win_shift_s: "Win+Shift+S", mac_shift_3: "Cmd+Shift+3",
+  mac_shift_4: "Cmd+Shift+4", mac_shift_5: "Cmd+Shift+5", meta_shift_blur: "окно потеряло фокус сразу после Shift+Win" };
+const FLAGS_SHOWN = 40;
+
+/** §25: флаги студента — счётчик по видам (всего и по работам) и список: у каждого флага место и время
+ *  «1.1 · задание 15 · 14:32» (МСК) — ссылка на это задание с ответом студента (разбор попытки справа). */
+function flagsPanel(uid: number, flags: FlagRow[], counts: FlagCounts | undefined, sc: TScope): HTMLElement {
+  const all = counts?.all ?? flags.reduce<Partial<Record<FlagKind, number>>>((m, f) => ({ ...m, [f.kind]: (m[f.kind] ?? 0) + f.count }), {});
+  const works = counts?.works ?? [];
+  const row = (f: FlagRow) => {
+    const [day, time] = fmtMsk(f.at).split(" ");
+    const p = f.place;
+    const label = `${p?.label ?? "место неизвестно"} · ${time ?? ""}`;
+    const extra = f.kind === "screenshot" && f.via ? SHOT_VIA_RU[f.via] : f.count > 1 ? `${f.count} раз` : null;
+    return h("li", { class: `flag-row fc-${f.kind}` }, flagBadge(f.kind, f.count),
+      h("span", { class: "fr-name" }, FLAG_META[f.kind]?.name ?? f.kind),
+      p?.attemptId ? h("a", { class: "fr-place mono", href: scopeHref(`t/student/${uid}/a/${p.attemptId}`, sc), title: "Открыть это задание с ответом студента" }, label)
+        : h("span", { class: `fr-place mono ${p?.known ? "" : "muted"}`, title: p?.known ? "Задание ещё не открывалось — открывать нечего" : "Место не записано (флаг до 31.12 или вход в систему)" }, label),
+      h("span", { class: "fr-day muted small mono", title: day ?? "" }, (day ?? "").slice(0, 5)),
+      extra ? h("span", { class: "fr-extra muted small" }, extra) : null);
+  };
+  const list = h("ul", { class: "flag-list", role: "list" }, flags.slice(0, FLAGS_SHOWN).map(row));
+  const more = flags.length > FLAGS_SHOWN ? btn(`Показать все (${flags.length})`, { kind: "link", onclick: () => { list.replaceChildren(...flags.map(row)); more?.remove(); } }) : null;
+  return h("section", { class: "flags-panel", "aria-labelledby": "fp-h" },
+    h("p", { class: "help-line small", id: "fp-h" }, "Флаги поведения", flagsHelp()),
+    h("p", { class: "flag-tally" }, flagBadges(all), h("span", {}, flagTally(all))),
+    works.length > 1 || (works.length === 1 && works[0]!.key.includes(":")) ? h("ul", { class: "flag-works plain" }, works.map((w) =>
+      h("li", {}, h("strong", {}, w.label), h("span", { class: "muted" }, ` — ${flagTally(w.kinds)}`)))) : null,
+    list, more,
+    h("p", { class: "muted small" }, "Время — по Москве. Флаг — повод поговорить на паре, не наказание; студент флаги не видит."));
 }
 
 async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptRow[], uid: number, sc: TScope) {
@@ -993,7 +1033,7 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
   const tabs = h("div", { class: "tabs", role: "tablist", "aria-label": "Попытки" }, siblings.map((a, i) => h("a", { role: "tab", href: aHref(a.id), class: a.id === id ? "on" : "", "aria-selected": String(a.id === id) },
     `Попытка ${i + 1} · ${a.result === "correct" ? "верно" : a.result === "partial" ? "частично" : "неверно"}`)));
   const ans = d.answer as Record<string, any>;
-  const resp = d.response as Record<string, any>;
+  const resp = (d.response ?? {}) as Record<string, any>;   // §25: по ссылке с флага — и неотвеченная попытка
   let picked = "—", need = "—";
   const opt = (list: { id: string; text: string }[] | undefined, oid: string) => list?.find((o) => o.id === oid)?.text ?? oid;
   const p = d.payload as Record<string, any>;
@@ -1012,11 +1052,11 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
   }
   const firstAct = d.actions[0]?.tMs;
   const info = h("dl", { class: "kv" },
-    h("div", {}, h("dt", {}, "Выбрал"), h("dd", { class: d.result === "correct" ? "ok-t" : "bad-t" }, picked)),
+    h("div", {}, h("dt", {}, "Выбрал"), d.response == null ? h("dd", { class: "muted" }, "ответа ещё нет") : h("dd", { class: d.result === "correct" ? "ok-t" : "bad-t" }, picked)),
     h("div", {}, h("dt", {}, "Нужно"), h("dd", { class: "ok-t" }, need)),
     h("div", {}, h("dt", {}, "Код ошибки"), h("dd", { class: "mono" }, d.errorCode ?? "—")),
     h("div", {}, h("dt", {}, "Подсказки ТАКТ"), h("dd", {}, `ступень ${d.hintLevel} из 3`)),
-    h("div", {}, h("dt", {}, "Время"), h("dd", {}, `показ ${fmtDate(d.shownAt, true)}`, h("br"), `${firstAct != null ? `первое действие ${Math.round(firstAct / 1000)} с · ` : ""}ответ ${Math.round(d.durationMs / 1000)} с`,
+    h("div", {}, h("dt", {}, "Время"), h("dd", {}, `показ ${fmtDate(d.shownAt, true)}`, h("br"), `${firstAct != null ? `первое действие ${Math.round(firstAct / 1000)} с · ` : ""}${d.response == null ? "без ответа" : `ответ ${Math.round(d.durationMs / 1000)} с`}`,
       d.late ? [h("br"), h("span", { class: "over-pill" }, icon("clock"), "ответ после срока")] : null)),
     h("div", {}, h("dt", {}, "Масштаб"), h("dd", {}, `${Math.round((Math.max(1, ...d.actions.map((a) => a.zoom ?? 1))) * 100)} % (макс.)`)),
     h("div", {}, h("dt", {}, "Вариант"), h("dd", { class: "mono" }, `${pad3(d.variant)}${d.isReturn ? " · возврат" : ""}${(d.pass ?? 1) > 1 ? ` · прохождение ${d.pass}` : ""}`,
@@ -1046,12 +1086,13 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
       return s("g", {}, s("line", { class: `tl-tick ${ok === false ? "bad" : ok ? "ok" : ""}`, x1: x, x2: x, y1: 22, y2: 38 }),
         s("text", { class: `tl-l ${ok === false ? "bad" : ok ? "ok" : ""}`, x, y: i % 2 ? 66 : 52, "text-anchor": "middle" }, a.kind === "click" ? `клик ${i + 1}${a.zoneName ? ` · ${a.zoneName}` : ""}` : a.kind === "inspect" ? "осмотр" : "выбор"));
     }));
-  box.replaceChildren(
+  box.replaceChildren(...[
+    d.place ? h("p", { class: "att-place" }, h("span", { class: "caps" }, "Где: "), h("strong", { class: "mono" }, d.place)) : null,
     h("p", { class: "mono small" }, `${caps(d.label)} · вариант ${pad3(d.variant)} · ${d.mode === "train" ? "работа" : d.mode === "endless" ? "тренировка" : "аттестация"}`),
     h("h2", {}, plainRich(d.task.title)), h("div", { class: "row between wrap" }, tabs, nav),
     h("div", { class: `att-grid ${photo ? "" : "no-photo"}` }, photo, info),
     h("p", { class: "caps" }, "Лента времени"), tl,
-    h("p", { class: "muted small" }, "Верный ответ видит только преподаватель."));
+    h("p", { class: "muted small" }, "Верный ответ видит только преподаватель.")].filter((x): x is NonNullable<typeof x> => x != null));
 }
 
 // ======================= аттестация: код, проверка акта, защита, результаты области =======================

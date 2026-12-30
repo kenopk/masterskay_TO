@@ -1,7 +1,7 @@
 // Общий контекст экрана. Экраны работают только через интерфейс Api (CONTRACT.md §3).
 import type { Api, Me } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
-import { h } from "../ui/dom.ts";
+import { btn, h } from "../ui/dom.ts";
 
 export type Params = Record<string, string>;
 export type Ctx = {
@@ -20,8 +20,18 @@ export type ScreenDef = {
 };
 
 export function errorBox(e: unknown): HTMLElement {
+  if (e instanceof ApiError && e.code === "task_gone") return taskGoneBox(e);
   const msg = e instanceof ApiError ? e.message : "Непредвиденная ошибка. Обнови страницу.";
   return h("div", { class: "alert error", role: "alert" }, h("strong", {}, "Не получилось. "), msg);
+}
+
+/** §24: задание обновилось (прогресс прежнего банка) — без внутренних id, одна кнопка «Начать заново». */
+export function taskGoneBox(e: ApiError): HTMLElement {
+  const to = typeof e.extra.restart === "string" && e.extra.restart.startsWith("#/") ? e.extra.restart : "#/chapters";
+  const again = btn("Начать заново", { kind: "primary", iconEnd: "arrow", onclick: () => {
+    if (location.hash === to) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = to;
+  } });
+  return h("div", { class: "alert info task-gone", role: "status" }, h("p", {}, e.message), again);
 }
 
 /** Верхний регистр без «КСИК»: «КСиК» сохраняется как есть (замечание заказчика). */

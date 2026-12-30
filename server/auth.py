@@ -15,7 +15,7 @@ import os
 import sqlite3
 from datetime import timedelta
 
-from . import guard, security, settings
+from . import guard, policy, security, settings
 from .core import (ApiError, Request, bad, check_group_name, check_login, cookie_name, dev, dumps, forbidden,
                    iso, not_found, now, now_dt, opt_str, parse_iso, req_str)
 
@@ -227,17 +227,26 @@ def me(req: Request):
     return 200, {"user": me_json(req.con, u)}
 
 
-def check_new_password(pw, field: str = "newPassword") -> str:
-    if not isinstance(pw, str) or not (8 <= len(pw) <= security.MAX_PASSWORD):
-        raise bad("Пароль — от 8 до 1024 символов", field=field)
+def check_new_password(pw, field: str = "newPassword", login: str | None = None, names: tuple | list = ()) -> str:
+    """§24: одно правило для регистрации, смены, ссылки сброса и пароля от преподавателя (server/policy.py).
+    400 bad_request + field + problems (коды правил) — клиент подсвечивает невыполненные пункты подсказки."""
+    if not isinstance(pw, str):
+        raise bad("Введи пароль", field=field, problems=["length"])
+    problems = policy.password_problems(pw, login, names)
+    if problems:
+        raise bad(policy.password_message(problems), field=field, problems=problems)
     return pw
+
+
+def user_names(u) -> tuple:
+    return (u["last_name"], u["first_name"], u["middle_name"])
 
 
 def change_password(req: Request):
     u = require_user(req, allow_must_change=True)
     body = req.json()
     old = body.get("oldPassword")
-    new = check_new_password(body.get("newPassword"))
+    new = check_new_password(body.get("newPassword"), login=u["login"], names=user_names(u))
     guard.check(req, "change_pw_user", str(u["id"]))
     if not isinstance(old, str) or not security.verify_password(old, u["pw_hash"]):
         guard.add(req.con, "change_pw_user", str(u["id"]))
@@ -252,10 +261,23 @@ def change_password(req: Request):
     return 200, {"ok": True}
 
 
+def name_part(body: dict, key: str, field: str, label: str, required: bool = True) -> str | None:
+    """§24: часть ФИО — нормализация пробелов, дефисов, апострофов; только буквы (server/policy.py)."""
+    v = body.get(key)
+    if v is None and not required:
+        return None
+    if not isinstance(v, str):
+        raise bad(f"{label}: нужна строка", field=field)
+    msg = policy.name_problem(v, label, required)
+    if msg:
+        raise bad(msg, field=field)
+    return policy.normalize_name(v) or None
+
+
 def person_name(body: dict, prefix: str = "") -> tuple[str, str, str | None]:
-    last = req_str(body, "last", max_len=60, field=prefix + "last", label="Фамилия")
-    first = req_str(body, "first", max_len=60, field=prefix + "first", label="Имя")
-    middle = opt_str(body, "middle", max_len=60, field=prefix + "middle", label="Отчество")
+    last = name_part(body, "last", prefix + "last", "Фамилия")
+    first = name_part(body, "first", prefix + "first", "Имя")
+    middle = name_part(body, "middle", prefix + "middle", "Отчество", required=False)
     return last, first, middle
 
 
@@ -302,7 +324,7 @@ def register(req: Request):
         last, first, middle = person_name(body, "name.")
     gname = check_group_name(body.get("group"))
     login_ = check_login(body.get("login"))
-    pw = check_new_password(body.get("password"), "password")
+    pw = check_new_password(body.get("password"), "password", login=login_, names=(last, first, middle))
     if "password2" in body and body.get("password2") != pw:  # повтор пароля сверяется и на клиенте
         raise bad("Пароли не совпадают", field="password2")
     con = req.con
@@ -325,7 +347,7 @@ def _reset_row(req: Request, token) -> sqlite3.Row:
     guard.check(req, "reset_ip", ip)
     row = None
     if isinstance(token, str) and 20 <= len(token) <= 100:
-        row = con.execute("SELECT r.*, u.login, u.first_name, u.deleted_at, u.blocked_at FROM password_reset r "
+        row = con.execute("SELECT r.*, u.login, u.first_name, u.last_name, u.middle_name, u.deleted_at, u.blocked_at FROM password_reset r "
                           "JOIN user u ON u.id = r.user_id WHERE r.token_sha256 = ? AND r.used_at IS NULL "
                           "AND r.expires_at > ?", (security.token_hash(token), now())).fetchone()
     if row is None or row["deleted_at"] or row["blocked_at"]:
@@ -347,8 +369,11 @@ def reset_password(req: Request):
     """POST /auth/reset {token, newPassword} — одноразово: ставит новый пароль (хеш), гасит ВСЕ ссылки и сессии
     пользователя и сразу входит."""
     body = req.json()
-    new = check_new_password(body.get("newPassword"))
+    if not isinstance(body.get("newPassword"), str):
+        check_new_password(None)
     row = _reset_row(req, body.get("token"))
+    new = check_new_password(body.get("newPassword"), login=row["login"],
+                             names=(row["last_name"], row["first_name"], row["middle_name"]))
     con = req.con
     t = now()
     cur = con.execute("UPDATE password_reset SET used_at = ? WHERE token_sha256 = ? AND used_at IS NULL",

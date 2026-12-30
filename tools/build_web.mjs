@@ -25,6 +25,9 @@ const OTHER = mode === "college" ? /[\\/](entry-demo|api[\\/]mock[^\\/]*|api[\\/
 cpSync(join(ROOT, "build", "js"), join(out, "js"), { recursive: true, filter: (s) => !OTHER.test(s) && !s.endsWith(".map") });
 cpSync(join(ROOT, "web", "styles"), join(out, "styles"), { recursive: true, filter: (s) => !s.endsWith(".source.json") });
 cpSync(join(ROOT, "web", "public"), join(out, "public"), { recursive: true });
+// §24: список распространённых паролей — для подсказки в браузере (источник — server/data, им же проверяет сервер)
+mkdirSync(join(out, "public", "data"), { recursive: true });
+cpSync(join(ROOT, "server", "data", "common-passwords.txt"), join(out, "public", "data", "common-passwords.txt"));
 // значок вкладки и в корне (браузер сам запрашивает /favicon.ico)
 cpSync(join(ROOT, "web", "public", "icons", "favicon.ico"), join(out, "favicon.ico"));
 cpSync(join(ROOT, "dist", "bank", "media"), join(out, "media"), { recursive: true });

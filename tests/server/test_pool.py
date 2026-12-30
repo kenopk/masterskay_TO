@@ -236,7 +236,8 @@ class LivePools(unittest.TestCase):
     def test_coverage_report(self):
         from tools.photo_coverage import report
         text, summary = report(ROOT / "content")
-        self.assertIn("| wo-1.3/t1 |", text)
+        self.assertIn("| wo-1.9/", text)   # правка 30.12: в главе 1 две работы (wo-1.9 = 1.1, wo-1.10 = 1.2)
+        self.assertIn("| wo-1.10/", text)
         self.assertIn("## Базы", text)
         self.assertTrue(all(v["total"] >= 1 for k, v in summary.items() if not k.startswith("_")))
 

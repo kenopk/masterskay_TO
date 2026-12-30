@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MockApi, MemoryKV, DEMO_TEACHER } from "../../web/src/api/mock.ts";
+import { MockApi, MemoryKV, DEMO_TEACHER, SEED_PASSWORD } from "../../web/src/api/mock.ts";
 import { pwCheck, pwHash, resetToken, sha256hex } from "../../web/src/api/mock-server.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
@@ -25,11 +25,11 @@ before(() => {
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;
 
 test("демо: пароли — PBKDF2 с солью; старый SHA-256 из хранилища браузера ещё принимается", async () => {
-  const a = await pwHash("пароль-123"), b = await pwHash("пароль-123");
+  const a = await pwHash("Гайка-Шпиль-7"), b = await pwHash("Гайка-Шпиль-7");
   assert.match(a, /^pbkdf2\$\d+\$[0-9a-f]{32}\$[0-9a-f]{64}$/);
   assert.notEqual(a, b, "соль своя у каждого хеша");
-  assert.ok(await pwCheck("пароль-123", a));
-  assert.ok(!(await pwCheck("пароль-124", a)));
+  assert.ok(await pwCheck("Гайка-Шпиль-7", a));
+  assert.ok(!(await pwCheck("Гайка-Шпиль-8", a)));
   assert.ok(await pwCheck("старый", await sha256hex("старый")));
   assert.match(resetToken(), /^[A-Za-z0-9_-]{43}$/);
 });
@@ -52,12 +52,12 @@ test("§22 ссылка сброса: один раз, только хеш в х
   assert.equal((await api.resetInfo(r2.token)).login, st.login);
   await api.logout();
   await assert.rejects(api.resetPassword(r2.token, "123"), isErr("bad_request"));
-  const me = await api.resetPassword(r2.token, "новый-пароль-1");
+  const me = await api.resetPassword(r2.token, "Новый-Пароль-1");
   assert.equal(me.user.login, st.login);
   assert.equal(me.user.passwordFromTeacher, false);
   await assert.rejects(api.resetPassword(r2.token, "ещё-пароль-1"), isErr("reset_invalid"));   // одноразовая
   await api.logout();
-  await api.login(st.login, "новый-пароль-1");
+  await api.login(st.login, "Новый-Пароль-1");
   await assert.rejects(api.tResetLink(st.id), isErr("forbidden"));   // студент ссылки не выдаёт
   await api.logout();
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
@@ -77,7 +77,7 @@ test("§22 журнал подозрительных входов: промах�
   const st = (await api.tGroupTable("all", bank.chapters[0]!.id)).rows.find((r) => !r.student.blocked && r.student.login !== "student")!.student;
   await api.logout();
   for (let i = 0; i < 3; i++) await assert.rejects(api.login(st.login, "мимо-мимо"), isErr("bad_credentials"));
-  await api.login(st.login, "demo12345");
+  await api.login(st.login, SEED_PASSWORD);
   await assert.rejects(api.tSecurityLog("all"), isErr("forbidden"));
   await api.logout();
   await assert.rejects(api.login("нет-такого", "мимо"), isErr("bad_credentials"));

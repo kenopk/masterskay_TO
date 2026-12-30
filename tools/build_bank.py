@@ -289,6 +289,7 @@ class Build:
         self.pool_info: dict[str, dict] = {}    # задание с pool → сколько ручных / сгенерированных / фото
         self.kinds: dict[str, dict] = {}        # media/zone-kinds.json: база → словарь зон
         self.pinouts: dict[str, dict] = {}      # pinouts.json (МЕТОДИСТ): разъём → сетка, контакты, сигналы, источник
+        self.header_files: set[str] = set()     # правка 30.12: вырезки для шапок глав (content/media/…), копируются в dist/bank/media
 
     def err(self, where: str, msg: str) -> None:
         self.errors.append(f"ОШИБКА {where}: {msg}")
@@ -824,6 +825,120 @@ class Build:
             if not z.get("background") and z.get("status") not in poolmod.STATUS_RANK:
                 self.err(where, f"зона {z.get('id')}: status = draft | checked | verified")
 
+    # ---------- правка 30.12 (structure-round п. 4): предмет в крупной цифре шапки главы ----------
+    HEADER_FIT = {"x": (-1.0, 2.0, 0.30), "y": (-1.0, 1.0, -0.10), "h": (0.2, 3.0, 1.20), "rotate": (-180.0, 180.0, 0.0)}
+
+    def header_photo(self, where: str, hp) -> dict | None:
+        """chapter.json headerPhoto → публичный {src, fit{x,y,h,rotate,band?}, credit{title,author,license,licenseUrl?,sourceUrl?}}.
+        src — вырезка (PNG/WebP с прозрачностью) в content/media; credit — из photos.json (photo) и/или полей самого headerPhoto."""
+        if hp is None:
+            return None
+        if not isinstance(hp, dict):
+            self.err(where, "headerPhoto — объект")
+            return None
+        src = hp.get("src")
+        ph = self.photos.get(hp["photo"]) if hp.get("photo") else None
+        if hp.get("photo") and ph is None:
+            self.err(where, f"headerPhoto.photo {hp['photo']!r} нет в media/photos.json")
+        if not src and ph:
+            src = ph.get("file")
+        if isinstance(src, str) and src.startswith("content/media/"):   # путь как у аналитика — от корня app/
+            src = src[len("content/media/"):]
+        if not isinstance(src, str) or not re.fullmatch(r"[A-Za-z0-9_./-]+\.(png|webp|jpe?g)", src) or ".." in src or src.startswith("/"):
+            self.err(where, "headerPhoto.src — путь к файлу в content/media (png/webp/jpg, латиница, без ..)")
+            return None
+        if not (self.content / "media" / src).is_file():
+            self.err(where, f"headerPhoto: нет файла media/{src}")
+            return None
+        fit_in = dict(hp.get("fit") or {})
+        if "scale" in fit_in and "h" not in fit_in:   # «scale» из первого предложения на доске = h
+            fit_in["h"] = fit_in.pop("scale")
+        fit = {}
+        for k, (lo, hi, dflt) in self.HEADER_FIT.items():
+            v = fit_in.get(k, dflt)
+            if not isinstance(v, (int, float)) or not lo <= v <= hi:
+                self.err(where, f"headerPhoto.fit.{k} = {v!r}: число от {lo} до {hi}")
+                v = dflt
+            fit[k] = v
+        band = fit_in.get("band")
+        if band is not None:
+            if not (isinstance(band, list) and len(band) == 4 and all(isinstance(x, (int, float)) and 0 <= x <= 100 for x in band)):
+                self.err(where, "headerPhoto.fit.band — [верх, право, низ, лево] в % (0–100): полоса цифры поверх фото")
+            else:
+                fit["band"] = band
+        cr = dict((ph or {}).get("credit") or {})
+        for k in ("title", "author", "license", "licenseUrl", "sourceUrl"):
+            if hp.get(k):
+                cr[k] = hp[k]
+        if hp.get("caption"):
+            cr["title"] = hp["caption"]
+        if not cr.get("author") or not cr.get("license"):
+            self.err(where, "headerPhoto: нужны автор и лицензия (из photos.json или полями author/license)")
+        for k in ("licenseUrl", "sourceUrl"):
+            if cr.get(k) and not str(cr[k]).startswith("https://"):
+                self.err(where, f"headerPhoto.{k} — только https://")
+        self.header_files.add(src)
+        return {"src": f"media/{src}", "fit": fit,
+                "credit": {k: cr[k] for k in ("title", "author", "license", "licenseUrl", "sourceUrl") if cr.get(k)}}
+
+    # ---------- правка 30.12 (structure-round п. 1): работы главы слиты — карта переноса для миграции прогресса ----------
+    def merge_map(self, ch_dir: str, cid: str, wo_ids: list[str]) -> dict | None:
+        """chapter-N/moved.json (МЕТОДИСТ): {id?, workOrders{старая: новая}, tasks{"wo-a/id": "wo-b/id"}} → chapter.merge
+        (сервер и демо один раз архивируют прежние прохождения затронутых работ, см. CONTRACT §23)."""
+        rel = f"{ch_dir}/moved.json"
+        if not (self.content / rel).is_file():
+            return None
+        m = self.load(rel)
+        wos = m.get("workOrders") or {}
+        if not isinstance(wos, dict) or not wos:
+            self.err(rel, "workOrders — непустой объект {старая работа: новая}")
+            return None
+        for src, dst in wos.items():
+            if dst not in wo_ids:
+                self.err(rel, f"{src} → {dst}: работы {dst} нет в chapter.json")
+            if src in wo_ids and src != dst:
+                self.err(rel, f"{src} перенесена в {dst}, но всё ещё есть в chapter.json")
+        tasks = {}
+        for old, new in (m.get("tasks") or {}).items():
+            o = old if old.startswith(f"{cid}/") else f"{cid}/{old}"
+            n = new if new.startswith(f"{cid}/") else f"{cid}/{new}"
+            if o.split("/")[1] not in wos and o.split("/")[1] not in wo_ids:
+                self.err(rel, f"задание {old}: работы {o.split('/')[1]} нет ни в workOrders карты, ни в главе")
+            if n not in self.tasks:
+                self.err(rel, f"задание {old} → {new}: нет такого задания в банке")
+            elif n.split("/")[1] != wos.get(o.split("/")[1], o.split("/")[1]) and o.split("/")[1] in wos:
+                self.warn(rel, f"задание {old} → {new}: не в ту работу, что указана в workOrders")
+            tasks[o] = n
+        # «ничего не удаляя»: если файл старой работы ещё лежит, каждое его задание должно быть в карте
+        for src in wos:
+            f = self.content / ch_dir / f"{src}.json"
+            if src in wo_ids or not f.is_file():
+                continue
+            try:
+                old_ids = [t["id"] for t in json.loads(f.read_text(encoding="utf-8")).get("tasks", [])]
+            except (ValueError, KeyError, TypeError):
+                continue
+            miss = [i for i in old_ids if f"{cid}/{src}/{i}" not in tasks]
+            if miss:
+                self.warn(rel, f"{src}: {len(miss)} заданий без строки в карте переноса (первые: {', '.join(miss[:5])})")
+        # прежние номер и название работ (для строки истории в демо, где старого банка нет): из moved.json old{} или файла работы
+        old_info = {}
+        for src in wos:
+            o = dict((m.get("old") or {}).get(src) or {})
+            f = self.content / ch_dir / f"{src}.json"
+            if "title" not in o and src not in wo_ids and f.is_file():
+                try:
+                    o["title"] = json.loads(f.read_text(encoding="utf-8")).get("title")
+                except ValueError:
+                    pass
+            o = {k: str(v) for k, v in o.items() if k in ("no", "title") and v}
+            if o:
+                old_info[src] = o
+        mid = str(m.get("id") or "")
+        if not re.fullmatch(r"[A-Za-z0-9._-]{3,64}", mid):
+            mid = f"{cid}-merge-" + hashlib.sha256(json.dumps(wos, sort_keys=True).encode()).hexdigest()[:10]
+        return {"id": mid, "workOrders": wos, "tasks": tasks, **({"old": old_info} if old_info else {})}
+
     def run(self) -> dict:
         bank = self.load("bank.json")
         self.photos = self.load("media/photos.json").get("photos", {})
@@ -927,11 +1042,18 @@ class Build:
                         self.warn(f"{ch_dir}/oral.json", f"вопрос {q.get('id')}: нет задания {q['task']}")
                 self.oral[cid] = {"pick": int(oral.get("pick", 3)),
                                   "questions": [{k: q[k] for k in ("id", "task", "text") if k in q} for q in qs]}
+            extra = {}
+            hp = self.header_photo(f"{ch_dir}/chapter.json", ch.get("headerPhoto"))
+            if hp:
+                extra["headerPhoto"] = hp
+            mg = self.merge_map(ch_dir, cid, [w["id"] for w in wo_cards])
+            if mg:
+                extra["merge"] = mg
             chapters.append({"id": cid, "no": ch["no"], "title": ch["title"], "room": ch["room"],
                              "pk": ch["pk"], "sections": list(sections.values()),
                              # §12.6: черновая глава (плашка «Черновик на проверку») и просмотр без допуска
                              "draft": ch.get("draft") or None, "preview": bool(ch.get("preview")),
-                             "workOrders": wo_cards, **pools})
+                             "workOrders": wo_cards, **pools, **extra})
         lecture_chapters = self.build_lectures(bank, chapters)
         self.link_lectures(chapters)
         public_photos = {pid: {"id": pid, "src": f"media/{ph['file']}", "width": ph["width"],
@@ -984,6 +1106,9 @@ def main(argv=None) -> int:
     (out / "media").mkdir(exist_ok=True)
     for pid in b.used_photos:
         f = b.photos[pid]["file"]
+        shutil.copy2(Path(a.content) / "media" / f, out / "media" / f)
+    for f in sorted(b.header_files):   # правка 30.12: вырезки шапок глав
+        (out / "media" / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(Path(a.content) / "media" / f, out / "media" / f)
     print(f"банк {res['public']['bankVersion']}: заданий {len(b.tasks)}, фото {len(b.used_photos)}, лекций {len(b.lectures)}, "
           f"предупреждений {len(b.warnings)} → {out}")

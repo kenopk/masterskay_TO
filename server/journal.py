@@ -93,7 +93,26 @@ def cell_comment(m: dict, slot: dict, info: dict) -> str | None:
     lines.append(f"Последняя попытка: {dt(info.get('lastAt'), tz) or '—'}")
     if info.get("firstTryPct") is not None:
         lines.append(f"С первой попытки: {info['firstTryPct']} %" + (" · зачтена (80 %)" if info.get("locked") else ""))
+    lines += flag_lines(slot, info.get("flags"))
     return "\n".join(lines)
+
+
+# §25: флаги поведения в примечании к оценке работы (имена — как FLAG_META в web/src/ui/flags.ts; зеркало в xlsx.ts)
+FLAG_NAMES = {"copy": "Копировал", "tab_hidden": "Уходил со вкладки", "screenshot": "Возможный скриншот",
+              "paste": "Вставлял", "too_fast": "Слишком быстро", "too_fast_pin": "Быстро на распиновке",
+              "same_errors": "Одинаковые ошибки", "spray": "Отметки наугад", "two_devices": "Два устройства"}
+FLAG_NOS_MAX = 8   # номеров заданий в строке примечания, дальше «…»
+
+
+def flag_lines(slot: dict, flags: list) -> list[str]:
+    """«Флаг «Копировал»: 3 — 1.1, задания 4, 15, 22» (номера — как у студента; без места — «место неизвестно»)."""
+    out = []
+    for f in flags or []:
+        nos = f.get("nos") or []
+        where = (f"{slot['no']}, задани{'е' if len(nos) == 1 else 'я'} " + ", ".join(str(n) for n in nos[:FLAG_NOS_MAX])
+                 + (" …" if len(nos) > FLAG_NOS_MAX else "")) if nos else "место неизвестно"
+        out.append(f"Флаг «{FLAG_NAMES.get(f.get('kind'), f.get('kind'))}»: {f.get('n', 0)} — {where}")
+    return out
 
 
 def final_comment(m: dict, info: dict) -> str | None:
@@ -556,6 +575,8 @@ def build_model(con, chapters: list[dict], mp: dict, students: list[dict], tz_mi
         for e in con.execute(f"SELECT ea.user_id, x.chapter_id, COUNT(*) AS n FROM exam_attempt ea JOIN exam x ON x.id = ea.exam_id "
                              f"WHERE ea.user_id IN ({ph}) AND ea.finished_at IS NOT NULL GROUP BY ea.user_id, x.chapter_id", uids):
             exams[(e["user_id"], e["chapter_id"])] = e["n"]
+    from .flags import journal_flags
+    jf = journal_flags(con, uids)   # §25: (студент, работа) → [{kind, n, nos}]
     blank = bool(mp.get("blankNotStarted"))
     ch_by = {ch["id"]: ch for ch in chapters}
 
@@ -568,7 +589,8 @@ def build_model(con, chapters: list[dict], mp: dict, students: list[dict], tz_mi
         lock = c.get("lock") or {}
         return {"score": score, "status": st, "closedAt": c.get("closedAt") if st == "closed" else None, "answers": n,
                 "passes": passes, "lastAt": last, "firstTryPct": round(ftp) if ftp is not None else None,
-                "locked": bool(lock.get("locked")), "solved": c.get("correct", 0), "total": c.get("total", 0)}
+                "locked": bool(lock.get("locked")), "solved": c.get("correct", 0), "total": c.get("total", 0),
+                **({"flags": jf[(s["id"], slot["woId"])]} if (s["id"], slot["woId"]) in jf else {})}
 
     groups: dict = {}
     for s in students:

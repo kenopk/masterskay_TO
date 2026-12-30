@@ -2,9 +2,12 @@
 // Совпадение частей книги побайтно проверяют tests/server/test_journal.py и tests/web/journal.test.ts по общему
 // tests/fixtures/journal-golden.json. Формат — Office Open XML SpreadsheetML (ECMA-376); zip — без сжатия (метод 0, stored),
 // CRC-32 по ISO 3309. Только стандартные возможности браузера/Node (TextEncoder, Uint8Array).
+import { flagLines } from "./flags.ts";
+import type { JournalFlag } from "./flags.ts";
 
 export type JInfo = { score: number | null; status?: string; closedAt?: string | null; answers?: number; passes?: number; lastAt?: string | null;
-  firstTryPct?: number | null; locked?: boolean; solved?: number; total?: number };
+  firstTryPct?: number | null; locked?: boolean; solved?: number; total?: number;
+  /** §25: флаги по видам с номерами заданий (как у студента) */ flags?: JournalFlag[] };
 export type JFinalPart = { chapter: string; no: number; title?: string; scorePct: number | null; passed?: boolean; at?: string | null; attempts?: number };
 export type JStudent = { name: string; pr: Record<string, JInfo>; lab: Record<string, JInfo>; final?: { score: number | null; parts: JFinalPart[] } };
 export type JSlot = { woId: string; no: string; title: string; chapter: string; chapterTitle?: string } | null;
@@ -55,6 +58,7 @@ function cellComment(m: JournalModel, slot: NonNullable<JSlot>, info: JInfo | un
   lines.push(`Попыток (ответов): ${info.answers ?? 0}; прохождений: ${info.passes ?? 0}`);
   lines.push(`Последняя попытка: ${dt(info.lastAt, tz) || "—"}`);
   if (info.firstTryPct != null) lines.push(`С первой попытки: ${info.firstTryPct} %` + (info.locked ? " · зачтена (80 %)" : ""));
+  lines.push(...flagLines(slot.no, info.flags));   // §25
   return lines.join("\n");
 }
 function finalComment(m: JournalModel, info: JStudent["final"]): string | null {

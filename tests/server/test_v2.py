@@ -92,19 +92,19 @@ class Card(Base):
         self.assertNotIn("teacher_pw", [r[1] for r in self.w.q("PRAGMA table_info(user)")])
         self.assertEqual(acc["history"][0]["text"], "Создан преподавателем")
         # свой пароль преподавателя: хеш, в ответе пароля нет
-        r = self.t.ok("POST", f"/api/t/students/{self.sid}/password", {"password": "ключ-2026"})
+        r = self.t.ok("POST", f"/api/t/students/{self.sid}/password", {"password": "Ключ-2026!"})
         self.assertNotIn("password", {k for k in r if k != "account"})
-        self.assertNotIn("ключ-2026", json.dumps(r, ensure_ascii=False))
+        self.assertNotIn("Ключ-2026!", json.dumps(r, ensure_ascii=False))
         st, js = self.t.post(f"/api/t/students/{self.sid}/password", {"password": "short"})
         self.assertEqual((st, js["error"]["field"]), (400, "password"))
         st, js = self.t.post(f"/api/t/students/{self.sid}/password", {})   # сгенерированного больше нет
         self.assertEqual((st, js["error"]["field"]), (400, "password"))
         row = self.w.q("SELECT pw_hash FROM user WHERE id = ?", self.sid)[0]
         self.assertTrue(row["pw_hash"].startswith("scrypt$"))
-        self.assertTrue(security.verify_password("ключ-2026", row["pw_hash"]))
+        self.assertTrue(security.verify_password("Ключ-2026!", row["pw_hash"]))
         dump = "\n".join(str(tuple(r)) for t in ("user", "audit_log", "password_reset", "session")
                          for r in self.w.q(f"SELECT * FROM {t}"))
-        self.assertNotIn("ключ-2026", dump)
+        self.assertNotIn("Ключ-2026!", dump)
         self.assertNotIn(self.temp, dump)
         # чужой преподаватель карточку и пароль не видит
         t2 = self.teacher("sidorova")
@@ -113,14 +113,14 @@ class Card(Base):
         self.assertEqual(t2.post(f"/api/t/students/{self.sid}/reset-link")[0], 404)
         # студент входит паролем от преподавателя, ему предлагают сменить
         s = Client()
-        js = s.post("/api/auth/login", {"login": "elkina", "password": "ключ-2026"})[1]
+        js = s.post("/api/auth/login", {"login": "elkina", "password": "Ключ-2026!"})[1]
         self.assertTrue(js["user"]["passwordFromTeacher"])
-        s.ok("POST", "/api/auth/change-password", {"oldPassword": "ключ-2026", "newPassword": "мой-секрет-1"})
+        s.ok("POST", "/api/auth/change-password", {"oldPassword": "Ключ-2026!", "newPassword": "Мой-Секрет-1"})
         acc = self.t.ok("GET", f"/api/t/students/{self.sid}")["account"]
         self.assertEqual(acc["password"], {"source": "student", "setAt": None, "setBy": None, "resetLink": None})
         row = self.w.q("SELECT pw_hash FROM user WHERE id = ?", self.sid)[0]
-        self.assertTrue(security.verify_password("мой-секрет-1", row["pw_hash"]))
-        self.assertNotIn("мой-секрет-1", json.dumps(acc, ensure_ascii=False))
+        self.assertTrue(security.verify_password("Мой-Секрет-1", row["pw_hash"]))
+        self.assertNotIn("Мой-Секрет-1", json.dumps(acc, ensure_ascii=False))
         self.assertIn("Сменил пароль сам", [h["text"] for h in acc["history"]])
         # самостоятельная регистрация — пароль студента
         register("53-55", "orlov", "Орлов", "Иван")

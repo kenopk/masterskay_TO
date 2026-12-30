@@ -17,10 +17,12 @@ from urllib.parse import quote
 
 from . import bank as bankmod
 from . import guard, security, settings
-from .auth import (audit, create_student, end_sessions, login_conflict, login_taken, person_name, require_group,
+from .auth import (audit, check_new_password, create_student, end_sessions, login_conflict, login_taken, name_part,
+                   person_name, user_names, require_group,
                    require_staff, require_student_of_mine, teacher_group_ids, ONLINE_MIN)
 from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, check_login, forbidden, id_list, iso,
                    local_str, ms_between, not_found, now, now_dt, opt_str, parse_iso, req_str, search_norm)
+from . import flags as flagsmod
 from . import checks12, config, locks, photos, timing  # checks12 — раунд B 30.12
 from .play import (CROCKFORD, act_code, act_json, code_hash, exam_result, exam_summary, norm_code,
                    recompute_progress, settle_exams, wo_card)
@@ -223,13 +225,7 @@ def _task_stat(con, lst: list) -> dict:
 
 def flag_kind(b, kind: str, task_key: str | None) -> str:
     """Вид флага для кабинета: too_fast на распиновке (движок pinout) — отдельный вид too_fast_pin (раунд C, свой цвет)."""
-    if kind == "too_fast" and task_key and task_key in b.tasks:
-        try:
-            if b.task(task_key).get("engine") == "pinout":
-                return "too_fast_pin"
-        except (KeyError, TypeError):
-            pass
-    return kind
+    return flagsmod.view_kind(b, kind, task_key)
 
 
 def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] | None = None,
@@ -445,10 +441,7 @@ def student(req: Request):
                          f"WHERE a.user_id = ? AND a.answered_at IS NOT NULL{sql_s} ORDER BY a.id",
                          [s["id"]] + args_s):
         attempts.append(_attempt_row(bankmod.by_id(con, a["bank_version_id"]), a, a["mode"]))
-    bk = bankmod.current(con)
-    flags = [{"kind": flag_kind(bk, f["kind"], f["task_key"]), "at": f["at"], "count": f["count"], "attemptId": f["attempt_id"]}
-             for f in con.execute("SELECT f.*, a.task_key FROM flag f LEFT JOIN attempt a ON a.id = f.attempt_id "
-                                  "WHERE f.user_id = ? ORDER BY f.at DESC, f.id DESC LIMIT 500", (s["id"],))]
+    flags = flagsmod.flag_rows(con, s["id"])   # §25: у каждого флага — место (работа · задание) и попытка для ссылки
     ex = exam_summary(con, s["id"], ch["id"])
     return 200, {"student": {"id": s["id"], "login": s["login"], "name": _name(s),
                              "variant": bankmod.student_variant(con, s, ch["id"])},
@@ -456,7 +449,8 @@ def student(req: Request):
                  "group": {"id": g["id"], "name": g["name"]}, "blocked": s["blocked_at"] is not None,
                  "lastLoginAt": s["last_login_at"], "completedAt": ex["completedAt"],
                  "workOrders": [wo_card(con, b, s["id"], w) for w in ch["workOrders"]],
-                 "attempts": attempts, "flags": flags, "exams": [exam_result(con, r) for r in ex["rows"]],
+                 "attempts": attempts, "flags": flags, "flagCounts": flagsmod.counts(con, s["id"]),
+                 "exams": [exam_result(con, r) for r in ex["rows"]],
                  "times": {k[1]: v for k, v in work_times(con, [s["id"]], ch).items()},   # §13.2
                  "photos": photos.stats(con, s["id"]),                                   # §14.1: счётчик «повтор фото»
                  "scope": _public_scope(sc)}
@@ -466,8 +460,8 @@ def attempt(req: Request):
     from .play import _zones_for
     require_staff(req)
     con = req.con
-    a = con.execute("SELECT a.*, r.mode, r.bank_version_id, r.pass_no FROM attempt a JOIN run r ON r.id = a.run_id WHERE a.id = ?",
-                    (req.int_param("attemptId"),)).fetchone()
+    a = con.execute("SELECT a.*, r.mode, r.bank_version_id, r.pass_no, r.work_order_id, r.chapter_id FROM attempt a "
+                    "JOIN run r ON r.id = a.run_id WHERE a.id = ?", (req.int_param("attemptId"),)).fetchone()
     if not a:
         raise not_found("Нет такой попытки")
     require_student_of_mine(req, a["user_id"])
@@ -499,7 +493,8 @@ def attempt(req: Request):
                       (a["user_id"], a["id"])).fetchone()[0]
     pub = item["public"]
     detail = {**_attempt_row(b, a, a["mode"]),
-              "task": {"key": t["key"], "no": a["queue_pos"] + 1, "of": None, "type": t["type"], "engine": t["engine"],
+              "task": {"key": t["key"], "no": flagsmod.slot_no(con, a["run_id"], a["task_key"]) or a["queue_pos"] + 1,
+                       "of": None, "type": t["type"], "engine": t["engine"],
                        "level": t.get("level", ""), "pk": t.get("pk", []), "title": pub.get("title") or t["title"],
                        "sub": pub.get("sub", t.get("sub"))},
               "photo": b.photo_view(item["photo"]), "zones": zone_out, "payload": pub["payload"],
@@ -507,7 +502,12 @@ def attempt(req: Request):
               "marks": json.loads(a["marks_json"]) if a["marks_json"] else None,
               "inspected": json.loads(a["inspected_json"] or "[]"),
               "actions": actions, "neighbors": {"prevId": prev, "nextId": nxt}}
-    detail["task"]["of"] = con.execute("SELECT COUNT(*) FROM queue WHERE run_id = ?", (a["run_id"],)).fetchone()[0]
+    detail["task"]["of"] = con.execute("SELECT COUNT(DISTINCT task_key) FROM queue WHERE run_id = ?", (a["run_id"],)).fetchone()[0]
+    # §25: где это было (как у флагов) — «1.1 · задание 15»; есть ли ответ (по ссылке с флага можно открыть и неотвеченную)
+    w = b.wo.get(a["work_order_id"]) if "work_order_id" in a.keys() else None
+    detail["place"] = flagsmod.place_label(a["mode"], str(w["no"]) if w else None, flagsmod.ch_number(b, a["chapter_id"]),
+                                           detail["task"]["no"], a["pass_no"] or 1)
+    detail["answered"] = a["answered_at"] is not None
     return 200, {"attempt": detail}
 
 
@@ -669,8 +669,19 @@ HISTORY_ACTIONS = {"register": "Зарегистрировался", "student_cr
                    "reset_link_issued": "Выдана ссылка сброса пароля", "reset_link_used": "Пароль сброшен по ссылке",
                    "change_password": "Сменил пароль сам", "student_update": "Данные изменены преподавателем",
                    "grade_set": "Итоговая оценка", "set_variant": "Вариант назначен", "set_login": "Логин изменён",
-                   "wo_reopen": "Работа открыта снова",
+                   "wo_reopen": "Работа открыта снова", "wo_merge": "Работы главы объединены",
                    "student_deleted": "Удалён в корзину", "student_restored": "Восстановлен из корзины"}
+
+
+def merge_text(d: dict) -> str:
+    """Правка 30.12 (§23.1): строка истории «работы объединены» — что было закрыто и зачтено до слияния (зеркало mergeText демо)."""
+    parts = []
+    for w in d.get("works") or []:
+        st = (f"закрыта {w['firstTryPct']} %" if w.get("firstTryPct") is not None else "закрыта") if w.get("status") == "closed" else "начата"
+        if w.get("locked"):
+            st += ", зачтена 80 %"
+        parts.append(f"{w.get('no') or w.get('workOrder')} {st}")
+    return "Работы главы объединены — прежние прохождения в архиве" + (f" ({'; '.join(parts)})" if parts else "")
 
 
 def account_json(con, s) -> dict:
@@ -685,7 +696,8 @@ def account_json(con, s) -> dict:
                          f"{_in(list(HISTORY_ACTIONS))} ORDER BY a.id DESC LIMIT 30",
                          [f"user:{s['id']}"] + list(HISTORY_ACTIONS)):
         d = json.loads(a["details_json"]) if a["details_json"] else {}
-        hist.append({"at": a["at"], "action": a["action"], "text": HISTORY_ACTIONS[a["action"]],
+        hist.append({"at": a["at"], "action": a["action"],
+                     "text": merge_text(d) if a["action"] == "wo_merge" else HISTORY_ACTIONS[a["action"]],
                      "by": _fio(a) if a["last_name"] and a["actor_id"] != s["id"] else None,
                      "fields": d.get("fields")})
     return {"id": s["id"], "login": s["login"], "name": _name(s),
@@ -714,8 +726,7 @@ def set_password(req: Request):
     pw = req.json().get("password")
     if not isinstance(pw, str) or not pw:
         raise bad("Введите пароль или выдайте ссылку сброса", field="password")
-    if not (8 <= len(pw) <= security.MAX_PASSWORD) or pw != pw.strip():
-        raise bad("Пароль — от 8 до 1024 символов, без пробелов по краям", field="password")
+    check_new_password(pw, "password", login=s["login"], names=user_names(s))   # §24: то же правило, что у студента
     con.execute("UPDATE user SET pw_hash = ?, must_change_pw = 0, failed_logins = 0, locked_until = NULL, fails_streak = 0, "
                 "teacher_pw_by = ?, teacher_pw_at = ? WHERE id = ?", (security.hash_password(pw), u["id"], now(), s["id"]))
     con.execute("DELETE FROM password_reset WHERE user_id = ?", (s["id"],))
@@ -819,12 +830,12 @@ def update_student(req: Request):
     details: dict = {}
     for key, col, label in (("last", "last_name", "Фамилия"), ("first", "first_name", "Имя")):
         if key in body:
-            v = req_str(body, key, max_len=60, field=f"name.{key}", label=label)
+            v = name_part(body, key, f"name.{key}", label)   # §24: только буквы, пробел, дефис, апостроф
             if v != s[col]:
                 sets[col] = v
                 changed.append(key)
     if "middle" in body:
-        v = opt_str(body, "middle", max_len=60, field="name.middle", label="Отчество")
+        v = name_part(body, "middle", "name.middle", "Отчество", required=False)
         if v != s["middle_name"]:
             sets["middle_name"] = v
             changed.append("middle")
@@ -915,7 +926,7 @@ def add_students(req: Request):
             raise bad("студент — объект", field=f"students.{i}")
         last, first, middle = person_name(st, f"students.{i}.")
         lg = check_login(st["login"], f"students.{i}.login") if st.get("login") else make_login(con, last, first, middle)
-        tmp = security.temp_password()
+        tmp = security.temp_password(login=lg, names=(last, first, middle))
         uid = create_student(con, gid, lg, last, first, middle, tmp, teacher_id=u["id"])
         audit(con, u["id"], "student_created", f"user:{uid}")
         created.append({"id": uid, "login": lg, "tempPassword": tmp})
@@ -1177,7 +1188,8 @@ def coincidences(req: Request):
     groups: dict = {}
     waves: dict = {}
     for f in con.execute(f"SELECT f.*, a.task_key, a.instance_no, a.answer_sig, a.response_json, a.marks_json, a.answered_at, "
-                         f"r.bank_version_id, r.mode, s.last_name, s.first_name, s.middle_name, s.login, g.name AS gname "
+                         f"r.bank_version_id, r.mode, r.work_order_id AS r_wo, r.chapter_id AS r_ch, r.pass_no AS r_pass, s.last_name, s.first_name, s.middle_name, "
+                         f"s.login, g.name AS gname "
                          f"FROM flag f JOIN attempt a ON a.id = f.attempt_id JOIN run r ON r.id = a.run_id "
                          f"JOIN user s ON s.id = f.user_id JOIN study_group g ON g.id = s.group_id "
                          f"WHERE f.kind = 'same_errors' AND s.group_id IN {_in(gids)} AND s.deleted_at IS NULL "
@@ -1202,8 +1214,12 @@ def coincidences(req: Request):
             g["label"] = f"{'Работа ' + w['no'] + ' · ' if w else ''}№{t['no']} {bankmod.plain_rich(t['title'])}"
             g["answer"] = answer_text(bb, t, item, json.loads(f["response_json"]) if f["response_json"] else None,
                                       json.loads(f["marks_json"]) if f["marks_json"] else None)
+            pw = bb.wo.get(f["r_wo"]) if f["r_wo"] else None
             g["students"][f["user_id"]] = {"id": f["user_id"], "login": f["login"], "name": _name(f), "at": f["answered_at"],
-                                           "attemptId": f["attempt_id"]}
+                                           "attemptId": f["attempt_id"],
+                                           "place": flagsmod.place_label(f["mode"], str(pw["no"]) if pw else None,
+                                                                         flagsmod.ch_number(bb, f["r_ch"]), f["task_no"],
+                                                                         f["r_pass"] or 1)}
         g["first"] = min(g["first"], f["answered_at"])
         g["last"] = max(g["last"], f["answered_at"])
     rows = [{**{k: v for k, v in g.items() if k != "students"}, "students": sorted(g["students"].values(), key=lambda x: x["at"]),

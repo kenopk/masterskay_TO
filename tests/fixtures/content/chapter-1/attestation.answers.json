@@ -1,0 +1,33 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "attestation",
+ "answers": {
+  "a1": {
+   "a": {
+    "number": {
+     "value": 104,
+     "tol": 0.5
+    },
+    "errors": {
+     "0,1": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
+    },
+    "defaultError": "E-UART-BITTIME",
+    "okText": "Верно. 1 / 9600 с ≈ 104 мкс."
+   }
+  },
+  "a2": {
+   "a": {
+    "correct": [
+     "o1"
+    ],
+    "errors": {
+     "o2": "E-I2C-ADDR",
+     "o3": "E-I2C-ADDR",
+     "o4": "E-I2C-ADDR"
+    },
+    "okText": "Верно. Адреса на шине должны различаться: поменяй адрес перемычкой или поставь мультиплексор."
+   }
+  }
+ }
+}

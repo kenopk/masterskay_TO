@@ -1,0 +1,10 @@
+node_modules/
+build/
+dist/
+var/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+content/photos/_check/

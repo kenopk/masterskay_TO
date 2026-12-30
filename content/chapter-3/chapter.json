@@ -1,0 +1,25 @@
+{
+ "$schema": "../schema/chapter.schema.json",
+ "id": "ch3",
+ "no": 3,
+ "title": "Серверы, сети, ЦОД",
+ "room": "Серверная",
+ "pk": [
+  "ПК 3.1"
+ ],
+ "draft": "черновик на проверку заказчика",
+ "preview": true,
+ "sections": [
+  {
+   "id": "3.1",
+   "title": "Архитектура и устройство сервера",
+   "lecture": {
+    "label": "Лекция 3.1",
+    "url": null
+   }
+  }
+ ],
+ "workOrders": [
+  "wo-3.1.json"
+ ]
+}

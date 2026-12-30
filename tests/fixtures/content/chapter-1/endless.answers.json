@@ -1,0 +1,94 @@
+{
+ "$schema": "../schema/answers.schema.json",
+ "for": "endless",
+ "answers": {
+  "q1": {
+   "a": {
+    "correct": [
+     "lga1700"
+    ],
+    "errors": {
+     "lga1851": "E-SOCK-GEN",
+     "lga1200": "E-SOCK-GEN",
+     "am5": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Core 12–14 поколения: сокет LGA1700."
+   }
+  },
+  "q2": {
+   "a": {
+    "correct": [
+     "lga1851"
+    ],
+    "errors": {
+     "lga1700": "E-SOCK-ARL",
+     "am4": "E-SOCK-GEN",
+     "am5": "E-SOCK-GEN"
+    },
+    "okText": "Верно. Core Ultra 200S: LGA1851."
+   }
+  },
+  "q3": {
+   "a": {
+    "number": {
+     "value": 1718,
+     "tol": 0
+    },
+    "errors": {
+     "1331": "E-SOCK-PINS"
+    },
+    "defaultError": "E-SOCK-PINS",
+    "okText": "Верно. AM5: сокет LGA на 1718 контактов."
+   }
+  },
+  "q4": {
+   "a": {
+    "correct": [
+     "cpu"
+    ],
+    "errors": {
+     "nb": "E-MC-NB",
+     "pch": "E-CHIPSET"
+    },
+    "okText": "Верно. Контроллер памяти встроен в процессор."
+   }
+  },
+  "q5": {
+   "a": {
+    "correct": [
+     "l3"
+    ],
+    "errors": {
+     "l1": "E-CACHE-LEVEL",
+     "l2": "E-CACHE-LEVEL",
+     "none": "E-CACHE-LEVEL"
+    },
+    "okText": "Верно. L3 общий для всех ядер."
+   }
+  },
+  "q6": {
+   "a": {
+    "text": [
+     "pch",
+     "platform controller hub"
+    ],
+    "errors": {
+     "mch": "E-CHIPSET",
+     "ich": "E-CHIPSET"
+    },
+    "okText": "Верно. PCH: Platform Controller Hub."
+   }
+  },
+  "q7": {
+   "a": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3"
+    },
+    "defaultError": "E-IFACE-ID",
+    "okText": "Верно."
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pool.schema.json",
+ "title": "Пул: бесконечный тест или аттестация главы",
+ "type": "object",
+ "required": ["id", "kind", "items"],
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"enum": ["endless", "attestation"]},
+  "kind": {"enum": ["endless", "attestation"]},
+  "roundSize": {"type": "integer", "minimum": 1, "description": "endless: вопросов в раунде"},
+  "size": {"type": "integer", "minimum": 1, "description": "attestation: заданий (по умолчанию 20)"},
+  "passPct": {"type": "integer", "minimum": 1, "maximum": 100},
+  "items": {
+   "type": "array",
+   "items": {"oneOf": [
+    {"$ref": "task.schema.json"},
+    {"type": "object", "required": ["ref"], "properties": {"ref": {"type": "string", "pattern": "^wo-[0-9.]+/t[0-9]+$"}}, "additionalProperties": false}
+   ]}
+  }
+ },
+ "additionalProperties": false
+}

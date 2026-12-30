@@ -1,0 +1,2258 @@
+{
+ "$comment": "Распиновки разъёмов ПК (МЕТОДИСТ, 29.12.2026). Только из спецификаций и даташитов, источник у каждого разъёма; выписки — research/metodist/pinouts-sources.md. Генерирует research/metodist/round4/pinouts_data.py — правь там.",
+ "connectors": {
+  "atx24": {
+   "name": "ATX 24-pin (20+4) — основной разъём питания платы",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 12
+   },
+   "latch": "top",
+   "pins": [
+    {
+     "no": 24,
+     "row": 0,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 23,
+     "row": 0,
+     "col": 1,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 22,
+     "row": 0,
+     "col": 2,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 21,
+     "row": 0,
+     "col": 3,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 20,
+     "row": 0,
+     "col": 4,
+     "signal": "RES"
+    },
+    {
+     "no": 19,
+     "row": 0,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 18,
+     "row": 0,
+     "col": 6,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 17,
+     "row": 0,
+     "col": 7,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 16,
+     "row": 0,
+     "col": 8,
+     "signal": "PS_ON",
+     "color": "green"
+    },
+    {
+     "no": 15,
+     "row": 0,
+     "col": 9,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 14,
+     "row": 0,
+     "col": 10,
+     "signal": "-12V",
+     "color": "blue"
+    },
+    {
+     "no": 13,
+     "row": 0,
+     "col": 11,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 0,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 11,
+     "row": 1,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 2,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 3,
+     "signal": "+5VSB",
+     "color": "purple"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 4,
+     "signal": "PWR_OK",
+     "color": "gray"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 6,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 5,
+     "row": 1,
+     "col": 7,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 8,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 9,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 10,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 11,
+     "signal": "+3.3V",
+     "color": "orange"
+    }
+   ],
+   "signals": {
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "-12V": {
+     "text": "−12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "PS_ON": {
+     "text": "PS_ON# (включение БП)",
+     "kind": "pson"
+    },
+    "PWR_OK": {
+     "text": "PWR_OK (питание в норме)",
+     "kind": "signal"
+    },
+    "+5VSB": {
+     "text": "+5VSB (дежурное питание)",
+     "kind": "standby"
+    },
+    "RES": {
+     "text": "не используется (Reserved)",
+     "kind": "nc"
+    },
+    "-5V": {
+     "text": "−5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "-5V"
+   ],
+   "short": [
+    {
+     "a": "pson",
+     "b": "ground",
+     "result": "start",
+     "text": "БП запустился: вентилятор закрутился, на выходах появились +12 В, +5 В и +3,3 В. PS_ON# (зелёный) замкнут на COM (чёрный) — сигнал активен низким уровнем. Так проверяют блок без платы."
+    },
+    {
+     "a": "pson",
+     "b": "standby",
+     "result": "nothing",
+     "text": "Ничего не произошло: на PS_ON# остался высокий уровень, а БП включается только низким (замыканием на COM)."
+    },
+    {
+     "a": "pson",
+     "b": "power",
+     "result": "nothing",
+     "text": "PS_ON# замкнут не на землю, а на линию питания. Так проверку не делают: пока БП выключен, эти линии без напряжения, а после включения на PS_ON# придёт напряжение. Нужен контакт COM."
+    },
+    {
+     "a": "pson",
+     "b": "signal",
+     "result": "nothing",
+     "text": "PWR_OK — выход сигнала «питание в норме», а не земля. Так проверку не делают. PS_ON# замыкают на COM."
+    },
+    {
+     "a": "standby",
+     "b": "ground",
+     "result": "short",
+     "text": "Короткое замыкание дежурного питания +5VSB на землю! +5VSB есть всегда, пока БП в розетке. Так делать нельзя."
+    },
+    {
+     "a": "standby",
+     "b": "power",
+     "result": "short",
+     "text": "Замыкание дежурного питания +5VSB на линию питания! Так делать нельзя."
+    },
+    {
+     "a": "power",
+     "b": "ground",
+     "result": "short",
+     "text": "Короткое замыкание линии питания на землю! Пока блок в дежурном режиме, линия без напряжения, но как только БП включится — сработает защита от КЗ и блок отключится. Так делать нельзя."
+    },
+    {
+     "a": "power",
+     "b": "power",
+     "result": "short",
+     "text": "Короткое замыкание двух разных линий питания! При включении БП сработает защита от КЗ. Так делать нельзя."
+    },
+    {
+     "a": "signal",
+     "b": "ground",
+     "result": "nothing",
+     "text": "Ничего не произошло: PWR_OK — выход блока, его замыкание на землю БП не включает."
+    }
+   ],
+   "facts": {
+    "pins": 24,
+    "voltages": "+3,3 В, +5 В, +12 В, −12 В, +5VSB",
+    "where": "правый край платы, рядом со слотами памяти"
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.1, табл. 5-1 «Main Power Connector Pin-Out», с. 49 (по копии manualslib), цвета — та же таблица",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Контакт 13 — +3,3 В и провод обратной связи (sense, коричневый). Контакт 20 в ATX 3 — Reserved (NC); в старых БП там был −5 В. Расположение контактов и защёлка — по рисунку ATX_PWR1 в руководстве MSI MAG B550 TOMAHAWK, с. 33."
+   }
+  },
+  "atx20": {
+   "name": "ATX 20-pin — основной разъём питания старой платы",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 10
+   },
+   "latch": "top",
+   "pins": [
+    {
+     "no": 20,
+     "row": 0,
+     "col": 0,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 19,
+     "row": 0,
+     "col": 1,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 18,
+     "row": 0,
+     "col": 2,
+     "signal": "RES"
+    },
+    {
+     "no": 17,
+     "row": 0,
+     "col": 3,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 16,
+     "row": 0,
+     "col": 4,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 15,
+     "row": 0,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 14,
+     "row": 0,
+     "col": 6,
+     "signal": "PS_ON",
+     "color": "green"
+    },
+    {
+     "no": 13,
+     "row": 0,
+     "col": 7,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 12,
+     "row": 0,
+     "col": 8,
+     "signal": "-12V",
+     "color": "blue"
+    },
+    {
+     "no": 11,
+     "row": 0,
+     "col": 9,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 0,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 1,
+     "signal": "+5VSB",
+     "color": "purple"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 2,
+     "signal": "PWR_OK",
+     "color": "gray"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 3,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 4,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 5,
+     "row": 1,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 6,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 7,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 8,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 9,
+     "signal": "+3.3V",
+     "color": "orange"
+    }
+   ],
+   "signals": {
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "-12V": {
+     "text": "−12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "PS_ON": {
+     "text": "PS_ON# (включение БП)",
+     "kind": "pson"
+    },
+    "PWR_OK": {
+     "text": "PWR_OK (питание в норме)",
+     "kind": "signal"
+    },
+    "+5VSB": {
+     "text": "+5VSB (дежурное питание)",
+     "kind": "standby"
+    },
+    "RES": {
+     "text": "не используется (Reserved)",
+     "kind": "nc"
+    },
+    "-5V": {
+     "text": "−5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "-5V"
+   ],
+   "short": [
+    {
+     "a": "pson",
+     "b": "ground",
+     "result": "start",
+     "text": "БП запустился: вентилятор закрутился, на выходах появились +12 В, +5 В и +3,3 В. PS_ON# (зелёный) замкнут на COM (чёрный) — сигнал активен низким уровнем. Так проверяют блок без платы."
+    },
+    {
+     "a": "pson",
+     "b": "standby",
+     "result": "nothing",
+     "text": "Ничего не произошло: на PS_ON# остался высокий уровень, а БП включается только низким (замыканием на COM)."
+    },
+    {
+     "a": "pson",
+     "b": "power",
+     "result": "nothing",
+     "text": "PS_ON# замкнут не на землю, а на линию питания. Так проверку не делают: пока БП выключен, эти линии без напряжения, а после включения на PS_ON# придёт напряжение. Нужен контакт COM."
+    },
+    {
+     "a": "pson",
+     "b": "signal",
+     "result": "nothing",
+     "text": "PWR_OK — выход сигнала «питание в норме», а не земля. Так проверку не делают. PS_ON# замыкают на COM."
+    },
+    {
+     "a": "standby",
+     "b": "ground",
+     "result": "short",
+     "text": "Короткое замыкание дежурного питания +5VSB на землю! +5VSB есть всегда, пока БП в розетке. Так делать нельзя."
+    },
+    {
+     "a": "standby",
+     "b": "power",
+     "result": "short",
+     "text": "Замыкание дежурного питания +5VSB на линию питания! Так делать нельзя."
+    },
+    {
+     "a": "power",
+     "b": "ground",
+     "result": "short",
+     "text": "Короткое замыкание линии питания на землю! Пока блок в дежурном режиме, линия без напряжения, но как только БП включится — сработает защита от КЗ и блок отключится. Так делать нельзя."
+    },
+    {
+     "a": "power",
+     "b": "power",
+     "result": "short",
+     "text": "Короткое замыкание двух разных линий питания! При включении БП сработает защита от КЗ. Так делать нельзя."
+    },
+    {
+     "a": "signal",
+     "b": "ground",
+     "result": "nothing",
+     "text": "Ничего не произошло: PWR_OK — выход блока, его замыкание на землю БП не включает."
+    }
+   ],
+   "facts": {
+    "pins": 20
+   },
+   "source": {
+    "title": "Intel, ATX12V Power Supply Design Guide, Version 1.3 (апрель 2003); разд. 4.5.1 «ATX Main Power Connector», с. 30",
+    "url": "https://ftp.unpad.ac.id/orari/orari-diklat/teknik/homebrew/power-supply-switching/developer_specs_ATX12V_1_3dg.pdf",
+    "note": "Контакт 18 в ATX12V 1.3 — Reserved (раньше −5 В). Ряды и защёлка показаны так же, как у 24-pin (тот же тип разъёма Mini-Fit Jr.), отдельного рисунка в источнике нет."
+   }
+  },
+  "eps8": {
+   "name": "EPS12V 8-pin (4+4) — питание процессора",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 4
+   },
+   "latch": "top",
+   "pins": [
+    {
+     "no": 8,
+     "row": 0,
+     "col": 0,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 2,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 3,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 1,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 2,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 3,
+     "signal": "COM",
+     "color": "black"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 8,
+    "voltages": "+12 В",
+    "where": "верхний левый угол платы, у радиатора VRM"
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.5, табл. 5-9 «+12 V Power 8 pin Connector Pin-Out», с. 56 (по копии manualslib)",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Расположение и защёлка — по рисунку CPU_PWR1 в руководстве MSI MAG B550 TOMAHAWK, с. 33."
+   }
+  },
+  "eps4": {
+   "name": "ATX12V 4-pin (P4) — питание процессора на старых платах",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 2
+   },
+   "latch": "top",
+   "pins": [
+    {
+     "no": 4,
+     "row": 0,
+     "col": 0,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 1,
+     "signal": "COM",
+     "color": "black"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 4
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.5, табл. 5-8 «+12 V Power 4 pin Connector Pin-out», с. 55 (по копии manualslib); то же — ATX12V 1.3, разд. 4.5.2",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Ряды показаны по аналогии с 8-pin (половина 4+4), отдельного рисунка в источнике нет."
+   }
+  },
+  "pcie6": {
+   "name": "PCIe 6-pin — дополнительное питание видеокарты (75 Вт)",
+   "view": "Схема: номера и сигналы — по таблице спецификации, ряды показаны условно",
+   "grid": {
+    "rows": 2,
+    "cols": 3
+   },
+   "pins": [
+    {
+     "no": 6,
+     "row": 0,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 1,
+     "signal": "SENSE",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 2,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 0,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 2,
+     "signal": "+12V",
+     "color": "yellow"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "SENSE": {
+     "text": "Sense (определение кабеля)",
+     "kind": "sense"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 6,
+    "watts": 75
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.4, табл. 5-4 «PCIe 2x3 Auxiliary Power Connector Pin Assignment (75 Watts)», с. 51",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Ряд 1–3 и ряд 4–6 показаны условно; сторона защёлки в таблице не указана."
+   }
+  },
+  "pcie8": {
+   "name": "PCIe 8-pin (6+2) — дополнительное питание видеокарты (150 Вт)",
+   "view": "Схема: номера и сигналы — по таблице спецификации, ряды показаны условно",
+   "grid": {
+    "rows": 2,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 8,
+     "row": 0,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 1,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 2,
+     "signal": "SENSE0",
+     "color": "black"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 3,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 0,
+     "signal": "SENSE1",
+     "color": "black"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 2,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 3,
+     "signal": "+12V",
+     "color": "yellow"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "SENSE1": {
+     "text": "Sense1 (определение 8-pin)",
+     "kind": "sense"
+    },
+    "SENSE0": {
+     "text": "Sense0 (определение кабеля)",
+     "kind": "sense"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 8,
+    "watts": 150
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.4, табл. 5-5 «PCIe 2x4 Auxiliary Power Connector Pin Assignment (150 Watts)» и табл. 5-6 (расшифровка Sense), с. 52",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Sense1 и Sense0 замкнуты на землю — вставлен 2×4, карта может брать до 150 Вт; Sense1 открыт, Sense0 на земле — вставлен 2×3, до 75 Вт. Ряды показаны условно."
+   }
+  },
+  "hpwr": {
+   "name": "12V-2x6 (12VHPWR) 16-pin — питание мощной видеокарты (до 600 Вт)",
+   "view": "Схема: номера и сигналы — по таблице спецификации, ряды показаны условно",
+   "grid": {
+    "rows": 3,
+    "cols": 6
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 1,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 2,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 3,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 11,
+     "row": 1,
+     "col": 4,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 13,
+     "row": 2,
+     "col": 0,
+     "signal": "CARD_PWR_STABLE",
+     "color": "blue",
+     "label": "S1"
+    },
+    {
+     "no": 14,
+     "row": 2,
+     "col": 1,
+     "signal": "CARD_CBL_PRES",
+     "color": "blue",
+     "label": "S2"
+    },
+    {
+     "no": 15,
+     "row": 2,
+     "col": 2,
+     "signal": "SENSE0",
+     "color": "blue",
+     "label": "S3"
+    },
+    {
+     "no": 16,
+     "row": 2,
+     "col": 3,
+     "signal": "SENSE1",
+     "color": "blue",
+     "label": "S4"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "blocked": true
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "blocked": true
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "CARD_PWR_STABLE": {
+     "text": "CARD_PWR_STABLE (S1)",
+     "kind": "signal"
+    },
+    "CARD_CBL_PRES": {
+     "text": "CARD_CBL_PRES# (S2)",
+     "kind": "signal"
+    },
+    "SENSE0": {
+     "text": "SENSE0 (S3)",
+     "kind": "sense"
+    },
+    "SENSE1": {
+     "text": "SENSE1 (S4)",
+     "kind": "sense"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 16,
+    "power_pins": 12,
+    "sideband": 4,
+    "watts": 600
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.4.3, табл. 5-7 «PCIe 12VHPWR Auxiliary Power Connector Pin Assignment (600 Watts)», с. 55; разд. 3.3.1, табл. 3-6 «12VHPWR Connector Power Limits», с. 27 (по копии manualslib)",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Сигнальные контакты S1–S4 в игре пронумерованы 13–16 (подпись S1–S4). SENSE0/SENSE1: обе на земле — 600 Вт; SENSE0 открыт, SENSE1 на земле — 450 Вт; SENSE0 на земле, SENSE1 открыт — 300 Вт; обе открыты — 150 Вт. Ряды показаны условно."
+   }
+  },
+  "satapwr": {
+   "name": "SATA питание 15-pin",
+   "view": "Разъём питания на накопителе (вилка), контакты P1–P15 в один ряд, Г-образный ключ у P1",
+   "grid": {
+    "rows": 1,
+    "cols": 15
+   },
+   "latch": "left",
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "+3.3V",
+     "label": "P1"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "+3.3V",
+     "label": "P2"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "+3.3V",
+     "label": "P3"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "COM",
+     "label": "P4"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "COM",
+     "label": "P5"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "COM",
+     "label": "P6"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 6,
+     "signal": "+5V",
+     "label": "P7"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 7,
+     "signal": "+5V",
+     "label": "P8"
+    },
+    {
+     "no": 9,
+     "row": 0,
+     "col": 8,
+     "signal": "+5V",
+     "label": "P9"
+    },
+    {
+     "no": 10,
+     "row": 0,
+     "col": 9,
+     "signal": "COM",
+     "label": "P10"
+    },
+    {
+     "no": 11,
+     "row": 0,
+     "col": 10,
+     "signal": "P11",
+     "label": "P11"
+    },
+    {
+     "no": 12,
+     "row": 0,
+     "col": 11,
+     "signal": "COM",
+     "label": "P12"
+    },
+    {
+     "no": 13,
+     "row": 0,
+     "col": 12,
+     "signal": "+12V",
+     "label": "P13"
+    },
+    {
+     "no": 14,
+     "row": 0,
+     "col": 13,
+     "signal": "+12V",
+     "label": "P14"
+    },
+    {
+     "no": 15,
+     "row": 0,
+     "col": 14,
+     "signal": "+12V",
+     "label": "P15"
+    }
+   ],
+   "signals": {
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "-12V": {
+     "text": "−12 В",
+     "kind": "power"
+    },
+    "P11": {
+     "text": "P11: раскрутка по очереди / индикатор активности",
+     "kind": "signal"
+    }
+   },
+   "extra": [
+    "-12V"
+   ],
+   "facts": {
+    "pins": 15,
+    "wires": 5,
+    "voltages": "+3,3 В, +5 В, +12 В"
+   },
+   "source": {
+    "title": "Hitachi (HGST) CinemaStar P7K500 — спецификация накопителя, табл. 13 «Interface Connector Pins and I/O Signals» (даташит производителя устройства SATA); табл. 13, сегмент Power P1–P15",
+    "url": "https://manualslib.com/manual/280071/Hitachi-Cinemastar-P7k500.html?page=28",
+    "note": "Пять проводов кабеля (Intel 336521, табл. 5-10, с. 56): +3,3 В оранжевый, COM чёрный, +5 В красный, COM чёрный, +12 В жёлтый; номера проводов и контактов не совпадают 1:1. По примечанию Intel +3,3 В убран из SATA 3.2 и оставлен для совместимости. Под «ключом» (latch) здесь — Г-образный выступ у P1."
+   }
+  },
+  "satadata": {
+   "name": "SATA данные 7-pin",
+   "view": "Разъём данных на накопителе, контакты S1–S7 в один ряд, Г-образный ключ у S1",
+   "grid": {
+    "rows": 1,
+    "cols": 7
+   },
+   "latch": "left",
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "GND",
+     "label": "S1"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "A+",
+     "label": "S2"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "A-",
+     "label": "S3"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "GND",
+     "label": "S4"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "B-",
+     "label": "S5"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "B+",
+     "label": "S6"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 6,
+     "signal": "GND",
+     "label": "S7"
+    }
+   ],
+   "signals": {
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "A+": {
+     "text": "A+ (пара A)",
+     "kind": "data"
+    },
+    "A-": {
+     "text": "A− (пара A)",
+     "kind": "data"
+    },
+    "B+": {
+     "text": "B+ (пара B)",
+     "kind": "data"
+    },
+    "B-": {
+     "text": "B− (пара B)",
+     "kind": "data"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 7
+   },
+   "source": {
+    "title": "Hitachi (HGST) CinemaStar P7K500 — спецификация накопителя, табл. 13 «Interface Connector Pins and I/O Signals» (даташит производителя устройства SATA); табл. 13, сегмент Signal S1–S7",
+    "url": "https://manualslib.com/manual/280071/Hitachi-Cinemastar-P7k500.html?page=28",
+    "note": "Две дифференциальные пары: A (S2, S3) и B (S5, S6), между ними и по краям — земли."
+   }
+  },
+  "molex": {
+   "name": "Molex 4-pin — периферийный разъём питания",
+   "view": "Схема: номера и сигналы — по таблице спецификации, ряды показаны условно",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "+5V",
+     "color": "red"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+3.3V"
+   ],
+   "facts": {
+    "pins": 4
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.2, табл. 5-2 «Peripheral Connector Pin-out», с. 49–50",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Корпус со срезанными углами — ключ; в таблице сторона не указана, ряд показан условно."
+   }
+  },
+  "berg": {
+   "name": "Berg 4-pin — питание дисковода 3,5″ (FDD)",
+   "view": "Схема: номера и сигналы — по таблице спецификации, ряды показаны условно",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "+12V",
+     "color": "yellow"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+3.3V"
+   ],
+   "facts": {
+    "pins": 4
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.3, табл. 5-3 «Floppy Connector Pin-out» (в ATX 3 — «только для справки, не включать»)",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Обрати внимание: у Berg +5 В на контакте 1, а у Molex на контакте 1 +12 В."
+   }
+  },
+  "fpanel": {
+   "name": "F_PANEL (JFP1) — колодка кнопок и индикаторов корпуса",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 5
+   },
+   "pins": [
+    {
+     "no": 2,
+     "row": 0,
+     "col": 0,
+     "signal": "PLED+"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 1,
+     "signal": "PLED-"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 2,
+     "signal": "PWR"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 3,
+     "signal": "PWR"
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "blocked": true
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 0,
+     "signal": "HDD+"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 1,
+     "signal": "HDD-"
+    },
+    {
+     "no": 5,
+     "row": 1,
+     "col": 2,
+     "signal": "RST"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 3,
+     "signal": "RST"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 4,
+     "signal": "RES"
+    }
+   ],
+   "signals": {
+    "HDD+": {
+     "text": "HDD LED +",
+     "kind": "signal"
+    },
+    "HDD-": {
+     "text": "HDD LED −",
+     "kind": "signal"
+    },
+    "PLED+": {
+     "text": "Power LED +",
+     "kind": "signal"
+    },
+    "PLED-": {
+     "text": "Power LED −",
+     "kind": "signal"
+    },
+    "RST": {
+     "text": "Reset SW (кнопка сброса)",
+     "kind": "signal"
+    },
+    "PWR": {
+     "text": "Power SW (кнопка питания)",
+     "kind": "signal"
+    },
+    "RES": {
+     "text": "не используется (Reserved)",
+     "kind": "nc"
+    },
+    "SPK": {
+     "text": "Speaker (динамик)",
+     "kind": "signal"
+    }
+   },
+   "extra": [
+    "SPK"
+   ],
+   "facts": {
+    "pins": 9,
+    "positions": 10,
+    "key": 10
+   },
+   "source": {
+    "title": "Intel, Front Panel I/O Connectivity Design Guide, док. 600569, Rev. 1.1; разд. 2.2.5, табл. 2-4 «Front Panel Switch/LED Header», с. 16",
+    "url": "https://cdrdv2-public.intel.com/600569/600569-fpio-dg-rev1p1.pdf",
+    "note": "Контакт 10 в табл. 2-4 не описан; у платы это место без штырька (ключ) — по руководству MSI MAG B550 TOMAHAWK, JFP1, с. 32; там же рисунок (чётные контакты сверху). Кнопки — 5–7 (Reset) и 6–8 (Power), полярность кнопке не важна."
+   }
+  },
+  "usb2": {
+   "name": "USB 2.0 — внутренняя колодка 9-pin (2 порта)",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 5
+   },
+   "pins": [
+    {
+     "no": 2,
+     "row": 0,
+     "col": 0,
+     "signal": "VCC"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 1,
+     "signal": "D-"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 2,
+     "signal": "D+"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 3,
+     "signal": "GND"
+    },
+    {
+     "no": 10,
+     "row": 0,
+     "col": 4,
+     "signal": "NC"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 0,
+     "signal": "VCC"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 1,
+     "signal": "D-"
+    },
+    {
+     "no": 5,
+     "row": 1,
+     "col": 2,
+     "signal": "D+"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 3,
+     "signal": "GND"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "blocked": true
+    }
+   ],
+   "signals": {
+    "VCC": {
+     "text": "+5 В (VCC)",
+     "kind": "power"
+    },
+    "D-": {
+     "text": "D− (данные)",
+     "kind": "data"
+    },
+    "D+": {
+     "text": "D+ (данные)",
+     "kind": "data"
+    },
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "NC": {
+     "text": "NC / OC (перегрузка)",
+     "kind": "nc"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+12V"
+   ],
+   "facts": {
+    "pins": 9,
+    "positions": 10,
+    "key": 9
+   },
+   "source": {
+    "title": "Intel, Front Panel I/O Connectivity Design Guide, док. 600569, Rev. 1.1; разд. 3.2.4, табл. 3-1 «Front Panel USB Header», с. 20",
+    "url": "https://cdrdv2-public.intel.com/600569/600569-fpio-dg-rev1p1.pdf",
+    "note": "Контакт 9 — ключ (нет штырька). Контакт 10 у Intel — сигнал перегрузки USB_FP_OC0, у MSI — NC. Рисунок (чётные контакты сверху) — MSI MAG B550 TOMAHAWK, JUSB1, с. 35."
+   }
+  },
+  "usb3": {
+   "name": "USB 3.x (5 Гбит/с) — внутренняя колодка 19-pin (2 порта)",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 10
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "VBUS"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "SSRX-"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "SSRX+"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "GND"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "SSTX-"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "SSTX+"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 6,
+     "signal": "GND"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 7,
+     "signal": "D-"
+    },
+    {
+     "no": 9,
+     "row": 0,
+     "col": 8,
+     "signal": "D+"
+    },
+    {
+     "no": 10,
+     "row": 0,
+     "col": 9,
+     "signal": "ID"
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "blocked": true
+    },
+    {
+     "no": 19,
+     "row": 1,
+     "col": 1,
+     "signal": "VBUS"
+    },
+    {
+     "no": 18,
+     "row": 1,
+     "col": 2,
+     "signal": "SSRX-"
+    },
+    {
+     "no": 17,
+     "row": 1,
+     "col": 3,
+     "signal": "SSRX+"
+    },
+    {
+     "no": 16,
+     "row": 1,
+     "col": 4,
+     "signal": "GND"
+    },
+    {
+     "no": 15,
+     "row": 1,
+     "col": 5,
+     "signal": "SSTX-"
+    },
+    {
+     "no": 14,
+     "row": 1,
+     "col": 6,
+     "signal": "SSTX+"
+    },
+    {
+     "no": 13,
+     "row": 1,
+     "col": 7,
+     "signal": "GND"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 8,
+     "signal": "D-"
+    },
+    {
+     "no": 11,
+     "row": 1,
+     "col": 9,
+     "signal": "D+"
+    }
+   ],
+   "signals": {
+    "VBUS": {
+     "text": "Vbus (+5 В)",
+     "kind": "power"
+    },
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "SSRX-": {
+     "text": "SSRX− (приём USB 3)",
+     "kind": "data"
+    },
+    "SSRX+": {
+     "text": "SSRX+ (приём USB 3)",
+     "kind": "data"
+    },
+    "SSTX-": {
+     "text": "SSTX− (передача USB 3)",
+     "kind": "data"
+    },
+    "SSTX+": {
+     "text": "SSTX+ (передача USB 3)",
+     "kind": "data"
+    },
+    "D-": {
+     "text": "D− (USB 2.0)",
+     "kind": "data"
+    },
+    "D+": {
+     "text": "D+ (USB 2.0)",
+     "kind": "data"
+    },
+    "ID": {
+     "text": "ID (защита от перегрузки)",
+     "kind": "signal"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+12V"
+   ],
+   "facts": {
+    "pins": 19,
+    "positions": 20,
+    "key": 20
+   },
+   "source": {
+    "title": "Intel, USB 3.0 Internal Connector and Cable Specification, Rev. 1.0 (20.08.2010); разд. 2.1, табл. 2-1 «USB3 ICC A Pin Assignment and Description», с. 9",
+    "url": "https://www.intel.com.au/content/dam/www/public/us/en/documents/technical-specifications/usb3-internal-connector-cable-specification.pdf",
+    "note": "Ряд 1–10 и ряд 11–19, место 20 (напротив 1) без штырька — по рисунку JUSB3 в руководстве MSI MAG B550 TOMAHAWK, с. 34. Пары 1-го порта — 2–9, 2-го порта — 11–18."
+   }
+  },
+  "hda": {
+   "name": "HD Audio (JAUD1/AAFP) — колодка звука передней панели",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 5
+   },
+   "pins": [
+    {
+     "no": 2,
+     "row": 0,
+     "col": 0,
+     "signal": "GND"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 1,
+     "signal": "NC"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 2,
+     "signal": "MIC_DET"
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "blocked": true
+    },
+    {
+     "no": 10,
+     "row": 0,
+     "col": 4,
+     "signal": "HP_DET"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 0,
+     "signal": "MIC_L"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 1,
+     "signal": "MIC_R"
+    },
+    {
+     "no": 5,
+     "row": 1,
+     "col": 2,
+     "signal": "HP_R"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 3,
+     "signal": "SENSE_SEND"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 4,
+     "signal": "HP_L"
+    }
+   ],
+   "signals": {
+    "MIC_L": {
+     "text": "MIC L (микрофон, лев.)",
+     "kind": "data"
+    },
+    "MIC_R": {
+     "text": "MIC R (микрофон, прав.)",
+     "kind": "data"
+    },
+    "HP_L": {
+     "text": "Head Phone L (наушники, лев.)",
+     "kind": "data"
+    },
+    "HP_R": {
+     "text": "Head Phone R (наушники, прав.)",
+     "kind": "data"
+    },
+    "GND": {
+     "text": "Ground (земля)",
+     "kind": "ground"
+    },
+    "NC": {
+     "text": "NC (не подключён)",
+     "kind": "nc"
+    },
+    "MIC_DET": {
+     "text": "MIC Detection (вставлен микрофон)",
+     "kind": "signal"
+    },
+    "HP_DET": {
+     "text": "Head Phone Detection (вставлены наушники)",
+     "kind": "signal"
+    },
+    "SENSE_SEND": {
+     "text": "SENSE_SEND",
+     "kind": "signal"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 9,
+    "positions": 10,
+    "key": 8
+   },
+   "source": {
+    "title": "MSI, MAG B550 TOMAHAWK — руководство пользователя (руководство производителя материнской платы); JAUD1: Front Audio Connector, с. 32 (таблица и рисунок)",
+    "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+    "note": "Спецификацию Intel HD Audio для передней панели открыть не удалось; Intel FPIO 600569 описывает только старую колодку AC'97 (табл. 2-5, ключ тоже 8). Распиновка — по руководству производителя платы."
+   }
+  },
+  "fan4": {
+   "name": "Вентилятор 4-pin PWM (CPU_FAN, SYS_FAN)",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы); пластиковая стенка-ключ вдоль контактов 1–3",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "GND"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "+12V"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "SENSE"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "PWM"
+    }
+   ],
+   "signals": {
+    "GND": {
+     "text": "Ground (земля)",
+     "kind": "ground"
+    },
+    "+12V": {
+     "text": "+12 В (питание)",
+     "kind": "power"
+    },
+    "SENSE": {
+     "text": "Sense (тахометр)",
+     "kind": "signal"
+    },
+    "PWM": {
+     "text": "PWM (управление скоростью)",
+     "kind": "signal"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 4,
+    "pwm_khz": 25,
+    "tach_per_rev": 2
+   },
+   "source": {
+    "title": "MSI, MAG B550 TOMAHAWK — руководство пользователя (руководство производителя материнской платы); Fan Connectors, с. 23 (режим PWM)",
+    "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+    "note": "В режиме DC контакт 2 — регулируемое напряжение, контакт 4 — NC. Частота ШИМ 25 кГц (допуск 21–28 кГц), тахометр — 2 импульса на оборот: Intel 4-Wire PWM Controlled Fans rev. 1.3, по выдержкам из white paper Noctua."
+   }
+  },
+  "fan3": {
+   "name": "Вентилятор 3-pin (DC)",
+   "view": "Разъём вентилятора, контакты 1–3",
+   "grid": {
+    "rows": 1,
+    "cols": 3
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "GND"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "+12V"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "SENSE"
+    }
+   ],
+   "signals": {
+    "GND": {
+     "text": "Ground (земля)",
+     "kind": "ground"
+    },
+    "+12V": {
+     "text": "+12 В или регулируемое (питание)",
+     "kind": "power"
+    },
+    "SENSE": {
+     "text": "Sense (тахометр)",
+     "kind": "signal"
+    },
+    "PWM": {
+     "text": "PWM (управление скоростью)",
+     "kind": "signal"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "PWM"
+   ],
+   "facts": {
+    "pins": 3
+   },
+   "source": {
+    "title": "MSI, MAG B550 TOMAHAWK — руководство пользователя (руководство производителя материнской платы); Fan Connectors, с. 23 (режим DC: 1 Ground, 2 Voltage Control, 3 Sense, 4 NC)",
+    "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+    "note": "3-pin вентилятор встаёт на контакты 1–3 колодки 4-pin; скорость регулируется напряжением на контакте 2."
+   }
+  },
+  "rgb12": {
+   "name": "RGB 4-pin 12 В (JRGB)",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы); стрелка у контакта 1 (+12 В)",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "+12V"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "G"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "R"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "B"
+    }
+   ],
+   "signals": {
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "R": {
+     "text": "R (красный)",
+     "kind": "signal"
+    },
+    "G": {
+     "text": "G (зелёный)",
+     "kind": "signal"
+    },
+    "B": {
+     "text": "B (синий)",
+     "kind": "signal"
+    },
+    "DATA": {
+     "text": "Data (данные)",
+     "kind": "data"
+    }
+   },
+   "extra": [
+    "DATA"
+   ],
+   "facts": {
+    "pins": 4,
+    "volt": 12
+   },
+   "source": {
+    "title": "MSI, MAG B550 TOMAHAWK — руководство пользователя (руководство производителя материнской платы); JRGB1~2: RGB LED connector, с. 26",
+    "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+    "note": "Лента 5050 RGB 12 В. Ленту на 5 В сюда подключать нельзя — сгорит (там же)."
+   }
+  },
+  "argb": {
+   "name": "ARGB 3-pin 5 В (JRAINBOW, адресная подсветка)",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы); место 3 без штырька — ключ",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "+5V"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "DATA"
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "blocked": true
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "GND"
+    }
+   ],
+   "signals": {
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "DATA": {
+     "text": "Data (данные)",
+     "kind": "data"
+    },
+    "GND": {
+     "text": "Ground (земля)",
+     "kind": "ground"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+12V"
+   ],
+   "facts": {
+    "pins": 3,
+    "positions": 4,
+    "key": 3,
+    "volt": 5
+   },
+   "source": {
+    "title": "MSI, MAG B550 TOMAHAWK — руководство пользователя (руководство производителя материнской платы); JRAINBOW1~2: Addressable RGB LED connector, с. 27",
+    "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+    "note": "Адресные светодиоды WS2812B, до 3 А при 5 В."
+   }
+  }
+ }
+}

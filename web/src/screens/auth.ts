@@ -1,0 +1,126 @@
+// Вход (логин + пароль, CONTRACT.md §12.1) и регистрация студента (группа NN-NN — только здесь). spec п. 1–2.
+import { ApiError } from "../api/types.ts";
+import type { Me } from "../api/types.ts";
+import { btn, field, h, icon } from "../ui/dom.ts";
+import { groupField } from "../ui/group-field.ts";
+import { homeOf, logo } from "../ui/shell.ts";
+import { flag } from "../ui/sheet.ts";
+import { creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
+import type { Ctx } from "./ctx.ts";
+
+export function afterLogin(user: Me): void {
+  location.hash = homeOf(user);
+}
+
+/** Декоративный фон синей панели (aria-hidden, правка 23.12): сетка чертежа/платы с координатами A–L / 01–08. */
+function posterBg(): HTMLElement {
+  const cols = "ABCDEFGHIJKL".split(""), rows = ["01", "02", "03", "04", "05", "06", "07", "08"];
+  return h("div", { class: "lp-bg", "aria-hidden": "true" },
+    h("div", { class: "lp-grid-cols" }, ...cols.map((c) => h("span", {}, c))),
+    h("div", { class: "lp-grid-rows" }, ...rows.map((r) => h("span", {}, r))));
+}
+
+/** Мотив постеров 320-летия СПб: цифры глав 01 · 02 · 03 лесенкой, внахлёст и за край, ч/б вырезка
+ *  SSD M.2 между слоями цифр (02 за деталью, 03 перед ней). Декор, aria-hidden. */
+function posterDigits320(): HTMLElement {
+  return h("div", { class: "deco lp-digits", "aria-hidden": "true" },
+    h("span", { class: "lpd d1" }, "01"), h("span", { class: "lpd d2" }, "02"),
+    h("img", { class: "lpd-img", src: "public/img/cutout-m2-up.png", alt: "" }),
+    h("span", { class: "lpd d3" }, "03"));
+}
+
+/** Плакат слева: «Мастерская КСиК» и одна фраза. */
+function poster(): HTMLElement {
+  return h("section", { class: "login-poster", "aria-label": "О Мастерской" },
+    posterBg(), posterDigits320(),
+    flag(["МАСТЕРСКАЯ КСиК", "УЧЕБНАЯ ИГРА · 09.02.01"], "lp-flag"),
+    h("p", { class: "lp-title", role: "heading", "aria-level": "2" }, "Мастерская", h("br"), "КСиК"),
+    h("p", { class: "lp-lead" }, "Задания на настоящих фото плат и кристаллов. Ошибся — попробуй ещё, пока не будет 100 %."),
+    h("div", { class: "lp-credit" }, creditLine(CUTOUT_CREDITS.m2)));
+}
+
+// поле пароля с глазком — ui/password.ts (общий компонент, раунд C п. 7)
+export { passwordInput } from "../ui/password.ts";
+import { passwordInput } from "../ui/password.ts";
+
+function errLine(): HTMLElement { return h("p", { class: "form-error", role: "alert", hidden: true }); }
+function showErr(el: HTMLElement, e: unknown, fallback: string) {
+  el.textContent = e instanceof ApiError ? e.message : fallback;
+  el.hidden = false;
+}
+
+export async function loginScreen(c: Ctx): Promise<void> {
+  const err = errLine();
+  const login = h("input", { id: "login", name: "login", autocomplete: "username", required: true, autocapitalize: "none", spellcheck: "false" }) as HTMLInputElement;
+  const pw = passwordInput("password", "current-password");
+  const done = (p: Promise<{ user: Me }>) => {
+    err.hidden = true;
+    p.then(({ user }) => afterLogin(user), (e) => showErr(err, e, "Не удалось войти. Проверь связь."));
+  };
+  const form = h("form", { class: "lf-form", novalidate: true, onsubmit: (ev: Event) => {
+    ev.preventDefault();
+    if (!login.value.trim() || !pw.input.value) { err.textContent = "Введи логин и пароль."; err.hidden = false; (login.value ? pw.input : login).focus(); return; }
+    done(c.api.login(login.value.trim(), pw.input.value));
+  } },
+    field("Логин", login), field("Пароль", pw.wrap), err,
+    btn("Войти", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
+  // демо: две кнопки входа, пароли на экране не показываем
+  const demo = c.api.demoLogin ? h("div", { class: "demo-box" },
+    btn("Войти как студент (демо)", { kind: "secondary", cls: "wide", onclick: () => done(c.api.demoLogin!("student")) }),
+    btn("Войти как преподаватель (демо)", { kind: "secondary", cls: "wide", onclick: () => done(c.api.demoLogin!("teacher")) })) : null;
+  c.root.className = "login-page";
+  c.root.append(poster(), h("section", { class: "login-form" },
+    h("div", { class: "lf-brand" }, logo()),
+    h("h1", {}, "Вход"),
+    form,
+    h("p", { class: "lf-links" }, "Нет логина? ", h("a", { href: "#/register" }, "Регистрация")),
+    h("p", { class: "muted small" }, "Забыли пароль — скажите преподавателю, он задаст новый."),
+    demo));
+  requestAnimationFrame(() => login.focus());
+}
+
+export async function registerScreen(c: Ctx): Promise<void> {
+  const err = errLine();
+  const mk = (id: string, ac: string, req = true) => h("input", { id, autocomplete: ac, required: req }) as HTMLInputElement;
+  const last = mk("r-last", "family-name"), first = mk("r-first", "given-name"), middle = mk("r-middle", "additional-name", false);
+  const grp = groupField({ id: "r-group", describedBy: "r-group-hint" });
+  const login = h("input", { id: "r-login", autocomplete: "username", required: true, autocapitalize: "none", spellcheck: "false", pattern: "[a-z0-9._\\-]{3,32}" }) as HTMLInputElement;
+  const loginErr = h("p", { class: "field-error", id: "r-login-err", role: "alert", hidden: true });
+  const pw1 = passwordInput("r-pw1", "new-password");
+  const pw2 = passwordInput("r-pw2", "new-password");
+  const invalid = (el: HTMLElement, msg: string) => { el.setAttribute("aria-invalid", "true"); err.textContent = msg; err.hidden = false; el.focus(); return false; };
+  const form = h("form", { class: "lf-form", novalidate: true, onsubmit: async (ev: Event) => {
+    ev.preventDefault();
+    err.hidden = true; loginErr.hidden = true;
+    form.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
+    const g = grp.value();
+    const ok = !last.value.trim() ? invalid(last, "Укажи фамилию.")
+      : !first.value.trim() ? invalid(first, "Укажи имя.")
+      : !g ? (grp.focus(), (err.textContent = "Номер группы — 4 цифры, например 52-55."), (err.hidden = false), false)
+      : !/^[a-z0-9._-]{3,32}$/.test(login.value.trim().toLowerCase()) ? invalid(login, "Логин: 3–32 символа — латиница, цифры, точка, дефис.")
+      : pw1.input.value.length < 8 ? invalid(pw1.input, "Пароль — не короче 8 символов.")
+      : pw1.input.value !== pw2.input.value ? invalid(pw2.input, "Пароли не совпадают.") : true;
+    if (!ok) return;
+    try {
+      const { user } = await c.api.register({ group: g!, last: last.value.trim(), first: first.value.trim(), middle: middle.value.trim() || null, login: login.value.trim().toLowerCase(), password: pw1.input.value });
+      afterLogin(user);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "conflict" && (e.extra as { field?: string }).field === "login") {
+        login.setAttribute("aria-invalid", "true"); login.setAttribute("aria-describedby", "r-login-err");
+        loginErr.textContent = "Логин занят — выбери другой."; loginErr.hidden = false; login.focus(); return;
+      }
+      showErr(err, e, "Не удалось зарегистрироваться. Проверь связь.");
+    }
+  } },
+    h("div", { class: "grid3" }, field("Фамилия", last), field("Имя", first), field("Отчество", middle, "необязательно")),
+    h("div", { class: "field" }, h("label", { class: "field-label", id: "r-group-label", for: "r-group" }, "Группа"), grp.el, h("p", { class: "field-hint", id: "r-group-hint" }, "4 цифры, дефис ставится сам.")),
+    h("div", { class: "field" }, h("label", { class: "field-label", for: "r-login" }, "Логин"), login, loginErr),
+    h("div", { class: "grid2" }, field("Пароль", pw1.wrap, "не короче 8 символов"), field("Пароль ещё раз", pw2.wrap)),
+    err, btn("Зарегистрироваться", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
+  c.root.className = "login-page";
+  c.root.append(poster(), h("section", { class: "login-form" },
+    h("div", { class: "lf-brand" }, logo()),
+    h("h1", {}, "Регистрация"), h("p", { class: "muted" }, "Логин и пароль понадобятся для входа."),
+    form, h("p", { class: "lf-links" }, "Уже есть логин? ", h("a", { href: "#/login" }, "Войти"))));
+  requestAnimationFrame(() => last.focus());
+}

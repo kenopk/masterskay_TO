@@ -1,0 +1,590 @@
+{
+ "about": "make_cases12.py: формулы tools/engines12.py для сверки с web/src/core/models12.ts",
+ "cases": [
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 3.3,
+    "cbPf": 200,
+    "rdOhm": 133,
+    "mode": "standard"
+   },
+   "x": 100.0,
+   "out": {
+    "tr": 16.946,
+    "vol": 1.8836909871244634,
+    "i": 14.163090128755364,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 3.3,
+    "cbPf": 200,
+    "rdOhm": 133,
+    "mode": "standard"
+   },
+   "x": 910.0,
+   "out": {
+    "tr": 154.20860000000002,
+    "vol": 0.42080536912751676,
+    "i": 3.1639501438159154,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 3.3,
+    "cbPf": 200,
+    "rdOhm": 133,
+    "mode": "standard"
+   },
+   "x": 4700.0,
+   "out": {
+    "tr": 796.4620000000001,
+    "vol": 0.09081315952824333,
+    "i": 0.6828057107386716,
+    "ok": true
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 3.3,
+    "cbPf": 200,
+    "rdOhm": 133,
+    "mode": "standard"
+   },
+   "x": 100000.0,
+   "out": {
+    "tr": 16946.0,
+    "vol": 0.004383170383390091,
+    "i": 0.0329561682961661,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 5,
+    "cbPf": 50,
+    "rdOhm": 0,
+    "mode": "fast"
+   },
+   "x": 100.0,
+   "out": {
+    "tr": 4.2365,
+    "vol": 0.0,
+    "i": 50.0,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 5,
+    "cbPf": 50,
+    "rdOhm": 0,
+    "mode": "fast"
+   },
+   "x": 910.0,
+   "out": {
+    "tr": 38.552150000000005,
+    "vol": 0.0,
+    "i": 5.4945054945054945,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 5,
+    "cbPf": 50,
+    "rdOhm": 0,
+    "mode": "fast"
+   },
+   "x": 4700.0,
+   "out": {
+    "tr": 199.11550000000003,
+    "vol": 0.0,
+    "i": 1.0638297872340425,
+    "ok": true
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 5,
+    "cbPf": 50,
+    "rdOhm": 0,
+    "mode": "fast"
+   },
+   "x": 100000.0,
+   "out": {
+    "tr": 4236.5,
+    "vol": 0.0,
+    "i": 0.05,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 1.8,
+    "cbPf": 100,
+    "rdOhm": 60,
+    "mode": "fastplus"
+   },
+   "x": 100.0,
+   "out": {
+    "tr": 8.473,
+    "vol": 0.675,
+    "i": 11.25,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 1.8,
+    "cbPf": 100,
+    "rdOhm": 60,
+    "mode": "fastplus"
+   },
+   "x": 910.0,
+   "out": {
+    "tr": 77.10430000000001,
+    "vol": 0.11134020618556702,
+    "i": 1.8556701030927834,
+    "ok": true
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 1.8,
+    "cbPf": 100,
+    "rdOhm": 60,
+    "mode": "fastplus"
+   },
+   "x": 4700.0,
+   "out": {
+    "tr": 398.23100000000005,
+    "vol": 0.0226890756302521,
+    "i": 0.37815126050420167,
+    "ok": false
+   }
+  },
+  {
+   "model": "i2c-pullup",
+   "params": {
+    "vdd": 1.8,
+    "cbPf": 100,
+    "rdOhm": 60,
+    "mode": "fastplus"
+   },
+   "x": 100000.0,
+   "out": {
+    "tr": 8473.0,
+    "vol": 0.00107935238856686,
+    "i": 0.017989206476114333,
+    "ok": false
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 12,
+    "csPf": 5
+   },
+   "x": 1.0,
+   "out": {
+    "cl": 5.5,
+    "d": 6.5
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 12,
+    "csPf": 5
+   },
+   "x": 15.0,
+   "out": {
+    "cl": 12.5,
+    "d": 0.5
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 12,
+    "csPf": 5
+   },
+   "x": 27.0,
+   "out": {
+    "cl": 18.5,
+    "d": 6.5
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 12,
+    "csPf": 5
+   },
+   "x": 100.0,
+   "out": {
+    "cl": 55.0,
+    "d": 43.0
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 18,
+    "csPf": 3.5
+   },
+   "x": 1.0,
+   "out": {
+    "cl": 4.0,
+    "d": 14.0
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 18,
+    "csPf": 3.5
+   },
+   "x": 15.0,
+   "out": {
+    "cl": 11.0,
+    "d": 7.0
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 18,
+    "csPf": 3.5
+   },
+   "x": 27.0,
+   "out": {
+    "cl": 17.0,
+    "d": 1.0
+   }
+  },
+  {
+   "model": "crystal",
+   "params": {
+    "clPf": 18,
+    "csPf": 3.5
+   },
+   "x": 100.0,
+   "out": {
+    "cl": 53.5,
+    "d": 35.5
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 0.0,
+   "out": {
+    "code": 0
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 0.01,
+   "out": {
+    "code": 12
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 1.65,
+   "out": {
+    "code": 2048
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 2.49,
+   "out": {
+    "code": 3090
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 2.5,
+   "out": {
+    "code": 3103
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 3.29,
+   "out": {
+    "code": 4083
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 3.3,
+   "out": {
+    "code": 4095
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 4.99,
+   "out": {
+    "code": 4095
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 12,
+    "vref": 3.3
+   },
+   "x": 5.0,
+   "out": {
+    "code": 4095
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 0.0,
+   "out": {
+    "code": 0
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 0.01,
+   "out": {
+    "code": 4
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 1.65,
+   "out": {
+    "code": 675
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 2.49,
+   "out": {
+    "code": 1019
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 2.5,
+   "out": {
+    "code": 1023
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 3.29,
+   "out": {
+    "code": 1023
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 3.3,
+   "out": {
+    "code": 1023
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 4.99,
+   "out": {
+    "code": 1023
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 10,
+    "vref": 2.5
+   },
+   "x": 5.0,
+   "out": {
+    "code": 1023
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 0.0,
+   "out": {
+    "code": 0
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 0.01,
+   "out": {
+    "code": 0
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 1.65,
+   "out": {
+    "code": 84
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 2.49,
+   "out": {
+    "code": 127
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 2.5,
+   "out": {
+    "code": 128
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 3.29,
+   "out": {
+    "code": 168
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 3.3,
+   "out": {
+    "code": 168
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 4.99,
+   "out": {
+    "code": 255
+   }
+  },
+  {
+   "model": "adc",
+   "params": {
+    "bits": 8,
+    "vref": 5
+   },
+   "x": 5.0,
+   "out": {
+    "code": 255
+   }
+  }
+ ]
+}

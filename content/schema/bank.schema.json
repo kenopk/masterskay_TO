@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "bank.schema.json",
+ "title": "Банк заданий: корень",
+ "type": "object",
+ "required": [
+  "bankVersion",
+  "chapters"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "bankVersion": {
+   "type": "string",
+   "pattern": "^[0-9]{4}\\.[0-9]+(-[a-z0-9]+)?$",
+   "description": "Учебный год.номер; после выдачи вариантов студентам не меняется"
+  },
+  "chapters": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^chapter-[0-9]+$"
+   },
+   "minItems": 1
+  },
+  "plan": {
+   "type": "array",
+   "description": "Главы без контента в этом банке: карточки плана здания (закрыто/скоро)",
+   "items": {
+    "type": "object",
+    "required": [
+     "no",
+     "title",
+     "state"
+    ],
+    "properties": {
+     "no": {
+      "type": "integer"
+     },
+     "title": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "locked",
+       "soon"
+      ]
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ "additionalProperties": false
+}

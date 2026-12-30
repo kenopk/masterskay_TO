@@ -1,0 +1,363 @@
+{
+ "$comment": "Замороженная выборка из content/pinouts.json (29.12.2026) для тестов движка pinout.",
+ "connectors": {
+  "atx24": {
+   "name": "ATX 24-pin (20+4) — основной разъём питания платы",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы)",
+   "grid": {
+    "rows": 2,
+    "cols": 12
+   },
+   "latch": "top",
+   "pins": [
+    {
+     "no": 24,
+     "row": 0,
+     "col": 0,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 23,
+     "row": 0,
+     "col": 1,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 22,
+     "row": 0,
+     "col": 2,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 21,
+     "row": 0,
+     "col": 3,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 20,
+     "row": 0,
+     "col": 4,
+     "signal": "RES"
+    },
+    {
+     "no": 19,
+     "row": 0,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 18,
+     "row": 0,
+     "col": 6,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 17,
+     "row": 0,
+     "col": 7,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 16,
+     "row": 0,
+     "col": 8,
+     "signal": "PS_ON",
+     "color": "green"
+    },
+    {
+     "no": 15,
+     "row": 0,
+     "col": 9,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 14,
+     "row": 0,
+     "col": 10,
+     "signal": "-12V",
+     "color": "blue"
+    },
+    {
+     "no": 13,
+     "row": 0,
+     "col": 11,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 0,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 11,
+     "row": 1,
+     "col": 1,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 2,
+     "signal": "+12V",
+     "color": "yellow"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 3,
+     "signal": "+5VSB",
+     "color": "purple"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 4,
+     "signal": "PWR_OK",
+     "color": "gray"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 5,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 6,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 5,
+     "row": 1,
+     "col": 7,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 8,
+     "signal": "+5V",
+     "color": "red"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 9,
+     "signal": "COM",
+     "color": "black"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 10,
+     "signal": "+3.3V",
+     "color": "orange"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 11,
+     "signal": "+3.3V",
+     "color": "orange"
+    }
+   ],
+   "signals": {
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "-12V": {
+     "text": "−12 В",
+     "kind": "power"
+    },
+    "COM": {
+     "text": "COM (земля)",
+     "kind": "ground"
+    },
+    "PS_ON": {
+     "text": "PS_ON# (включение БП)",
+     "kind": "pson"
+    },
+    "PWR_OK": {
+     "text": "PWR_OK (питание в норме)",
+     "kind": "signal"
+    },
+    "+5VSB": {
+     "text": "+5VSB (дежурное питание)",
+     "kind": "standby"
+    },
+    "RES": {
+     "text": "не используется (Reserved)",
+     "kind": "nc"
+    },
+    "-5V": {
+     "text": "−5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "-5V"
+   ],
+   "short": [
+    {
+     "a": "pson",
+     "b": "ground",
+     "result": "start",
+     "text": "БП запустился: вентилятор закрутился, на выходах появились +12 В, +5 В и +3,3 В. PS_ON# (зелёный) замкнут на COM (чёрный) — сигнал активен низким уровнем. Так проверяют блок без платы."
+    },
+    {
+     "a": "pson",
+     "b": "standby",
+     "result": "nothing",
+     "text": "Ничего не произошло: на PS_ON# остался высокий уровень, а БП включается только низким (замыканием на COM)."
+    },
+    {
+     "a": "pson",
+     "b": "power",
+     "result": "nothing",
+     "text": "PS_ON# замкнут не на землю, а на линию питания. Так проверку не делают: пока БП выключен, эти линии без напряжения, а после включения на PS_ON# придёт напряжение. Нужен контакт COM."
+    },
+    {
+     "a": "pson",
+     "b": "signal",
+     "result": "nothing",
+     "text": "PWR_OK — выход сигнала «питание в норме», а не земля. Так проверку не делают. PS_ON# замыкают на COM."
+    },
+    {
+     "a": "standby",
+     "b": "ground",
+     "result": "short",
+     "text": "Короткое замыкание дежурного питания +5VSB на землю! +5VSB есть всегда, пока БП в розетке. Так делать нельзя."
+    },
+    {
+     "a": "standby",
+     "b": "power",
+     "result": "short",
+     "text": "Замыкание дежурного питания +5VSB на линию питания! Так делать нельзя."
+    },
+    {
+     "a": "power",
+     "b": "ground",
+     "result": "short",
+     "text": "Короткое замыкание линии питания на землю! Пока блок в дежурном режиме, линия без напряжения, но как только БП включится — сработает защита от КЗ и блок отключится. Так делать нельзя."
+    },
+    {
+     "a": "power",
+     "b": "power",
+     "result": "short",
+     "text": "Короткое замыкание двух разных линий питания! При включении БП сработает защита от КЗ. Так делать нельзя."
+    },
+    {
+     "a": "signal",
+     "b": "ground",
+     "result": "nothing",
+     "text": "Ничего не произошло: PWR_OK — выход блока, его замыкание на землю БП не включает."
+    }
+   ],
+   "facts": {
+    "pins": 24,
+    "voltages": "+3,3 В, +5 В, +12 В, −12 В, +5VSB",
+    "where": "правый край платы, рядом со слотами памяти"
+   },
+   "source": {
+    "title": "Intel, ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, док. 336521; разд. 5.2.2.1, табл. 5-1 «Main Power Connector Pin-Out», с. 49 (по копии manualslib), цвета — та же таблица",
+    "url": "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf",
+    "note": "Контакт 13 — +3,3 В и провод обратной связи (sense, коричневый). Контакт 20 в ATX 3 — Reserved (NC); в старых БП там был −5 В. Расположение контактов и защёлка — по рисунку ATX_PWR1 в руководстве MSI MAG B550 TOMAHAWK, с. 33."
+   }
+  },
+  "fan4": {
+   "name": "Вентилятор 4-pin PWM (CPU_FAN, SYS_FAN)",
+   "view": "Разъём на материнской плате, вид сверху (как на рисунке в руководстве платы); пластиковая стенка-ключ вдоль контактов 1–3",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "GND"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "+12V"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "SENSE"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "PWM"
+    }
+   ],
+   "signals": {
+    "GND": {
+     "text": "Ground (земля)",
+     "kind": "ground"
+    },
+    "+12V": {
+     "text": "+12 В (питание)",
+     "kind": "power"
+    },
+    "SENSE": {
+     "text": "Sense (тахометр)",
+     "kind": "signal"
+    },
+    "PWM": {
+     "text": "PWM (управление скоростью)",
+     "kind": "signal"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 4,
+    "pwm_khz": 25,
+    "tach_per_rev": 2
+   },
+   "source": {
+    "title": "MSI, MAG B550 TOMAHAWK — руководство пользователя (руководство производителя материнской платы); Fan Connectors, с. 23 (режим PWM)",
+    "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+    "note": "В режиме DC контакт 2 — регулируемое напряжение, контакт 4 — NC. Частота ШИМ 25 кГц (допуск 21–28 кГц), тахометр — 2 импульса на оборот: Intel 4-Wire PWM Controlled Fans rev. 1.3, по выдержкам из white paper Noctua."
+   }
+  }
+ }
+}

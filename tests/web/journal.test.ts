@@ -1,0 +1,74 @@
+// Раунд C: ведомость Excel в демо (core/xlsx.ts) совпадает с сервером (server/journal.py) по golden-фикстуре;
+// zip читается (сигнатуры, CRC); демо-выгрузка из MockApi — лист группы, формулы без посещаемости, примечания.
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { crc32, renderParts, toXlsx } from "../../web/src/core/xlsx.ts";
+import type { JournalModel } from "../../web/src/core/xlsx.ts";
+import { MockApi, MemoryKV } from "../../web/src/api/mock.ts";
+import type { DemoBank } from "../../web/src/api/bank.ts";
+
+const golden = JSON.parse(readFileSync(new URL("../fixtures/journal-golden.json", import.meta.url), "utf8")) as { model: JournalModel; parts: Record<string, string> };
+
+test("ведомость: части книги совпадают с сервером побайтно (golden)", () => {
+  const parts = renderParts(golden.model);
+  assert.deepEqual(Object.keys(parts).sort(), Object.keys(golden.parts).sort());
+  for (const [k, v] of Object.entries(golden.parts)) assert.equal(parts[k], v, k);
+});
+
+/** Мини-читатель zip (stored): имя → текст; проверяет CRC каждой части. */
+function unzip(b: Uint8Array): Record<string, string> {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), dec = new TextDecoder();
+  const out: Record<string, string> = {};
+  let p = 0;
+  while (dv.getUint32(p, true) === 0x04034b50) {
+    const crc = dv.getUint32(p + 14, true), size = dv.getUint32(p + 18, true), nl = dv.getUint16(p + 26, true), xl = dv.getUint16(p + 28, true);
+    assert.equal(dv.getUint16(p + 8, true), 0, "метод stored");
+    const name = dec.decode(b.subarray(p + 30, p + 30 + nl));
+    const data = b.subarray(p + 30 + nl + xl, p + 30 + nl + xl + size);
+    assert.equal(crc32(data), crc, `CRC ${name}`);
+    out[name] = dec.decode(data);
+    p += 30 + nl + xl + size;
+  }
+  assert.equal(dv.getUint32(b.length - 22, true), 0x06054b50, "конец центрального каталога");
+  assert.equal(dv.getUint16(b.length - 22 + 10, true), Object.keys(out).length);
+  return out;
+}
+
+test("zip: первая часть [Content_Types].xml, CRC верны, содержимое не меняется", () => {
+  const z = unzip(toXlsx(golden.parts));
+  assert.equal(Object.keys(z)[0], "[Content_Types].xml");
+  assert.deepEqual(z, golden.parts);
+  assert.equal(crc32(new TextEncoder().encode("123456789")), 0xCBF43926);
+});
+
+let bank: DemoBank;
+before(() => {
+  const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
+  execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
+  bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
+  rmSync(out, { recursive: true, force: true });
+});
+
+test("демо: Excel-ведомость из кабинета — лист группы, формулы, без посещаемости, примечания", async () => {
+  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true });
+  await api.login("teacher", "ksik-demo");
+  const blob = await api.tExportFile!("all", "ch1", "xlsx");
+  assert.match(blob.type, /spreadsheetml\.sheet/);
+  const z = unzip(new Uint8Array(await blob.arrayBuffer()));
+  const wb = z["xl/workbook.xml"]!;
+  assert.ok(/<sheet name="Подробно"/.test(wb) && /<sheet name="Соответствие"/.test(wb));
+  const s1 = z["xl/worksheets/sheet1.xml"]!;
+  for (const t of ["Итого", "Предварительная оценка", "Финал", "итого ПР", "ПР №1", "ПР №18", "итого ЛР", "Лаб №1", "Лаб №5", "ВЕС ОЦЕНОК"]) assert.ok(s1.includes(`>${t}<`), t);
+  for (const v of Object.values(z)) assert.ok(!v.includes("Посещени"), "посещаемость убрана");
+  assert.ok(s1.includes("<f>IF($AG$3=0,0,(H3*$AI$3+AA3*$AH$3+G3*$AJ$3)/$AG$3)</f>"), "Итого без H-посещения");
+  assert.ok(s1.includes('<c r="AH3" s="6"><v>30</v></c><c r="AI3" s="6"><v>25</v></c><c r="AJ3" s="6"><v>20</v></c>'));
+  assert.ok(Object.keys(z).some((k) => /^xl\/comments\d+\.xml$/.test(k)), "есть примечания (демо-студент закрыл работы)");
+  const cm = Object.entries(z).find(([k]) => /^xl\/comments\d+\.xml$/.test(k))![1];
+  assert.match(cm, /Закрыта: \d\d\.\d\d\.\d{4} \d\d:\d\d/);
+  assert.match(cm, /Попыток \(ответов\): \d+; прохождений: \d+/);
+  assert.match(cm, /Последняя попытка: /);
+});

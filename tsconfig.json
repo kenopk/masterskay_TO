@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": false,
+    "skipLibCheck": true,
+    "rootDir": "web/src",
+    "outDir": "build/js",
+    "sourceMap": false,
+    "noEmitOnError": true
+  },
+  "include": ["web/src/**/*.ts"]
+}

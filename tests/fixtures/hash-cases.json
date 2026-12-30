@@ -1,0 +1,25 @@
+{
+ "about": "CONTRACT.md §6.1: H(s) = первые 4 байта SHA-256(UTF-8 s), big-endian. Эталон посчитан Python hashlib.",
+ "cases": [
+  {
+   "s": "instance|ch1/wo-1.3/t2|1",
+   "H": 2514184094
+  },
+  {
+   "s": "instance|ch1/wo-1.3/t2|100",
+   "H": 3007550220
+  },
+  {
+   "s": "variant|demo|student|ch1",
+   "H": 380112889
+  },
+  {
+   "s": "shuffle|ch1/endless/q1|a|options|lga1700",
+   "H": 151810358
+  },
+  {
+   "s": "Мастерская",
+   "H": 1817194877
+  }
+ ]
+}

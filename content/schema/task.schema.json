@@ -1,0 +1,1189 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "task.schema.json",
+ "title": "Задание (публичная часть)",
+ "type": "object",
+ "required": [
+  "id",
+  "no",
+  "type",
+  "engine",
+  "level",
+  "pk",
+  "title"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9]*$",
+   "description": "Уникален внутри файла; ключ задания = chN/<файл>/<id>"
+  },
+  "no": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "type": {
+   "enum": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T08",
+    "T11",
+    "T17",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "Q"
+   ]
+  },
+  "engine": {
+   "enum": [
+    "find",
+    "label",
+    "diag",
+    "choice",
+    "match",
+    "input",
+    "uart",
+    "series",
+    "order",
+    "uartbuild",
+    "pinout"
+   ]
+  },
+  "level": {
+   "enum": [
+    "Б",
+    "О",
+    "Р",
+    "ДЭ",
+    "★"
+   ]
+  },
+  "pk": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Формулировка: точное название объекта, без диапазонов"
+  },
+  "sub": {
+   "type": "string"
+  },
+  "lecture": {
+   "$ref": "#/$defs/lecture"
+  },
+  "draft": {
+   "type": "string",
+   "description": "Пометка «пример/условно»: такие задания сборка не пускает в аттестацию режима колледжа"
+  },
+  "verify": {
+   "type": "boolean",
+   "description": "Факт на проверку по даташиту (МЕТОДИСТ): сборка предупреждает; в аттестацию колледжа не брать, как draft"
+  },
+  "verifyNote": {
+   "type": "string",
+   "description": "Что проверить и где"
+  },
+  "instances": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/instance"
+   },
+   "minItems": 1
+  },
+  "generator": {
+   "$ref": "#/$defs/generator"
+  },
+  "pool": {
+   "$ref": "#/$defs/pool"
+  },
+  "series": {
+   "$ref": "#/$defs/series"
+  }
+ },
+ "oneOf": [
+  {
+   "required": [
+    "instances"
+   ]
+  },
+  {
+   "required": [
+    "generator"
+   ]
+  },
+  {
+   "required": [
+    "pool"
+   ]
+  },
+  {
+   "required": [
+    "series"
+   ]
+  }
+ ],
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "find"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "required": [
+        "photo"
+       ],
+       "properties": {
+        "payload": {
+         "$ref": "#/$defs/payloadFind"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "label"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "required": [
+        "photo"
+       ],
+       "properties": {
+        "payload": {
+         "$ref": "#/$defs/payloadLabel"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "diag"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "properties": {
+        "payload": {
+         "$ref": "#/$defs/payloadDiag"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "choice"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "properties": {
+        "payload": {
+         "$ref": "#/$defs/payloadChoice"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "match"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "properties": {
+        "payload": {
+         "$ref": "#/$defs/payloadMatch"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "input"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "properties": {
+        "payload": {
+         "$ref": "#/$defs/payloadInput"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "uart"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "generator"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "engine": {
+      "const": "pinout"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "instances": {
+      "items": {
+       "required": [
+        "pinout",
+        "mode"
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "lecture": {
+   "type": "object",
+   "required": [
+    "label",
+    "url"
+   ],
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "option": {
+   "type": "object",
+   "required": [
+    "id",
+    "text"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "instance": {
+   "type": "object",
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_-]+$"
+    },
+    "photo": {
+     "type": "string",
+     "description": "id из content/media/photos.json"
+    },
+    "title": {
+     "type": "string",
+     "description": "Своя формулировка экземпляра (иначе — задания)"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "payload": {
+     "type": "object"
+    },
+    "pinout": {
+     "type": "string",
+     "description": "pinout: id разъёма из content/pinouts.json"
+    },
+    "mode": {
+     "enum": [
+      "assign",
+      "short"
+     ],
+     "description": "pinout: assign — расставь контакты, short — проверка БП скрепкой"
+    },
+    "ask": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "description": "pinout assign: какие контакты расставляет студент (нет — все)"
+    },
+    "showColors": {
+     "type": "boolean",
+     "description": "pinout: показывать цвета проводов (по умолчанию: short — да, assign — нет)"
+    },
+    "extra": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "pinout assign: лишние подписи (сигналы из signals разъёма)"
+    },
+    "photos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "generator": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "uart-byte",
+      "uart-build"
+     ]
+    },
+    "chars": {
+     "type": "string",
+     "minLength": 1,
+     "description": "uart-byte: из каких символов брать байт (ASCII)"
+    },
+    "ask": {
+     "enum": [
+      "hex",
+      "bin"
+     ],
+     "description": "uart-byte: в каком виде ответ (по умолчанию hex)"
+    },
+    "show": {
+     "enum": [
+      "hex",
+      "bin",
+      "char"
+     ],
+     "description": "uart-build: в каком виде дан байт"
+    },
+    "title": {
+     "type": "string",
+     "description": "шаблон формулировки: {hex} {bin} {char} {dec}"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "bytes": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+     },
+     "description": "байты числами (вместо chars): адрес Modbus, код функции"
+    },
+    "okText": {
+     "type": "string",
+     "description": "шаблон текста «верно»: {hex} {bin} {char} {dec}"
+    }
+   },
+   "additionalProperties": false
+  },
+  "payloadFind": {
+   "type": "object",
+   "required": [
+    "mode"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "single",
+      "all"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "payloadLabel": {
+   "type": "object",
+   "required": [
+    "zones",
+    "labels"
+   ],
+   "properties": {
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "description": "id зон фото, которые надо подписать"
+    },
+    "labels": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2,
+     "description": "Все названия списка, включая лишние"
+    }
+   },
+   "additionalProperties": false
+  },
+  "payloadDiag": {
+   "type": "object",
+   "required": [
+    "client",
+    "points",
+    "causes",
+    "actions"
+   ],
+   "properties": {
+    "client": {
+     "type": "object",
+     "required": [
+      "name",
+      "request"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "request": {
+       "type": "string"
+      },
+      "specs": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "points": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+       },
+       "label": {
+        "type": "string"
+       },
+       "at": {
+        "type": "object",
+        "required": [
+         "x",
+         "y"
+        ],
+        "properties": {
+         "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "causes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2
+    },
+    "actions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2
+    }
+   },
+   "additionalProperties": false
+  },
+  "payloadChoice": {
+   "type": "object",
+   "required": [
+    "options",
+    "multiple"
+   ],
+   "properties": {
+    "options": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2
+    },
+    "multiple": {
+     "type": "boolean"
+    },
+    "wave": {
+     "$ref": "#/$defs/uartWave"
+    }
+   },
+   "additionalProperties": false
+  },
+  "payloadMatch": {
+   "type": "object",
+   "required": [
+    "left",
+    "right"
+   ],
+   "properties": {
+    "left": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2
+    },
+    "right": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2
+    }
+   },
+   "additionalProperties": false
+  },
+  "payloadInput": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "number",
+      "text",
+      "hex"
+     ]
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "wave": {
+     "$ref": "#/$defs/uartWave"
+    }
+   },
+   "additionalProperties": false
+  },
+  "poolAsk": {
+   "type": "object",
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_-]+$"
+    },
+    "base": {
+     "enum": [
+      "mb",
+      "socket",
+      "io",
+      "die",
+      "mcu",
+      "stand"
+     ]
+    },
+    "engine": {
+     "enum": [
+      "find",
+      "input",
+      "choice",
+      "label"
+     ]
+    },
+    "needZones": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "kind, которые все должны быть на фото (статус ≥ minStatus); по умолчанию это и цели"
+    },
+    "anyOf": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "хотя бы один из kind; все найденные — цели"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "какие kind — ответ (если не needZones + anyOf)"
+    },
+    "notZones": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "фото с такими kind (любой статус) не берём"
+    },
+    "strict": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "все зоны этих kind должны быть ≥ minStatus"
+    },
+    "minCount": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "maxCount": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "photos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipPhotos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipFlags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipEra": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "mode": {
+     "enum": [
+      "single",
+      "all"
+     ]
+    },
+    "idFormat": {
+     "type": "string",
+     "description": "по умолчанию «{short}-{id}» (short — id фото без префикса базы)"
+    },
+    "title": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "okText": {
+     "type": "string"
+    },
+    "errors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "kind промаха → код ошибки"
+    },
+    "errorsOther": {
+     "type": "string",
+     "description": "код для всех прочих зон (для «отметь все»)"
+    },
+    "defaultError": {
+     "type": "string"
+    },
+    "attr": {
+     "type": "string"
+    },
+    "table": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "wrong": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "k": {
+     "type": "integer",
+     "minimum": 2
+    },
+    "vars": {
+     "type": "object"
+    },
+    "wrongError": {
+     "type": "string"
+    },
+    "errorsByText": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "errorsIf": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "labels": {
+     "type": "object"
+    },
+    "ignore": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "extra": {
+     "type": "array",
+     "items": {
+      "type": "array"
+     }
+    },
+    "perPhoto": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "pool": {
+   "type": "object",
+   "description": "Экземпляры из общей базы фото (content/SCHEMA.md §11). Поля формулировки можно писать прямо в pool (одна формулировка) или списком asks; поля pool наследуются формулировками.",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "base": {
+     "enum": [
+      "mb",
+      "socket",
+      "io",
+      "die",
+      "mcu",
+      "stand"
+     ]
+    },
+    "engine": {
+     "enum": [
+      "find",
+      "input",
+      "choice",
+      "label"
+     ]
+    },
+    "needZones": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "kind, которые все должны быть на фото (статус ≥ minStatus); по умолчанию это и цели"
+    },
+    "anyOf": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "хотя бы один из kind; все найденные — цели"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "какие kind — ответ (если не needZones + anyOf)"
+    },
+    "notZones": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "фото с такими kind (любой статус) не берём"
+    },
+    "strict": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "все зоны этих kind должны быть ≥ minStatus"
+    },
+    "minCount": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "maxCount": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "photos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipPhotos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipFlags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipEra": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "mode": {
+     "enum": [
+      "single",
+      "all"
+     ]
+    },
+    "idFormat": {
+     "type": "string",
+     "description": "по умолчанию «{short}-{id}» (short — id фото без префикса базы)"
+    },
+    "title": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "okText": {
+     "type": "string"
+    },
+    "errors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "kind промаха → код ошибки"
+    },
+    "errorsOther": {
+     "type": "string",
+     "description": "код для всех прочих зон (для «отметь все»)"
+    },
+    "defaultError": {
+     "type": "string"
+    },
+    "attr": {
+     "type": "string"
+    },
+    "table": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "wrong": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "k": {
+     "type": "integer",
+     "minimum": 2
+    },
+    "vars": {
+     "type": "object"
+    },
+    "wrongError": {
+     "type": "string"
+    },
+    "errorsByText": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "errorsIf": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "labels": {
+     "type": "object"
+    },
+    "ignore": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "extra": {
+     "type": "array",
+     "items": {
+      "type": "array"
+     }
+    },
+    "perPhoto": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "minStatus": {
+     "enum": [
+      "draft",
+      "checked",
+      "verified"
+     ]
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "asks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/poolAsk"
+     },
+     "minItems": 1
+    }
+   }
+  },
+  "series": {
+   "type": "object",
+   "description": "Серия «найди узел» по 4–5 фото одной базы (content/SCHEMA.md §12)",
+   "required": [
+    "base",
+    "asks"
+   ],
+   "properties": {
+    "base": {
+     "type": "string"
+    },
+    "minStatus": {
+     "enum": [
+      "draft",
+      "checked",
+      "verified"
+     ]
+    },
+    "photos": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 6
+    },
+    "steps": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 30
+    },
+    "instances": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 300
+    },
+    "minAsks": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "skipPhotos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipFlags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skipEra": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "okText": {
+     "type": "string"
+    },
+    "defaultError": {
+     "type": "string"
+    },
+    "asks": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "title",
+       "accept"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "accept": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "description": "kind зон, любая из которых засчитывается"
+       },
+       "errors": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       },
+       "defaultError": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "uartWave": {
+   "type": "object",
+   "required": [
+    "format",
+    "bits"
+   ],
+   "additionalProperties": false,
+   "description": "кадр UART диаграммой (биты в порядке линии, D0 первым)",
+   "properties": {
+    "format": {
+     "enum": [
+      "8N1"
+     ]
+    },
+    "bits": {
+     "type": "array",
+     "minItems": 8,
+     "maxItems": 8,
+     "items": {
+      "enum": [
+       0,
+       1
+      ]
+     }
+    }
+   }
+  }
+ }
+}

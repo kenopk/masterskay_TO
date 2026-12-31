@@ -16,7 +16,7 @@ import traceback
 from http import HTTPStatus
 from typing import Callable, Iterable
 
-from . import auth, db, guard, journal, lectures, limits, play, profile, schedule, static, teacher
+from . import auth, captcha, db, guard, journal, lectures, limits, play, profile, schedule, static, teacher
 from .core import MAX_BODY, ApiError, Raw, Request
 
 VERSION = "1.0.0"
@@ -48,6 +48,7 @@ def health(req: Request):
 ROUTES: list[tuple[str, str, Callable]] = [
     ("GET", "/api/health", health),
     # 4.1 вход
+    ("POST", "/api/auth/challenge", captcha.challenge),      # §26 капча: одноразовый вызов (доказательство работы)
     ("POST", "/api/auth/login", auth.login),
     ("POST", "/api/auth/logout", auth.logout),
     ("GET", "/api/auth/me", auth.me),
@@ -89,9 +90,8 @@ ROUTES: list[tuple[str, str, Callable]] = [
     ("GET", "/api/t/groups/{groupId}/export.csv", teacher.export_csv),
     ("GET", "/api/t/groups/{groupId}/export.xlsx", journal.export_xlsx),   # раунд C: ведомость Excel
     ("POST", "/api/t/students/{userId}/reset-password", teacher.reset_password),
-    ("POST", "/api/t/attestation-codes", teacher.attestation_code),
     ("GET", "/api/t/acts/check/{code}", teacher.act_check),
-    ("POST", "/api/t/exam-attempts/{examAttemptId}/oral", teacher.oral),
+    ("PUT", "/api/t/students/{userId}/oral", teacher.set_oral),          # §26 устный ответ — третья оценка
     ("POST", "/api/t/runs/{runId}/reset", teacher.reset_run),
     ("POST", "/api/t/work-orders/{woId}/reopen", teacher.reopen_wo),              # §17 «Открыть снова»
     ("GET", "/api/t/groups/{groupId}/reopen-log", teacher.reopen_log),            # §17 журнал открытий
@@ -120,7 +120,7 @@ ROUTES: list[tuple[str, str, Callable]] = [
 ]
 # пути, доступные при mustChangePassword (CONTRACT §4)
 ALLOW_MUST_CHANGE = {"/api/auth/me", "/api/auth/logout", "/api/auth/change-password", "/api/auth/login",
-                     "/api/auth/register", "/api/health", "/api/auth/reset/info", "/api/auth/reset"}
+                     "/api/auth/register", "/api/health", "/api/auth/reset/info", "/api/auth/reset", "/api/auth/challenge"}
 
 
 def _compile(pattern: str) -> re.Pattern:

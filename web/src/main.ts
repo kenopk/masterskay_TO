@@ -7,7 +7,7 @@ import { errorBox } from "./screens/ctx.ts";
 import { h, link } from "./ui/dom.ts";
 import { loginScreen, registerScreen, resetScreen } from "./screens/auth.ts";
 import { accessibilityScreen, chapterScreen, chaptersScreen, creditsScreen, lectureScreen, profileScreen } from "./screens/student.ts";
-import { actScreen, attestationCodeScreen, examScreen, resultScreen, runScreen, startEndlessScreen, startWoScreen } from "./screens/play.ts";
+import { actScreen, attestationScreen, examScreen, resultScreen, runScreen, startEndlessScreen, startWoScreen } from "./screens/play.ts";
 import type * as TeacherScreens from "./screens/teacher.ts";
 
 // §22: код кабинета грузится лениво и только для роли teacher/admin (сервер отдаёт js/screens/teacher*.js лишь по
@@ -38,7 +38,7 @@ const SCREENS: Record<string, ScreenDef> = {
   "work-order/:id": { title: "Работа", auth: "any", active: "chapters", render: startWoScreen },
   "endless/:chapterId": { title: "Тренировка", auth: "any", active: "chapters", render: startEndlessScreen },
   "run/:id": { title: "Задание", auth: "any", active: "chapters", render: runScreen },
-  "attestation": { title: "Аттестация", auth: "student", active: "chapters", render: attestationCodeScreen },
+  "attestation": { title: "Аттестация", auth: "student", active: "chapters", render: attestationScreen },
   "exam/:id": { title: "Аттестация", auth: "student", active: "chapters", render: examScreen },
   "result/:id": { title: "Итог аттестации", auth: "student", active: "chapters", render: resultScreen },
   "act/:id": { title: "Акт выполненных работ", auth: "any", active: "profile", render: actScreen },

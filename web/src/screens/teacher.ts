@@ -1,7 +1,8 @@
 // Кабинет преподавателя: 10 таблица группы (§11: фильтр по группе, поиск, сортировки, «Пройдено», массовые действия),
-// 11 разбор студента (клики на фото, даты), аттестация (код на пару, проверка акта, защита), частые ошибки, выгрузка.
+// 11 разбор студента (клики на фото, даты), аттестация (открыть/закрыть по расписанию, проверка акта), устный ответ —
+// третья оценка и итог 20/30/50 (§26), частые ошибки, выгрузка.
 import { plainRich, woName } from "../core/text.ts";
-import type { Access, Act, Api, AttemptDetail, AttemptRow, Cell, DeletedStudent, FlagCounts, FlagKind, FlagRow, Grade, ShotVia, GroupTable, Outline, Schedule, ScheduleChange, ScheduleRow, ScheduleRule, StudentPatch } from "../api/types.ts";
+import type { Access, Act, Api, AttemptDetail, AttemptRow, Cell, ChapterFinal, DeletedStudent, FlagCounts, FlagKind, FlagRow, Grade, ShotVia, GroupTable, Outline, Schedule, ScheduleChange, ScheduleRow, ScheduleRule, StudentPatch } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
 import { announce, btn, css, field, h, icon, link, modal, nn, pad3, rowMenu, s, toast } from "../ui/dom.ts";
 import type { Kid } from "../ui/dom.ts";
@@ -10,7 +11,8 @@ import { passwordInput } from "../ui/password.ts";
 import { nameHint, passwordRules } from "../ui/policy-ui.ts";
 import { nameProblem, normalizeName, passwordMessage } from "../core/policy.ts";
 import { FLAG_META, flagBadge, flagBadges, flagTally } from "../ui/flags.ts";
-import { codeHelp, coincHelp, exportHelp, flagsHelp, mandatoryHelp, reopenHelp, tableHelp, trashHelp } from "./teacher-help.ts";
+import { attestHelp, captchaHelp, coincHelp, exportHelp, flagsHelp, mandatoryHelp, oralHelp, reopenHelp, tableHelp, trashHelp } from "./teacher-help.ts";
+import { capHint, oralText, pctText, totalText } from "../core/grading.ts";
 import { groupField } from "../ui/group-field.ts";
 import { timeCell, worksTable } from "../ui/works.ts";
 import type { WorksTarget } from "../ui/works.ts";
@@ -69,30 +71,133 @@ export async function confirmAction(api: Api, kind: "delete" | "block" | "unbloc
   return v === "ok";
 }
 
-async function codeDialog(c: Ctx, groups: Group[], g: number | "all", ch: string) {
-  const sel = h("select", {}, groups.map((x) => h("option", { value: String(x.id), selected: x.id === g }, x.name))) as HTMLSelectElement;
-  const v = await modal({ title: "Код аттестации на пару", body: h("div", { class: "form-stack" }, h("p", { class: "help-line" }, "Что такое код и куда его вводит студент", codeHelp()), field("Группа", sel), h("p", { class: "muted small" }, "Код одноразовый на студента, действует 90 минут. Выведи его на экран в начале пары.")),
-    actions: [{ label: "Отмена", value: "cancel" }, { label: "Создать код", value: "ok", kind: "primary", icon: "key" }] });
-  if (v !== "ok") return;
-  try {
-    const r = await c.api.tAttestationCode({ groupId: Number(sel.value), chapterId: ch });
-    const big = h("p", { class: "code-show mono", tabindex: "-1" }, r.code);
-    await modal({ title: `Код для группы ${groups.find((x) => x.id === Number(sel.value))?.name ?? ""}`, cls: "code-modal",
-      body: h("div", {}, big, h("p", { class: "mono" }, `действует до ${fmtDate(r.closesAt, true)}`),
-        h("p", { class: "small" }, "Студент вводит: Главы → глава → «К аттестации» → «Код с доски». ", codeHelp()),
-        btn("На весь экран (проектор)", { icon: "full", onclick: () => void big.requestFullscreen?.().catch(() => undefined) })),
-      actions: [{ label: "Готово", value: "cancel", kind: "primary" }] });
-  } catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось создать код", "error"); }
+/** §26: «Аттестация: открыть / закрыть» — для группы и главы: «Открыть сейчас», «Закрыть сейчас» или дата и время
+ *  открытия и закрытия по Москве (ДД.ММ.ГГГГ ЧЧ:ММ, закрытие позже открытия). Время — по часам сервера. Кода нет. */
+export async function attestDialog(c: Ctx, groups: Group[], outline: Outline, g: number | "all", chId: string): Promise<void> {
+  let scope: number | "all" = g === "all" && groups.length ? groups[0]!.id : g;
+  let chapter = chId;
+  const groupSel = h("select", { id: "at-g" }, groups.map((x) => h("option", { value: String(x.id), selected: x.id === scope }, `Группа ${x.name}`)),
+    h("option", { value: "all", selected: scope === "all" }, "Все мои группы (по умолчанию)")) as HTMLSelectElement;
+  const chSel = h("select", { id: "at-ch" }, outline.chapters.filter((x) => x.available).map((x) => h("option", { value: x.id, selected: x.id === chId }, `Глава ${x.no}`))) as HTMLSelectElement;
+  const state = h("p", { class: "at-state", role: "status", "aria-live": "polite" });
+  const nowLine = h("p", { class: "muted small" });
+  const err = h("p", { class: "field-err", role: "alert", hidden: true });
+  const opens = h("input", { id: "at-open", type: "text", class: "mono sch-dt", placeholder: "ДД.ММ.ГГГГ ЧЧ:ММ", autocomplete: "off", spellcheck: "false", "aria-describedby": "at-fmt" }) as HTMLInputElement;
+  const closes = h("input", { id: "at-close", type: "text", class: "mono sch-dt", placeholder: "ДД.ММ.ГГГГ ЧЧ:ММ", autocomplete: "off", spellcheck: "false", "aria-describedby": "at-fmt" }) as HTMLInputElement;
+  let row: ScheduleRow | null = null;
+  const fail = (msg: string, el?: HTMLInputElement): false => { err.textContent = msg; err.hidden = false; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } return false; };
+  const paint = (sch: Schedule) => {
+    row = sch.rows.find((x) => x.kind === "exam") ?? null;
+    nowLine.textContent = `Время московское, по часам сервера: сейчас ${fmtMsk(sch.serverNow)}.`;
+    if (!row) { state.replaceChildren("В этой главе нет аттестации."); return; }
+    const e = row.effective;
+    const txt = e.state === "open" ? (e.closesAt ? `Открыта · идёт до ${fmtMskAt(e.closesAt)}` : "Открыта · до «Закрыть сейчас»")
+      : e.state === "locked" ? (e.opensAt ? `Откроется ${fmtMskAt(e.opensAt)}${e.closesAt ? `, закроется ${fmtMskAt(e.closesAt)}` : ""}` : "Не открыта — студенты видят «Откроет преподаватель»")
+      : e.closesAt ? `Закрыта с ${fmtMsk(e.closesAt)}` : "Закрыта";
+    state.className = `at-state st-${e.state}`;
+    state.replaceChildren(...nn(e.state === "open" ? h("span", { class: "dot-ok", "aria-hidden": "true" }) : icon("lock"), " ", txt,
+      row.source === "default" && scope !== "all" ? h("span", { class: "muted small" }, " · как для всех групп") : null));
+    const r = row.rule;
+    opens.value = r?.state === "date" && r.opensAt ? fmtMsk(r.opensAt) : "";
+    closes.value = r && r.state !== "closed" && r.closesAt ? fmtMsk(r.closesAt) : "";
+  };
+  const load = async () => {
+    err.hidden = true;
+    try { paint((await c.api.tSchedule(scope, chapter)).schedule); } catch (e) { state.replaceChildren(errorBox(e)); }
+  };
+  const put = async (item: ScheduleChange, ok: string) => {
+    err.hidden = true; opens.removeAttribute("aria-invalid"); closes.removeAttribute("aria-invalid");
+    try { const r = await c.api.tSetSchedule(scope, chapter, [item]); paint(r.schedule); toast(ok); }
+    catch (e) { fail(e instanceof ApiError ? e.message : "Не удалось сохранить", e instanceof ApiError && (e.extra as { field?: string }).field === "closesAt" ? closes : undefined); }
+  };
+  const openNow = () => {
+    const keep = row?.rule && row.rule.state !== "closed" && row.rule.closesAt && row.rule.closesAt > new Date().toISOString() ? row.rule.closesAt : null;
+    void put({ kind: "exam", target: chapter, state: "open", opensAt: null, closesAt: keep }, "Аттестация открыта");
+  };
+  const closeNow = () => void put({ kind: "exam", target: chapter, state: "closed", opensAt: null, closesAt: null }, "Аттестация закрыта");
+  const saveDates = () => {
+    err.hidden = true; opens.removeAttribute("aria-invalid"); closes.removeAttribute("aria-invalid");
+    const o = opens.value.trim() ? parseMsk(opens.value) : null;
+    if (opens.value.trim() && !o) return void fail("Когда открыть: дата и время в виде ДД.ММ.ГГГГ ЧЧ:ММ, например 09.09.2027 15:00.", opens);
+    const cl = closes.value.trim() ? parseMsk(closes.value) : null;
+    if (closes.value.trim() && !cl) return void fail("Когда закрыть: ДД.ММ.ГГГГ ЧЧ:ММ, например 09.09.2027 16:00 (или пусто — не закрывать).", closes);
+    if (!o && !cl) return void fail("Укажи хотя бы одну дату: когда открыть и/или когда закрыть.", opens);
+    if (o && cl && cl <= o) return void fail("Закрыть можно только позже, чем открыть.", closes);
+    void put(o ? { kind: "exam", target: chapter, state: "date", opensAt: o, closesAt: cl } : { kind: "exam", target: chapter, state: "open", opensAt: null, closesAt: cl },
+      o ? `Аттестация откроется ${fmtMskAt(o)}` : `Аттестация открыта до ${fmtMskAt(cl)}`);
+  };
+  groupSel.addEventListener("change", () => { scope = groupSel.value === "all" ? "all" : Number(groupSel.value); void load(); });
+  chSel.addEventListener("change", () => { chapter = chSel.value; void load(); });
+  void load();
+  await modal({ title: "Аттестация: открыть и закрыть", cls: "at-modal",
+    body: h("div", { class: "form-stack" },
+      h("p", { class: "help-line" }, "Кода нет — аттестацию открываете вы. Как это работает", attestHelp()),
+      h("div", { class: "row tl-scope" }, field("Для кого", groupSel), field("Глава", chSel)),
+      state, nowLine,
+      h("div", { class: "row wrap at-quick" },
+        btn("Открыть сейчас", { kind: "primary", icon: "unlock", onclick: openNow }),
+        btn("Закрыть сейчас", { kind: "secondary", icon: "lock", onclick: closeNow })),
+      h("fieldset", { class: "at-dates" }, h("legend", {}, "По расписанию (МСК)"),
+        h("div", { class: "row wrap" },
+          h("label", { class: "sch-f" }, h("span", { class: "sch-l" }, "Открыть"), opens),
+          h("label", { class: "sch-f" }, h("span", { class: "sch-l" }, "Закрыть"), closes),
+          btn("Сохранить расписание", { kind: "secondary", icon: "clock", onclick: saveDates })),
+        h("p", { class: "muted small", id: "at-fmt" }, "Например: открыть 09.09.2027 15:00, закрыть 09.09.2027 16:00. Пусто в «Открыть» — открыть сразу и закрыть в указанное время.")),
+      err,
+      h("p", { class: "muted small" }, "Начатая аттестация при закрытии сдаётся сама с теми ответами, что есть. Одна попытка на одно открытие.")),
+    actions: [{ label: "Готово", value: "cancel", kind: "primary" }] });
 }
+
+/** §26: устный ответ — третья оценка главы. Не выше меньшей из лаб и аттестации (подсказка сразу при вводе);
+ *  «Не ответил» аннулирует результаты главы (данные не удаляются); «Снять» — снова «ждёт устного ответа». */
+export async function oralDialog(c: Ctx, uid: number, who: string, chId: string, chNo: number, fin: ChapterFinal | undefined): Promise<boolean> {
+  const cap = fin?.oral.capPct ?? null;
+  const inp = h("input", { id: "oral-pct", type: "text", inputmode: "numeric", class: "mono tl-min", maxlength: 3, autocomplete: "off",
+    value: fin?.oral.status === "graded" ? String(fin.oral.enteredPct) : "", "aria-describedby": "oral-cap" }) as HTMLInputElement;
+  const cm = h("textarea", { id: "oral-cm", rows: 2, maxlength: 500 }, fin?.oral.comment ?? "") as HTMLTextAreaElement;
+  const capLine = h("p", { class: "small", id: "oral-cap", "aria-live": "polite" });
+  const err = h("p", { class: "field-err", role: "alert", hidden: true });
+  const upd = () => {
+    const v = Number(inp.value.trim());
+    if (inp.value.trim() && /^\d{1,3}$/.test(inp.value.trim()) && cap != null && v > cap && v <= 100)
+      capLine.replaceChildren(icon("lock"), ` Выше предела: учтём ${pctText(cap)} — не выше меньшей из лаб (${pctText(fin?.labPct)}) и аттестации (${pctText(fin?.examPct)}). Введённое ${v} % тоже сохранится.`);
+    else capLine.replaceChildren(`Не выше ${pctText(cap)} — меньшая из оценок за лабы (${pctText(fin?.labPct)}) и аттестацию (${pctText(fin?.examPct)}).`);
+    capLine.className = `small ${inp.value.trim() && cap != null && v > cap ? "warn-t" : "muted"}`;
+  };
+  inp.addEventListener("input", upd);
+  upd();
+  const has = !!fin && fin.oral.status !== "none";
+  const v = await modal({ title: `Устный ответ · глава ${chNo}`, cls: "oral-modal",
+    body: h("div", { class: "form-stack" },
+      h("p", {}, who, " — ", fin ? `сейчас: ${totalText(fin)}` : ""),
+      h("p", { class: "help-line" }, "Как считается итог", oralHelp()),
+      field("Устная оценка, %", h("span", { class: "tl-cell" }, inp, h("span", { class: "muted small" }, "от 0 до 100"))), capLine,
+      field("Комментарий (необязательно)", cm), err,
+      h("p", { class: "muted small" }, "«Не ответил» — все результаты студента по главе аннулируются (итог «аннулировано»). Работы и аттестация не удаляются; отметку можно снять.")),
+    actions: [{ label: "Отмена", value: "cancel" }, ...(has ? [{ label: "Снять отметку", value: "clear" }] : []),
+      { label: "Не ответил", value: "no", kind: "danger" as const, icon: "cross" }, { label: "Сохранить оценку", value: "ok", kind: "primary" as const, icon: "check" }],
+    onOpen: () => requestAnimationFrame(() => inp.focus()) });
+  if (v !== "ok" && v !== "no" && v !== "clear") return false;
+  const raw = inp.value.trim();
+  if (v === "ok" && !/^\d{1,3}$/.test(raw)) { toast("Устная оценка — целое число от 0 до 100.", "error"); return false; }
+  if (v === "ok" && Number(raw) > 100) { toast("Устная оценка — не больше 100 %.", "error"); return false; }
+  try {
+    const r = await c.api.tSetOral(uid, chId, v === "ok" ? { pct: Number(raw), comment: cm.value.trim() || undefined }
+      : v === "no" ? { pct: null, noAnswer: true, comment: cm.value.trim() || undefined } : { pct: null });
+    toast(v === "no" ? "Отмечено: не ответил — итог аннулирован" : v === "clear" ? "Отметка снята — ждёт устного ответа" : r.hint ?? `Сохранено: ${oralText(r.final)} · итог ${totalText(r.final)}`);
+    return true;
+  } catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось сохранить", "error"); return false; }
+}
+void capHint;
 
 /** §14.3: «Сейчас» словами — по Москве, ДД.ММ.ГГГГ ЧЧ:ММ независимо от браузера. */
 function accessLine(a: Access): string {
-  if (a.state === "locked") return `Откроется ${fmtMskAt(a.opensAt)}`;
+  if (a.state === "locked") return a.opensAt ? `Откроется ${fmtMskAt(a.opensAt)}` : "Не открыта — откроете сами";
   if (a.state === "closed") return a.closesAt ? `Закрыта с ${fmtMsk(a.closesAt)}` : "Закрыта";
   return a.closesAt ? `Открыта · закроется ${fmtMskAt(a.closesAt)}` : "Открыта";
 }
-function ruleLine(r: ScheduleRule | null): string {
-  if (!r) return "открыта";
+function ruleLine(r: ScheduleRule | null, kind: "wo" | "exam" = "wo"): string {
+  if (!r) return kind === "exam" ? "не открыта" : "открыта";
   if (r.state === "closed") return "закрыта";
   const close = r.closesAt ? `, закроется ${fmtMsk(r.closesAt)}` : "";
   return r.state === "date" ? `откроется ${fmtMsk(r.opensAt)}${close}` : `открыт${close}`;
@@ -133,7 +238,7 @@ async function scheduleDialog(c: Ctx, groups: Group[], outline: Outline, g: numb
     u.opens.value = r.rule?.state === "date" && r.rule.opensAt ? fmtMsk(r.rule.opensAt) : "";
     u.closes.value = r.rule && r.rule.state !== "closed" && r.rule.closesAt ? fmtMsk(r.rule.closesAt) : "";
     u.status.replaceChildren(...nn(r.effective.state === "open" ? h("span", { class: "dot-ok", "aria-hidden": "true" }) : icon("lock"), accessLine(r.effective),
-      r.source === "default" && scope !== "all" ? h("span", { class: "muted sch-src" }, ` · как для всех групп (${ruleLine(r.inherited)})`) : null));
+      r.source === "default" && scope !== "all" ? h("span", { class: "muted sch-src" }, ` · как для всех групп (${ruleLine(r.inherited, r.kind)})`) : null));
     u.status.className = `sch-st st-${r.effective.state}`;
     syncInputs(u);
   };
@@ -178,7 +283,7 @@ async function scheduleDialog(c: Ctx, groups: Group[], outline: Outline, g: numb
       const inherit = scope === "all" ? "Открыта (без правила)" : "Как для всех групп";
       rows = schedule.rows.map((r) => {
         const sel = h("select", { "aria-label": `${r.kind === "exam" ? r.title : `${woName(r.no)}`}: режим` },
-          h("option", { value: "" }, inherit),
+          h("option", { value: "" }, r.kind === "exam" && scope === "all" ? "Не открыта (откроете сами)" : inherit),   // §26
           h("option", { value: "open" }, "Открыта сразу"), h("option", { value: "date" }, "Откроется по дате"), h("option", { value: "closed" }, "Закрыта")) as HTMLSelectElement;
         const dt = (lbl: string) => h("input", { type: "text", class: "mono sch-dt", placeholder: "ДД.ММ.ГГГГ ЧЧ:ММ", autocomplete: "off", spellcheck: "false",
           "aria-label": `${r.kind === "exam" ? r.title : `${woName(r.no)}`}: ${lbl}` }) as HTMLInputElement;
@@ -427,7 +532,7 @@ export async function securityDialog(c: Ctx, groups: Group[], g: number | "all")
   await draw();
   await modal({ title: "Подозрительные входы", cls: "wide-modal", body: h("div", {},
     h("div", { class: "sec-filters" }, gSel, dSel),
-    h("p", { class: "muted small" }, "Журнал входов студентов ваших групп: неверные пароли подряд, блокировка после 5 промахов, вход с нового адреса или устройства, перебор многих логинов с одного адреса, срабатывание лимитов, ссылки сброса пароля. Паролей в журнале нет. Это повод проверить, а не наказание: новый адрес бывает и у телефона студента."),
+    h("p", { class: "muted small" }, "Журнал входов студентов ваших групп: неверные пароли подряд, блокировка после 5 промахов, вход с нового адреса или устройства, перебор многих логинов с одного адреса, срабатывание лимитов, ссылки сброса пароля. Паролей в журнале нет. Это повод проверить, а не наказание: новый адрес бывает и у телефона студента. Там же — когда перед входом показывали вопрос по фото (капча).", captchaHelp()),
     box), actions: [{ label: "Закрыть", value: "cancel", kind: "primary" }] });
 }
 
@@ -586,6 +691,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
     const key: Record<string, (r: Row) => string | number> = {
       name: (r) => `${r.student.name.last} ${r.student.name.first}`, group: (r) => `${rGroup(r)?.name ?? ""} ${r.student.name.last}`,
       progress: (r) => r.progressPct ?? 0, completed: (r) => r.completedAt ?? "", attestation: (r) => r.cells.attestation?.scorePct ?? -1,
+      final: (r) => (r.final?.status === "ready" ? r.final.totalPct ?? 0 : r.final?.status === "annulled" ? -2 : -1),
       wo: (r) => r.cells.wo?.closedAt ?? "", attempts: (r) => r.task?.attempts ?? r.cells[tk?.key ?? ""]?.attempts ?? 0,
       first: (r) => (r.task?.firstTry == null ? -1 : r.task.firstTry ? 1 : 0), last: (r) => r.task?.lastAt ?? "",
     };
@@ -631,7 +737,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
   const actions = h("div", { class: "act-main" },
     h("div", { class: "search grow" }, icon("search"), search), stSel, flagsHelp(), tableHelp(),
     h("div", { class: "act-right" },
-      btn("Код аттестации", { kind: "primary", icon: "key", onclick: () => void codeDialog(c, groups, sc.g, sc.ch) }), codeHelp(),
+      btn("Аттестация: открыть / закрыть", { kind: "primary", icon: "unlock", onclick: () => void attestDialog(c, groups, outline, sc.g, sc.ch).then(() => load()) }), attestHelp(),
       h("details", { class: "more", onclick: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if ((e.target as Element).closest(".menu-item")) d.open = false; } },
         h("summary", { class: "btn secondary" }, h("span", { class: "btn-label" }, "Ещё"), h("span", { "aria-hidden": "true" }, "▾")),
         h("div", { class: "menu" },
@@ -660,8 +766,19 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
       onchange: (e: Event) => { const on = (e.target as HTMLInputElement).checked; pageRows.forEach((r) => (on ? selected.add(r.student.id) : selected.delete(r.student.id))); draw(); } }) as HTMLInputElement;
     if (!allOnPage && pageRows.some((r) => selected.has(r.student.id))) headBox.indeterminate = true;
     const lockedWos = (r: Row) => data.columns.filter((x) => x.kind === "wo" && r.cells[x.id]?.lock?.locked);
+    // §26: устный ответ — кнопка в ячейке (быстро поставить на паре), итог — словами и цветом
+    const oralCell = (r: Row) => {
+      const f = r.final;
+      const txt = !f || f.oral.status === "none" ? "Поставить" : f.oral.status === "no_answer" ? "не ответил" : pctText(f.oral.countedPct);
+      return h("button", { type: "button", class: `oral-btn ${f?.oral.status ?? "none"}${f?.oral.capped ? " capped" : ""}`,
+        title: f?.oral.capped ? `введено ${pctText(f.oral.enteredPct)}, учтено ${pctText(f.oral.countedPct)} (не выше лаб и аттестации)` : "Устный ответ",
+        "aria-label": `Устный ответ: ${fullName(r.student.name)} — ${!f || f.oral.status === "none" ? "не выставлен" : txt}`,
+        onclick: () => void oralDialog(c, r.student.id, fullName(r.student.name), sc.ch, ch?.no ?? 1, f).then((ok) => { if (ok) void load(); }) },
+        txt, f?.oral.capped ? h("small", { class: "muted" }, ` из ${f.oral.enteredPct}`) : null);
+    };
     const menuCell = (r: Row) => h("td", { class: "act-cell" }, rowMenu(`Действия: ${fullName(r.student.name)}`, [
       { label: "Карточка студента", icon: "user", href: studentHref(r.student.id) },
+      level === "chapter" ? { label: "Устный ответ…", icon: "check", onclick: () => void oralDialog(c, r.student.id, fullName(r.student.name), sc.ch, ch?.no ?? 1, r.final).then((ok) => { if (ok) void load(); }) } : null,
       ...lockedWos(r).map((x) => ({ label: `Открыть снова: ${woName(x.no, true)}`, icon: "unlock", onclick: () => void reopenOne(r, x.id, x.no) })),
       rBlocked(r) ? { label: "Разблокировать", icon: "unlock", onclick: () => void act("unblock", [r]) } : { label: "Заблокировать", icon: "block", onclick: () => void act("block", [r]) },
       { label: "Удалить профиль", icon: "trash", danger: true, onclick: () => void act("delete", [r]) }]));
@@ -679,12 +796,14 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
     if (level === "chapter") {
       const wos = data.columns.filter((x) => x.kind === "wo");
       head = [...leadHead(), ...wos.map((x) => drillTh(x.no, `${woName(x.no, true)} «${x.title}» по заданиям`, { ...sc, wo: x.id, task: null }, "wo-col")),
-        sortTh("Глава", "progress"), sortTh("Аттестация", "attestation"), sortTh("Дата прохождения", "completed"), menuHead];
+        sortTh("Глава", "progress"), sortTh("Аттестация", "attestation"), h("th", { scope: "col", class: "oral-col" }, "Устно", oralHelp()), sortTh("Итог", "final"),
+        sortTh("Дата прохождения", "completed"), menuHead];
       body = (r) => {
         const a = r.cells.attestation;
         return [...lead(r), wos.map((x) => h("td", { class: "c" }, cellView(r.cells[x.id]))),
           h("td", { class: "mono" }, `${r.progressPct ?? 0} %`),
           h("td", { class: "mono" }, !a || a.status === "not_started" ? "—" : a.status === "passed" ? h("span", { class: "att ok" }, `${a.scorePct} %`) : a.status === "failed" ? h("span", { class: "att bad" }, `${a.scorePct} %`, h("span", { class: "sr-only" }, " не зачёт")) : "идёт"),
+          h("td", { class: "oral-cell" }, oralCell(r)), h("td", { class: "final-cell" }, finalCell(r.final)),
           h("td", { class: "mono" }, r.completedAt ? fmtDate(r.completedAt) : "—"), menuCell(r)];
       };
     } else if (level === "wo") {
@@ -920,11 +1039,11 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
           if (v === "ok") { await c.api.tResetRun(runId); toast("Работа сброшена"); c.rerender(); }
         } },
         { label: "Сменить вариант главы…", icon: "returns", onclick: () => void variantDialog(c, uid, t.ch.id, t.ch.id === sc.ch ? st.variant : null) }]);
+      const oralItem = { label: "Устный ответ…", icon: "check", onclick: () => void oralDialog(c, uid, fullName(st.name), t.ch.id, t.ch.no, t.ch.final).then((ok) => { if (ok) c.rerender(); }) };
+      if (t.kind === "oral") return rowMenu(`Устный ответ, глава ${t.ch.no}`, [oralItem]);
       const a = t.ch.attestation;
       if (!a.attempts) return null;
-      return rowMenu(`Аттестация главы ${t.ch.no}`, [
-        a.admitted && a.examAttemptId ? { label: "Отметить защиту…", icon: "check", onclick: () => void oralDialog(c, a.examAttemptId!) } : null,
-        a.actId ? { label: "Акт", icon: "print", href: `#/act/${a.actId}` } : null]);
+      return rowMenu(`Аттестация главы ${t.ch.no}`, [oralItem, a.actId ? { label: "Акт", icon: "print", href: `#/act/${a.actId}` } : null]);
     };
     // правка 30.12: обязательные вопросы по работам главы (последнее закрытое прохождение)
     const mandRows = data.workOrders.filter((w) => w.lock?.mandatory);
@@ -932,6 +1051,9 @@ export async function teacherStudentScreen(c: Ctx): Promise<void> {
       h("ul", { class: "plain small" }, mandRows.map((w) => { const m = w.lock!.mandatory!;
         return h("li", { class: m.failed.length ? "bad-t" : "" }, `${woName(w.no)}: с первой попытки ${m.firstOk} из ${m.total}`
           + (m.failed.length ? `, с ошибкой № ${m.failed.join(", ")}` : "") + (w.lock!.needMandatory ? " — не зачтена (нужно пройти заново)" : w.lock!.locked ? " — зачтена" : "")); }))));
+    // §26: устный ответ и итог главы — заметно, над таблицей работ
+    const pch = profile.chapters.find((x) => x.id === sc.ch) ?? profile.chapters[0];
+    if (pch?.final) right.append(finalBox(pch.final, pch.no, () => void oralDialog(c, uid, fullName(st.name), pch.id, pch.no, pch.final).then((ok) => { if (ok) c.rerender(); })));
     right.append(worksTable(profile, { caption: `Работы студента ${fullName(st.name)}`, menu, drafts }));
   } else {
     right.append(await errorsTab(c, uid, data, sc, outline, exam));
@@ -962,10 +1084,25 @@ async function variantDialog(c: Ctx, uid: number, chId: string, cur: number | nu
   if (v !== "ok") return;
   try { await c.api.tSetVariant(uid, chId, Number(inp.value)); toast("Вариант изменён"); c.rerender(); } catch (e) { toast(e instanceof ApiError ? e.message : "Ошибка", "error"); }
 }
-async function oralDialog(c: Ctx, examAttemptId: number) {
-  const cm = h("textarea", { rows: 3 }) as HTMLTextAreaElement;
-  const v = await modal({ title: "Устная защита акта", body: field("Комментарий (необязательно)", cm), actions: [{ label: "Отмена", value: "cancel" }, { label: "Не зачтено", value: "no", kind: "danger" }, { label: "Зачтено", value: "yes", kind: "primary", icon: "check" }] });
-  if (v === "yes" || v === "no") { await c.api.tOral(examAttemptId, v === "yes", cm.value || undefined); toast("Защита отмечена"); c.rerender(); }
+/** §26: ячейка «Итог» таблицы: «75,9 % · 4» / «ждёт устного ответа» / «аннулировано». */
+function finalCell(f: ChapterFinal | undefined): HTMLElement | string {
+  if (!f) return "—";
+  return h("span", { class: `final-t ${f.status}` }, f.status === "annulled" ? icon("cross") : f.status === "ready" ? icon("check") : icon("clock"), " ", totalText(f));
+}
+/** §26: блок в карточке студента — лабы, аттестация, устно (введено/учтено), итог; кнопка «Устный ответ…». */
+function finalBox(f: ChapterFinal, chNo: number, edit: () => void): HTMLElement {
+  const o = f.oral;
+  const kv = (dt: string, dd: Kid, cls = "") => h("div", { class: cls }, h("dt", {}, dt), h("dd", { class: "mono" }, dd));
+  return h("section", { class: `final-box ${f.status}`, "aria-labelledby": "fb-h" },
+    h("h2", { id: "fb-h" }, `Итог главы ${chNo}`, oralHelp()),
+    h("dl", { class: "sc-kv fb-kv" },
+      kv(`Лабы · ${f.weights.lab} %`, pctText(f.labPct)), kv(`Аттестация · ${f.weights.exam} %`, pctText(f.examPct)),
+      kv(`Устно · ${f.weights.oral} %`, o.status === "no_answer" ? "не ответил" : o.status === "graded" ? (o.capped ? [pctText(o.countedPct), h("small", { class: "muted" }, ` (введено ${pctText(o.enteredPct)})`)] : pctText(o.countedPct)) : "—", o.capped ? "warn" : ""),
+      kv("Итог", totalText(f), `fb-total ${f.status}`)),
+    o.capped ? h("p", { class: "small warn-t" }, icon("lock"), ` Устная оценка не выше меньшей из лаб и аттестации: учтено ${pctText(o.countedPct)} из введённых ${pctText(o.enteredPct)}.`) : null,
+    f.status === "annulled" ? h("p", { class: "small bad-t" }, icon("cross"), " Не ответил устно — результаты главы аннулированы. Работы и аттестация сохранены; отметку можно снять.") : null,
+    o.at ? h("p", { class: "muted small" }, `Поставлено ${fmtDate(o.at, true)}${o.by ? ` · ${o.by}` : ""}${o.comment ? ` · «${o.comment}»` : ""}`) : null,
+    btn(o.status === "none" ? "Поставить устную оценку…" : "Изменить устный ответ…", { kind: o.status === "none" ? "primary" : "secondary", icon: "check", cls: "sm", onclick: edit }));
 }
 
 /** Вкладка «Ошибки»: список ошибочных заданий слева, разбор попытки справа (как раньше). */
@@ -1095,7 +1232,7 @@ async function renderAttempt(c: Ctx, id: number, box: HTMLElement, all: AttemptR
     h("p", { class: "muted small" }, "Верный ответ видит только преподаватель.")].filter((x): x is NonNullable<typeof x> => x != null));
 }
 
-// ======================= аттестация: код, проверка акта, защита, результаты области =======================
+// ======================= аттестация: открыть/закрыть (§26), проверка акта, устный ответ, результаты области =======================
 export async function teacherAttestScreen(c: Ctx): Promise<void> {
   const { groups, outline, sc } = await cabinetData(c);
   const code = h("input", { id: "act-code", class: "mono", placeholder: "XXXXX-XXXXX", autocomplete: "off" }) as HTMLInputElement;
@@ -1114,10 +1251,9 @@ export async function teacherAttestScreen(c: Ctx): Promise<void> {
   c.root.append(cabinetFrame(c, { tab: "attest", sc, outline, groups, path: "t/attestation",
     note: sc.wo ? "Аттестация сдаётся по всей главе: работа и задание здесь не учитываются, группа и период — учитываются." : null }),
   h("div", { class: "attest-grid" },
-    h("section", { class: "card" }, h("h2", {}, "Код на пару"), h("p", { class: "muted" }, "Код выводится на экран в начале пары. Студент вводит его на экране «Аттестация главы»."),
-      btn("Создать код аттестации", { kind: "primary", icon: "key", onclick: () => void codeDialog(c, groups, sc.g === "all" ? groups[0]?.id ?? "all" : sc.g, sc.ch) }),
-      c.api.mode === "demo" ? h("p", { class: "demo-hint" }, "Демо: студенты могут войти и по коду ", h("b", { class: "mono" }, "DEMO-0000"), ".") : null),
-    h("section", { class: "card" }, h("h2", {}, "Проверить акт и отметить защиту"),
+    h("section", { class: "card" }, h("h2", {}, "Открыть и закрыть", attestHelp()), h("p", { class: "muted" }, "Кода нет: аттестацию для группы открываете вы — сейчас или по расписанию (дата и время по Москве). Студент видит «Откроется …», «Идёт до …» или «Закрыта»."),
+      btn("Аттестация: открыть / закрыть", { kind: "primary", icon: "unlock", onclick: () => void attestDialog(c, groups, outline, sc.g, sc.ch) })),
+    h("section", { class: "card" }, h("h2", {}, "Проверить акт"),
       h("form", { class: "row", onsubmit: (e: Event) => { e.preventDefault(); void check(); } }, field("Код проверки акта", code, "10 знаков с листа акта"), btn("Проверить", { type: "submit", kind: "secondary", iconEnd: "arrow" })), out)),
   h("h2", { class: "sec-h" }, "Результаты аттестации по выбранной области"), resBox);
   try {
@@ -1127,13 +1263,13 @@ export async function teacherAttestScreen(c: Ctx): Promise<void> {
     const rows = t.rows.filter((r) => r.cells.attestation && r.cells.attestation.status !== "not_started" && (!sc.from && !sc.to || inP(r.cells.attestation.closedAt)))
       .sort((a, z) => ruCollator.compare(a.student.name.last, z.student.name.last));
     resBox.replaceChildren(rows.length ? h("table", { class: "tbl gtable" },
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "ФИО"), sc.g === "all" ? h("th", { scope: "col" }, "Группа") : null, h("th", { scope: "col" }, "Результат"), h("th", { scope: "col" }, "Дата"), h("th", { scope: "col" }, "Время"), h("th", { scope: "col" }, "Акт / защита"), h("th", { scope: "col" }, "Разбор"))),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "ФИО"), sc.g === "all" ? h("th", { scope: "col" }, "Группа") : null, h("th", { scope: "col" }, "Результат"), h("th", { scope: "col" }, "Дата"), h("th", { scope: "col" }, "Время"), h("th", { scope: "col" }, "Устно"), h("th", { scope: "col" }, "Итог"), h("th", { scope: "col" }, "Разбор"))),
       h("tbody", {}, rows.map((r) => { const a = r.cells.attestation!; return h("tr", {},
         h("th", { scope: "row", class: "name" }, shortName(r.student.name)), sc.g === "all" ? h("td", { class: "mono" }, rGroup(r)?.name ?? "—") : null,
         h("td", { class: "mono" }, a.status === "passed" ? h("span", { class: "att ok" }, `${a.scorePct} %`, h("small", {}, " зачёт")) : a.status === "failed" ? h("span", { class: "att bad" }, `${a.scorePct} %`, h("small", {}, " не зачёт")) : "идёт"),
         h("td", { class: "mono" }, fmtDate(a.closedAt, true)),
         h("td", {}, timeCell(a.time)),
-        h("td", {}, r.actState === "defended" ? h("span", { class: "ok-t" }, "защищён") : r.actState === "ready" ? "готов к защите" : r.actState === "failed" ? h("span", { class: "bad-t" }, "не защищён") : "—"),
+        h("td", {}, r.final ? (oralText(r.final) || "—") : "—"), h("td", {}, finalCell(r.final)),
         h("td", {}, link("разбор", scopeHref(`t/student/${r.student.id}`, chScope), { kind: "link", iconEnd: "arrow" }))); }))) : h("p", { class: "empty" }, "В этой области аттестацию ещё никто не сдавал."));
   } catch (e) { resBox.replaceChildren(errorBox(e)); }
 }
@@ -1142,7 +1278,7 @@ function actSummary(a: Act): HTMLElement {
   return h("div", { class: "act-sum" },
     h("p", {}, icon("check"), h("strong", {}, " Акт подлинный "), `№ ${a.code} · ${fullName(a.student)} · гр. ${a.group} · ${a.chapter} · ${fmtDate(a.date)} · ${a.scorePct} %`),
     h("ol", {}, a.oral.questions.map((q) => h("li", {}, q))),
-    h("p", {}, `Защита: ${a.oral.ok === true ? "зачтено" : a.oral.ok === false ? "не зачтено" : "не проведена"}`),
+    h("p", {}, `Устный ответ: ${a.oral.status === "no_answer" ? "не ответил (итог аннулирован)" : a.oral.status === "graded" ? `${a.oral.enteredPct} %` : a.oral.status === "legacy" ? (a.oral.ok ? "зачтено" : "не зачтено") : "ещё нет"}`),
     link("Открыть акт", `#/act/${a.id}`, { kind: "secondary", icon: "print" }));
 }
 

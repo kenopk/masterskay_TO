@@ -1071,6 +1071,40 @@ class Build:
         }
 
 
+# §26 капча «найди на фото»: что спрашиваем (kind зоны → как назвать студенту). Только понятные всем детали.
+CAPTCHA_ASK = {
+    "dimm": "слот оперативной памяти (DIMM)", "pcie16": "длинный слот PCIe x16", "cmos": "батарейку CMOS (круглую «таблетку»)",
+    "atx24": "24-контактный разъём питания ATX", "socket": "процессорный сокет", "eps": "разъём питания процессора (4 или 8 контактов)",
+    "sata_data": "разъём SATA", "btn_reset": "кнопку сброса RESET", "crystal": "кварцевый резонатор", "mcu": "микроконтроллер",
+    "cpu_cooler": "кулер процессора", "psu": "блок питания", "usb_micro": "разъём micro-USB", "antenna": "антенну",
+}
+CAPTCHA_MAX = 400
+
+
+def captcha_pool(photos: dict, used: set) -> dict:
+    """Пары «фото × деталь» для вопроса капчи: только фото банка (уже в media/), зоны со статусом verified; пока
+    проверенных (verified) нет — checked (так и пишется в tier). Верный ответ — любая зона этого вида на фото."""
+    def entries(ok: set) -> list:
+        out = []
+        for pid in sorted(used):
+            ph = photos.get(pid) or {}
+            zs = ph.get("zones") or []
+            for kind, ask in CAPTCHA_ASK.items():
+                mine = [z for z in zs if z.get("kind") == kind and len(z.get("poly") or []) >= 3]
+                if not mine or not any(z.get("status") in ok for z in mine):
+                    continue
+                boxes = [(max(x for x, _ in z["poly"]) - min(x for x, _ in z["poly"])) *
+                         (max(y for _, y in z["poly"]) - min(y for _, y in z["poly"])) for z in mine]
+                if max(boxes) < 0.004 or sum(boxes) > 0.5:   # слишком мелко, чтобы попасть, или пол-кадра
+                    continue
+                out.append({"id": f"{pid}:{kind}", "photo": pid, "ask": ask, "zones": [z["poly"] for z in mine]})
+        return out
+    ver = entries({"verified"})
+    if ver:
+        return {"tier": "verified", "items": ver[:CAPTCHA_MAX]}
+    return {"tier": "checked", "items": entries({"checked", "verified"})[:CAPTCHA_MAX]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--content", default=str(ROOT / "content"))
@@ -1089,12 +1123,20 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     dump = lambda name, obj: (out / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    res["answers"]["captcha"] = captcha_pool(b.photos, b.used_photos)   # §26: вопрос по фото (только сервер и демо)
     dump("bank.public.json", res["public"])
     dump("bank.answers.json", res["answers"])
     demo = {**res["public"], "demo": True,
             "warning": "Демо-банк: ключи ответов лежат в браузере. Для аттестации не использовать.",
             "answers": res["answers"]["answers"], "zones": res["answers"]["zones"],
-            "errorCodes": res["answers"]["errorCodes"], "oral": res["answers"]["oral"]}
+            "errorCodes": res["answers"]["errorCodes"], "oral": res["answers"]["oral"], "captcha": res["answers"]["captcha"]}
+    # §26: веса итога и пороги оценки — один файл server/grading.json (сервер читает сам, демо — копия здесь)
+    gfile = ROOT / "server" / "grading.json"
+    if gfile.exists():
+        try:
+            demo["grading"] = {k: v for k, v in json.loads(gfile.read_text(encoding="utf-8")).items() if k != "about"}
+        except ValueError:
+            print("внимание: server/grading.json — не JSON, демо возьмёт веса по умолчанию")
     # раунд C: соответствие работ столбцам ведомости Excel (то же, что server/journal_map.json на сервере) — для демо
     jmap = ROOT / "server" / "journal_map.json"
     if jmap.exists():

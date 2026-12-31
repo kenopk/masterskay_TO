@@ -6,7 +6,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MockApi, MemoryKV, DEMO_CODE, DEMO_TEACHER } from "../../web/src/api/mock.ts";
+import { openExam } from "./exam-open.ts";
+import { MockApi, MemoryKV, DEMO_TEACHER } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import { legacyBank } from "./legacy.ts";
 import { ApiError } from "../../web/src/api/types.ts";
@@ -78,7 +79,8 @@ test("§13.1 наряд: Назад/Вперёд, черновик до пров
 test("§13.1 аттестация: свободная навигация, ответы — черновики, проверка только при сдаче, после сдачи не изменить", async () => {
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
   await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
-  const { exam } = await api.attestationJoin(DEMO_CODE);
+  await openExam(api, "52-55");
+  const { exam } = await api.attestationJoin("ch1");
   const n = exam.total;
   assert.equal(exam.slots!.length, n);
   const ids: number[] = [];
@@ -160,7 +162,7 @@ test("§13.2 аттестация: по истечении времени сда
   let now = new Date("2026-12-23T09:00:00Z");
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
   await api.register({ group: "53-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
-  const { exam } = await api.attestationJoin(DEMO_CODE);
+  const { exam } = await api.attestationJoin("ch1");   // §26: у 53-55 в демо аттестация открыта
   assert.equal(exam.timer!.limitMin, 20);
   assert.equal(exam.timer!.leftSec, 1200);
   assert.equal(exam.closesAt, "2026-12-23T09:20:00.000Z");

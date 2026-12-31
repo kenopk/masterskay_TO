@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta
 from urllib.parse import quote
 
 from . import bank as bankmod
-from . import guard, security, settings
+from . import grading, guard, security, settings
 from .auth import (audit, check_new_password, create_student, end_sessions, login_conflict, login_taken, name_part,
                    person_name, user_names, require_group,
                    require_staff, require_student_of_mine, teacher_group_ids, ONLINE_MIN)
@@ -24,7 +24,7 @@ from .core import (LOCAL_TZ, ApiError, Raw, Request, bad, check_group_name, chec
                    local_str, ms_between, not_found, now, now_dt, opt_str, parse_iso, req_str, search_norm)
 from . import flags as flagsmod
 from . import checks12, config, locks, photos, timing  # checks12 — раунд B 30.12
-from .play import (CROCKFORD, act_code, act_json, code_hash, exam_result, exam_summary, norm_code,
+from .play import (CROCKFORD, act_code, act_json, exam_result, exam_summary, norm_code,
                    recompute_progress, settle_exams, wo_card)
 
 SORTS = {"name", "group", "progress", "date", "lastLogin"}
@@ -264,6 +264,8 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
         elif f["mode"] == "exam" and f["chapter_id"] == ch["id"]:
             flags[f["user_id"]]["attestation"] += f["n"]
     rows = []
+    orals = grading.oral_map(con, uids, ch["id"])   # §26: устный ответ — третья оценка
+    gset = grading.load()
     for s in students:
         cells = {}
         closed = 0
@@ -291,6 +293,8 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
                      "progressPct": round(100 * closed / len(wo_ids)) if wo_ids else 0,
                      "completedAt": ex["completedAt"], "lastLoginAt": s["last_login_at"], "cells": cells,
                      "flags": flags[s["id"]]["total"], "flagKinds": dict(kinds[s["id"]]),
+                     "final": grading.final(grading.lab_pct([cells[w["id"]] for w in ch["workOrders"] if w["tasks"]]),
+                                            ex["scorePct"], orals.get(s["id"]), gset),
                      "_search": search_norm(f"{_fio(s)} {s['login']}"), "_exam": last, "_row": s})
     columns = [{"id": w["id"], "no": w["no"], "title": w["title"], "kind": "wo"} for w in ch["workOrders"]]
     columns.append({"id": "attestation", "no": "А", "title": "Аттестация", "kind": "attestation"})
@@ -618,7 +622,7 @@ def export_csv(req: Request):
         head = ["ФИО", "Группа", "Логин", "Вариант"]
         for wo in ch["workOrders"]:
             head += [f"Работа {wo['no']}: статус", f"Работа {wo['no']}: закрыта"]
-        head += ["Прогресс, %", "Аттестация, %", "Допуск", "Дата аттестации", "Устная защита", "Пройдено",
+        head += ["Прогресс, %", "Аттестация, %", "Допуск", "Дата аттестации", "Устно", "Итог", "Пройдено",
                  "Последний вход", "Заблокирован"]
         w.writerow(head)
         for r in rows:
@@ -631,7 +635,7 @@ def export_csv(req: Request):
             line += [r["progressPct"], att["scorePct"] if att["scorePct"] is not None else "",
                      {"passed": "да", "failed": "нет"}.get(att["status"], ""),
                      local_str(ex["finished_at"]) if ex else "",
-                     ({1: "сдана", 0: "не сдана"}.get(ex["oral_ok"], "") if ex else ""),
+                     grading.oral_text(r["final"]), grading.total_text(r["final"]),
                      local_str(r["completedAt"]), local_str(r["lastLoginAt"]), "да" if r["blocked"] else ""]
             w.writerow([_cell(x) for x in line])
     else:
@@ -670,7 +674,24 @@ HISTORY_ACTIONS = {"register": "Зарегистрировался", "student_cr
                    "change_password": "Сменил пароль сам", "student_update": "Данные изменены преподавателем",
                    "grade_set": "Итоговая оценка", "set_variant": "Вариант назначен", "set_login": "Логин изменён",
                    "wo_reopen": "Работа открыта снова", "wo_merge": "Работы главы объединены",
-                   "student_deleted": "Удалён в корзину", "student_restored": "Восстановлен из корзины"}
+                   "student_deleted": "Удалён в корзину", "student_restored": "Восстановлен из корзины",
+                   "oral_set": "Устный ответ"}
+
+
+def oral_hist_text(d: dict) -> str:
+    """§26: строка истории устного ответа (зеркало oralHistText демо)."""
+    ch = d.get("chapter") or ""
+    to = d.get("to")
+    where = f" (глава {ch.removeprefix('ch')})" if ch else ""
+    if to is None:
+        return f"Устный ответ{where}: отметка снята — ждёт устного ответа"
+    if to.get("noAnswer"):
+        return f"Устный ответ{where}: не ответил — результаты главы аннулированы"
+    cnt = d.get("counted")
+    txt = f"Устный ответ{where}: {to.get('pct')} %"
+    if cnt is not None and to.get("pct") is not None and cnt < to["pct"]:
+        txt += f", учтено {str(cnt).removesuffix('.0').replace('.', ',')} % (не выше лаб и аттестации)"
+    return txt
 
 
 def merge_text(d: dict) -> str:
@@ -697,7 +718,8 @@ def account_json(con, s) -> dict:
                          [f"user:{s['id']}"] + list(HISTORY_ACTIONS)):
         d = json.loads(a["details_json"]) if a["details_json"] else {}
         hist.append({"at": a["at"], "action": a["action"],
-                     "text": merge_text(d) if a["action"] == "wo_merge" else HISTORY_ACTIONS[a["action"]],
+                     "text": merge_text(d) if a["action"] == "wo_merge" else oral_hist_text(d) if a["action"] == "oral_set"
+                     else HISTORY_ACTIONS[a["action"]],
                      "by": _fio(a) if a["last_name"] and a["actor_id"] != s["id"] else None,
                      "fields": d.get("fields")})
     return {"id": s["id"], "login": s["login"], "name": _name(s),
@@ -960,7 +982,7 @@ def purge_users(con, ids: list[int]) -> int:
     con.execute(f"DELETE FROM exam_attempt WHERE user_id IN {ph}", ids)
     con.execute(f"DELETE FROM queue WHERE run_id IN {runs}", ids)
     for t in ("run", "progress", "variant_assignment", "session", "enrollment", "grade_override", "photo_seen", "wo_reopen",
-              "password_reset", "login_seen"):
+              "password_reset", "login_seen", "oral_grade"):
         con.execute(f"DELETE FROM {t} WHERE user_id IN {ph}", ids)
     cur = con.execute(f"DELETE FROM user WHERE id IN {ph}", ids)
     con.execute(f"DELETE FROM purge_user WHERE user_id IN {ph}", ids)
@@ -1257,32 +1279,6 @@ def reset_run(req: Request):
 
 
 # ---------- аттестация и акты ----------
-def attestation_code(req: Request):
-    u = require_staff(req)
-    con = req.con
-    body = req.json()
-    gid, cid = body.get("groupId"), body.get("chapterId")
-    minutes, max_att = body.get("minutes", 90), body.get("maxAttempts", 1)
-    if not isinstance(gid, int) or isinstance(gid, bool):
-        raise bad("groupId — число", field="groupId")
-    if not isinstance(minutes, int) or isinstance(minutes, bool) or not 5 <= minutes <= 240:
-        raise bad("minutes — 5..240", field="minutes")
-    if not isinstance(max_att, int) or isinstance(max_att, bool) or not 1 <= max_att <= 5:
-        raise bad("maxAttempts — 1..5", field="maxAttempts")
-    require_group(req, gid)
-    ch = bankmod.current(con).chapter(cid if isinstance(cid, str) else "")
-    while True:
-        code = "".join(secrets.choice(CROCKFORD) for _ in range(8))
-        if not con.execute("SELECT 1 FROM exam WHERE code_sha256 = ?", (code_hash(code),)).fetchone():
-            break
-    t = now_dt()
-    closes = iso(t + timedelta(minutes=minutes))
-    cur = con.execute("INSERT INTO exam(group_id, chapter_id, teacher_id, code_sha256, opens_at, closes_at, max_attempts) "
-                      "VALUES (?, ?, ?, ?, ?, ?, ?)", (gid, ch["id"], u["id"], code_hash(code), iso(t), closes, max_att))
-    audit(con, u["id"], "exam_code", f"exam:{cur.lastrowid}", {"group": gid, "chapter": ch["id"], "minutes": minutes})
-    return 200, {"examId": cur.lastrowid, "code": code, "closesAt": closes}
-
-
 def act_check(req: Request):
     require_staff(req)
     con = req.con
@@ -1298,23 +1294,46 @@ def act_check(req: Request):
     return 200, {"valid": True}
 
 
-def oral(req: Request):
+def set_oral(req: Request):
+    """PUT /t/students/{userId}/oral {chapterId, pct: 0..100 | null, noAnswer?: bool, comment?} (§26) — устный ответ,
+    третья оценка главы. noAnswer: true — «не ответил»: все результаты по главе аннулируются (данные не удаляются);
+    pct: null и без noAnswer — снять оценку/отметку («ждёт устного ответа»). Введённое выше меньшей из оценок за лабы и
+    аттестацию учитывается ограниченным (видно и введённое, и учтённое) — ответ несёт подсказку `hint`."""
+    from .profile import chapter_final
     u = require_staff(req)
     con = req.con
-    ea = con.execute("SELECT * FROM exam_attempt WHERE id = ?", (req.int_param("examAttemptId"),)).fetchone()
-    if not ea:
-        raise not_found("Нет такой аттестации")
-    require_student_of_mine(req, ea["user_id"])
+    s = require_student_of_mine(req, req.int_param("userId"))
     body = req.json()
-    ok = body.get("ok")
-    comment = body.get("comment")
-    if not isinstance(ok, bool):
-        raise bad("ok — true или false", field="ok")
-    if comment is not None and (not isinstance(comment, str) or len(comment) > 500):
-        raise bad("comment — до 500 символов", field="comment")
-    if not ea["finished_at"]:
-        raise ApiError(409, "conflict", "Аттестация ещё не завершена")
-    con.execute("UPDATE exam_attempt SET oral_ok = ?, oral_by = ?, oral_comment = ? WHERE id = ?",
-                (int(ok), u["id"], (comment or "").strip() or None, ea["id"]))
-    audit(con, u["id"], "oral", f"exam_attempt:{ea['id']}", {"ok": ok})
-    return 200, {"ok": True}
+    b = bankmod.current(con)
+    cid = body.get("chapterId")
+    ch = b.chapter(cid if isinstance(cid, str) else "")
+    no_answer = body.get("noAnswer", False)
+    pct = body.get("pct")
+    if not isinstance(no_answer, bool):
+        raise bad("noAnswer — true или false", field="noAnswer")
+    if pct is not None and (not isinstance(pct, int) or isinstance(pct, bool) or not 0 <= pct <= 100):
+        raise bad("Устная оценка — целое число от 0 до 100 %", field="pct")
+    comment = opt_str(body, "comment", max_len=500, label="Комментарий")
+    settle_exams(con, [s["id"]])
+    old = grading.oral_row(con, s["id"], ch["id"])
+    if no_answer:
+        new = {"enteredPct": None, "noAnswer": True}
+    elif pct is not None:
+        new = {"enteredPct": pct, "noAnswer": False}
+    else:
+        new = None
+    if new is None:
+        con.execute("DELETE FROM oral_grade WHERE user_id = ? AND chapter_id = ?", (s["id"], ch["id"]))
+    else:
+        con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_pct, no_answer, comment, set_by, set_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, chapter_id) DO UPDATE SET "
+                    "entered_pct = excluded.entered_pct, no_answer = excluded.no_answer, comment = excluded.comment, "
+                    "set_by = excluded.set_by, set_at = excluded.set_at",
+                    (s["id"], ch["id"], new["enteredPct"], int(new["noAnswer"]), comment, u["id"], now()))
+    fin = chapter_final(con, s["id"], ch)
+    audit(con, u["id"], "oral_set", f"user:{s['id']}", {
+        "chapter": ch["id"],
+        "from": None if old is None else {"pct": old["enteredPct"], "noAnswer": old["noAnswer"]},
+        "to": None if new is None else {"pct": new["enteredPct"], "noAnswer": new["noAnswer"]},
+        "counted": fin["oral"]["countedPct"], "cap": fin["oral"]["capPct"]})
+    return 200, {"final": fin, "hint": grading.cap_hint(fin)}

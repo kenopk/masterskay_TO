@@ -44,6 +44,10 @@ export type DemoBank = {
   /** §12.4: лекции (content/chapter-N/lectures/*.md → JSON-блоки) */
   lectureChapters?: LectureChapter[];
   lectures?: Record<string, Lecture>;
+  /** §26 капча: пары «фото × деталь» (зоны verified, пока их нет — checked) */
+  captcha?: { tier: string; items: { id: string; photo: string; ask: string; zones: [number, number][][] }[] };
+  /** §26: веса итога и пороги (копия server/grading.json) */
+  grading?: { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string };
 };
 
 /** Человеческое описание кода ошибки, если методист положил словарь в банк. */

@@ -442,7 +442,55 @@ def migrate_v8(con: sqlite3.Connection) -> None:
                     (r["task_key"], no, r["run_id"], r["id"]))
 
 
-MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7, migrate_v8]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+# ---------- v9 (31.12.2026, CONTRACT §26): аттестация по расписанию без кода, устная оценка, капча ----------
+SCHEMA_V9 = r"""
+-- exam больше не хранит код: окно аттестации задаёт преподаватель расписанием (schedule, kind 'exam'). Строка exam —
+-- «сессия»: группа × глава × момент открытия (opens_at), одна попытка студента на сессию. closes_at — необязательный.
+CREATE TABLE exam_v9 (
+  id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL REFERENCES study_group(id), chapter_id TEXT NOT NULL,
+  teacher_id INTEGER REFERENCES user(id), opens_at TEXT NOT NULL, closes_at TEXT,
+  max_attempts INTEGER NOT NULL DEFAULT 1, time_factor REAL NOT NULL DEFAULT 1.0
+);
+INSERT INTO exam_v9(id, group_id, chapter_id, teacher_id, opens_at, closes_at, max_attempts, time_factor)
+  SELECT id, group_id, chapter_id, teacher_id, opens_at, closes_at, max_attempts, time_factor FROM exam;
+DROP TABLE exam;
+ALTER TABLE exam_v9 RENAME TO exam;
+CREATE INDEX exam_window ON exam(group_id, chapter_id, opens_at);
+
+-- устный ответ по главе — третья оценка (лабы, аттестация, устно). entered_pct — что ввёл преподаватель (0..100),
+-- учитывается не выше меньшей из оценок за лабы и аттестацию (считается при каждом запросе, server/grading.py)
+-- no_answer = 1 — «не ответил»: все результаты по главе аннулируются (данные не удаляются, снять — удалить строку).
+CREATE TABLE oral_grade (
+  user_id INTEGER NOT NULL REFERENCES user(id), chapter_id TEXT NOT NULL,
+  entered_pct INTEGER CHECK (entered_pct IS NULL OR entered_pct BETWEEN 0 AND 100),
+  no_answer INTEGER NOT NULL DEFAULT 0 CHECK (no_answer IN (0, 1)),
+  comment TEXT, set_by INTEGER REFERENCES user(id), set_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, chapter_id),
+  CHECK (no_answer = 1 OR entered_pct IS NOT NULL)
+);
+
+-- капча без внешних сервисов: одноразовые вызовы (доказательство работы + вопрос по фото при подозрении).
+-- id — SHA-256 токена (сам токен только у браузера), answer_json — зоны/ответ вопроса (никогда не уходит в браузер).
+CREATE TABLE challenge (
+  id TEXT PRIMARY KEY, purpose TEXT NOT NULL CHECK (purpose IN ('login','register')),
+  bits INTEGER NOT NULL, question_json TEXT, answer_json TEXT, solved INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT
+);
+CREATE INDEX challenge_expires ON challenge(expires_at)
+"""
+
+
+def migrate_v9(con: sqlite3.Connection) -> None:
+    """Код аттестации удаляется вместе со столбцом (пересборка exam; хеши кодов больше не нужны). Внешние ключи на exam
+    (exam_attempt.exam_id) сохраняются: id переносятся как есть; миграция идёт с foreign_keys = OFF (sqlite.org/lang_altertable.html,
+    «12 шагов»), после неё — foreign_key_check."""
+    _exec_script(con, SCHEMA_V9)
+
+
+migrate_v9.fk_off = True   # type: ignore[attr-defined]
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7, migrate_v8, migrate_v9]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
 
 
 def _private_file(p: Path) -> None:
@@ -481,14 +529,22 @@ def migrate(con: sqlite3.Connection) -> int:
         m = MIGRATIONS[i]
         if callable(m):  # миграция-функция — в одной транзакции вместе с user_version (sqlite.org/pragma.html#pragma_user_version)
             con.commit()
+            fk_off = bool(getattr(m, "fk_off", False))
+            if fk_off:   # пересборка таблицы, на которую ссылаются: PRAGMA foreign_keys меняется только вне транзакции
+                con.execute("PRAGMA foreign_keys = OFF")
             con.execute("BEGIN IMMEDIATE")
             try:
                 m(con)
+                if fk_off and con.execute("PRAGMA foreign_key_check").fetchall():
+                    raise RuntimeError(f"миграция {i + 1}: нарушены внешние ключи")
                 con.execute(f"PRAGMA user_version = {i + 1}")  # целое из счётчика, не ввод пользователя
                 con.commit()
             except BaseException:
                 con.rollback()
                 raise
+            finally:
+                if fk_off:
+                    con.execute("PRAGMA foreign_keys = ON")
             continue
         con.executescript(m)
         con.execute(f"PRAGMA user_version = {i + 1}")

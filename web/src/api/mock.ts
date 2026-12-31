@@ -2,7 +2,8 @@
 // Тот же интерфейс Api и тот же JSON, что у сервера. Логика — DemoServer (mock-server.ts), данные — localStorage
 // (ключ ksik-demo-v1), банк — content/bank.demo.json (С ОТВЕТАМИ: демо, не аттестация).
 import { ApiError } from "./types.ts";
-import type { Action, Api, BehaviorEvent, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
+import type { Action, Api, BehaviorEvent, CaptchaProof, Challenge, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
+import { DemoCaptcha } from "./mock-captcha.ts";
 import type { DemoBank } from "./bank.ts";
 import { DemoServer, applyMerges, checkNewPassword, compactStore, emptyStore, expandStore, pwCheck, pwHash, reconcileRuns } from "./mock-server.ts";
 import type { Store } from "./mock-server.ts";
@@ -12,7 +13,7 @@ import { toCsv } from "../core/csv.ts";
 import { renderParts, toXlsx } from "../core/xlsx.ts";
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-export { DEMO_CODE, DEMO_SALT } from "./mock-server.ts";
+export { DEMO_SALT } from "./mock-server.ts";
 export { DEMO_TEACHER, DEMO_STUDENT, SEED_PASSWORD } from "./mock-seed.ts";
 export const STORE_KEY = "ksik-demo-v1";
 /** версия формата Store: другая — демо-данные пересоздаются (v3 — §12: логин без группы, пароль от преподавателя, оценки; v4 — §13: черновики, лимиты времени;
@@ -35,9 +36,13 @@ export class MockApi implements Api {
   private now: () => Date;
   private seed: boolean;
   private chain: Promise<unknown> = Promise.resolve();
+  /** §26 капча (демо): вызовы в памяти вкладки; в Node (тесты) по умолчанию выключена — включить opts.captcha */
+  readonly captcha: DemoCaptcha | null;
 
-  constructor(opts: { bankUrl?: string; bank?: DemoBank; kv?: KV; now?: () => Date; seed?: boolean; commonPasswords?: string | string[] } = {}) {
+  constructor(opts: { bankUrl?: string; bank?: DemoBank; kv?: KV; now?: () => Date; seed?: boolean; commonPasswords?: string | string[];
+    captcha?: boolean; powBits?: number } = {}) {
     if (opts.commonPasswords) setCommonPasswords(opts.commonPasswords);
+    this.captcha = (opts.captcha ?? typeof location !== "undefined") ? new DemoCaptcha(opts.powBits ?? 15) : null;
     this.kv = opts.kv ?? globalThis.localStorage;
     this.now = opts.now ?? (() => new Date());
     this.seed = opts.seed ?? true;
@@ -94,11 +99,17 @@ export class MockApi implements Api {
   }
 
   // 4.1
-  login(login: string, password: string): Promise<{ user: Me }>;
+  login(login: string, password: string, proof?: CaptchaProof): Promise<{ user: Me }>;
   login(group: string | null, login: string, password: string): Promise<{ user: Me }>;
-  login(a: string | null, b: string, c?: string) {
-    const [login, password] = c === undefined ? [a ?? "", b] : [b, c]; // §12.1: группа больше не нужна
-    return this.exec((s) => s.login(login, password));
+  login(a: string | null, b: string, c?: string | CaptchaProof) {
+    const [login, password, proof] = c === undefined || typeof c === "object" ? [a ?? "", b, c] : [b, c, undefined]; // §12.1: группа больше не нужна
+    return this.exec(async (s) => {
+      if (this.captcha) await this.captcha.verify(s, proof, "login", login);   // §26: как на сервере
+      return s.login(login, password);
+    });
+  }
+  authChallenge(purpose: "login" | "register", login?: string): Promise<{ challenge: Challenge }> {
+    return this.exec((s) => ({ challenge: (this.captcha ?? new DemoCaptcha(0)).challenge(s, purpose, login) }));
   }
   demoLogin(role: "student" | "teacher") {
     const d = role === "teacher" ? DEMO_TEACHER : DEMO_STUDENT;
@@ -109,7 +120,12 @@ export class MockApi implements Api {
       return s.login(d.login, d.password);
     });
   }
-  register(body: RegisterBody) { return this.exec((s) => s.register(body)); }
+  register(body: RegisterBody) {
+    return this.exec(async (s) => {
+      if (this.captcha) await this.captcha.verify(s, body.proof, "register");
+      return s.register(body);
+    });
+  }
   logout() { return this.exec((s) => { s.st.session = null; return { ok: true as const }; }); }
   me() { return this.exec((s) => { try { return { user: s.me(s.sessionUser()) }; } catch { return null; } }); }
   changePassword(_old: string, newPassword: string) {
@@ -143,7 +159,7 @@ export class MockApi implements Api {
   locate(attemptId: number, x: number, y: number) { return this.exec((s) => s.locate(attemptId, x, y)); }
   events(runId: number, events: BehaviorEvent[]) { return this.exec((s) => s.events(runId, events)); }
   // 4.3
-  attestationJoin(code: string) { return this.exec((s) => s.attestationJoin(code)); }
+  attestationJoin(chapterId: string) { return this.exec((s) => s.attestationJoin(chapterId)); }
   attestationFinish(id: number) { return this.exec((s) => s.attestationFinish(id)); }
   attestation(id: number) { return this.exec((s) => s.attestation(id)); }
   act(id: number) { return this.exec((s) => s.act(id)); }
@@ -166,9 +182,8 @@ export class MockApi implements Api {
   tSecurityLog(group: number | "all", days?: number) { return this.exec((s) => s.tSecurityLog(group, days)); }
   resetInfo(token: string) { return this.exec((s) => s.resetInfo(token)); }
   resetPassword(token: string, newPassword: string) { return this.exec((s) => s.resetPassword(token, newPassword)); }
-  tAttestationCode(body: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }) { return this.exec((s) => s.tAttestationCode(body)); }
   tActCheck(code: string) { return this.exec((s) => s.tActCheck(code)); }
-  tOral(id: number, ok: boolean, comment?: string) { return this.exec((s) => s.tOral(id, ok, comment)); }
+  tSetOral(u: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }) { return this.exec((s) => s.tSetOral(u, chapterId, body)); }
   tResetRun(runId: number) { return this.exec((s) => s.tResetRun(runId)); }
   tReopen(woId: string, target: ({ ids: number[] } | { groupId: number }) & { reason?: string }) { return this.exec((s) => s.tReopen(woId, target)); }
   tReopenLog(group: number | "all", chapterId: string) { return this.exec((s) => s.tReopenLog(group, chapterId)); }

@@ -1787,3 +1787,56 @@
   .sec-tbl td { vertical-align: top; }
   .res-tag.neutral { color: var(--text-secondary); }
 }
+
+/* ---------- §26 (31.12): аттестация по расписанию, устный ответ и итог, капча ---------- */
+@layer screens {
+  .exam-when { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-left: 4px solid var(--border-strong); background: var(--surface-default); }
+  .exam-when .ic, .exam-when .dot-ok { margin-top: 6px; }
+  .exam-when.st-open { border-left-color: var(--success-fill); }
+  .exam-when.st-closed { border-left-color: var(--error-fill); }
+  .exam-when .ew-main { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+  .at-state { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 1.05rem; padding: 10px 12px; background: var(--bg-subtle); border-left: 4px solid var(--border-strong); }
+  .at-state.st-open { border-left-color: var(--success-fill); }
+  .at-state.st-closed { border-left-color: var(--error-fill); }
+  .at-dates { border: 1px solid var(--border-default); padding: 10px 12px 12px; display: grid; gap: 8px; }
+  .at-dates legend { font-weight: 700; padding: 0 6px; }
+  .at-dates .row { align-items: flex-end; }
+  .oral-btn { font: inherit; font-family: var(--font-mono); background: none; border: 1px dashed var(--border-control); padding: 3px 8px; min-height: 30px; cursor: pointer; color: var(--text-primary); white-space: nowrap; }
+  .oral-btn:hover, .oral-btn:focus-visible { border-style: solid; }
+  .oral-btn.none { color: var(--text-secondary); font-family: inherit; font-size: .85rem; }
+  .oral-btn.graded { border-style: solid; border-color: var(--success-fill); }
+  .oral-btn.capped { border-color: var(--warning-fill, #E69F00); }
+  .oral-btn.no_answer { border-style: solid; border-color: var(--error-fill); color: var(--error-fg); font-family: inherit; font-weight: 700; }
+  .final-t { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; font-size: .9rem; }
+  .final-t.ready { font-weight: 700; color: var(--success-fg); font-family: var(--font-mono); }
+  .final-t.waiting_oral { color: var(--text-secondary); }
+  .final-t.annulled { color: var(--error-fg); font-weight: 700; }
+  .final-box { border: 1px solid var(--border-default); border-left: 4px solid var(--border-strong); padding: 12px 16px; margin: 8px 0 14px; display: grid; gap: 8px; background: var(--surface-default); }
+  .final-box.ready { border-left-color: var(--success-fill); }
+  .final-box.annulled { border-left-color: var(--error-fill); background: var(--error-subtle); }
+  .final-box h2 { font-size: 1.05rem; display: flex; gap: 6px; align-items: center; }
+  .final-box .btn { justify-self: start; }
+  .fb-kv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; }
+  .fb-kv .warn dd { color: var(--warning-fg); }
+  .fb-kv > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .fb-kv dd { justify-content: flex-start; text-align: left; flex-wrap: wrap; font-size: 1.1rem; }
+  .fb-total dd { font-weight: 800; }
+  .fb-total.annulled dd { color: var(--error-fg); }
+  @media (max-width: 720px) { .fb-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tw-oral-row.annulled th, .tw-oral-row.annulled .vd { color: var(--error-fg); }
+  .tw-formula td { font-size: .85rem; color: var(--text-secondary); font-family: var(--font-mono); }
+  /* капча */
+  .captcha:empty { display: none; }
+  .cap-status:empty { display: none; }
+  .cap-fs { border: 1px solid var(--border-default); padding: 10px 12px 12px; display: grid; gap: 8px; }
+  .cap-fs legend { font-weight: 700; padding: 0 6px; }
+  .cap-ask { font-weight: 700; display: flex; gap: 6px; align-items: center; }
+  .cap-frame { position: relative; max-width: 100%; justify-self: start; line-height: 0; border: 1px solid var(--border-default); }
+  .cap-img { display: block; max-width: 100%; height: auto; max-height: 320px; width: auto; cursor: crosshair; }
+  .cap-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid var(--accent-fill, #00B2EF); border-radius: 50%; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+  .cap-alt { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .9rem; }
+  .cap-text { width: 5em; }
+  /* панель над таблицей: поиск · фильтр · ? · ? · кнопки в одну строку (раньше кнопки попадали в колонку 220px и не влезали) */
+  @media (min-width: 1101px) { .act-main { grid-template-columns: minmax(240px, 1fr) 220px auto auto auto; } }
+  @media (min-width: 761px) and (max-width: 1100px) { .act-main > .act-right { grid-column: 1 / -1; justify-content: flex-end; } }
+}

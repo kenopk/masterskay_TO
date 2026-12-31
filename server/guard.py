@@ -139,7 +139,9 @@ EVENTS = {
     "reset_link_issued": "Выдана одноразовая ссылка сброса пароля",
     "reset_link_used": "Пароль сброшен по одноразовой ссылке",
     "reset_link_bad": "Неверная или просроченная ссылка сброса",
-    "exam_code_bad": "Неверный код аттестации",
+    "exam_code_bad": "Неверный код аттестации (до 31.12.2026: кода больше нет)",
+    "captcha_shown": "Перед входом показан вопрос по фото (подозрение на перебор)",
+    "captcha_failed": "Неверный ответ на вопрос по фото или проверка браузера не пройдена",
 }
 
 
@@ -198,3 +200,4 @@ def housekeeping(con, force: bool = False) -> None:
     con.execute("DELETE FROM rate_counter WHERE window_start < ?", (oldest,))
     con.execute("DELETE FROM session WHERE expires_at <= ?", (nowiso,))
     con.execute("DELETE FROM password_reset WHERE expires_at <= ? OR used_at IS NOT NULL", (nowiso,))
+    con.execute("DELETE FROM challenge WHERE expires_at <= ? OR used_at IS NOT NULL", (nowiso,))   # §26 капча

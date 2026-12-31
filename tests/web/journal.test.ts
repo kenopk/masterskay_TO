@@ -62,10 +62,12 @@ test("демо: Excel-ведомость из кабинета — лист гр
   const wb = z["xl/workbook.xml"]!;
   assert.ok(/<sheet name="Подробно"/.test(wb) && /<sheet name="Соответствие"/.test(wb));
   const s1 = z["xl/worksheets/sheet1.xml"]!;
-  for (const t of ["Итого", "Предварительная оценка", "Финал", "итого ПР", "ПР №1", "ПР №18", "итого ЛР", "Лаб №1", "Лаб №5", "ВЕС ОЦЕНОК"]) assert.ok(s1.includes(`>${t}<`), t);
+  for (const t of ["Итого", "Предварительная оценка", "Финал", "Устно", "итого ПР", "ПР №1", "ПР №18", "итого ЛР", "Лаб №1", "Лаб №5", "ВЕС ОЦЕНОК"]) assert.ok(s1.includes(`>${t}<`), t);
   for (const v of Object.values(z)) assert.ok(!v.includes("Посещени"), "посещаемость убрана");
-  assert.ok(s1.includes("<f>IF($AG$3=0,0,(H3*$AI$3+AA3*$AH$3+G3*$AJ$3)/$AG$3)</f>"), "Итого без H-посещения");
-  assert.ok(s1.includes('<c r="AH3" s="6"><v>30</v></c><c r="AI3" s="6"><v>25</v></c><c r="AJ3" s="6"><v>20</v></c>'));
+  // §26: Итого = 20 % лабы + 30 % Финал + 50 % Устно (Устно не выше итого ЛР и Финала), «не ответил» → «аннулировано»
+  assert.ok(s1.includes("<f>IF(H3=&quot;не ответил&quot;,&quot;аннулировано&quot;,IF(H3=&quot;&quot;,&quot;ждёт устного ответа&quot;,IF($AH$3=0,0,(I3*$AJ$3+AB3*$AI$3+G3*$AK$3+MIN(H3,AB3,N(G3))*$AL$3)/$AH$3)))</f>"), "Итого с устным");
+  assert.ok(s1.includes('<c r="AI3" s="6"><v>20</v></c><c r="AJ3" s="6"><v>0</v></c><c r="AK3" s="6"><v>30</v></c><c r="AL3" s="6"><v>50</v></c>'));
+  assert.ok(Object.values(z).some((v) => v.includes("аннулировано")), "в демо есть «не ответил» → аннулировано");
   assert.ok(Object.keys(z).some((k) => /^xl\/comments\d+\.xml$/.test(k)), "есть примечания (демо-студент закрыл работы)");
   const cm = Object.entries(z).find(([k]) => /^xl\/comments\d+\.xml$/.test(k))![1];
   assert.match(cm, /Закрыта: \d\d\.\d\d\.\d{4} \d\d:\d\d/);

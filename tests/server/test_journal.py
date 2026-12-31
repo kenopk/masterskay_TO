@@ -10,7 +10,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from server import config, core, journal
+from server import config, core, grading, journal
 from tests.server.test_api import Base
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -29,7 +29,7 @@ class Journal(Base):
         self.tmp = tempfile.TemporaryDirectory(prefix="ksik-jmap-")
         p = Path(self.tmp.name) / "map.json"
         p.write_text(json.dumps({"pr": ["wo-1.3", "wo-1.2", None], "lab": ["wo-1.1"], "final": ["ch1"],
-                                 "prCols": 4, "labCols": 2, "weights": {"lab": 30, "pr": 25, "final": 20}}), encoding="utf-8")
+                                 "prCols": 4, "labCols": 2}), encoding="utf-8")
         config.JOURNAL_MAP_FILE = str(p)
 
     def tearDown(self):
@@ -61,34 +61,37 @@ class Journal(Base):
             self.assertIn(f">{txt}<", s1, txt)
         for all_parts in p.values():
             self.assertNotIn("Посещени", all_parts)
-        # макет: I..L ПР (4), M итого ЛР, N..O Лаб (2), P..S веса
-        self.assertIn('<c r="I2" s="1" t="inlineStr"><is><t xml:space="preserve">ПР №1</t>', s1)
-        self.assertIn('<c r="P2" s="1" t="inlineStr"><is><t xml:space="preserve">ИТОГО</t>', s1)
-        self.assertIn("<f>IF($P$3=0,0,(H3*$R$3+M3*$Q$3+G3*$S$3)/$P$3)</f>", s1)
-        self.assertIn('<f>IF(C3&gt;=85,&quot;5&quot;,IF(C3&gt;=75,&quot;4&quot;,IF(C3&gt;=50,&quot;3&quot;,&quot;2&quot;)))</f>', s1)
-        self.assertIn("<f>IFERROR(AVERAGE(I3:L3),0)</f>", s1)
-        self.assertIn("<f>IFERROR(AVERAGE(N3:O3),0)</f>", s1)
-        self.assertIn('<c r="P3" s="6"><f>Q3+R3+S3</f><v>75</v></c>', s1)
-        self.assertIn('<c r="Q3" s="6"><v>30</v></c><c r="R3" s="6"><v>25</v></c><c r="S3" s="6"><v>20</v></c>', s1)
+        # макет (§26): G Финал, H Устно, I итого ПР, J..M ПР (4), N итого ЛР, O..P Лаб (2), Q..U веса
+        self.assertIn('<c r="H1" s="1" t="inlineStr"><is><t xml:space="preserve">Устно</t>', s1)
+        self.assertIn('<c r="J2" s="1" t="inlineStr"><is><t xml:space="preserve">ПР №1</t>', s1)
+        self.assertIn('<c r="Q2" s="1" t="inlineStr"><is><t xml:space="preserve">ИТОГО</t>', s1)
+        self.assertIn('<c r="U2" s="1" t="inlineStr"><is><t xml:space="preserve">Устно</t>', s1)
+        self.assertIn("<f>IF(H3=&quot;не ответил&quot;,&quot;аннулировано&quot;,IF(H3=&quot;&quot;,&quot;ждёт устного ответа&quot;,"
+                      "IF($Q$3=0,0,(I3*$S$3+N3*$R$3+G3*$T$3+MIN(H3,N3,N(G3))*$U$3)/$Q$3)))</f><v>ждёт устного ответа</v>", s1)
+        self.assertIn('<f>IF(ISNUMBER(C3),IF(C3&gt;=85,&quot;5&quot;,IF(C3&gt;=75,&quot;4&quot;,IF(C3&gt;=50,&quot;3&quot;,&quot;2&quot;))),&quot;&quot;)</f>', s1)
+        self.assertIn("<f>IFERROR(AVERAGE(J3:M3),0)</f>", s1)
+        self.assertIn("<f>IFERROR(AVERAGE(O3:P3),0)</f>", s1)
+        self.assertIn('<c r="Q3" s="6"><f>R3+S3+T3+U3</f><v>100</v></c>', s1)   # веса из server/grading.json
+        self.assertIn('<c r="R3" s="6"><v>20</v></c><c r="S3" s="6"><v>0</v></c><c r="T3" s="6"><v>30</v></c><c r="U3" s="6"><v>50</v></c>', s1)
         self.assertIn('<col min="5" max="5" width="8.5546875" hidden="1" customWidth="1"/>', s1)
         self.assertIn('<pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/>', s1)
-        self.assertIn('<mergeCell ref="I1:L1"/>', s1)
+        self.assertIn('<mergeCell ref="J1:M1"/>', s1)
         self.assertIn(">Иванов Иван<", s1)
         # wo-1.3 закрыта (одна ошибка с первой попытки) → ПР №1 = % с первой; ПР №2 (wo-1.2) не начата → 0, без примечания
-        m = re.search(r'<c r="I3" s="3"><v>(\d+)</v></c>', s1)
+        m = re.search(r'<c r="J3" s="3"><v>(\d+)</v></c>', s1)
         self.assertTrue(m and 0 < int(m.group(1)) < 100, s1[:200])
-        self.assertIn('<c r="J3" s="3"><v>0</v></c>', s1)
-        self.assertIn('<c r="K3" s="3"/>', s1)          # null в соответствии — пустой столбец
+        self.assertIn('<c r="K3" s="3"><v>0</v></c>', s1)
+        self.assertIn('<c r="L3" s="3"/>', s1)          # null в соответствии — пустой столбец
         # примечание к ячейке оценки: дата закрытия, попытки, последняя попытка
         cm = p["xl/comments1.xml"]
-        self.assertIn('<comment ref="I3" authorId="0">', cm)
+        self.assertIn('<comment ref="J3" authorId="0">', cm)
         self.assertIn("Закрыта: 30.12.2026 12:00", cm)
         self.assertIn("Попыток (ответов): ", cm)
         self.assertIn("Последняя попытка: 30.12.2026 12:00", cm)
-        self.assertNotIn('ref="J3"', cm)
+        self.assertNotIn('ref="K3"', cm)
         self.assertIn('<legacyDrawing r:id="rId2"/>', s1)
         self.assertIn("vmlDrawing1.vml", p["xl/worksheets/_rels/sheet1.xml.rels"])
-        self.assertIn('<x:Row>2</x:Row><x:Column>8</x:Column>', p["xl/drawings/vmlDrawing1.vml"])
+        self.assertIn('<x:Row>2</x:Row><x:Column>9</x:Column>', p["xl/drawings/vmlDrawing1.vml"])
         self.assertIn("comments1.xml", p["[Content_Types].xml"])
         # «Соответствие» и «Подробно»
         mp = p["xl/worksheets/sheet4.xml"]
@@ -96,6 +99,28 @@ class Journal(Base):
         self.assertIn("(не используется)", mp)
         self.assertIn("Макросы образца", mp)
         self.assertIn(">ПР №1<", p["xl/worksheets/sheet3.xml"])
+
+    def test_oral_column_capped_and_annulled(self):
+        """§26: «Устно» — учтённое (не выше лаб и аттестации), примечание введено/учтено; «не ответил» → «аннулировано»."""
+        core.clock = at(2026, 12, 30, 9, 0)
+        self.student(login_="ivanov")
+        self.student(login_="sidorov", last="Сидоров", first="Олег")
+        t = self.teacher()
+        ids = {r["login"]: r["id"] for r in self.w.q("SELECT id, login FROM user WHERE role = 'student'")}
+        r = t.ok("PUT", f"/api/t/students/{ids['ivanov']}/oral", {"chapterId": "ch1", "pct": 90})
+        self.assertEqual((r["final"]["oral"]["countedPct"], r["final"]["oral"]["capped"]), (0, True))
+        self.assertIn("не может быть выше", r["hint"])
+        t.ok("PUT", f"/api/t/students/{ids['sidorov']}/oral", {"chapterId": "ch1", "noAnswer": True})
+        p = self.xlsx(t, g=self.w.g1)
+        s1 = p["xl/worksheets/sheet1.xml"]
+        self.assertIn('<c r="H3" s="3"><v>0</v></c>', s1)                    # Иванов: учтено 0 (аттестации нет)
+        self.assertIn('t="inlineStr"><is><t xml:space="preserve">не ответил</t>', s1)
+        self.assertIn("<v>аннулировано</v>", s1)
+        cm = p["xl/comments1.xml"]
+        self.assertIn("введено 90 %, учтено 0 %", cm)
+        self.assertIn("не ответил — результаты главы аннулированы", cm)
+        self.assertIn(">Устно<", p["xl/worksheets/sheet2.xml"])            # «Подробно» (одна группа → лист 2)
+        self.assertIn("аннулировано: не ответил", p["xl/worksheets/sheet2.xml"])
 
     def test_one_group_and_selected_ids(self):
         a = self.student(login_="ivanov")
@@ -120,7 +145,7 @@ class Journal(Base):
     def test_bad_map_file_falls_back_to_defaults(self):
         Path(config.JOURNAL_MAP_FILE).write_text("{не json", encoding="utf-8")
         m = journal.load_map(config.JOURNAL_MAP_FILE)
-        self.assertEqual((m["prCols"], m["labCols"], m["weights"]["lab"]), (18, 5, 30))
+        self.assertEqual((m["prCols"], m["labCols"], m["lab"]), (18, 5, ["wo-1.9", "wo-1.10"]))
 
 
 class Golden(Base.__bases__[0]):
@@ -136,6 +161,7 @@ class Golden(Base.__bases__[0]):
     def test_real_map_file_is_valid(self):
         m = journal.load_map(str(ROOT / "server" / "journal_map.json"))
         self.assertEqual((m["prCols"], m["labCols"]), (18, 5))
-        self.assertEqual(m["weights"], {"lab": 30, "pr": 25, "final": 20})
+        self.assertNotIn("weights", m)      # §26: веса — только server/grading.json
+        self.assertEqual(grading.load(str(ROOT / "server" / "grading.json"))["weights"], {"lab": 20, "exam": 30, "oral": 50})
         self.assertEqual(m["lab"], ["wo-1.9", "wo-1.10"])
         self.assertNotIn("attendance", json.dumps(m))

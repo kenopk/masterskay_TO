@@ -6,7 +6,8 @@
   state open — открыт сразу, date — откроется opens_at, closed — закрыт; closes_at — необязательная дата закрытия;
 - «для всех моих групп» (group_id NULL + teacher_id) — по умолчанию; правило группы главнее; у группы с несколькими
   преподавателями из правил по умолчанию берётся самое строгое; правило админа — для всех групп;
-- нет правила — открыт (как было до расписания);
+- нет правила — работа открыта (как было до расписания); аттестация без правила ЗАКРЫТА: её открывает только
+  преподаватель — «Открыть сейчас» или дата и время открытия и закрытия (CONTRACT §26, код аттестации убран);
 - время — только серверное (core.now), в БД и API — ISO 8601 UTC; людям — ДД.ММ.ГГГГ ЧЧ:ММ по Москве (core.local_str);
 - закрытую работу: сервер отвечает 403 `closed` на старт, «Пройти заново», открытие задания, черновик, ответ, осмотр;
   незаконченный прогресс сохраняется и продолжается после следующего открытия; идущая аттестация при закрытии
@@ -84,11 +85,13 @@ def resolve(con, group_id: int | None, kind: str, target: str) -> tuple[dict | N
     return (d, "default") if d else (None, None)
 
 
-def status(rule: dict | None, t: datetime | None = None) -> dict:
-    """{state: open|locked|closed, opensAt, closesAt}: locked — откроется opensAt; closed — закрыт преподавателем
-    (closesAt — с какого момента, если известно)."""
+def status(rule: dict | None, t: datetime | None = None, kind: str = "wo") -> dict:
+    """{state: open|locked|closed, opensAt, closesAt}: locked — откроется opensAt (у аттестации без правила opensAt
+    = None: «откроет преподаватель»); closed — закрыт преподавателем (closesAt — с какого момента, если известно)."""
     t = t or now_dt()
     if not rule:
+        if kind == "exam":   # §26: аттестацию открывает только преподаватель
+            return {"state": "locked", "opensAt": None, "closesAt": None}
         return {"state": "open", "opensAt": None, "closesAt": None}
     closes = parse_time(rule.get("closesAt"))
     if rule["state"] == "closed":
@@ -107,13 +110,15 @@ def access(con, user, kind: str, target: str) -> dict:
     if user is None or user["role"] != "student":
         return status(None)
     rule, _src = resolve(con, user["group_id"], kind, target)
-    return status(rule)
+    return status(rule, kind=kind)
 
 
 def closed_message(kind: str, label: str, st: dict) -> str:
     what = f"{KIND_WORD[kind]} {label}".strip()
     if st["state"] == "locked" and st["opensAt"]:
         return f"{what} ещё закрыта. Откроется {local_str(st['opensAt']).replace(' ', ' в ')} (МСК)."
+    if st["state"] == "locked" and kind == "exam":
+        return f"{what} ещё не открыта. Её откроет преподаватель на паре."
     return f"{what} закрыта преподавателем. Незаконченное сохранено — продолжишь, когда откроют."
 
 
@@ -186,7 +191,8 @@ def payload(req: Request, gid: int | None, ch: dict) -> dict:
             inh = default_rule(con, gid, x["kind"], x["target"])
             eff = own or inh
             src = "group" if own else ("default" if inh else None)
-        rows.append({**x, "rule": _public(own), "inherited": _public(inh), "source": src, "effective": status(eff, t)})
+        rows.append({**x, "rule": _public(own), "inherited": _public(inh), "source": src,
+                     "effective": status(eff, t, x["kind"])})
     g = con.execute("SELECT id, name FROM study_group WHERE id = ?", (gid,)).fetchone() if gid else None
     if gid is None:
         r = con.execute("SELECT value FROM retake_limit WHERE group_id IS NULL AND teacher_id = ?", (u["id"],)).fetchone()
@@ -261,10 +267,12 @@ def put_schedule(req: Request):
             continue
         con.execute(f"DELETE FROM schedule WHERE {where} AND kind = ? AND target = ?", args + [kind, target])
         if new:
+            # §26: поменяли только «когда закрыть» — та же сессия аттестации (начало сессии = set_at правила «открыта сразу»)
+            same_start = bool(old and old["state"] == new["state"] != "closed" and old["opensAt"] == new["opensAt"])
             con.execute("INSERT INTO schedule(group_id, teacher_id, kind, target, state, opens_at, closes_at, set_by, set_at) "
                         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         (gid, None if gid else u["id"], kind, target, new["state"], new["opensAt"], new["closesAt"],
-                         u["id"], t_now))
+                         u["id"], old["setAt"] if same_start else t_now))
         changes.append({"kind": kind, "target": target, "from": _public(old), "to": new})
     if "retakes" in body:
         v = body.get("retakes")
@@ -282,3 +290,20 @@ def put_schedule(req: Request):
         audit(con, u["id"], "schedule_set", f"group:{gid}" if gid else f"teacher_default:{u['id']}",
               {"chapter": ch["id"], "changes": changes})
     return 200, {"schedule": payload(req, gid, ch), "changed": len(changes)}
+
+
+# ---------- §26: окно аттестации (вместо кода) ----------
+def exam_window(con, user, chapter_id: str) -> dict | None:
+    """Действующее окно аттестации для студента: {opensAt (начало сессии), closesAt|None, teacherId} или None (закрыта).
+    Начало сессии — дата открытия правила «по дате» или момент сохранения правила «открыта сразу»: повторное «Открыть
+    сейчас» после закрытия — новая сессия (новая попытка), продление «закрыть в …» — та же сессия."""
+    if user is None or user["role"] != "student" or user["group_id"] is None:
+        return None
+    rule, src = resolve(con, user["group_id"], "exam", chapter_id)
+    st = status(rule, kind="exam")
+    if st["state"] != "open" or not rule:
+        return None
+    start = rule["opensAt"] if rule["state"] == "date" and rule.get("opensAt") else rule["setAt"]
+    row = (con.execute("SELECT set_by FROM schedule WHERE group_id = ? AND kind = 'exam' AND target = ?",
+                       (user["group_id"], chapter_id)).fetchone() if src == "group" else None)
+    return {"opensAt": start, "closesAt": rule.get("closesAt"), "teacherId": row["set_by"] if row else None}

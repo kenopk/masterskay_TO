@@ -35,8 +35,10 @@ export type ChapterCard = {
   attestation: { available: boolean; passed: boolean | null; scorePct: number | null;
     /** последняя попытка аттестации и её акт (для «История актов» и перехода к итогу) */
     examAttemptId?: number | null; actId?: number | null;
-    /** §14.3: расписание аттестации для этой группы (по времени сервера) */
-    access?: Access };
+    /** §14.3/§26: расписание аттестации для этой группы (по времени сервера); без правила — locked без даты («откроет преподаватель») */
+    access?: Access;
+    /** §26: id начатой и не сданной аттестации (продолжить) */
+    inProgress?: number | null };
 };
 /** §14.3: доступ к работе сейчас по расписанию преподавателя: open — открыта; locked — откроется opensAt; closed — закрыта
  *  (closesAt — с какого момента). Время ISO UTC, людям — ДД.ММ.ГГГГ ЧЧ:ММ по Москве (core/msk.ts). */
@@ -235,7 +237,7 @@ export type ShotVia = "printscreen" | "win_shift_s" | "mac_shift_3" | "mac_shift
 /** §25: событие поведения с местом: attemptId — попытка на экране; no — номер задания (решённое задание без попытки) */
 export type BehaviorEvent = { kind: EventKind; at: string; attemptId?: number; no?: number; data?: { via: ShotVia } };
 
-export type ExamAttemptState = { id: number; runId: number; chapterId: string; total: number; answered: number; startedAt: string; closesAt: string; timePerTaskSec: number | null;
+export type ExamAttemptState = { id: number; runId: number; chapterId: string; total: number; answered: number; startedAt: string; /** §26: null — без даты закрытия */ closesAt: string | null; timePerTaskSec: number | null;
   /** §13.2 */ timer?: Timer | null; /** §13.1 */ slots?: Slot[] };
 export type ExamResult = { scorePct: number; correct: number; total: number; passPct: number; passed: boolean; wrong: { no: number; lecture: LectureRef | null }[]; actId: number | null;
   /** §11.6: дата аттестации и id попытки (для устной защиты) */
@@ -245,8 +247,14 @@ export type ExamResult = { scorePct: number; correct: number; total: number; pas
 export type Act = {
   id: number; code: string; student: Name; group: string; chapter: string; date: string; variant: number; scorePct: number;
   workOrders: { no: string; title: string; firstTryPct: number | null }[];
-  oral: { questions: string[]; ok: boolean | null; comment: string | null };
+  /** §26: устный ответ — из третьей оценки (status none|graded|no_answer; legacy — отметка «защита» до 31.12) */
+  oral: { questions: string[]; ok: boolean | null; comment: string | null; status?: "none" | "graded" | "no_answer" | "legacy"; enteredPct?: number | null };
 };
+/** §26: итог главы — 20 % лабы + 30 % аттестация + 50 % устно (веса — server/grading.json). */
+export type OralGrade = { status: "none" | "graded" | "no_answer"; enteredPct: number | null; countedPct: number | null;
+  /** не выше меньшей из лаб и аттестации */ capPct: number; capped: boolean; at: string | null; by: string | null; comment: string | null };
+export type ChapterFinal = { weights: { lab: number; exam: number; oral: number }; labPct: number | null; examPct: number | null; oral: OralGrade;
+  status: "waiting_oral" | "annulled" | "ready"; totalPct: number | null; grade: string | null };
 
 // преподаватель (§4.4)
 export type StudentRef = { id: number; login: string; name: Name; variant: number;
@@ -285,6 +293,8 @@ export type GroupTable = {
     /** §11.6: группа, блокировка, последний вход — на уровне строки; % главы, «Пройдено» (допуск) */
     group?: { id: number; name: string }; blocked?: boolean; lastLoginAt?: string | null;
     progressPct?: number; completedAt?: string | null; actState?: "none" | "ready" | "defended" | "failed";
+    /** §26: итог главы (лабы, аттестация, устно) — на уровне «глава» */
+    final?: ChapterFinal;
     /** §11.7: уровень «задание» */
     task?: TaskStat }[];
 };
@@ -331,7 +341,7 @@ export type AttemptDetail = AttemptRow & {
 export type ResetLink = { login: string; token: string; expiresAt: string; ttlMin: number; account: StudentAccount };
 export type SecurityEventKind = "login_failed" | "login_locked" | "login_after_fails" | "login_new_place" | "login_blocked"
   | "login_deleted" | "login_unknown" | "ip_many_logins" | "rate_limited" | "reset_link_issued" | "reset_link_used"
-  | "reset_link_bad" | "exam_code_bad";
+  | "reset_link_bad" | "exam_code_bad" | "captcha_shown" | "captcha_failed";
 export type SecurityEvent = { id: number; at: string; kind: SecurityEventKind; text: string;
   student: { id: number; login: string; name: Name; group: { id: number; name: string } | null } | null;
   ip: string | null; device: string | null; details: Record<string, unknown> };
@@ -348,7 +358,8 @@ export type StudentAccount = {
 };
 export type StudentPatch = { last?: string; first?: string; middle?: string | null; group?: string; login?: string; blocked?: boolean };
 export type Grade = 2 | 3 | 4 | 5;
-export type GradeRules = { thresholds: { minPct: number; grade: Grade }[]; minGrade: number; woPass: string; admitPct: number; chapterGrade: string };
+export type GradeRules = { thresholds: { minPct: number; grade: Grade }[]; minGrade: number; woPass: string; admitPct: number; chapterGrade: string;
+  /** §26: веса итога и пороги (server/grading.json) */ final?: { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string } };
 export type TaskProfile = { key: string; no: number; title: string; type: TaskType; status: WoStatus; attempts: number;
   firstTry: boolean | null; firstTryPct: number | null; passed: boolean; grade: Grade | null; closedAt: string | null;
   /** правка 30.12: обязательный вопрос */
@@ -364,7 +375,10 @@ export type ChapterProfile = {
     /** §13.2 */ time?: WorkTime | null };
   total: { workOrdersPassed: number; workOrdersTotal: number; /** глава зачтена: все работы + допуск */ passed: boolean; completedAt: string | null;
     autoGrade: Grade | null; manual: { grade: Grade; comment: string | null; at: string; by: string | null; label: string } | null;
-    /** итог: ручная оценка, иначе автоматическая */ grade: Grade | null; source: "teacher" | "auto" | null };
+    /** итог: ручная оценка, иначе автоматическая; «аннулировано» — null */ grade: Grade | null; source: "teacher" | "auto" | "annulled" | null;
+    /** §26 */ status?: ChapterFinal["status"] };
+  /** §26: итог главы — лабы, аттестация, устно */
+  final?: ChapterFinal;
 };
 export type StudentProfile = { student: { id: number; login: string; name: Name; group: { id: number; name: string } | null };
   rules: GradeRules; chapters: ChapterProfile[] };
@@ -387,7 +401,13 @@ export type Lecture = { id: string; chapterId: string; no: string; title: string
 export type LectureFact = { id: string; text: string; lectureId: string; anchor: string; label: string; section: string; draft: boolean; avoid: string[] };
 export type LectureChapter = { id: string; no: number; title: string; state: "open" | "locked" | "soon"; lectures: LectureCard[]; lectureFacts?: LectureFact[] };
 
-export type RegisterBody = { group: string; last: string; first: string; middle: string | null; login: string; password: string };
+export type RegisterBody = { group: string; last: string; first: string; middle: string | null; login: string; password: string;
+  /** §26 капча */ proof?: CaptchaProof };
+/** §26 капча без внешних сервисов: одноразовый вызов (доказательство работы) и вопрос по фото при подозрении. */
+export type CaptchaQuestion = { kind: "photo" | "text"; ask: string; photo: { src: string; width: number; height: number } | null;
+  /** для экранного диктора: пример словами */ alt: { ask: string }; tier?: string | null };
+export type Challenge = { id: string; bits: number; expiresAt: string; ttlSec: number; question: CaptchaQuestion | null };
+export type CaptchaProof = { id: string; nonce: string; answer?: { x: number; y: number } | { text: string } };
 export type FrequentError = { taskKey: string; label: string; wrongStudents: number; totalStudents: number; top: { label: string; count: number }[] };
 
 /** Строка главы → область; пустые поля области не передаются. */
@@ -411,7 +431,9 @@ export type ErrorCode =
   /** §17: работа зачтена на 80 % и заперта (extra: lock) */
   | "locked_by_score"
   /** §24: задание прохождения убрано из банка (демо: прогресс на прежнем банке) — extra.restart: адрес «Начать заново» */
-  | "task_gone";
+  | "task_gone"
+  /** §26 капча: нет/неверное доказательство работы; нужен ответ на вопрос; ответ неверный (extra.challenge — новый вызов) */
+  | "captcha_failed" | "captcha_required" | "captcha_wrong";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -430,7 +452,9 @@ export interface Api {
   readonly mode: "demo" | "college";
   // 4.1
   /** §12.1: вход = логин + пароль (логин уникален для всех), группа — только при регистрации */
-  login(login: string, password: string): Promise<{ user: Me }>;
+  login(login: string, password: string, proof?: CaptchaProof): Promise<{ user: Me }>;
+  /** §26: вызов капчи (доказательство работы; вопрос по фото — при подозрении) */
+  authChallenge(purpose: "login" | "register", login?: string): Promise<{ challenge: Challenge }>;
   /** @deprecated §12.1: старая форма (группа игнорируется) — до переделки экрана входа */
   login(group: string | null, login: string, password: string): Promise<{ user: Me }>;
   register(body: RegisterBody): Promise<{ user: Me }>;
@@ -463,7 +487,8 @@ export interface Api {
   locate(attemptId: number, x: number, y: number): Promise<{ hit: boolean; text: string; fact?: Fact }>;
   events(runId: number, events: BehaviorEvent[]): Promise<{ ok: true; stored?: number }>;
   // 4.3
-  attestationJoin(code: string): Promise<{ exam: ExamAttemptState }>;
+  /** §26: кода нет — аттестацию открывает преподаватель расписанием; начатая продолжается */
+  attestationJoin(chapterId: string): Promise<{ exam: ExamAttemptState }>;
   attestationFinish(examAttemptId: number): Promise<{ result: ExamResult }>;
   attestation(examAttemptId: number): Promise<{ exam: ExamAttemptState; result: ExamResult | null }>;
   act(actId: number): Promise<{ act: Act }>;
@@ -522,9 +547,9 @@ export interface Api {
   tBlockStudents(ids: number[], blocked: boolean): Promise<{ updated: number; sessionsClosed?: number }>;
   /** старый путь — с §22 то же, что tResetLink (временного пароля больше нет) */
   tResetPassword(userId: number): Promise<ResetLink>;
-  tAttestationCode(body: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }): Promise<{ examId: number; code: string; closesAt: string }>;
   tActCheck(code: string): Promise<{ valid: boolean; act?: Act }>;
-  tOral(examAttemptId: number, ok: boolean, comment?: string): Promise<{ ok: true }>;
+  /** §26: устный ответ по главе — pct 0..100, noAnswer (аннулирует результаты главы), pct null без noAnswer — снять */
+  tSetOral(userId: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }): Promise<{ final: ChapterFinal; hint: string | null }>;
   tResetRun(runId: number): Promise<{ ok: true }>;
   /** §17: «Открыть снова» закрытую (≥ 80 %) работу — студентам по id или всей группе */
   tReopen(woId: string, target: ({ ids: number[] } | { groupId: number }) & { reason?: string }): Promise<{ reopened: number; skipped: number; ids: number[] }>;

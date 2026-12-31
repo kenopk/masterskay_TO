@@ -99,8 +99,8 @@ class Nav(Base):
 
 class ExamTest(Base):
     def join(self, s, t, minutes=90):
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1", "minutes": minutes})
-        return self.s_ok(s, "POST", "/api/attestation/join", {"code": code["code"]})["exam"]
+        self.open_exam(t, self.w.g1, minutes=minutes)
+        return self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
 
     def test_classic_test_drafts_then_submit(self):
         s, t = self.student(), self.teacher()
@@ -240,9 +240,9 @@ class Limits(Base):
         core.clock = at(2026, 12, 23, 9, 0)
         s = self.student()
         self.put(t, "all", [{"kind": "exam", "target": "ch1", "minutes": 20}])
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1", "minutes": 90})
+        self.open_exam(t, self.w.g1, minutes=90)
         core.clock = at(2026, 12, 23, 9, 5)
-        ex = self.s_ok(s, "POST", "/api/attestation/join", {"code": code["code"]})["exam"]
+        ex = self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         self.assertEqual((ex["timer"]["limitMin"], ex["timer"]["leftSec"], ex["closesAt"]), (20, 1200, "2026-12-23T09:25:00Z"))
         o = self.s_ok(s, "POST", f"/api/runs/{ex['runId']}/open", {"no": 1})
         a = o["attempt"]["id"]
@@ -263,8 +263,8 @@ class Limits(Base):
         core.clock = at(2026, 12, 23, 9, 0)
         s = self.student()
         self.put(t, self.w.g1, [{"kind": "exam", "target": "ch1", "minutes": 20}])
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1"})
-        ex = self.s_ok(s, "POST", "/api/attestation/join", {"code": code["code"]})["exam"]
+        self.open_exam(t, self.w.g1)
+        ex = self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         core.clock = at(2026, 12, 23, 9, 20)
         nx = self.s_ok(s, "POST", f"/api/runs/{ex['runId']}/open", {"no": 2})
         self.assertTrue(nx["done"])

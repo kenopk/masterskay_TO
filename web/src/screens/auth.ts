@@ -9,6 +9,7 @@ import { creditLine, CUTOUT_CREDITS } from "../ui/poster.ts";
 import type { Ctx } from "./ctx.ts";
 import { nameHint, passwordRules } from "../ui/policy-ui.ts";
 import { nameProblem, normalizeName, passwordMessage } from "../core/policy.ts";
+import { captchaBox } from "../ui/captcha.ts";
 
 export function afterLogin(user: Me): void {
   location.hash = homeOf(user);
@@ -55,17 +56,35 @@ export async function loginScreen(c: Ctx): Promise<void> {
   const err = errLine();
   const login = h("input", { id: "login", name: "login", autocomplete: "username", required: true, autocapitalize: "none", spellcheck: "false" }) as HTMLInputElement;
   const pw = passwordInput("password", "current-password");
+  // §26: невидимая проверка браузера считается в фоне, пока вводят логин и пароль; вопрос по фото — только при подозрении
+  const cap = captchaBox(c.api, "login", () => login.value.trim());
   const done = (p: Promise<{ user: Me }>) => {
     err.hidden = true;
     p.then(({ user }) => afterLogin(user), (e) => showErr(err, e, "Не удалось войти. Проверь связь."));
   };
+  const submit = async (retry: boolean) => {
+    err.hidden = true;
+    let proof;
+    try { proof = await cap.proof(); } catch (e) { showErr(err, e, "Нет связи с сервером."); return; }
+    if (!proof) return;
+    try { afterLogin((await c.api.login(login.value.trim(), pw.input.value, proof)).user); }
+    catch (e) {
+      if (cap.handle(e)) {
+        if (e instanceof ApiError && e.code === "captcha_failed" && retry) return submit(false);   // вызов устарел — молча ещё раз
+        if (e instanceof ApiError && e.code === "captcha_failed") showErr(err, e, "");
+        return;
+      }
+      showErr(err, e, "Не удалось войти. Проверь связь.");
+    }
+  };
+  const go = btn("Войти", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" });
   const form = h("form", { class: "lf-form", novalidate: true, onsubmit: (ev: Event) => {
     ev.preventDefault();
     if (!login.value.trim() || !pw.input.value) { err.textContent = "Введи логин и пароль."; err.hidden = false; (login.value ? pw.input : login).focus(); return; }
-    done(c.api.login(login.value.trim(), pw.input.value));
+    go.disabled = true;
+    void submit(true).finally(() => { go.disabled = false; });
   } },
-    field("Логин", login), field("Пароль", pw.wrap), err,
-    btn("Войти", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
+    field("Логин", login), field("Пароль", pw.wrap), cap.el, err, go);
   // демо: две кнопки входа, пароли на экране не показываем
   const demo = c.api.demoLogin ? h("div", { class: "demo-box" },
     btn("Войти как студент (демо)", { kind: "secondary", cls: "wide", onclick: () => done(c.api.demoLogin!("student")) }),
@@ -96,6 +115,7 @@ export async function registerScreen(c: Ctx): Promise<void> {
   for (const x of [last, first, middle, login]) x.addEventListener("input", rules.update);
   for (const x of [last, first, middle]) x.addEventListener("blur", () => { if (x.value !== normalizeName(x.value)) x.value = normalizeName(x.value); });
   const invalid = (el: HTMLElement, msg: string) => { el.setAttribute("aria-invalid", "true"); err.textContent = msg; err.hidden = false; el.focus(); return false; };
+  const cap = captchaBox(c.api, "register");   // §26
   const form = h("form", { class: "lf-form", novalidate: true, onsubmit: async (ev: Event) => {
     ev.preventDefault();
     err.hidden = true; loginErr.hidden = true;
@@ -112,9 +132,16 @@ export async function registerScreen(c: Ctx): Promise<void> {
       : pwP.length ? invalid(pw1.input, passwordMessage(pwP))
       : pw1.input.value !== pw2.input.value ? invalid(pw2.input, "Пароли не совпадают.") : true;
     if (!ok) return;
+    const body = { group: g!, last: normalizeName(last.value), first: normalizeName(first.value), middle: normalizeName(middle.value) || null, login: login.value.trim().toLowerCase(), password: pw1.input.value };
     try {
-      const { user } = await c.api.register({ group: g!, last: normalizeName(last.value), first: normalizeName(first.value), middle: normalizeName(middle.value) || null, login: login.value.trim().toLowerCase(), password: pw1.input.value });
-      afterLogin(user);
+      let user: Me | null = null;
+      for (let k = 0; k < 2 && !user; k++) {
+        const proof = await cap.proof();
+        if (!proof) return;
+        try { user = (await c.api.register({ ...body, proof })).user; }
+        catch (e2) { if (!cap.handle(e2)) throw e2; if (!(e2 instanceof ApiError && e2.code === "captcha_failed")) return; if (k) throw e2; }
+      }
+      if (user) afterLogin(user);
     } catch (e) {
       if (e instanceof ApiError && e.code === "conflict" && (e.extra as { field?: string }).field === "login") {
         login.setAttribute("aria-invalid", "true"); login.setAttribute("aria-describedby", "r-login-err");
@@ -133,7 +160,7 @@ export async function registerScreen(c: Ctx): Promise<void> {
     h("div", { class: "field" }, h("label", { class: "field-label", for: "r-login" }, "Логин"), login, loginErr),
     h("div", { class: "grid2" }, field("Пароль", pw1.wrap), field("Пароль ещё раз", pw2.wrap)),
     rules.el,
-    err, btn("Зарегистрироваться", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
+    cap.el, err, btn("Зарегистрироваться", { type: "submit", kind: "primary", iconEnd: "arrow", cls: "wide" }));
   c.root.className = "login-page";
   c.root.append(poster(), h("section", { class: "login-form" },
     h("div", { class: "lf-brand" }, logo()),

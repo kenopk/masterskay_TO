@@ -22,8 +22,10 @@ import type { PhotoCtx, PinoutDetail, Zone } from "../core/check.ts";
 import { H, pickReturn, studentVariant } from "../core/variants.ts";
 import { hexBinText, taktText } from "../core/takt.ts";
 import { answerSig, shufflePayload } from "../core/shuffle.ts";
-import { loadMap, resolveMap } from "../core/xlsx.ts";
-import type { JInfo, JournalMap, JournalModel, JStudent } from "../core/xlsx.ts";
+import { loadMap, resolveMap, withGrading, NO_ORAL } from "../core/xlsx.ts";
+import type { JInfo, JOral, JournalMap, JournalModel, JStudent } from "../core/xlsx.ts";
+import { capHint, finalOf, labPct, loadGrading, oralText, totalText } from "../core/grading.ts";
+import type { ChapterFinal } from "./types.ts";
 import { ENGINES12, answerText12, feedback12, okInfo12 } from "../core/check12.ts";   // раунд B 30.12 (§20)
 import type { Result12 } from "../core/check12.ts";
 import { isGroup } from "../core/group.ts";
@@ -33,7 +35,6 @@ import { fmtMskAt } from "../core/msk.ts";
 import { nameProblem, normalizeName, passwordMessage, passwordProblems, tempPassword as policyTempPassword } from "../core/policy.ts";   // §24
 
 export const DEMO_SALT = "demo";
-export const DEMO_CODE = "DEMO-0000";
 export const DEMO_ACT_KEY = "demo";
 export const DEFAULT_TOL = 0.006;
 
@@ -77,7 +78,11 @@ export type ExamAttempt = {
   id: number; userId: number; runId: number; chapterId: string; examId: number; startedAt: string; closesAt: string;
   finishedAt: string | null; result: ExamResult | null; oralOk: boolean | null; oralComment: string | null; actId: number | null;
   autoFinished?: boolean;
+  /** §26: сессия аттестации (начало окна расписания); одна попытка на сессию */
+  windowAt?: string;
 };
+/** §26: устный ответ по главе (как таблица oral_grade сервера) */
+export type OralRow = { userId: number; chapterId: string; enteredPct: number | null; noAnswer: boolean; comment: string | null; by: number; at: string };
 /** §13.2: лимит времени (как таблица time_limit сервера): groupId или (groupId null + teacherId) — «для всех моих групп». */
 export type LimitRow = { groupId: number | null; teacherId: number | null; kind: "wo" | "exam"; target: string; minutes: number; by: number; at: string };
 export type ActRow = { id: number; examAttemptId: number; code: string; date: string };
@@ -122,6 +127,8 @@ export type Store = {
   resets?: ResetRow[]; security?: SecurityEvent[];
   /** правка 30.12 (§23.1): применённые слияния работ (chapter.merge.id), как setting merge:<id> сервера */
   merges?: string[];
+  /** §26: устные ответы (третья оценка) */
+  orals?: OralRow[];
 };
 export type ResetRow = { sha: string; userId: number; by: number; createdAt: string; expiresAt: string; usedAt: string | null };
 
@@ -377,7 +384,9 @@ export const SEC_TEXT: Record<SecurityEventKind, string> = {
   login_unknown: "Попытка входа с несуществующим логином", ip_many_logins: "С одного адреса пробуют много разных логинов",
   rate_limited: "Сработал лимит запросов (ответ 429)", reset_link_issued: "Выдана одноразовая ссылка сброса пароля",
   reset_link_used: "Пароль сброшен по одноразовой ссылке", reset_link_bad: "Неверная или просроченная ссылка сброса",
-  exam_code_bad: "Неверный код аттестации",
+  exam_code_bad: "Неверный код аттестации (до 31.12.2026: кода больше нет)",
+  captcha_shown: "Перед входом показан вопрос по фото (подозрение на перебор)",
+  captcha_failed: "Неверный ответ на вопрос по фото или проверка браузера не пройдена",
 };
 /** = server/guard.py device_label: «Chrome · Windows» (сам User-Agent не храним) */
 export function deviceLabel(ua: string): string {
@@ -642,8 +651,8 @@ export class DemoServer {
     if (groupId == null) return null;
     return this.groupRule(groupId, kind, target) ?? this.defaultRule(kind, target);
   }
-  statusOf(rule: (ScheduleRule & { setAt?: string }) | null, t: Date = this.now()): Access {
-    if (!rule) return { state: "open", opensAt: null, closesAt: null };
+  statusOf(rule: (ScheduleRule & { setAt?: string }) | null, t: Date = this.now(), kind: "wo" | "exam" = "wo"): Access {
+    if (!rule) return kind === "exam" ? { state: "locked", opensAt: null, closesAt: null } : { state: "open", opensAt: null, closesAt: null };   // §26
     if (rule.state === "closed") return { state: "closed", opensAt: null, closesAt: rule.closesAt ?? rule.setAt ?? null };
     if (rule.state === "date" && rule.opensAt && t < new Date(rule.opensAt)) return { state: "locked", opensAt: rule.opensAt, closesAt: rule.closesAt };
     if (rule.closesAt && t >= new Date(rule.closesAt)) return { state: "closed", opensAt: null, closesAt: rule.closesAt };
@@ -651,7 +660,18 @@ export class DemoServer {
   }
   access(u: User | undefined, kind: "wo" | "exam", target: string): Access {
     if (!u || u.role !== "student") return this.statusOf(null);
-    return this.statusOf(this.resolveRule(u.groupId, kind, target));
+    return this.statusOf(this.resolveRule(u.groupId, kind, target), this.now(), kind);
+  }
+  /** §26: действующее окно аттестации (как schedule.exam_window сервера): начало сессии и «закрыть в …», иначе null. */
+  examWindow(u: User | undefined, chapterId: string): { opensAt: string; closesAt: string | null } | null {
+    if (!u || u.role !== "student" || u.groupId == null) return null;
+    const rule = this.resolveRule(u.groupId, "exam", chapterId);
+    if (!rule || this.statusOf(rule, this.now(), "exam").state !== "open") return null;
+    return { opensAt: rule.state === "date" && rule.opensAt ? rule.opensAt : rule.setAt, closesAt: rule.closesAt };
+  }
+  examOpenFor(u: User, chapterId: string): boolean {
+    const w = this.examWindow(u, chapterId);
+    return !!w && !this.st.examAttempts.some((e) => e.userId === u.id && e.chapterId === chapterId && e.windowAt === w.opensAt && e.finishedAt);
   }
   requireAccess(u: User, kind: "wo" | "exam", target: string, label: string): void {
     const st = this.access(u, kind, target);
@@ -659,6 +679,7 @@ export class DemoServer {
     const what = kind === "wo" ? `Работа ${label}` : `Аттестация ${label}`;
     const a = "а";   // «работа» и «аттестация» — женского рода
     const msg = st.state === "locked" && st.opensAt ? `${what} ещё закрыт${a}. Откроется ${fmtMskAt(st.opensAt)} (МСК).`
+      : st.state === "locked" && kind === "exam" ? `${what} ещё не открыта. Её откроет преподаватель на паре.`
       : `${what} закрыт${a} преподавателем. Незаконченное сохранено — продолжишь, когда откроют.`;
     throw err(403, "closed", msg, { kind, target, state: st.state, opensAt: st.opensAt, closesAt: st.closesAt });
   }
@@ -699,9 +720,10 @@ export class DemoServer {
       progressPct: wos.length ? Math.round((100 * closed) / wos.length) : 0,
       completedAt: fp?.finishedAt ?? null,
       attestation: {
-        available: wos.length > 0 && closed === wos.length && access.state === "open",
+        available: access.state === "open" && this.examOpenFor(u, ch.id),   // §26: открывает преподаватель расписанием
         passed: ex?.result ? ex.result.passed : null, scorePct: ex?.result?.scorePct ?? null,
         examAttemptId: ex?.id ?? null, actId: (fp ?? ex)?.actId ?? null, access,
+        inProgress: this.st.examAttempts.find((e) => e.userId === u.id && e.chapterId === ch.id && !e.finishedAt)?.id ?? null,
       },
     };
   }
@@ -754,8 +776,11 @@ export class DemoServer {
   private runAttempts(r: Run, idx: number): Attempt[] { return this.st.attempts.filter((a) => a.runId === r.id && a.itemIdx === idx); }
   /** §13.1: как slots_json сервера */
   slots(r: Run): Slot[] {
+    // одна выборка попыток прогона вместо поиска по всему хранилищу для каждого номера (сид и тесты были квадратичными)
+    const by = new Map<number, Attempt[]>();
+    for (const a of this.st.attempts) if (a.runId === r.id) { const l = by.get(a.itemIdx); if (l) l.push(a); else by.set(a.itemIdx, [a]); }
     return r.items.map((it, i): Slot => {
-      const lst = this.runAttempts(r, i);
+      const lst = by.get(i) ?? [];
       if (r.mode === "exam") return { no: i + 1, status: lst.some((a) => a.draft != null || a.answeredAt) ? "answered" : "todo" };
       const status: Slot["status"] = it.solved ? "solved" : lst.some((a) => a.answeredAt) ? "retry" : lst.some((a) => !a.answeredAt && a.draft != null) ? "draft" : "todo";
       // правка 30.12: обязательный вопрос и решён ли с первой попытки
@@ -783,8 +808,11 @@ export class DemoServer {
   deadline(r: Run): Date | null {
     let dl = r.limitMin && r.timerStartedAt ? new Date(new Date(r.timerStartedAt).getTime() + r.limitMin * 60_000) : null;
     if (r.mode === "exam") {
+      // §26: «закрыть в …» из расписания (живое — преподаватель может продлить); нет — окно сессии
       const ea = this.st.examAttempts.find((e) => e.runId === r.id);
-      if (ea) { const c = new Date(ea.closesAt); if (!dl || c < dl) dl = c; }
+      const st = this.access(this.st.users.find((x) => x.id === r.userId), "exam", r.chapterId);
+      const cl = (st.state === "open" || st.state === "closed") && st.closesAt ? st.closesAt : st.state === "open" ? null : ea?.closesAt || null;
+      if (cl) { const c = new Date(cl); if (!dl || c < dl) dl = c; }
     }
     return dl;
   }
@@ -898,10 +926,10 @@ export class DemoServer {
     const rows = this.scheduleTargets(ch).map((x) => {
       if (groupId == null) {
         const own = this.ruleOf(this.st.schedule.find((r) => r.groupId == null && r.teacherId === t.id && r.kind === x.kind && r.target === x.target));
-        return { ...x, rule: pub(own), inherited: null, source: own ? "default" as const : null, effective: this.statusOf(own) };
+        return { ...x, rule: pub(own), inherited: null, source: own ? "default" as const : null, effective: this.statusOf(own, this.now(), x.kind) };
       }
       const own = this.groupRule(groupId, x.kind, x.target), inh = this.defaultRule(x.kind, x.target);
-      return { ...x, rule: pub(own), inherited: pub(inh), source: own ? "group" as const : inh ? "default" as const : null, effective: this.statusOf(own ?? inh) };
+      return { ...x, rule: pub(own), inherited: pub(inh), source: own ? "group" as const : inh ? "default" as const : null, effective: this.statusOf(own ?? inh, this.now(), x.kind) };
     });
     const ownRt = groupId == null ? this.st.retakes.find((x) => x.groupId == null && x.teacherId === t.id)?.value ?? null
       : this.st.retakes.find((x) => x.groupId === groupId)?.value ?? null;
@@ -944,7 +972,9 @@ export class DemoServer {
       const was = old ? { state: old.state, opensAt: old.opensAt, closesAt: old.closesAt } : null;
       if (JSON.stringify(was) === JSON.stringify(next)) continue;
       this.st.schedule = this.st.schedule.filter((x) => !same(x, it.kind, it.target));
-      if (next) this.st.schedule.push({ groupId: gid, teacherId: gid == null ? t.id : null, kind: it.kind, target: it.target, ...next, by: t.id, at: tNow });
+      // §26: поменяли только «когда закрыть» — та же сессия аттестации (начало = время правила «открыта сразу»)
+      const sameStart = !!old && !!next && old.state === next.state && next.state !== "closed" && old.opensAt === next.opensAt;
+      if (next) this.st.schedule.push({ groupId: gid, teacherId: gid == null ? t.id : null, kind: it.kind, target: it.target, ...next, by: t.id, at: sameStart ? old!.at : tNow });
       changed++;
     }
     if (retakes !== undefined) {
@@ -1526,26 +1556,20 @@ export class DemoServer {
   }
 
   // ================= аттестация =================
-  async attestationJoin(code: string): Promise<{ exam: ExamAttemptState }> {
+  /** §26: кода нет — аттестацию открывает преподаватель расписанием (как play.attestation_join сервера). */
+  async attestationJoin(chapterId: string): Promise<{ exam: ExamAttemptState }> {
     const u = this.sessionUser();
-    const norm = code.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    let ec: ExamCode | undefined;
-    if (norm === DEMO_CODE.replace("-", "")) {
-      const ch = this.bank.chapters[0]!;
-      ec = { id: 0, code: DEMO_CODE, groupId: null, chapterId: ch.id, closesAt: new Date(this.now().getTime() + 86400_000).toISOString(), maxAttempts: 99, minutes: ch.attestation?.minutes ?? 40 };
-    } else {
-      ec = this.st.codes.find((c) => c.code.replace(/[^A-Z0-9]/g, "") === norm);
-      if (!ec) throw err(400, "code_invalid", "Код не подошёл. Проверь знаки на доске.");
-      if (new Date(ec.closesAt) < this.now()) throw err(400, "code_invalid", "Срок кода вышел. Попроси новый — это не попытка.");
-      if (ec.groupId != null && ec.groupId !== u.groupId) throw err(400, "code_invalid", "Этот код для другой группы.");
-      const used = this.st.examAttempts.filter((e) => e.userId === u.id && e.examId === ec!.id).length;
-      if (used >= ec.maxAttempts) throw err(400, "code_invalid", "По этому коду попытка уже использована.");
-    }
-    this.requireAccess(u, "exam", ec.chapterId, `главы ${this.chapterOf(ec.chapterId).no}`);   // §14.3
+    if (typeof chapterId !== "string" || !chapterId) throw err(400, "bad_request", "chapterId — глава", { field: "chapterId" });
+    const ch = this.chapterOf(chapterId);
+    if (u.role !== "student" || u.groupId == null) throw err(403, "forbidden", "Аттестацию проходят студенты группы");
+    this.requireOpen(u, ch);
     await this.settle([u.id]);
-    const open = this.st.examAttempts.find((e) => e.userId === u.id && e.chapterId === ec!.chapterId && !e.finishedAt);
+    this.requireAccess(u, "exam", ch.id, `главы ${ch.no}`);   // §14.3/§26
+    const open = this.st.examAttempts.find((e) => e.userId === u.id && e.chapterId === ch.id && !e.finishedAt);
     if (open) return { exam: this.examState(open) };
-    const ch = this.chapterOf(ec.chapterId);
+    const w = this.examWindow(u, ch.id)!;
+    if (this.st.examAttempts.some((e) => e.userId === u.id && e.chapterId === ch.id && e.windowAt === w.opensAt))
+      throw err(409, "conflict", "Аттестация в этот раз уже сдана. Пересдачу откроет преподаватель.");
     const pool = (ch.attestation?.tasks ?? []).filter((k) => this.bank.tasks[k]);
     if (!pool.length) throw err(409, "conflict", "Пул аттестации пуст");
     const v0 = await this.variant(u, ch.id);
@@ -1556,10 +1580,9 @@ export class DemoServer {
     scored.sort((a, z) => a[1] - z[1]);
     const keys = scored.slice(0, Math.min(ch.attestation?.size ?? 20, pool.length)).map((x) => x[0]);
     const r = this.newRun(u, "exam", ch.id, null, keys, v);
-    const minutes = ec.minutes;
     const ea: ExamAttempt = {
-      id: this.id(), userId: u.id, runId: r.id, chapterId: ch.id, examId: ec.id, startedAt: this.iso(),
-      closesAt: new Date(this.now().getTime() + minutes * 60_000).toISOString(), finishedAt: null, result: null, oralOk: null, oralComment: null, actId: null,
+      id: this.id(), userId: u.id, runId: r.id, chapterId: ch.id, examId: 0, startedAt: this.iso(), closesAt: w.closesAt ?? "",
+      finishedAt: null, result: null, oralOk: null, oralComment: null, actId: null, windowAt: w.opensAt,
     };
     r.examAttemptId = ea.id;
     this.st.examAttempts.push(ea);
@@ -1571,7 +1594,7 @@ export class DemoServer {
     const slots = this.slots(r);
     const dl = this.deadline(r);
     return { id: ea.id, runId: r.id, chapterId: ea.chapterId, total: r.items.length, answered: slots.filter((x) => x.status === "answered").length,
-      startedAt: ea.startedAt, closesAt: dl ? dl.toISOString() : ea.closesAt, timePerTaskSec: null, timer: this.timerJson(r), slots };
+      startedAt: ea.startedAt, closesAt: dl ? dl.toISOString() : (ea.closesAt || null), timePerTaskSec: null, timer: this.timerJson(r), slots };
   }
   private ownExam(id: number): ExamAttempt {
     const u = this.sessionUser();
@@ -1643,7 +1666,12 @@ export class DemoServer {
       id: act.id, code: act.code, student: u.name, group: g?.name ?? "", chapter: `${ch.no} · ${ch.title}`, date: act.date,
       variant: r.items[0]?.variant ?? 0, scorePct: ea.result?.scorePct ?? 0,
       workOrders: wos.map((w) => ({ no: w.no, title: w.title, firstTryPct: w.firstTryPct })),
-      oral: { questions: this.oralQuestions(u, ch, r.items[0]?.variant ?? 0), ok: ea.oralOk, comment: ea.oralComment },
+      oral: (() => {   // §26: устный ответ — из третьей оценки главы
+        const o = (this.st.orals ?? []).find((x) => x.userId === u.id && x.chapterId === ch.id);
+        const q = this.oralQuestions(u, ch, r.items[0]?.variant ?? 0);
+        if (!o && ea.oralOk != null) return { questions: q, ok: ea.oralOk, comment: ea.oralComment, status: "legacy" as const, enteredPct: null };
+        return { questions: q, ok: o ? !o.noAnswer : null, comment: o?.comment ?? null, status: !o ? "none" as const : o.noAnswer ? "no_answer" as const : "graded" as const, enteredPct: o?.enteredPct ?? null };
+      })(),
     };
   }
   /** Устные вопросы по варианту: из банка (chapter.oral), иначе — по работам студента. Детерминированно. */
@@ -1826,7 +1854,8 @@ export class DemoServer {
       rows.push({ student: this.studentRef(u, ch.id), cells, flags: this.flagCount(u), flagKinds: this.flagKinds(u),
         group: gg ? { id: gg.id, name: gg.name } : { id: 0, name: "" }, blocked: u.blocked, lastLoginAt: u.lastLoginAt,
         progressPct: wos.length ? Math.round((100 * closed) / wos.length) : 0, completedAt: fp?.finishedAt ?? null,
-        actState: !act ? "none" : act.oralOk === true ? "defended" : act.oralOk === false ? "failed" : "ready" });
+        actState: !act ? "none" : act.oralOk === true ? "defended" : act.oralOk === false ? "failed" : "ready",
+        final: this.finalFor(u, ch) });   // §26
     }
     let outRows = rows, outCols = columns;
     if (sc.level !== "chapter" || sc.lo != null || sc.hi != null) {
@@ -1972,7 +2001,7 @@ export class DemoServer {
   /** Раунд C: модель ведомости Excel (как journal.build_model на сервере): по всем главам из соответствия bank.journal. */
   async exportJournal(groupId: number | "all", ids?: number[]): Promise<JournalModel> {
     this.teacher();
-    const mp = loadMap((this.bank as DemoBank & { journal?: JournalMap }).journal);
+    const mp = withGrading(loadMap((this.bank as DemoBank & { journal?: JournalMap }).journal), loadGrading(this.bank.grading));   // §26
     const chapters = this.bank.chapters.map((ch) => ({ id: ch.id, no: ch.no, title: ch.title, workOrders: this.woWithTasks(ch).map((w) => ({ id: w.id, no: w.no, title: w.title })) }));
     const rm = resolveMap(mp, chapters);
     const users = this.students(groupId).filter((u) => !ids?.length || ids.includes(u.id));
@@ -2011,6 +2040,7 @@ export class DemoServer {
       const took = parts.filter((p) => p.scorePct != null).map((p) => p.scorePct!);
       const fscore = took.length ? Math.round(took.reduce((a, b) => a + b, 0) / took.length) : blank || !parts.length ? null : 0;
       out.final = parts.length ? { score: fscore, parts } : { score: null, parts: [] };
+      out.oral = oralModel(rm.final.map((cid) => { const ch = this.chapterOf(cid); return { cid, no: ch.no, title: ch.title, fin: this.finalFor(u, ch) }; }));
       const g = this.st.groups.find((x) => x.id === u.groupId)?.name ?? "";
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g)!.push(out);
@@ -2044,11 +2074,12 @@ export class DemoServer {
     }
     if (kind === "grades") {
       const wos = t.columns.filter((c) => c.kind === "wo");
-      const head = ["ФИО", "Группа", "Логин", "Вариант", ...wos.flatMap((c) => [`Работа ${c.no}, % с 1-й`, `Работа ${c.no}, закрыта`]), "Глава, %", "Аттестация, %", "Дата аттестации", "Пройдено (допуск)", "Последний вход", "Заблокирован"];
+      const head = ["ФИО", "Группа", "Логин", "Вариант", ...wos.flatMap((c) => [`Работа ${c.no}, % с 1-й`, `Работа ${c.no}, закрыта`]), "Глава, %", "Аттестация, %", "Дата аттестации", "Устно", "Итог", "Пройдено (допуск)", "Последний вход", "Заблокирован"];
       return [head, ...rows.map((r) => [
         `${r.student.name.last} ${r.student.name.first} ${r.student.name.middle ?? ""}`.trim(), r.student.group?.name ?? "", r.student.login, r.student.variant,
         ...wos.flatMap((c) => { const cell = r.cells[c.id]!; return [cell.status === "closed" ? (cell.firstTryPct ?? "") : "", fmt(cell.closedAt)]; }),
-        r.progressPct ?? 0, r.cells.attestation?.scorePct ?? "", fmt(r.cells.attestation?.closedAt), fmt(r.completedAt), fmt(r.student.lastLoginAt), r.student.blocked ? "да" : "нет",
+        r.progressPct ?? 0, r.cells.attestation?.scorePct ?? "", fmt(r.cells.attestation?.closedAt),
+        r.final ? oralText(r.final) : "", r.final ? totalText(r.final) : "", fmt(r.completedAt), fmt(r.student.lastLoginAt), r.student.blocked ? "да" : "нет",
       ])];
     }
     const head = ["ФИО", "Группа", "Задание", "Режим", "Попытка", "Возврат", "Результат", "Код ошибки", "Подсказка", "Показ", "Ответ", "Длительность, с", "Вариант"];
@@ -2062,30 +2093,41 @@ export class DemoServer {
 
   /** старый путь — с §22 то же, что ссылка сброса */
   async tResetPassword(userId: number): Promise<ResetLinkT> { return this.tResetLink(userId); }
-  tAttestationCode(b: { groupId: number; chapterId: string; minutes?: number; maxAttempts?: number }) {
-    this.teacher();
-    this.chapterOf(b.chapterId);
-    const abc = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
-    let s = "";
-    for (let i = 0; i < 8; i++) s += abc[Math.floor(Math.random() * abc.length)];
-    const code = `${s.slice(0, 4)}-${s.slice(4)}`;
-    const minutes = b.minutes ?? 90;
-    const ec: ExamCode = { id: this.id(), code, groupId: b.groupId, chapterId: b.chapterId, closesAt: new Date(this.now().getTime() + minutes * 60_000).toISOString(), maxAttempts: b.maxAttempts ?? 1, minutes: this.chapterOf(b.chapterId).attestation?.minutes ?? 40 };
-    this.st.codes.push(ec);
-    return { examId: ec.id, code, closesAt: ec.closesAt };
-  }
   tActCheck(code: string): { valid: boolean; act?: Act } {
     this.teacher();
     const norm = code.toUpperCase().replace(/[^0-9A-Z]/g, "");
     const act = this.st.acts.find((a) => a.code.replace("-", "") === norm);
     return act ? { valid: true, act: this.actView(act) } : { valid: false };
   }
-  tOral(examAttemptId: number, ok: boolean, comment?: string): { ok: true } {
-    this.teacher();
-    const ea = this.st.examAttempts.find((e) => e.id === examAttemptId);
-    if (!ea) throw err(404, "not_found", "Нет такой аттестации");
-    ea.oralOk = ok; ea.oralComment = comment ?? null;
-    return { ok: true };
+  /** §26: устный ответ по главе — третья оценка (как teacher.set_oral сервера). */
+  async tSetOral(userId: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }): Promise<{ final: ChapterFinal; hint: string | null }> {
+    const t = this.teacher();
+    const u = this.studentOf(userId);
+    const ch = this.chapterOf(chapterId);
+    const noAnswer = body?.noAnswer ?? false, pct = body?.pct ?? null;
+    if (typeof noAnswer !== "boolean") throw err(400, "bad_request", "noAnswer — true или false", { field: "noAnswer" });
+    if (pct !== null && (typeof pct !== "number" || !Number.isInteger(pct) || pct < 0 || pct > 100)) throw err(400, "bad_request", "Устная оценка — целое число от 0 до 100 %", { field: "pct" });
+    const comment = typeof body?.comment === "string" && body.comment.trim() ? body.comment.trim().slice(0, 500) : null;
+    await this.settle([u.id]);
+    const orals = (this.st.orals ??= []);
+    const old = orals.find((o) => o.userId === u.id && o.chapterId === ch.id) ?? null;
+    this.st.orals = orals.filter((o) => !(o.userId === u.id && o.chapterId === ch.id));
+    const next = noAnswer ? { enteredPct: null, noAnswer: true } : pct !== null ? { enteredPct: pct, noAnswer: false } : null;
+    if (next) this.st.orals.push({ userId: u.id, chapterId: ch.id, ...next, comment, by: t.id, at: this.iso() });
+    const fin = this.finalFor(u, ch);
+    this.st.history.push({ userId: u.id, at: this.iso(), action: "oral_set", by: t.id, text: oralHistText(ch.no, next ? { pct: next.enteredPct, noAnswer: next.noAnswer } : null, fin.oral.countedPct) });
+    void old;
+    return { final: fin, hint: capHint(fin) };
+  }
+  /** §26: итог главы — лабы (работы главы), аттестация (лучший %), устно (как profile.chapter_final сервера). */
+  finalFor(u: User, ch: BankChapter): ChapterFinal {
+    const wos = this.woWithTasks(ch).map((w) => this.woCard(u, ch, w.id));
+    const lab = labPct(wos.map((w) => ({ status: w.status, firstTryPct: w.firstTryPct })));
+    const done = this.st.examAttempts.filter((e) => e.userId === u.id && e.chapterId === ch.id && e.result);
+    const exam = done.length ? Math.max(...done.map((e) => Math.round(e.result!.scorePct))) : null;
+    const o = (this.st.orals ?? []).find((x) => x.userId === u.id && x.chapterId === ch.id);
+    return finalOf(lab, exam, o ? { enteredPct: o.enteredPct, noAnswer: o.noAnswer, at: o.at, by: this.fio(o.by)?.split(" ").slice(0, 2).join(" ") ?? null, comment: o.comment } : null,
+      loadGrading(this.bank.grading));
   }
   tResetRun(runId: number): { ok: true } {
     this.teacher();
@@ -2475,17 +2517,19 @@ export class DemoServer {
         time: this.workTime(this.st.runs.find((x) => x.id === best.runId), best.finishedAt) };
     }
     const passed = wos.length > 0 && wos.every((w) => w.passed) && attestation.admitted === true;
-    const auto = passed ? chapterGrade(wos.map((w) => w.grade), attestation.grade) : null;
+    const fin = this.finalFor(u, ch);   // §26: итог 20/30/50
+    const auto = fin.status === "ready" && /^\d$/.test(fin.grade ?? "") ? Number(fin.grade) as Grade : null;
     const m = this.st.grades.find((g) => g.userId === u.id && g.chapterId === ch.id);
     const manual = m ? { grade: m.grade, comment: m.comment, at: m.at, by: this.fio(m.by), label: "выставлено преподавателем" } : null;
     const endless = this.liveRuns(u).filter((r) => r.mode === "endless" && r.chapterId === ch.id);
     const closedE = endless.filter((r) => r.status === "closed").map((r) => r.closedAt!).sort();
     return { id: ch.id, no: ch.no, title: ch.title, workOrders: wos,
       endless: { rounds: endless.length, closedRounds: closedE.length, lastClosedAt: closedE[closedE.length - 1] ?? null },
-      attestation,
+      attestation, final: fin,
       total: { workOrdersPassed: wos.filter((w) => w.passed).length, workOrdersTotal: wos.length, passed,
-        completedAt: this.firstPassed(u, ch.id)?.finishedAt ?? null, autoGrade: auto, manual,
-        grade: manual ? manual.grade : auto, source: manual ? "teacher" : auto ? "auto" : null } };
+        completedAt: this.firstPassed(u, ch.id)?.finishedAt ?? null, autoGrade: auto, manual, status: fin.status,
+        grade: fin.status === "annulled" ? null : manual ? manual.grade : auto,
+        source: fin.status === "annulled" ? "annulled" : manual ? "teacher" : auto ? "auto" : null } };
   }
   profile(u: User): StudentProfile {
     const g = this.st.groups.find((x) => x.id === u.groupId);
@@ -2541,4 +2585,23 @@ export function pinoutFeedback(d: PinoutDetail, level: number, takt1?: string, k
     } else text += ` Первая ошибка — в ${view.row! + 1}-м ряду сверху (подсвечен).`;
   }
   return { text, view };
+}
+
+/** §26: строка истории устного ответа (= teacher.oral_hist_text сервера). */
+export function oralHistText(chNo: number, to: { pct: number | null; noAnswer: boolean } | null, counted: number | null): string {
+  const where = ` (глава ${chNo})`;
+  if (!to) return `Устный ответ${where}: отметка снята — ждёт устного ответа`;
+  if (to.noAnswer) return `Устный ответ${where}: не ответил — результаты главы аннулированы`;
+  let t = `Устный ответ${where}: ${to.pct} %`;
+  if (counted != null && to.pct != null && counted < to.pct) t += `, учтено ${String(counted).replace(".", ",")} % (не выше лаб и аттестации)`;
+  return t;
+}
+/** §26: «Устно» ведомости по главам из final (= journal.oral_model сервера). */
+export function oralModel(parts0: { cid: string; no: number; title: string; fin: ChapterFinal }[]): JOral {
+  const parts = parts0.map(({ cid, no, title, fin }) => ({ chapter: cid, no, title: `Глава ${no}. ${title}`, status: fin.oral.status, enteredPct: fin.oral.enteredPct,
+    countedPct: fin.oral.countedPct, capped: fin.oral.capped, labPct: fin.labPct, examPct: fin.examPct, at: fin.oral.at, by: fin.oral.by }));
+  if (parts.some((p) => p.status === "no_answer")) return { score: null, text: NO_ORAL, parts };
+  if (!parts.length || parts.some((p) => p.status !== "graded")) return { score: null, text: null, parts };
+  const v = parts.map((p) => p.countedPct!);
+  return { score: v.reduce((a, b) => a + b, 0) / v.length, text: null, parts };
 }

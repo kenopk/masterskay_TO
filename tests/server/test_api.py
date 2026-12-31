@@ -42,6 +42,12 @@ class Base(unittest.TestCase):
     def student(self, group="52-55", login_="ivanov", last="Иванов", first="Иван", middle=None):
         return register(group, login_, last, first, middle)
 
+    def open_exam(self, t, gid, minutes=None, chapter="ch1"):
+        """§26: аттестацию открывает преподаватель расписанием («Открыть сейчас», «закрыть через N минут»)."""
+        closes = core.iso(core.now_dt() + timedelta(minutes=minutes)) if minutes else None
+        return t.ok("PUT", "/api/t/schedule", {"group": gid, "chapter": chapter,
+                                                "rows": [{"kind": "exam", "target": chapter, "state": "open", "closesAt": closes}]})
+
     def s_ok(self, c, method, path, body=None):
         js = c.ok(method, path, body)
         self.seen.append(js)
@@ -416,18 +422,24 @@ class Exam(Base):
         for wo in ("wo-1.1", "wo-1.2", "wo-1.3"):
             self.play_wo(s, wo)
         t = self.teacher()
-        st, js = t.post("/api/t/attestation-codes", {"groupId": self.w.g3, "chapterId": "ch1"})
-        self.assertEqual(st, 403)  # чужая группа
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1", "minutes": 45})
-        self.assertRegex(code["code"], r"^[0-9A-HJKMNP-TV-Z]{8}$")
-        self.assertNotIn(code["code"], json.dumps(self.w.q("SELECT details_json FROM audit_log")[-1][0] or ""))
-        self.assertEqual(stranger.post("/api/attestation/join", {"code": code["code"]})[1]["error"]["code"], "code_invalid")
-        self.assertEqual(s.post("/api/attestation/join", {"code": "ZZZZZZZZ"})[1]["error"]["code"], "code_invalid")
+        # §26: кода нет; без открытия преподавателем аттестация закрыта
+        chs = self.s_ok(s, "GET", "/api/chapters")["chapters"]
+        self.assertFalse(chs[0]["attestation"]["available"])
+        self.assertEqual(chs[0]["attestation"]["access"], {"state": "locked", "opensAt": None, "closesAt": None})
+        st, js = s.post("/api/attestation/join", {"chapterId": "ch1"})
+        self.assertEqual((st, js["error"]["code"]), (403, "closed"))
+        self.assertIn("откроет преподаватель", js["error"]["message"])
+        self.assertEqual(t.call("PUT", "/api/t/schedule", {"group": self.w.g3, "chapter": "ch1", "rows": [
+            {"kind": "exam", "target": "ch1", "state": "open"}]})[0], 403)  # чужая группа
+        self.assertEqual(self.w.q("SELECT name FROM pragma_table_info('exam') WHERE name LIKE '%code%'"), [])
+        self.open_exam(t, self.w.g1, minutes=45)
+        self.assertEqual(stranger.post("/api/attestation/join", {"chapterId": "ch1"})[1]["error"]["code"], "closed")
         chs = self.s_ok(s, "GET", "/api/chapters")["chapters"]
         self.assertTrue(chs[0]["attestation"]["available"])
-        ex = self.s_ok(s, "POST", "/api/attestation/join", {"code": code["code"].lower()[:4] + "-" + code["code"][4:]})["exam"]
+        self.assertEqual(chs[0]["attestation"]["access"]["state"], "open")
+        ex = self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         self.assertEqual(ex["chapterId"], "ch1")
-        self.assertEqual(self.s_ok(s, "POST", "/api/attestation/join", {"code": code["code"]})["exam"]["id"], ex["id"])
+        self.assertEqual(self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]["id"], ex["id"])
         wrong_once = True
         while True:
             nx = self.s_ok(s, "POST", f"/api/runs/{ex['runId']}/next", {})
@@ -458,8 +470,9 @@ class Exam(Base):
         self.assertIsNone(act["oral"]["ok"])
         self.assertEqual(stranger.get(f"/api/acts/{res['actId']}")[0], 404)
         self.assertEqual(stranger.get(f"/api/attestation/{ex['id']}")[0], 404)
-        # попытки исчерпаны
-        self.assertEqual(s.post("/api/attestation/join", {"code": code["code"]})[0], 409)
+        # попытка в этой сессии использована; новая сессия — только когда преподаватель закроет и снова откроет
+        self.assertEqual(s.post("/api/attestation/join", {"chapterId": "ch1"})[0], 409)
+        self.assertFalse(self.s_ok(s, "GET", "/api/chapters")["chapters"][0]["attestation"]["available"])
         # проверка акта преподавателем, устная защита
         chk = t.ok("GET", f"/api/t/acts/check/{act['code'].lower()}")
         self.assertTrue(chk["valid"])
@@ -467,9 +480,11 @@ class Exam(Base):
         self.assertEqual(t.ok("GET", "/api/t/acts/check/AAAAA-AAAAA"), {"valid": False})
         t2 = self.teacher("sidorova")
         self.assertEqual(t2.ok("GET", f"/api/t/acts/check/{act['code']}"), {"valid": True})  # без ПДн чужой группы
-        self.assertEqual(t2.post(f"/api/t/exam-attempts/{ex['id']}/oral", {"ok": True})[0], 404)
-        t.ok("POST", f"/api/t/exam-attempts/{ex['id']}/oral", {"ok": True, "comment": "Ответил уверенно"})
-        self.assertTrue(self.s_ok(s, "GET", f"/api/acts/{res['actId']}")["act"]["oral"]["ok"])
+        uid = self.w.q("SELECT id FROM user WHERE login = 'ivanov'")[0][0]
+        self.assertEqual(t2.call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 90})[0], 404)
+        t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 90, "comment": "Ответил уверенно"})
+        oral = self.s_ok(s, "GET", f"/api/acts/{res['actId']}")["act"]["oral"]
+        self.assertEqual((oral["ok"], oral["status"], oral["enteredPct"]), (True, "graded", 90))
         self.assertEqual(t.ok("GET", f"/api/acts/{res['actId']}")["act"]["id"], act["id"])
         # подделка строки в БД → код не сходится
         self.w.con.execute("UPDATE exam_attempt SET score_pct = 99 WHERE id = ?", (ex["id"],))
@@ -485,9 +500,8 @@ class Exam(Base):
     def test_failed_exam_and_time_window(self):
         s = self.student()
         t = self.teacher()
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1", "minutes": 5,
-                                                         "maxAttempts": 2})
-        ex = s.ok("POST", "/api/attestation/join", {"code": code["code"]})["exam"]
+        self.open_exam(t, self.w.g1, minutes=5)
+        ex = s.ok("POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         nx = s.ok("POST", f"/api/runs/{ex['runId']}/next", {})
         a = nx["attempt"]["id"]
         s.ok("POST", f"/api/attempts/{a}/answer", {"response": self.w.wrong_response(a), "actions": []})
@@ -499,7 +513,7 @@ class Exam(Base):
         self.assertIsNone(res["actId"])
         self.assertEqual(len(res["wrong"]), res["total"])
         self.assertTrue(all("no" in w and "lecture" in w for w in res["wrong"]))
-        self.assertEqual(s.post("/api/attestation/join", {"code": code["code"]})[1]["error"]["code"], "code_invalid")
+        self.assertEqual(s.post("/api/attestation/join", {"chapterId": "ch1"})[1]["error"]["code"], "closed")
 
 
 # ---------------------------------------------------------------- кабинет преподавателя

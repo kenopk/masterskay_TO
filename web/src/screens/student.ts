@@ -10,7 +10,7 @@ import { worksTable } from "../ui/works.ts";
 import { bigDigits, flag, posterHead } from "../ui/sheet.ts";
 import { dayKey, pickFacts } from "../core/facts.ts";
 import { fmtDate, fullName, plural, woName } from "../core/text.ts";
-import { fmtMskAt } from "../core/msk.ts";
+import { examAccessText, fmtMskAt } from "../core/msk.ts";
 import { woOpen } from "../core/next.ts";
 import { passwordInput } from "./auth.ts";
 import { passwordRules } from "../ui/policy-ui.ts";
@@ -79,7 +79,7 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
   } else if (cont && !staff && cont.ch.hasAttestation) {
     card = h("section", { class: "cont-card", "aria-labelledby": "cont-h" },
       h("div", { class: "cont-text" }, h("p", { class: "caps" }, "Все работы закрыты"), h("h2", { id: "cont-h" }, `Аттестация главы ${cont.ch.no}`),
-        h("p", { class: "muted" }, "На паре по коду преподавателя.")),
+        h("p", { class: "muted" }, `${examAccessText(cont.ch.attestation.access)}${cont.ch.attestation.access?.opensAt || cont.ch.attestation.access?.closesAt ? " (МСК)" : ""} · открывает преподаватель.`)),
       link("К аттестации", `#/attestation?chapter=${cont.ch.id}`, { kind: "primary", iconEnd: "arrow", cls: "cont-btn" }));
   }
 
@@ -95,7 +95,7 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
     h("ol", { role: "list" },
       h("li", {}, h("span", { class: "n" }, "1"), "Открой главу и выполняй работы — наборы заданий на фото."),
       h("li", {}, h("span", { class: "n" }, "2"), "Ошибся — задание вернётся в другом варианте. Работа закрыта, когда всё верно."),
-      h("li", {}, h("span", { class: "n" }, "3"), "Все работы закрыты — аттестация на паре по коду преподавателя.")),
+      h("li", {}, h("span", { class: "n" }, "3"), "Все работы закрыты — аттестация на паре (её открывает преподаватель), потом устный ответ.")),
     btn("Понятно", { kind: "secondary", onclick: (e) => { localStorage.setItem(howKey, "1"); (e.currentTarget as HTMLElement).closest(".howto")?.remove(); } })) : null;
 
   // ненавязчиво: пароль задал преподаватель (§12.2) — предложить сменить
@@ -194,9 +194,11 @@ export async function chapterScreen(c: Ctx): Promise<void> {
     h("span", { class: "lr-body" }, h("strong", {}, "Тренировка"), h("span", { class: "muted" }, "Вопросы главы без оценки")), h("span", {}), icon("arrow", "lr-arrow"))));
   if (ch.hasAttestation && !locked) {
     const ea = ch.attestation.access;
+    // §26: кода нет — «Откроется 09.09.2027 в 15:00» / «Идёт до 16:00» / «Закрыта» / «Откроет преподаватель»
     const txt = ch.completedAt ? `Зачёт ${ch.attestation.scorePct ?? ""} %`
-      : !staff && ea && ea.state !== "open" ? (ea.state === "locked" && ea.opensAt ? `Откроется ${fmtMskAt(ea.opensAt)} (МСК)` : "Закрыта преподавателем")
-      : ch.attestation.available ? "По коду преподавателя на паре" : "Откроется, когда закрыты все работы";
+      : ch.attestation.inProgress ? "Начата — продолжить"
+      : !staff ? `${examAccessText(ea)}${ea?.opensAt || ea?.closesAt ? " (МСК)" : ""}`
+      : "Открывает преподаватель (Кабинет → «Аттестация: открыть / закрыть»)";
     const inner = [h("span", { class: "lr-no", "aria-hidden": "true" }, icon("lock")), h("span", { class: "lr-body" }, h("strong", {}, "Аттестация"), h("span", { class: "muted" }, txt)),
       ch.attestation.actId ? h("span", { class: "st" }, "акт") : h("span", {})];
     extra.push(h("li", {}, staff ? h("div", { class: "lrow off" }, inner)

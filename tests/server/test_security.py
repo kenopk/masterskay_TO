@@ -30,10 +30,10 @@ def ip_client(ip: str, ua: str = "Mozilla/5.0 (Windows NT 10.0) Chrome/131.0") -
     c = Client()
     orig = c.call
 
-    def call(method, path, body=None, headers=None, raw=False):
+    def call(method, path, body=None, headers=None, raw=False, auto=True):
         h = {"X-Real-IP": ip, "User-Agent": ua}
         h.update(headers or {})
-        return orig(method, path, body, headers=h, raw=raw)
+        return orig(method, path, body, headers=h, raw=raw, auto=auto)
     c.call = call
     return c
 
@@ -134,19 +134,18 @@ class Sec(Base):
             st, js = ip_client("10.3.3.3").post("/api/auth/login", {"login": "elkina", "password": self.temp})
             self.assertEqual(st, 429)   # учётку перебирают с разных адресов — лимит по учётке
 
-    def test_register_and_exam_code_limits(self):
+    def test_register_limit_and_no_exam_code(self):
         with mock.patch.dict(settings.LIMITS, {"register_ip": (2, 3600)}):
             c = ip_client("10.4.4.4")
             body = {"name": {"last": "А", "first": "Б"}, "group": "52-55", "password": PW}
             self.assertEqual(c.post("/api/auth/register", {**body, "login": "aaa1"})[0], 200)
             self.assertEqual(ip_client("10.4.4.4").post("/api/auth/register", {**body, "login": "petrov"})[0], 409)
             self.assertEqual(ip_client("10.4.4.4").post("/api/auth/register", {**body, "login": "aaa3"})[0], 429)
+        # §26: кода аттестации больше нет — перебирать нечего; без открытия преподавателем — 403 closed
         s = login("", "elkina", self.temp)
-        with mock.patch.dict(settings.LIMITS, {"exam_code_user": (3, 600)}):
-            for _ in range(3):
-                self.assertEqual(s.post("/api/attestation/join", {"code": "ZZZZ-ZZZZ"})[0], 400)
-            self.assertEqual(s.post("/api/attestation/join", {"code": "ZZZZ-ZZZZ"})[0], 429)
-        self.assertEqual(self.w.q("SELECT COUNT(*) FROM audit_log WHERE action = 'exam_code_bad'")[0][0], 3)
+        st, js = s.post("/api/attestation/join", {"code": "ZZZZ-ZZZZ", "chapterId": "ch1"})
+        self.assertEqual((st, js["error"]["code"]), (403, "closed"))
+        self.assertNotIn("exam_code_user", settings.LIMITS)
 
     # ---------- п. 12: подозрительные входы ----------
     def test_suspicious_login_events_visible_to_teacher(self):

@@ -55,12 +55,20 @@ def resolve(con, group_id: int | None, kind: str, target: str) -> tuple[int | No
 
 
 def _exam_closes(con, run):
-    """Окно кода аттестации (exam.closes_at) — тоже срок: раньше лимита, если код закрывается раньше."""
+    """§26: «закрыть в …» из расписания аттестации — тоже срок (раньше лимита, если закрывается раньше). Расписание
+    читается живым: преподаватель может продлить окно во время аттестации. Нет правила — окно сессии (exam.closes_at)."""
     if run["mode"] != "exam":
+        return None
+    from . import schedule
+    u = con.execute("SELECT * FROM user WHERE id = ?", (run["user_id"],)).fetchone()
+    st = schedule.access(con, u, "exam", run["chapter_id"]) if u else None
+    if st and st["state"] in ("open", "closed") and st["closesAt"]:
+        return parse_iso(st["closesAt"])   # закрыли «Закрыть сейчас» или прошло «закрыть в …» — тот момент
+    if st and st["state"] == "open":
         return None
     r = con.execute("SELECT e.closes_at FROM exam_attempt ea JOIN exam e ON e.id = ea.exam_id WHERE ea.run_id = ?",
                     (run["id"],)).fetchone()
-    return parse_iso(r[0]) if r else None
+    return parse_iso(r[0]) if r and r[0] else None
 
 
 def sync_timer(con, run):

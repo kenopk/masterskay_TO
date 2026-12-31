@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from . import bank as bankmod
-from . import config, timing
+from . import config, grading, timing
 from .auth import audit, require_staff, require_student_of_mine, require_user
 from .core import Request, bad, now, opt_str
 from .play import exam_result, exam_summary, run_stats, settle_exams
@@ -97,7 +97,10 @@ def chapter_profile(con, b, s, ch: dict) -> dict:
     att = _attestation(con, b, s["id"], ch)
     all_wo = all(w["passed"] for w in wos) if wos else False
     chapter_passed = bool(all_wo and att["admitted"])
-    auto = config.chapter_grade([w["grade"] for w in wos], att["grade"]) if chapter_passed else None
+    # §26: итог = 20 % лабы + 30 % аттестация + 50 % устно (server/grading.json); без устного — «ждёт устного ответа»,
+    # «не ответил» — «аннулировано» (данные не удаляются)
+    fin = chapter_final(con, s["id"], ch, wos, att["scorePct"])
+    auto = int(fin["grade"]) if fin["status"] == "ready" and str(fin["grade"]).isdigit() else None
     m = con.execute("SELECT g.*, u.last_name, u.first_name, u.middle_name FROM grade_override g "
                     "LEFT JOIN user u ON u.id = g.set_by WHERE g.user_id = ? AND g.chapter_id = ?",
                     (s["id"], ch["id"])).fetchone()
@@ -108,9 +111,22 @@ def chapter_profile(con, b, s, ch: dict) -> dict:
     completed = exam_summary(con, s["id"], ch["id"])["completedAt"]
     return {"id": ch["id"], "no": ch["no"], "title": ch["title"], "workOrders": wos,
             "endless": _endless(con, s["id"], ch["id"]), "attestation": att,
+            "final": fin,
             "total": {"workOrdersPassed": sum(1 for w in wos if w["passed"]), "workOrdersTotal": len(wos),
                       "passed": chapter_passed, "completedAt": completed, "autoGrade": auto, "manual": manual,
-                      "grade": manual["grade"] if manual else auto, "source": "teacher" if manual else ("auto" if auto else None)}}
+                      "status": fin["status"],
+                      "grade": None if fin["status"] == "annulled" else (manual["grade"] if manual else auto),
+                      "source": "annulled" if fin["status"] == "annulled" else ("teacher" if manual else ("auto" if auto else None))}}
+
+
+def chapter_final(con, user_id: int, ch: dict, wos: list[dict] | None = None, exam_pct=None) -> dict:
+    """§26: итог главы (лабы, аттестация, устно). wos — [{status, firstTryPct}] работ главы с заданиями."""
+    if wos is None:
+        b = bankmod.current(con)
+        wos = [_wo_profile(con, b, user_id, w) for w in ch["workOrders"] if w["tasks"]]
+        exam_pct = exam_summary(con, user_id, ch["id"])["scorePct"]
+    lab = grading.lab_pct([{"status": w["status"], "firstTryPct": w["firstTryPct"]} for w in wos])
+    return grading.final(lab, exam_pct, grading.oral_row(con, user_id, ch["id"]))
 
 
 def profile_json(con, s) -> dict:
@@ -119,7 +135,7 @@ def profile_json(con, s) -> dict:
     return {"student": {"id": s["id"], "login": s["login"],
                         "name": {"last": s["last_name"], "first": s["first_name"], "middle": s["middle_name"]},
                         "group": {"id": g["id"], "name": g["name"]} if g else None},
-            "rules": config.rules_json(),
+            "rules": {**config.rules_json(), "final": {k: v for k, v in grading.load().items() if k != "about"}},
             "chapters": [chapter_profile(con, b, s, ch) for ch in b.chapters]}
 
 

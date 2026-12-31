@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MockApi, MemoryKV, DEMO_CODE, DEMO_TEACHER, SEED_PASSWORD } from "../../web/src/api/mock.ts";
+import { openExam } from "./exam-open.ts";
+import { MockApi, MemoryKV, DEMO_TEACHER, SEED_PASSWORD } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, ExamAccepted } from "../../web/src/api/types.ts";
@@ -171,11 +172,16 @@ test("бесконечный тест: раунд из пула, ошибка в
   assert.fail("раунд не закрылся");
 });
 
-test("аттестация по коду DEMO-0000: без отклика, итог, акт с кодом XXXXX-XXXXX", async () => {
+test("§26 аттестация без кода: закрыта, пока преподаватель не откроет; без отклика, итог, акт с кодом XXXXX-XXXXX", async () => {
   const api = fresh();
   await registerStudent(api);
-  await assert.rejects(api.attestationJoin("XXXX-0000"), isErr("code_invalid"));
-  const { exam } = await api.attestationJoin(DEMO_CODE);
+  await assert.rejects(api.attestationJoin("ch1"), isErr("closed"));
+  const card0 = (await api.chapters()).chapters.find((c) => c.id === "ch1")!;
+  assert.deepEqual(card0.attestation.access, { state: "locked", opensAt: null, closesAt: null });
+  assert.equal(card0.attestation.available, false);
+  await openExam(api, "52-55");
+  assert.equal((await api.chapters()).chapters.find((c) => c.id === "ch1")!.attestation.available, true);
+  const { exam } = await api.attestationJoin("ch1");
   for (let g = 0; g < 600; g++) {
     const nx = await api.next(exam.runId);
     if ("done" in nx) break;
@@ -395,8 +401,9 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
   assert.equal(wos[0]!.lectureId, "1.1");   // правка 30.12: работа 1.1 (wo-1.9) ↔ лекция 1.1
   assert.equal(c1.attestation.scorePct, null);
   assert.equal(c1.total.passed, false);
-  // аттестация
-  const { exam } = await api.attestationJoin(DEMO_CODE);
+  // аттестация (§26: открывает преподаватель)
+  await openExam(api, "52-55");
+  const { exam } = await api.attestationJoin("ch1");
   for (let g = 0; g < 600; g++) {
     const nx = await api.next(exam.runId);
     if ("done" in nx) break;
@@ -410,14 +417,17 @@ test("§12.3 профиль с оценками: наряд, аттестаци�
   const t = p.chapters[0]!.total;
   assert.equal(p.chapters[0]!.attestation.admitted, true);
   assert.equal(t.passed, true);
-  assert.ok(t.autoGrade !== null && t.source === "auto");
+  // §26: итог 20/30/50 — без устного ответа «ждёт устного ответа» (автооценки нет)
+  assert.equal(t.autoGrade, null);
+  assert.equal(t.status, "waiting_oral");
+  assert.equal(p.chapters[0]!.final!.status, "waiting_oral");
 });
 
 test("§12.3 ручная оценка у преподавателя видна студенту с пометкой", async () => {
   const api = fresh(true);
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   const rows = (await api.tGroupTable("all", "ch1")).rows;
-  const done = rows.find((r) => r.completedAt)!;
+  const done = rows.find((r) => r.completedAt && r.final?.status === "ready")!;   // §26: итог есть — устный ответ поставлен
   const before = (await api.tStudentProfile(done.student.id)).profile.chapters[0]!.total;
   assert.equal(before.passed, true);
   assert.equal(before.source, "auto");

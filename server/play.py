@@ -186,17 +186,35 @@ def exam_summary(con, user_id: int, chapter_id: str) -> dict:
             "last": rows[-1] if rows else None}
 
 
+def _exam_session(con, user, chapter_id: str, create: bool = False):
+    """§26: строка exam текущего окна аттестации группы (по расписанию) или None, если аттестация закрыта."""
+    w = schedule.exam_window(con, user, chapter_id)
+    if not w:
+        return None
+    e = con.execute("SELECT * FROM exam WHERE group_id = ? AND chapter_id = ? AND opens_at = ? ORDER BY id LIMIT 1",
+                    (user["group_id"], chapter_id, w["opensAt"])).fetchone()
+    if e is None and create:
+        cur = con.execute("INSERT INTO exam(group_id, chapter_id, teacher_id, opens_at, closes_at, max_attempts) "
+                          "VALUES (?, ?, ?, ?, ?, 1)", (user["group_id"], chapter_id, w["teacherId"], w["opensAt"], w["closesAt"]))
+        e = con.execute("SELECT * FROM exam WHERE id = ?", (cur.lastrowid,)).fetchone()
+    elif e is not None and e["closes_at"] != w["closesAt"]:
+        con.execute("UPDATE exam SET closes_at = ? WHERE id = ?", (w["closesAt"], e["id"]))
+        e = con.execute("SELECT * FROM exam WHERE id = ?", (e["id"],)).fetchone()
+    return e if e is not None else {"id": None, "max_attempts": 1}
+
+
 def _exam_open_for(con, user, chapter_id: str) -> bool:
-    if user["group_id"] is None:
+    """Аттестация открыта расписанием и в этой сессии у студента ещё есть попытка (одна на сессию)."""
+    if user["role"] != "student" or user["group_id"] is None:
         return False
-    t = now()
-    for e in con.execute("SELECT * FROM exam WHERE group_id = ? AND chapter_id = ? AND opens_at <= ? AND closes_at > ?",
-                         (user["group_id"], chapter_id, t, t)):
-        n = con.execute("SELECT COUNT(*) FROM exam_attempt WHERE exam_id = ? AND user_id = ? AND finished_at IS NOT NULL",
-                        (e["id"], user["id"])).fetchone()[0]
-        if n < e["max_attempts"]:
-            return True
-    return False
+    e = _exam_session(con, user, chapter_id)
+    if not e:
+        return False
+    if e["id"] is None:
+        return True
+    n = con.execute("SELECT COUNT(*) FROM exam_attempt WHERE exam_id = ? AND user_id = ? AND finished_at IS NOT NULL",
+                    (e["id"], user["id"])).fetchone()[0]
+    return n < e["max_attempts"]
 
 
 def chapter_state(con, b, user, ch: dict) -> str:
@@ -226,7 +244,8 @@ def chapter_card(con, b, user, ch: dict) -> dict:
             "headerPhoto": ch.get("headerPhoto"),   # правка 30.12: предмет в цифре шапки (None — общий DDR4)
             "progressPct": round(100 * closed / len(cards)) if cards else 0, "completedAt": ex["completedAt"],
             "attestation": {"available": _exam_open_for(con, user, ch["id"]) and exam_acc["state"] == "open",
-                            "passed": ex["passed"], "scorePct": ex["scorePct"], "access": exam_acc}}
+                            "passed": ex["passed"], "scorePct": ex["scorePct"], "access": exam_acc,
+                            "inProgress": _exam_in_progress(con, user["id"], ch["id"])}}
 
 
 def chapters(req: Request):
@@ -1230,12 +1249,17 @@ def events(req: Request):
 
 # ---------- аттестация ----------
 def norm_code(code: str) -> str:
+    """Код акта (XXXXX-XXXXX): регистр, пробелы и дефис не важны, O→0, I/L→1."""
     c = (code or "").upper().replace(" ", "").replace("-", "")
     return c.translate(str.maketrans({"O": "0", "I": "1", "L": "1"}))
 
 
-def code_hash(code: str) -> str:
-    return hashlib.sha256(norm_code(code).encode("ascii", "ignore")).hexdigest()
+def _exam_in_progress(con, user_id: int, chapter_id: str) -> int | None:
+    """id начатой и не сданной аттестации главы (чтобы продолжить с экрана главы) или None."""
+    r = con.execute("SELECT ea.id FROM exam_attempt ea JOIN run r ON r.id = ea.run_id WHERE ea.user_id = ? "
+                    "AND r.chapter_id = ? AND ea.finished_at IS NULL ORDER BY ea.id DESC LIMIT 1",
+                    (user_id, chapter_id)).fetchone()
+    return r["id"] if r else None
 
 
 def exam_state(con, ea) -> dict:
@@ -1245,40 +1269,38 @@ def exam_state(con, ea) -> dict:
     dl = timing.deadline(con, run)
     return {"id": ea["id"], "runId": run["id"], "chapterId": run["chapter_id"], "total": len(q),
             "answered": sum(1 for r in q if r["done"]), "startedAt": ea["started_at"],
-            "closesAt": iso(dl) if dl else e["closes_at"],      # §13.2: срок = раньшее из лимита и окна кода
+            "closesAt": iso(dl) if dl else e["closes_at"],      # §13.2/§26: срок = раньшее из лимита и «закрыть в …»
             "timePerTaskSec": None, "timer": timing.timer_json(con, run), "slots": slots_json(con, run, q)}
 
 
 def attestation_join(req: Request):
+    """POST /attestation/join {chapterId} (§26): кода больше нет — аттестацию открывает преподаватель расписанием
+    («Открыть сейчас» или дата и время открытия/закрытия, МСК). Одна попытка на сессию; начатая — продолжается."""
     u = require_user(req)
     con = req.con
-    code = req.json().get("code")
-    # §22: перебор кодов — лимит неверных кодов на студента и на адрес (429), каждый промах — в журнал
-    ip = guard.client_ip(req)
-    guard.check(req, "exam_code_user", str(u["id"]), "Слишком много неверных кодов. Подожди 10 минут.")
-    guard.check(req, "exam_code_ip", ip, "Слишком много неверных кодов с этого адреса. Подожди 10 минут.")
+    body = req.json()
+    b = bankmod.current(con)
+    cid = body.get("chapterId")
+    if not isinstance(cid, str) or not cid:
+        raise bad("chapterId — глава", field="chapterId")
+    ch = b.chapter(cid)
+    if u["role"] != "student" or u["group_id"] is None:
+        raise forbidden("Аттестацию проходят студенты группы")
+    _require_open(con, b, u, ch)
     t = now()
-    e = None
-    if isinstance(code, str) and 4 <= len(code) <= 20:
-        e = con.execute("SELECT * FROM exam WHERE code_sha256 = ? AND opens_at <= ? AND closes_at > ?",
-                        (code_hash(code), t, t)).fetchone()
-    if not e or u["group_id"] != e["group_id"]:
-        guard.add(con, "exam_code_user", str(u["id"]))
-        guard.add(con, "exam_code_ip", ip)
-        guard.event(con, "exam_code_bad", u["id"], req)
-        req.commit_anyway = True
-        raise ApiError(400, "code_invalid", "Неверный или просроченный код")
-    b0 = bankmod.current(con)
-    schedule.require_open(con, u, "exam", e["chapter_id"], f"главы {b0.chapter(e['chapter_id'])['no']}")  # §14.3
-    ea = con.execute("SELECT * FROM exam_attempt WHERE exam_id = ? AND user_id = ? AND finished_at IS NULL",
-                     (e["id"], u["id"])).fetchone()
+    # начатая и не сданная аттестация продолжается, пока окно открыто (её закрытие сдаст ответы, §14.3)
+    ea = con.execute("SELECT ea.* FROM exam_attempt ea JOIN run r ON r.id = ea.run_id WHERE ea.user_id = ? "
+                     "AND r.chapter_id = ? AND ea.finished_at IS NULL ORDER BY ea.id DESC LIMIT 1", (u["id"], ch["id"])).fetchone()
+    schedule.require_open(con, u, "exam", ch["id"], f"главы {ch['no']}")  # §14.3/§26
     if not ea:
+        e = _exam_session(con, u, ch["id"], create=True)
+        if not e:   # окно закрылось между проверками
+            schedule.require_open(con, u, "exam", ch["id"], f"главы {ch['no']}")
+            raise forbidden("Аттестация закрыта")
         n = con.execute("SELECT COUNT(*) FROM exam_attempt WHERE exam_id = ? AND user_id = ?",
                         (e["id"], u["id"])).fetchone()[0]
         if n >= e["max_attempts"]:
-            raise ApiError(409, "conflict", "Попытки аттестации по этому коду исчерпаны")
-        b = bankmod.current(con)
-        ch = b.chapter(e["chapter_id"])
+            raise ApiError(409, "conflict", "Аттестация в этот раз уже сдана. Пересдачу откроет преподаватель.")
         pool = ch.get("attestation") or {}
         keys = pool.get("tasks") or []
         if not keys:
@@ -1478,8 +1500,20 @@ def act_json(con, ea) -> dict:
             "group": g["name"] if g else "", "chapter": ch["title"], "date": ea["finished_at"], "variant": run["variant"],
             "scorePct": round(ea["score_pct"]),
             "workOrders": [{"no": w["no"], "title": w["title"], "firstTryPct": w["firstTryPct"]} for w in wos],
-            "oral": {"questions": oral_questions(con, b, run, ch),
-                     "ok": None if ea["oral_ok"] is None else bool(ea["oral_ok"]), "comment": ea["oral_comment"]}}
+            "oral": _act_oral(con, b, run, ch, ea)}
+
+
+def _act_oral(con, b, run, ch: dict, ea) -> dict:
+    """§26: устный ответ по главе — из oral_grade (третья оценка); ok — оценка поставлена (True), «не ответил» (False)."""
+    from . import grading
+    o = grading.oral_row(con, ea["user_id"], ch["id"])
+    if o is None and ea["oral_ok"] is not None:   # отметка «защита акта» до 31.12.2026 (без процента)
+        return {"questions": oral_questions(con, b, run, ch), "ok": bool(ea["oral_ok"]), "comment": ea["oral_comment"],
+                "status": "legacy", "enteredPct": None}
+    return {"questions": oral_questions(con, b, run, ch),
+            "ok": None if o is None else (not o["noAnswer"]), "comment": o["comment"] if o else None,
+            "status": "none" if o is None else ("no_answer" if o["noAnswer"] else "graded"),
+            "enteredPct": o["enteredPct"] if o else None}
 
 
 def act_get(req: Request):

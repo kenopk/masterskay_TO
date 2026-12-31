@@ -1,0 +1,306 @@
+{
+ "about": "§26: итог главы — общие случаи для server/grading.py и web/src/core/grading.ts (веса 20/30/50, пороги 85/75/50).",
+ "grading": {
+  "weights": {
+   "lab": 20,
+   "exam": 30,
+   "oral": 50
+  },
+  "grade": [
+   [
+    85,
+    "5"
+   ],
+   [
+    75,
+    "4"
+   ],
+   [
+    50,
+    "3"
+   ]
+  ],
+  "gradeElse": "2"
+ },
+ "final": [
+  {
+   "name": "пример заказчика: устно выше — учтено не выше меньшей",
+   "lab": 72,
+   "exam": 85,
+   "oral": {
+    "enteredPct": 90
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 75.9,
+    "grade": "4",
+    "countedPct": 72.0,
+    "capPct": 72.0,
+    "capped": true,
+    "oralText": "72 % (введено 90 %)",
+    "totalText": "75,9 % · 4",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (72 %) и аттестацию (85 %): введено 90 %, учтено 72 %."
+   }
+  },
+  {
+   "name": "устно ниже обеих — учтено как введено",
+   "lab": 90,
+   "exam": 80,
+   "oral": {
+    "enteredPct": 60
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 72.0,
+    "grade": "3",
+    "countedPct": 60.0,
+    "capPct": 80.0,
+    "capped": false,
+    "oralText": "60 %",
+    "totalText": "72 % · 3",
+    "hint": null
+   }
+  },
+  {
+   "name": "устно ровно на пределе",
+   "lab": 80,
+   "exam": 80,
+   "oral": {
+    "enteredPct": 80
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 80.0,
+    "grade": "4",
+    "countedPct": 80.0,
+    "capPct": 80.0,
+    "capped": false,
+    "oralText": "80 %",
+    "totalText": "80 % · 4",
+    "hint": null
+   }
+  },
+  {
+   "name": "нет аттестации — предел 0",
+   "lab": 75,
+   "exam": null,
+   "oral": {
+    "enteredPct": 70
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 15.0,
+    "grade": "2",
+    "countedPct": 0.0,
+    "capPct": 0.0,
+    "capped": true,
+    "oralText": "0 % (введено 70 %)",
+    "totalText": "15 % · 2",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (75 %) и аттестацию (—): введено 70 %, учтено 0 %."
+   }
+  },
+  {
+   "name": "нет устного — ждёт",
+   "lab": 100,
+   "exam": 100,
+   "oral": null,
+   "expect": {
+    "status": "waiting_oral",
+    "totalPct": null,
+    "grade": null,
+    "countedPct": null,
+    "capPct": 100.0,
+    "capped": false,
+    "oralText": "",
+    "totalText": "ждёт устного ответа",
+    "hint": null
+   }
+  },
+  {
+   "name": "не ответил — аннулировано",
+   "lab": 100,
+   "exam": 100,
+   "oral": {
+    "noAnswer": true
+   },
+   "expect": {
+    "status": "annulled",
+    "totalPct": null,
+    "grade": null,
+    "countedPct": null,
+    "capPct": 100.0,
+    "capped": false,
+    "oralText": "не ответил",
+    "totalText": "аннулировано",
+    "hint": null
+   }
+  },
+  {
+   "name": "всё 100",
+   "lab": 100,
+   "exam": 100,
+   "oral": {
+    "enteredPct": 100
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 100.0,
+    "grade": "5",
+    "countedPct": 100.0,
+    "capPct": 100.0,
+    "capped": false,
+    "oralText": "100 %",
+    "totalText": "100 % · 5",
+    "hint": null
+   }
+  },
+  {
+   "name": "дробные лабы",
+   "lab": 66.7,
+   "exam": 90,
+   "oral": {
+    "enteredPct": 95
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 73.7,
+    "grade": "3",
+    "countedPct": 66.7,
+    "capPct": 66.7,
+    "capped": true,
+    "oralText": "66,7 % (введено 95 %)",
+    "totalText": "73,7 % · 3",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (66,7 %) и аттестацию (90 %): введено 95 %, учтено 66,7 %."
+   }
+  },
+  {
+   "name": "нет работ",
+   "lab": null,
+   "exam": 50,
+   "oral": {
+    "enteredPct": 40
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 15.0,
+    "grade": "2",
+    "countedPct": 0.0,
+    "capPct": 0.0,
+    "capped": true,
+    "oralText": "0 % (введено 40 %)",
+    "totalText": "15 % · 2",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (—) и аттестацию (50 %): введено 40 %, учтено 0 %."
+   }
+  },
+  {
+   "name": "граница оценки 85",
+   "lab": 85,
+   "exam": 85,
+   "oral": {
+    "enteredPct": 85
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 85.0,
+    "grade": "5",
+    "countedPct": 85.0,
+    "capPct": 85.0,
+    "capped": false,
+    "oralText": "85 %",
+    "totalText": "85 % · 5",
+    "hint": null
+   }
+  },
+  {
+   "name": "граница 74,9 → 3",
+   "lab": 74.9,
+   "exam": 74.9,
+   "oral": {
+    "enteredPct": 74
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 74.5,
+    "grade": "3",
+    "countedPct": 74.0,
+    "capPct": 74.9,
+    "capped": false,
+    "oralText": "74 %",
+    "totalText": "74,5 % · 3",
+    "hint": null
+   }
+  },
+  {
+   "name": "ноль устно",
+   "lab": 90,
+   "exam": 90,
+   "oral": {
+    "enteredPct": 0
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 45.0,
+    "grade": "2",
+    "countedPct": 0.0,
+    "capPct": 90.0,
+    "capped": false,
+    "oralText": "0 %",
+    "totalText": "45 % · 2",
+    "hint": null
+   }
+  }
+ ],
+ "lab": [
+  {
+   "name": "две закрыты",
+   "works": [
+    {
+     "status": "closed",
+     "firstTryPct": 80
+    },
+    {
+     "status": "closed",
+     "firstTryPct": 65.4
+    }
+   ],
+   "expect": 72.5
+  },
+  {
+   "name": "одна не закрыта — 0",
+   "works": [
+    {
+     "status": "closed",
+     "firstTryPct": 90
+    },
+    {
+     "status": "in_progress",
+     "firstTryPct": 50
+    }
+   ],
+   "expect": 45
+  },
+  {
+   "name": "нет работ",
+   "works": [],
+   "expect": null
+  },
+  {
+   "name": "три",
+   "works": [
+    {
+     "status": "closed",
+     "firstTryPct": 100
+    },
+    {
+     "status": "closed",
+     "firstTryPct": 100
+    },
+    {
+     "status": "not_started",
+     "firstTryPct": null
+    }
+   ],
+   "expect": 66.7
+  }
+ ]
+}

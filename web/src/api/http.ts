@@ -1,6 +1,6 @@
 // HttpApi — клиент настоящего сервера колледжа (CONTRACT.md §4). Cookie сессии ставит сервер (HttpOnly).
 import { ApiError, scopeQuery } from "./types.ts";
-import type { Api, DeletedStudents, ErrorCode, Grade, Me, RegisterBody, Scope, StudentPatch } from "./types.ts";
+import type { Api, CaptchaProof, Challenge, DeletedStudents, ErrorCode, Grade, Me, RegisterBody, Scope, StudentPatch } from "./types.ts";
 
 type Method = "GET" | "POST" | "PUT" | "PATCH";
 
@@ -38,11 +38,15 @@ export class HttpApi implements Api {
   }
 
   // 4.1
-  login(login: string, password: string): Promise<{ user: Me }>;
+  login(login: string, password: string, proof?: CaptchaProof): Promise<{ user: Me }>;
   login(group: string | null, login: string, password: string): Promise<{ user: Me }>;
-  login(a: string | null, b: string, c?: string) {
-    const [login, password] = c === undefined ? [a ?? "", b] : [b, c]; // §12.1: группа больше не передаётся
-    return this.req<{ user: Me }>("POST", "/auth/login", { login, password });
+  login(a: string | null, b: string, c?: string | CaptchaProof) {
+    const [login, password, proof] = c === undefined || typeof c === "object" ? [a ?? "", b, c] : [b, c, undefined]; // §12.1: группа больше не передаётся
+    return this.req<{ user: Me }>("POST", "/auth/login", { login, password, proof });
+  }
+  /** §26: вызов капчи (доказательство работы + вопрос по фото при подозрении) */
+  authChallenge(purpose: "login" | "register", login?: string) {
+    return this.req<{ challenge: Challenge }>("POST", "/auth/challenge", { purpose, login });
   }
   register(body: RegisterBody) { return this.req<{ user: Me }>("POST", "/auth/register", body); }
   logout() { return this.req<{ ok: true }>("POST", "/auth/logout"); }
@@ -78,7 +82,7 @@ export class HttpApi implements Api {
   locate(attemptId: number, x: number, y: number) { return this.req<Awaited<ReturnType<Api["locate"]>>>("POST", `/attempts/${attemptId}/locate`, { x, y }); }
   events(runId: number, events: Parameters<Api["events"]>[1]) { return this.req<{ ok: true; stored?: number }>("POST", `/runs/${runId}/events`, { events }); }
   // 4.3
-  attestationJoin(code: string) { return this.req<Awaited<ReturnType<Api["attestationJoin"]>>>("POST", "/attestation/join", { code }); }
+  attestationJoin(chapterId: string) { return this.req<Awaited<ReturnType<Api["attestationJoin"]>>>("POST", "/attestation/join", { chapterId }); }
   attestationFinish(id: number) { return this.req<Awaited<ReturnType<Api["attestationFinish"]>>>("POST", `/attestation/${id}/finish`); }
   attestation(id: number) { return this.req<Awaited<ReturnType<Api["attestation"]>>>("GET", `/attestation/${id}`); }
   act(id: number) { return this.req<Awaited<ReturnType<Api["act"]>>>("GET", `/acts/${id}`); }
@@ -102,9 +106,10 @@ export class HttpApi implements Api {
   tResetPassword(u: number) { return this.req<Awaited<ReturnType<Api["tResetPassword"]>>>("POST", `/t/students/${u}/reset-password`); }
   tResetLink(u: number) { return this.req<Awaited<ReturnType<Api["tResetLink"]>>>("POST", `/t/students/${u}/reset-link`); }
   tSecurityLog(group: number | "all", days = 7) { return this.req<Awaited<ReturnType<Api["tSecurityLog"]>>>("GET", `/t/security-log${this.q({ group: String(group), days: String(days) })}`); }
-  tAttestationCode(body: Parameters<Api["tAttestationCode"]>[0]) { return this.req<Awaited<ReturnType<Api["tAttestationCode"]>>>("POST", "/t/attestation-codes", body); }
   tActCheck(code: string) { return this.req<Awaited<ReturnType<Api["tActCheck"]>>>("GET", `/t/acts/check/${encodeURIComponent(code)}`); }
-  tOral(id: number, ok: boolean, comment?: string) { return this.req<{ ok: true }>("POST", `/t/exam-attempts/${id}/oral`, { ok, comment }); }
+  tSetOral(u: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }) {
+    return this.req<Awaited<ReturnType<Api["tSetOral"]>>>("PUT", `/t/students/${u}/oral`, { chapterId, ...body });
+  }
   tResetRun(runId: number) { return this.req<{ ok: true }>("POST", `/t/runs/${runId}/reset`); }
   tReopen(woId: string, target: ({ ids: number[] } | { groupId: number }) & { reason?: string }) { return this.req<Awaited<ReturnType<Api["tReopen"]>>>("POST", `/t/work-orders/${encodeURIComponent(woId)}/reopen`, target); }
   tReopenLog(group: number | "all", chapterId: string) { return this.req<Awaited<ReturnType<Api["tReopenLog"]>>>("GET", `/t/groups/${group}/reopen-log` + this.q({ chapter: chapterId })); }

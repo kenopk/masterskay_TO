@@ -75,11 +75,12 @@ class Bank:
             self.photos[r["id"]] = json.loads(r["public_json"])
             self.zones[r["id"]] = json.loads(r["zones_json"])
         extra = {r["key"].split(":")[0]: json.loads(r["value"]) for r in con.execute(
-            "SELECT key, value FROM setting WHERE key IN (?, ?, ?, ?)",
-            (f"plan:{bid}", f"errors:{bid}", f"oral:{bid}", f"lectures:{bid}"))}
+            "SELECT key, value FROM setting WHERE key IN (?, ?, ?, ?, ?)",
+            (f"plan:{bid}", f"errors:{bid}", f"oral:{bid}", f"lectures:{bid}", f"captcha:{bid}"))}
         self.plan: list[dict] = extra.get("plan", [])
         self.error_codes: dict[str, dict] = extra.get("errors", {})   # МЕТОДИСТ: код → {what, takt{1,2,3}, lecture}
         self.oral: dict[str, dict] = extra.get("oral", {})            # глава → {pick, questions}
+        self.captcha: dict = extra.get("captcha", {})                 # §26: {tier, items: [{id, photo, ask, zones}]}
         lec = extra.get("lectures", {})                               # §12.4: лекции JSON-блоками
         self.lecture_chapters: list[dict] = lec.get("chapters", [])
         self.lectures: dict[str, dict] = lec.get("items", {})

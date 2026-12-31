@@ -177,8 +177,8 @@ class Photos(Base):
         # аттестация: вопрос wo-1.3/t2 тоже берёт невиденное фото
         shown |= {back["attempt"]["photo"]["id"]}
         t = self.teacher()
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1"})["code"]
-        ex = self.s_ok(s, "POST", "/api/attestation/join", {"code": code})["exam"]
+        self.open_exam(t, self.w.g1)
+        ex = self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         for no in range(1, ex["total"] + 1):
             o = self.s_ok(s, "POST", f"/api/runs/{ex['runId']}/open", {"no": no})
             if o["attempt"]["photo"]:
@@ -354,13 +354,12 @@ class Schedule(Base):
         t = self.teacher()
         s = self.student()
         self.put(t, self.w.g1, [{"kind": "exam", "target": "ch1", "state": "closed"}])
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1"})["code"]
-        st, js = s.post("/api/attestation/join", {"code": code})
+        st, js = s.post("/api/attestation/join", {"chapterId": "ch1"})
         self.assertEqual((st, js["error"]["code"]), (403, "closed"))
         ch = self.s_ok(s, "GET", "/api/chapters")["chapters"][0]
         self.assertEqual((ch["attestation"]["available"], ch["attestation"]["access"]["state"]), (False, "closed"))
         self.put(t, self.w.g1, [{"kind": "exam", "target": "ch1", "state": "open"}])
-        ex = self.s_ok(s, "POST", "/api/attestation/join", {"code": code})["exam"]
+        ex = self.s_ok(s, "POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         o = self.s_ok(s, "POST", f"/api/runs/{ex['runId']}/open", {"no": 1})
         self.s_ok(s, "PUT", f"/api/attempts/{o['attempt']['id']}/draft", {"response": self.w.correct_response(o["attempt"]["id"])})
         # закрыли во время сдачи — аттестация сдаётся сама с имеющимися ответами, дата = момент закрытия

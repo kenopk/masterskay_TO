@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from server import config, db, security
+from server import grading, config, db, security
 from server.manage import main as manage_main
 from tests.server.helpers import PW, Client, login, register
 from tests.server.test_api import Base
@@ -200,8 +200,8 @@ class Profile(Base):
         # аттестация на 100 % → допуск, итог главы автоматический
         self.play_wo(s, "wo-1.1")
         t = self.teacher()
-        code = t.ok("POST", "/api/t/attestation-codes", {"groupId": self.w.g1, "chapterId": "ch1"})["code"]
-        ex = s.ok("POST", "/api/attestation/join", {"code": code})["exam"]
+        self.open_exam(t, self.w.g1)
+        ex = s.ok("POST", "/api/attestation/join", {"chapterId": "ch1"})["exam"]
         while True:
             nx = s.ok("POST", f"/api/runs/{ex['runId']}/next", {})
             if nx.get("done"):
@@ -218,12 +218,19 @@ class Profile(Base):
         self.assertEqual((att["scorePct"], att["grade"], att["admitted"], att["passPct"]), (100, 5, True, 80))
         self.assertTrue(att["finishedAt"])
         tot = ch["total"]
-        grades = [w["grade"] for w in ch["workOrders"]] + [5]
         self.assertTrue(tot["passed"])
-        self.assertEqual(tot["autoGrade"], int(sum(grades) / len(grades) + 0.5))
-        self.assertEqual((tot["source"], tot["grade"]), ("auto", tot["autoGrade"]))
-        # ручная оценка после устной защиты — видна студенту с пометкой
+        # §26: итог ждёт устного ответа (третья оценка), пока преподаватель её не поставит
+        self.assertEqual((tot["autoGrade"], tot["status"], ch["final"]["status"]), (None, "waiting_oral", "waiting_oral"))
         sid = self.w.q("SELECT id FROM user WHERE login = 'ivanov'")[0][0]
+        r = t.ok("PUT", f"/api/t/students/{sid}/oral", {"chapterId": "ch1", "pct": 100})
+        fin = r["final"]
+        lab = grading.lab_pct([{"status": w["status"], "firstTryPct": w["firstTryPct"]} for w in ch["workOrders"]])
+        self.assertEqual(fin["labPct"], lab)
+        self.assertEqual(fin["oral"]["countedPct"], min(100, lab))
+        self.assertEqual(fin["totalPct"], grading.r1(0.2 * lab + 0.3 * 100 + 0.5 * min(100, lab)))
+        tot = self.s_ok(s, "GET", "/api/me/profile")["profile"]["chapters"][0]["total"]
+        self.assertEqual((tot["source"], tot["grade"], tot["autoGrade"]), ("auto", int(fin["grade"]), int(fin["grade"])))
+        # ручная оценка после устной защиты — видна студенту с пометкой
         st, js = t.call("PATCH", f"/api/t/students/{sid}/grades", {"chapterId": "ch1", "grade": 6})
         self.assertEqual((st, js["error"]["field"]), (400, "grade"))
         r = t.ok("PATCH", f"/api/t/students/{sid}/grades", {"chapterId": "ch1", "grade": 3, "comment": "Устная защита"})

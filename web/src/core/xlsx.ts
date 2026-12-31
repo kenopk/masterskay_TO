@@ -9,17 +9,27 @@ export type JInfo = { score: number | null; status?: string; closedAt?: string |
   firstTryPct?: number | null; locked?: boolean; solved?: number; total?: number;
   /** §25: флаги по видам с номерами заданий (как у студента) */ flags?: JournalFlag[] };
 export type JFinalPart = { chapter: string; no: number; title?: string; scorePct: number | null; passed?: boolean; at?: string | null; attempts?: number };
-export type JStudent = { name: string; pr: Record<string, JInfo>; lab: Record<string, JInfo>; final?: { score: number | null; parts: JFinalPart[] } };
+/** §26: устный ответ по главе (для «Устно» и примечания) */
+export type JOralPart = { chapter: string; no: number; title?: string; status: "none" | "graded" | "no_answer"; enteredPct: number | null;
+  countedPct: number | null; capped: boolean; labPct: number | null; examPct: number | null; at: string | null; by: string | null };
+export type JOral = { score: number | null; text: string | null; parts: JOralPart[] };
+export type JStudent = { name: string; pr: Record<string, JInfo>; lab: Record<string, JInfo>; final?: { score: number | null; parts: JFinalPart[] }; oral?: JOral };
 export type JSlot = { woId: string; no: string; title: string; chapter: string; chapterTitle?: string } | null;
 export type JournalModel = { title: string; generatedAt: string; tzMin: number; prCols: number; labCols: number;
-  weights: { lab: number; pr: number; final: number }; grade: [number, string][]; gradeElse: string;
+  weights: { lab: number; pr: number; final: number; oral: number }; grade: [number, string][]; gradeElse: string;
   pr: JSlot[]; lab: JSlot[]; finalNos: number[]; groups: { name: string; students: JStudent[] }[] };
-export type JournalMap = { prCols?: number; labCols?: number; weights?: { lab: number; pr: number; final: number }; grade?: [number, string][];
-  gradeElse?: string; lab?: (string | null)[]; pr?: (string | null)[] | null; final?: string[]; blankNotStarted?: boolean };
+export type JournalMap = { prCols?: number; labCols?: number; lab?: (string | null)[]; pr?: (string | null)[] | null; final?: string[]; blankNotStarted?: boolean };
+/** §26: настройки итога (server/grading.json → bank.demo.json.grading) */
+export type Grading = { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string };
 
 export const AUTHOR = "Мастерская КСиК";
-export const DEFAULT_MAP: Required<Omit<JournalMap, "pr">> & { pr: (string | null)[] | null } = { prCols: 18, labCols: 5, weights: { lab: 30, pr: 25, final: 20 },
-  grade: [[85, "5"], [75, "4"], [50, "3"]], gradeElse: "2", lab: ["wo-1.9", "wo-1.10"], pr: null, final: ["ch1"], blankNotStarted: false };
+export const DEFAULT_MAP: Required<Omit<JournalMap, "pr">> & { pr: (string | null)[] | null } = { prCols: 18, labCols: 5,
+  lab: ["wo-1.9", "wo-1.10"], pr: null, final: ["ch1"], blankNotStarted: false };
+export const NO_ORAL = "не ответил", WAIT_ORAL = "ждёт устного ответа", ANNULLED = "аннулировано";
+/** §26: веса и пороги ведомости — из grading (Лаб, Финал = аттестация, Устно; Практ 0) — зеркало journal.with_grading. */
+export function withGrading<T extends object>(m: T, g: Grading): T & { weights: JournalModel["weights"]; grade: [number, string][]; gradeElse: string } {
+  return { ...m, weights: { lab: g.weights.lab, pr: 0, final: g.weights.exam, oral: g.weights.oral }, grade: g.grade, gradeElse: g.gradeElse };
+}
 
 // ---------------------------------------------------------------- помощники (зеркало journal.py)
 export function col(n: number): string {
@@ -41,9 +51,11 @@ export function dt(iso: string | null | undefined, tzMin: number): string {
 }
 const avg = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0);
 export function layout(m: { prCols: number; labCols: number }) {
-  const p = m.prCols, l = m.labCols, lrt = 9 + p, w0 = lrt + l + 1;
-  return { pr0: 9, prN: 8 + p, lrt, lab0: lrt + 1, labN: lrt + l, w0, last: w0 + 3 };
+  const p = m.prCols, l = m.labCols, lrt = 10 + p, w0 = lrt + l + 1;
+  return { pr0: 10, prN: 9 + p, lrt, lab0: lrt + 1, labN: lrt + l, w0, last: w0 + 4 };
 }
+/** 72 → «72», 72.5 → «72,5» (зеркало journal.pctx) */
+export const pctx = (x: number | null | undefined): string => num(x as number).replace(".", ",");
 function gradeOf(m: JournalModel, c: number): string {
   for (const [th, g] of m.grade) if (c >= th) return String(g);
   return String(m.gradeElse);
@@ -60,6 +72,19 @@ function cellComment(m: JournalModel, slot: NonNullable<JSlot>, info: JInfo | un
   if (info.firstTryPct != null) lines.push(`С первой попытки: ${info.firstTryPct} %` + (info.locked ? " · зачтена (80 %)" : ""));
   lines.push(...flagLines(slot.no, info.flags));   // §25
   return lines.join("\n");
+}
+function oralComment(m: JournalModel, info: JOral | undefined): string | null {
+  const parts = info?.parts ?? [];
+  if (!parts.some((p) => p.status === "graded" || p.status === "no_answer")) return null;
+  return parts.map((p) => {
+    const head = `Устный ответ, глава ${p.no}: `;
+    const when = (p.at ? ` · ${dt(p.at, m.tzMin)}` : "") + (p.by ? ` · ${p.by}` : "");
+    if (p.status === "no_answer") return head + "не ответил — результаты главы аннулированы" + when;
+    if (p.status === "graded") return head + (p.capped
+      ? `введено ${pctx(p.enteredPct)} %, учтено ${pctx(p.countedPct)} % (не выше меньшей из лаб ${pctx(p.labPct)} % и аттестации ${pctx(p.examPct)} %)`
+      : `${pctx(p.countedPct)} %`) + when;
+    return head + WAIT_ORAL;
+  }).join("\n");
 }
 function finalComment(m: JournalModel, info: JStudent["final"]): string | null {
   const parts = info?.parts ?? [];
@@ -113,14 +138,14 @@ function groupSheet(m: JournalModel, g: { name: string; students: JStudent[] }):
   const L = layout(m);
   const P = L.pr0, LB = L.lab0, W0 = L.w0, lrt = L.lrt, prN = L.prN, labN = L.labN, last = L.last;
   const head1 = new Map<number, string>([[1, "№"], [2, "ФИО"], [3, "Итого"], [4, "Предварительная оценка"], [5, "Билет"], [6, "ОЦЕНКА"], [7, "Финал"],
-    [8, "итого ПР"], [P, "Практические работы"], [lrt, "итого ЛР"], [LB, "Лабораторные работы"], [W0, "ВЕС ОЦЕНОК"]]);
-  const head2 = new Map<number, string>([[W0, "ИТОГО"], [W0 + 1, "Лаб"], [W0 + 2, "Практ"], [W0 + 3, "Финал"]]);
+    [8, "Устно"], [9, "итого ПР"], [P, "Практические работы"], [lrt, "итого ЛР"], [LB, "Лабораторные работы"], [W0, "ВЕС ОЦЕНОК"]]);
+  const head2 = new Map<number, string>([[W0, "ИТОГО"], [W0 + 1, "Лаб"], [W0 + 2, "Практ"], [W0 + 3, "Финал"], [W0 + 4, "Устно"]]);
   for (let i = 0; i < m.prCols; i++) head2.set(P + i, `ПР №${i + 1}`);
   for (let i = 0; i < m.labCols; i++) head2.set(LB + i, `Лаб №${i + 1}`);
   const cols = Array.from({ length: last }, (_, i) => i + 1);
   const rows = [row(1, cols.map((c) => head1.has(c) ? cStr(`${col(c)}1`, head1.get(c), S_HEAD) : cEmpty(`${col(c)}1`, S_HEAD)), 26.25),
     row(2, cols.map((c) => head2.has(c) ? cStr(`${col(c)}2`, head2.get(c), S_HEAD) : cEmpty(`${col(c)}2`, S_HEAD)), 19.5)];
-  const w = m.weights, wsum = w.lab + w.pr + w.final;
+  const w = m.weights, wsum = w.lab + w.pr + w.final + w.oral;
   const comments: Cm[] = [];
   const students = g.students, nRows = Math.max(1, students.length);
   for (let i = 0; i < nRows; i++) {
@@ -141,14 +166,18 @@ function groupSheet(m: JournalModel, g: { name: string; students: JStudent[] }):
     }
     const fin = st?.final;
     const finV = st ? fin?.score ?? null : null;
+    const oral: Partial<JOral> = st?.oral ?? {};
     const hV = avg(prVals), lrV = avg(labVals), gV = finV ?? 0;
-    const cV = wsum === 0 ? 0 : (hV * w.pr + lrV * w.lab + gV * w.final) / wsum;
+    const cV: number | string = oral.text === NO_ORAL ? ANNULLED : oral.score == null ? WAIT_ORAL
+      : wsum === 0 ? 0 : (hV * w.pr + lrV * w.lab + gV * w.final + Math.min(oral.score, lrV, gV) * w.oral) / wsum;
     cells.push(cF(`A${r}`, `ROW(A${r - 2})`, r - 2, S_NO));
     cells.push(st ? cStr(`B${r}`, st.name, S_FIO) : cEmpty(`B${r}`, S_FIO));
     if (st) {
-      cells.push(cF(`C${r}`, `IF($${col(W0)}$3=0,0,(H${r}*$${col(W0 + 2)}$3+${col(lrt)}${r}*$${col(W0 + 1)}$3+G${r}*$${col(W0 + 3)}$3)/$${col(W0)}$3)`, cV, S_TOTAL));
-      const gf = m.grade.map(([th, gr]) => `IF(C${r}>=${th},"${gr}",`).join("") + `"${m.gradeElse}"` + ")".repeat(m.grade.length);
-      cells.push(cF(`D${r}`, gf, gradeOf(m, cV), S_TOTAL, true));
+      cells.push(cF(`C${r}`, `IF(H${r}="${NO_ORAL}","${ANNULLED}",IF(H${r}="","${WAIT_ORAL}",IF($${col(W0)}$3=0,0,`
+        + `(I${r}*$${col(W0 + 2)}$3+${col(lrt)}${r}*$${col(W0 + 1)}$3+G${r}*$${col(W0 + 3)}$3`
+        + `+MIN(H${r},${col(lrt)}${r},N(G${r}))*$${col(W0 + 4)}$3)/$${col(W0)}$3)))`, cV, S_TOTAL, typeof cV === "string"));
+      const gf = `IF(ISNUMBER(C${r}),` + m.grade.map(([th, gr]) => `IF(C${r}>=${th},"${gr}",`).join("") + `"${m.gradeElse}"` + ")".repeat(m.grade.length) + ',"")';
+      cells.push(cF(`D${r}`, gf, typeof cV === "string" ? "" : gradeOf(m, cV), S_TOTAL, true));
     } else cells.push(cEmpty(`C${r}`, S_TOTAL), cEmpty(`D${r}`, S_TOTAL));
     cells.push(cEmpty(`E${r}`, S_VAL), cEmpty(`F${r}`, S_VAL));
     if (st && finV != null) {
@@ -156,24 +185,29 @@ function groupSheet(m: JournalModel, g: { name: string; students: JStudent[] }):
       const cm = finalComment(m, fin);
       if (cm) comments.push([`G${r}`, r - 1, 6, cm]);
     } else cells.push(cEmpty(`G${r}`, S_VAL));
-    cells.push(st ? cF(`H${r}`, `IFERROR(AVERAGE(${col(P)}${r}:${col(prN)}${r}),0)`, hV, S_AVG) : cEmpty(`H${r}`, S_AVG));
+    if (st && (oral.score != null || oral.text)) {
+      cells.push(oral.score != null ? cNum(`H${r}`, oral.score, S_VAL) : cStr(`H${r}`, oral.text, S_VAL));
+      const cm = oralComment(m, st.oral);
+      if (cm) comments.push([`H${r}`, r - 1, 7, cm]);
+    } else cells.push(cEmpty(`H${r}`, S_VAL));
+    cells.push(st ? cF(`I${r}`, `IFERROR(AVERAGE(${col(P)}${r}:${col(prN)}${r}),0)`, hV, S_AVG) : cEmpty(`I${r}`, S_AVG));
     cells.push(...prCells);
     cells.push(st ? cF(`${col(lrt)}${r}`, `IFERROR(AVERAGE(${col(LB)}${r}:${col(labN)}${r}),0)`, lrV, S_AVG) : cEmpty(`${col(lrt)}${r}`, S_AVG));
     cells.push(...labCells);
-    if (r === 3) cells.push(cF(`${col(W0)}3`, `${col(W0 + 1)}3+${col(W0 + 2)}3+${col(W0 + 3)}3`, wsum, S_W),
-      cNum(`${col(W0 + 1)}3`, w.lab, S_W), cNum(`${col(W0 + 2)}3`, w.pr, S_W), cNum(`${col(W0 + 3)}3`, w.final, S_W));
+    if (r === 3) cells.push(cF(`${col(W0)}3`, `${col(W0 + 1)}3+${col(W0 + 2)}3+${col(W0 + 3)}3+${col(W0 + 4)}3`, wsum, S_W),
+      cNum(`${col(W0 + 1)}3`, w.lab, S_W), cNum(`${col(W0 + 2)}3`, w.pr, S_W), cNum(`${col(W0 + 3)}3`, w.final, S_W), cNum(`${col(W0 + 4)}3`, w.oral, S_W));
     rows.push(row(r, cells));
   }
   const lastR = 2 + nRows;
-  const widths = new Map<number, number>([[1, 4.5546875], [2, 33.6640625], [3, 8.6640625], [4, 10.109375], [5, 8.5546875], [6, 10.6640625], [7, 8.5546875], [8, 9.44140625], [lrt, 8.44140625]]);
+  const widths = new Map<number, number>([[1, 4.5546875], [2, 33.6640625], [3, 12.6640625], [4, 10.109375], [5, 8.5546875], [6, 10.6640625], [7, 8.5546875], [8, 9.5546875], [9, 9.44140625], [lrt, 8.44140625]]);
   const colsXml = cols.map((c) => {
     const wd = widths.get(c) ?? (P <= c && c <= prN ? 7.88671875 : LB <= c && c <= labN ? 8.109375 : 8.5546875);
     return `<col min="${c}" max="${c}" width="${num(wd)}"${c === 5 || c === 6 ? ' hidden="1"' : ""} customWidth="1"/>`;
   });
-  const merges = ["A", "B", "C", "D", "E", "F", "G", "H"].map((x) => `${x}1:${x}2`).concat(
+  const merges = ["A", "B", "C", "D", "E", "F", "G", "H", "I"].map((x) => `${x}1:${x}2`).concat(
     [`${col(P)}1:${col(prN)}1`, `${col(lrt)}1:${col(lrt)}2`, `${col(LB)}1:${col(labN)}1`, `${col(W0)}1:${col(last)}1`]);
   const mergesXml = merges.map((x) => `<mergeCell ref="${x}"/>`).join("");
-  const cf = `G3:G${lastR} ${col(P)}3:${col(prN)}${lastR} ${col(LB)}3:${col(labN)}${lastR}`;
+  const cf = `G3:H${lastR} ${col(P)}3:${col(prN)}${lastR} ${col(LB)}3:${col(labN)}${lastR}`;
   const xml = HDR + `<worksheet xmlns="${X_MAIN}" xmlns:r="${X_REL}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`
     + `<dimension ref="A1:${col(last)}${lastR}"/>`
     + '<sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/>'
@@ -250,6 +284,10 @@ function detailBody(m: JournalModel): TVal[][] {
     for (const p of st.final?.parts ?? [])
       out.push([st.name, g.name, "Финал", `Аттестация главы ${p.no}`, p.title ?? "", p.scorePct ?? null,
         p.scorePct != null ? (p.passed ? "сдана" : "не сдана") : "не сдавал", dt(p.at, m.tzMin), p.attempts ?? 0, "", "", null, ""]);
+    for (const p of st.oral?.parts ?? [])   // §26
+      out.push([st.name, g.name, "Устно", `Устный ответ, глава ${p.no}`, p.title ?? "", p.status === "graded" ? p.countedPct : null,
+        p.status === "no_answer" ? "аннулировано: не ответил" : p.status === "graded" ? (p.capped ? `учтено (введено ${pctx(p.enteredPct)})` : "учтено") : WAIT_ORAL,
+        dt(p.at, m.tzMin), "", "", "", null, ""]);
   }
   return out;
 }
@@ -262,16 +300,20 @@ function mapBody(m: JournalModel): TVal[][] {
       out.push([`${label} №${k + 1}`, col(c0 + k), slot ? `Работа ${slot.no}` : "—", slot ? slot.title : "(не используется)", slot ? slot.woId : "", slot ? slot.chapterTitle ?? "" : ""]);
     }
   out.push(["Финал", "G", "Аттестация", m.finalNos.map((x) => `глава ${x}`).join(", ") || "—", "", ""]);
+  out.push(["Устно", "H", "Устный ответ", m.finalNos.map((x) => `глава ${x}`).join(", ") || "—", "", ""]);
   return out;
 }
 function mapNotes(m: JournalModel): string[] {
-  const w = m.weights, s = w.lab + w.pr + w.final;
+  const w = m.weights, s = w.lab + w.pr + w.final + w.oral;
   const pct = (x: number) => (s ? String(Math.round((1000 * x) / s) / 10).replace(".", ",") : "0");
   const th = m.grade.map(([t, g]) => `≥ ${t} — «${g}»`).join(", ");
   return [
     `Выгружено ${dt(m.generatedAt, m.tzMin)} (МСК). Лист на каждую группу; посещаемость убрана.`,
-    `Итого = (итого ПР × Практ + итого ЛР × Лаб + Финал × Финал) / (Лаб + Практ + Финал). Веса ${w.lab}/${w.pr}/${w.final} `
-      + `(как в образце без посещения) → доли: ЛР ${pct(w.lab)} %, ПР ${pct(w.pr)} %, Финал ${pct(w.final)} %. Веса меняются в строке 3 справа («ВЕС ОЦЕНОК»).`,
+    `Итого = (итого ПР × Практ + итого ЛР × Лаб + Финал × Финал + Устно × Устно) / ИТОГО. Веса: Лаб ${w.lab}, Практ ${w.pr}, `
+      + `Финал (аттестация) ${w.final}, Устно ${w.oral} → доли: ЛР ${pct(w.lab)} %, ПР ${pct(w.pr)} %, Финал ${pct(w.final)} %, `
+      + `Устно ${pct(w.oral)} %. Веса меняются в строке 3 справа («ВЕС ОЦЕНОК»); в игре — server/grading.json.`,
+    `Устно учитывается не выше меньшей из оценок «итого ЛР» и «Финал» (формула MIN). «${NO_ORAL}» — Итого «${ANNULLED}» `
+      + `(результаты не удалены); пусто — «${WAIT_ORAL}». Примечание к «Устно»: введено и учтено, когда и кто поставил.`,
     `Предварительная оценка: ${th}, иначе «${m.gradeElse}» (как в образце).`,
     "Оценка за работу (0–100) — % заданий, решённых с первой попытки, когда работа закрыта; не закрыта или не начата — 0 (как «не сдано» в образце). "
       + "Итого ПР / итого ЛР — среднее по столбцам, где стоит работа игры. Финал — % аттестации главы.",

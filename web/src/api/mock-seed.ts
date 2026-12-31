@@ -1,7 +1,7 @@
 // Демо-данные для кабинета преподавателя: 3 группы, ~24 вымышленных студента с историей прохождения.
 // История не рисуется руками — она «проигрывается» через тот же DemoServer (те же проверки, лестница, возвраты),
 // поэтому разбор попытки (экран 11) показывает настоящие клики по фото. Все люди вымышлены.
-import { DemoServer, DEMO_CODE, pwHash, SEC_TEXT } from "./mock-server.ts";
+import { DemoServer, oralHistText, pwHash, SEC_TEXT } from "./mock-server.ts";
 import type { Flag, Store, User } from "./mock-server.ts";
 import type { DemoBank } from "./bank.ts";
 import type { Action, AttemptView } from "./types.ts";
@@ -55,6 +55,10 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   const limGroup = big ? groups[2]! : g5355;
   if (limWo) st.limits.push({ groupId: limGroup.id, teacherId: null, kind: "wo", target: limWo.id, minutes: limMin, by: teacher.id, at: new Date(clock).toISOString() });
   if (ch.attestation?.tasks.length) st.limits.push({ groupId: g5355.id, teacherId: null, kind: "exam", target: ch.id, minutes: 20, by: teacher.id, at: new Date(clock).toISOString() });
+  let examNo = 0;   // §26: порядковый номер сдавшего аттестацию (для примеров устного ответа)
+  // §26: кода больше нет — на время сида аттестация открыта всем демо-группам (в конце — пример расписания)
+  const seedAt = new Date(clock).toISOString().replace(/\.\d+Z$/, "Z");
+  if (ch.attestation?.tasks.length) for (const g of groups) st.schedule.push({ groupId: g.id, teacherId: null, kind: "exam", target: ch.id, state: "open", opensAt: null, closesAt: null, by: teacher.id, at: seedAt });
   const people: { last: string; first: string; mid: string }[] = [];
   MEN.forEach(([l, f], i) => people.push({ last: l!, first: f!, mid: MID_M[i % MID_M.length]! }));
   WOMEN.forEach(([l, f], i) => people.push({ last: l!, first: f!, mid: MID_W[i % MID_W.length]! }));
@@ -160,12 +164,19 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       }
     }
     if ((big ? level === 6 : level >= 5) && wos.length) {   // правка 30.12: в большой главе аттестация — у закрывших обе работы
-      const { exam } = await srv.attestationJoin(DEMO_CODE);
+      const { exam } = await srv.attestationJoin(ch.id);
       await play(u, exam.runId, level === 6 ? 0.95 : 0.6);
       const { result } = await srv.attestationFinish(exam.id);
-      if (result.passed && i % 2 === 0) {
-        const ea = st.examAttempts.find((e) => e.id === exam.id);
-        if (ea) ea.oralOk = true;
+      // §26: устный ответ — третья оценка: часть ответила (у некоторых введённое выше лаб/аттестации — учтено меньше),
+      // один «не ответил» (итог аннулирован), остальные ждут устного ответа
+      // по порядку сдавших: 1-й — 95 % (выше лаб — учтено меньше), 2-й — 70 %, 3-й — «не ответил», дальше: 4-й ждёт, 5-й — 80 %…
+      const n = examNo++ % 5;
+      const oral = n === 2 ? { enteredPct: null, noAnswer: true } : n === 0 ? { enteredPct: 95, noAnswer: false } : n === 1 ? { enteredPct: result.passed ? 70 : 40, noAnswer: false }
+        : n === 4 ? { enteredPct: 80, noAnswer: false } : null;
+      if (oral) {
+        const at = new Date(Math.min(clock + 86400_000, realNow.getTime() - 3600_000)).toISOString();
+        (st.orals ??= []).push({ userId: u.id, chapterId: ch.id, ...oral, comment: oral.noAnswer ? "не пришёл на устный ответ" : null, by: teacher.id, at });
+        st.history.push({ userId: u.id, at, action: "oral_set", by: teacher.id, text: oralHistText(ch.no, { pct: oral.enteredPct, noAnswer: oral.noAnswer }, null) });
       }
     }
     // §25: флаги с местом (прохождение · номер задания, как у студента) — по попыткам этого студента, без rnd()
@@ -263,6 +274,13 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     st.schedule.push({ groupId: g5355.id, teacherId: null, kind: "wo", target: id, state: "date", opensAt: addDays(first, 2 * k), closesAt: null, by: teacher.id, at: schedAt });
   });
   else if (two && wos[1]) st.schedule.push({ groupId: groups[2]!.id, teacherId: null, kind: "wo", target: wos[1].id, state: "date", opensAt: first, closesAt: null, by: teacher.id, at: schedAt });
+  // §26: аттестация по расписанию: 53-55 (демо-студент) — открыта сейчас; 54-55 — завтра 15:00–16:00 МСК; 52-55 — закрыта
+  if (ch.attestation?.tasks.length) {
+    // 53-55 — то же правило, что во время сида (та же сессия: сдавшие не получают вторую попытку)
+    st.schedule = st.schedule.filter((r) => r.kind !== "exam" || r.groupId === g5355.id);
+    st.schedule.push({ groupId: groups[2]!.id, teacherId: null, kind: "exam", target: ch.id, state: "date", opensAt: mskTomorrowAt(realNow, 15), closesAt: mskTomorrowAt(realNow, 16), by: teacher.id, at: schedAt });
+    st.schedule.push({ groupId: groups[0]!.id, teacherId: null, kind: "exam", target: ch.id, state: "closed", opensAt: null, closesAt: schedAt, by: teacher.id, at: schedAt });
+  }
   // §22: пример журнала «Подозрительные входы» (в демо адреса нет — «этот браузер»; устройства — для наглядности)
   const sus = students.filter((u) => !u.blocked && !u.deletedAt);
   const ev = (minAgo: number, kind: keyof typeof SEC_TEXT, u: User | undefined, device: string, details: Record<string, unknown> = {}) => {
@@ -282,7 +300,7 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     ev(90, "login_locked", a3, "Firefox · Linux", { minutes: 5 });
     ev(60, "reset_link_issued", a3, "Chrome · Windows", { ttlMin: 30, by: teacher.id });
     ev(52, "reset_link_used", a3, "Firefox · Linux");
-    ev(20, "exam_code_bad", a2, "Chrome · Android");
+    ev(18, "captcha_shown", undefined, "Firefox · Linux", { reason: "user_streak", purpose: "login" });
   }
   st.session = null;
   st.seeded = true;

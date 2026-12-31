@@ -4,8 +4,10 @@ import { plainRich, woName } from "../core/text.ts";
 import type { ChapterProfile, StudentProfile, TaskProfile, WorkOrderProfile, WorkTime } from "../api/types.ts";
 import { badge, h, icon } from "./dom.ts";
 import { fmtDate, workTimeText } from "../core/text.ts";
+import { pctText } from "../core/grading.ts";
 
-export type WorksTarget = { kind: "chapter"; ch: ChapterProfile } | { kind: "wo"; ch: ChapterProfile; wo: WorkOrderProfile } | { kind: "att"; ch: ChapterProfile };
+export type WorksTarget = { kind: "chapter"; ch: ChapterProfile } | { kind: "wo"; ch: ChapterProfile; wo: WorkOrderProfile } | { kind: "att"; ch: ChapterProfile }
+  | { kind: "oral"; ch: ChapterProfile };
 export type WorksOpts = { menu?: (t: WorksTarget) => HTMLElement | null; drafts?: Set<string>; caption: string };
 
 const verdict = (kind: "ok" | "bad" | "half" | "none", text: string) =>
@@ -40,7 +42,13 @@ export function timeCell(t: WorkTime | null | undefined): HTMLElement | string {
 
 export function chapterTotal(ch: ChapterProfile): HTMLElement {
   const t = ch.total;
+  const f = ch.final;
+  // §26: «не ответил» устно — итог аннулирован (данные не удалены); без устного — «ждёт устного ответа»
+  if (f?.status === "annulled") return h("span", { class: "ch-total" }, verdict("bad", "Аннулировано"), h("small", { class: "muted" }, "не ответил устно"));
   if (t.manual) return h("span", { class: "ch-total" }, verdict("ok", `Итог ${t.manual.grade}`), h("small", { class: "manual" }, t.manual.label));
+  if (f?.status === "ready") return h("span", { class: "ch-total" }, verdict("ok", `Итог ${f.grade} · ${pctText(f.totalPct)}`));
+  const startedF = ch.workOrders.some((w) => w.status !== "not_started") || ch.attestation.attempts > 0;
+  if (f && startedF && ch.attestation.attempts > 0) return h("span", { class: "ch-total" }, verdict("half", "Ждёт устного ответа"));
   if (t.passed) return h("span", { class: "ch-total" }, verdict("ok", `Зачёт${t.autoGrade ? ` · ${t.autoGrade}` : ""}`));
   const started = ch.workOrders.some((w) => w.status !== "not_started") || ch.attestation.attempts > 0;
   return h("span", { class: "ch-total muted" }, started ? `Идёт · закрыто ${t.workOrdersPassed} из ${t.workOrdersTotal}` : "Не начата");
@@ -67,6 +75,14 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
     tbody.append(head);
     if (ch.total.manual?.comment) {
       const r = h("tr", { class: "tw-note", hidden: !started }, h("td", { colspan: cols }, `Комментарий преподавателя: ${ch.total.manual.comment}`));
+      chRows.push(r); tbody.append(r);
+    }
+    if (ch.final && (ch.attestation.attempts > 0 || ch.final.oral.status !== "none")) {   // §26: как считается итог
+      const f = ch.final, w = f.weights;
+      const oralPart = f.oral.status === "graded" ? pctText(f.oral.countedPct) : f.oral.status === "no_answer" ? "не ответил" : "ждёт";
+      const r = h("tr", { class: "tw-note tw-formula", hidden: !started }, h("td", { colspan: cols },
+        `Итог = ${w.lab} % лабы (${pctText(f.labPct)}) + ${w.exam} % аттестация (${pctText(f.examPct)}) + ${w.oral} % устно (${oralPart})`,
+        f.status === "ready" ? ` = ${pctText(f.totalPct)} → ${f.grade}` : f.status === "annulled" ? " → аннулировано" : " → ждёт устного ответа"));
       chRows.push(r); tbody.append(r);
     }
     for (const w of ch.workOrders) {
@@ -100,11 +116,22 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
       h("th", { scope: "row" }, `Аттестация главы ${ch.no}`),
       h("td", {}, a.attempts ? grade(a.grade, a.scorePct) : "—"),
       h("td", {}, !a.attempts ? verdict("none", "Не начата") : a.admitted ? verdict("ok", "Зачёт") : verdict("bad", "Не зачёт"),
-        a.actId ? h("a", { class: "tw-act", href: `#/act/${a.actId}` }, "акт") : null,
-        a.oral ? h("small", { class: "muted tw-oral" }, a.oral.ok ? " · защита: зачтено" : " · защита: не зачтено") : null),
+        a.actId ? h("a", { class: "tw-act", href: `#/act/${a.actId}` }, "акт") : null),
       h("td", { class: "tw-time" }, a.time ? timeCell(a.time) : h("span", { class: "mono" }, a.finishedAt ? fmtDate(a.finishedAt) : "—")),
       withMenu ? h("td", { class: "tw-m" }, o.menu!({ kind: "att", ch })) : null);
     chRows.push(att); tbody.append(att);
+    const fo = ch.final?.oral;
+    if (fo) {   // §26: устный ответ — третья оценка
+      const oralRow = h("tr", { class: `tw-oral-row${fo.status === "no_answer" ? " annulled" : ""}`, hidden: !started },
+        h("th", { scope: "row" }, `Устный ответ, глава ${ch.no}`),
+        h("td", {}, fo.status === "graded" ? h("span", { class: "gr" }, h("span", { class: "mono gr-p" }, pctText(fo.countedPct))) : "—"),
+        h("td", {}, fo.status === "no_answer" ? verdict("bad", "Не ответил")
+          : fo.status === "graded" ? verdict("ok", fo.capped ? `Учтено, введено ${pctText(fo.enteredPct)}` : "Учтено")
+          : verdict("none", "Ждёт устного ответа")),
+        h("td", { class: "tw-time mono small" }, fo.at ? fmtDate(fo.at, true) : "—"),
+        withMenu ? h("td", { class: "tw-m" }, o.menu!({ kind: "oral", ch })) : null);
+      chRows.push(oralRow); tbody.append(oralRow);
+    }
   }
   return h("div", { class: "tw-wrap", tabindex: "0", role: "region", "aria-label": `${o.caption} (прокрутка)` },
     h("table", { class: "tw" }, h("caption", { class: "sr-only" }, o.caption),

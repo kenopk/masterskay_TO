@@ -12,7 +12,7 @@ import { nextAfterWo } from "../core/next.ts";
 import { lectureHref } from "../ui/lecture.ts";
 import { bigDigits, numChip } from "../ui/sheet.ts";
 import { fmtDate, fmtDay, fmtOver, fmtSpent, plural, woName } from "../core/text.ts";
-import { fmtMskAt } from "../core/msk.ts";
+import { examAccessText, fmtMskAt } from "../core/msk.ts";
 import { errorBox } from "./ctx.ts";
 import type { Ctx } from "./ctx.ts";
 import { TaskView, lectureLink } from "./task.ts";
@@ -261,7 +261,7 @@ async function woDone(c: Ctx, chapterId: string, r: RunState): Promise<HTMLEleme
     kicker: `Глава ${ch.no} · ${woName(no)}${cur ? ` «${cur.title}»` : ""}${pass > 1 ? ` · прохождение ${pass}` : ""}`,
     title: lk?.needMandatory && !lk.locked ? "Работа закрыта, но не зачтена." : "Все задания решены верно.",
     lead: ((step.kind === "wo" ? `Следующая незакрытая работа главы — ${step.wo.no} «${step.wo.title}».`
-      : step.kind === "exam" ? "Все работы главы закрыты. Аттестация — на паре, по коду преподавателя."
+      : step.kind === "exam" ? "Все работы главы закрыты. Аттестация — на паре, её открывает преподаватель; потом устный ответ."
       : waitLead ?? "") + mandNote + retakeNote).trim() || null,
     // одна главная кнопка; «Пройти заново» — вторичная (к главе ведёт ссылка «← Работа …» в полосе)
     stats, primary, secondary: again ? [again] : [step.kind === "chapter" ? link("К главам", "#/chapters", { kind: "secondary" }) : toChapter("secondary")],
@@ -281,69 +281,57 @@ function roundDone(c: Ctx, ch: ChapterDetail, r: RunState): HTMLElement {
   });
 }
 
-// ======================= вход в аттестацию по коду (spec п. 9) =======================
-const CODE_LEN = 8;
-export async function attestationCodeScreen(c: Ctx): Promise<void> {
+// ======================= вход в аттестацию (§26: кода нет — открывает преподаватель по расписанию) =======================
+export async function attestationScreen(c: Ctx): Promise<void> {
   const chId = c.query.get("chapter") ?? "ch1";
   const { chapter: ch } = await c.api.chapter(chId);
   const ws = ch.sections.flatMap((s) => s.workOrders).filter((w) => w.taskCount > 0);
   const closed = ws.filter((w) => w.status === "closed").length;
   const allClosed = closed === ws.length && ws.length > 0;
   const demo = c.api.mode === "demo";
-  const cells: HTMLInputElement[] = [];
+  const a = ch.attestation;
+  const acc = a.access ?? { state: "locked" as const, opensAt: null, closesAt: null };
   const errBox = h("div", { class: "code-err", role: "alert", hidden: true });
-  const go = btn("Начать аттестацию", { kind: "primary", iconEnd: "arrow", cls: "wide", disabled: true, onclick: () => void join() });
-  const val = () => cells.map((x) => x.value).join("");
-  const upd = () => { go.disabled = val().length !== CODE_LEN; };
-  const spread = (text: string, from: number) => {
-    const t = text.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, CODE_LEN - from);
-    [...t].forEach((ch2, i) => { cells[from + i]!.value = ch2; });
-    cells[Math.min(CODE_LEN - 1, from + t.length)]!.focus();
-    upd();
-  };
-  for (let i = 0; i < CODE_LEN; i++) {
-    const inp = h("input", { class: "code-cell mono", maxlength: 1, autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": `Знак ${i + 1} из ${CODE_LEN}` }) as HTMLInputElement;
-    inp.addEventListener("input", () => {
-      const v = inp.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
-      if (v.length > 1) { spread(v, i); return; }
-      inp.value = v;
-      if (v && i < CODE_LEN - 1) cells[i + 1]!.focus();
-      upd();
-    });
-    inp.addEventListener("keydown", (e) => {
-      if (e.key === "Backspace" && !inp.value && i > 0) { e.preventDefault(); cells[i - 1]!.value = ""; cells[i - 1]!.focus(); upd(); }
-      if (e.key === "ArrowLeft" && i > 0) cells[i - 1]!.focus();
-      if (e.key === "ArrowRight" && i < CODE_LEN - 1) cells[i + 1]!.focus();
-      if (e.key === "Enter" && val().length === CODE_LEN) void join();
-    });
-    inp.addEventListener("paste", (e) => { e.preventDefault(); spread(e.clipboardData?.getData("text") ?? "", i); });
-    cells.push(inp);
-  }
   const join = async () => {
-    const code = `${val().slice(0, 4)}-${val().slice(4)}`;
     try {
-      const { exam } = await c.api.attestationJoin(code);
+      const { exam } = await c.api.attestationJoin(ch.id);
       location.hash = `#/exam/${exam.id}`;
     } catch (e) {
-      errBox.replaceChildren(icon("cross"), h("div", {}, h("strong", {}, `Код не подошёл: ${e instanceof ApiError ? e.message : "нет связи"}`), h("p", {}, "Попроси новый — попытка не потрачена.")));
+      errBox.replaceChildren(icon("cross"), h("div", {}, h("strong", {}, e instanceof ApiError ? e.message : "Нет связи — попробуй ещё раз.")));
       errBox.hidden = false;
     }
   };
-  const showCells = allClosed || demo;
+  const canStart = allClosed || demo;
+  // что видит студент: «Откроется 09.09.2027 в 15:00» / «Идёт до 16:00» / «Закрыта» / «Откроет преподаватель»
+  const st = examAccessText(acc);
+  const state = acc.state === "open" ? "open" : acc.state === "locked" ? "locked" : "closed";
+  const used = acc.state === "open" && !a.available && !a.inProgress;
+  const action = a.inProgress
+    ? btn("Продолжить аттестацию", { kind: "primary", iconEnd: "arrow", cls: "wide", onclick: () => void join() })
+    : acc.state === "open" && a.available && canStart
+      ? btn("Начать аттестацию", { kind: "primary", iconEnd: "arrow", cls: "wide", onclick: () => void join() })
+      : null;
   c.root.className = "page attest";
   c.root.append(h("section", { class: "code-card", "aria-labelledby": "code-h" },
     h("div", { class: "cc-head" },
       h("a", { class: "back", href: `#/chapter/${ch.id}` }, icon("back"), `Глава ${ch.no}`),
       h("h1", { id: "code-h" }, `Аттестация\u00a0· Глава\u00a0${ch.no}`),
-      h("p", {}, "40 минут · подсказок нет · нужно 80 %"),
+      h("p", {}, "подсказок нет · нужно 80 % · потом устный ответ преподавателю"),
       bigDigits(nn2(ch.no), "cc-head-digits")),
-    !allClosed ? h("p", { class: "soft-note" }, icon("lock"), h("span", {}, `Сначала закрой все работы: ${closed} из ${ws.length}. `, h("a", { href: `#/chapter/${ch.id}` }, "К работам"))) : null,
-    showCells ? [h("p", { class: "field-label", id: "code-l" }, "Код с доски"),
-      h("div", { class: "code-cells", role: "group", "aria-labelledby": "code-l" }, cells.slice(0, 4), h("span", { class: "dash", "aria-hidden": "true" }, "–"), cells.slice(4)),
-      demo ? h("p", { class: "demo-hint" }, "Демо: код ", h("b", { class: "mono" }, "DEMO-0000"), ".") : null,
-      errBox, go] : null,
-    h("p", { class: "muted small" }, "Нужно больше времени — скажите преподавателю до начала.")));
-  if (showCells) requestAnimationFrame(() => cells[0]!.focus());
+    h("div", { class: `exam-when st-${state}`, role: "status" },
+      acc.state === "open" ? h("span", { class: "dot-ok", "aria-hidden": "true" }) : icon("lock"),
+      h("div", {}, h("p", { class: "ew-main" }, st, acc.state !== "closed" && (acc.opensAt || acc.closesAt) ? " (МСК)" : ""),
+        acc.state === "locked" && acc.opensAt && acc.closesAt ? h("p", { class: "muted small" }, `Закроется ${fmtMskAt(acc.closesAt)} (МСК).`) : null,
+        acc.state === "locked" && !acc.opensAt ? h("p", { class: "muted small" }, "Аттестацию открывает преподаватель на паре — тогда здесь появится кнопка «Начать аттестацию».") : null,
+        acc.state === "closed" ? h("p", { class: "muted small" }, "Сейчас аттестация закрыта. Когда преподаватель откроет её снова, здесь появится кнопка.") : null,
+        used ? h("p", { class: "small" }, "В это открытие ты уже сдал аттестацию. Пересдачу может открыть преподаватель.") : null)),
+    !allClosed ? h("p", { class: "soft-note" }, icon("lock"), h("span", {}, `Сначала закрой все работы: ${closed} из ${ws.length}. `, h("a", { href: `#/chapter/${ch.id}` }, "К работам"),
+      demo ? " (в демо можно начать и так)" : "")) : null,
+    errBox, action,
+    !action ? btn("Проверить снова", { kind: "secondary", icon: "returns", cls: "wide", onclick: () => c.rerender() }) : null,
+    acc.state === "open" && acc.closesAt ? h("p", { class: "muted small" }, "Когда время выйдет, аттестация сдастся сама с теми ответами, что есть.") : null,
+    h("p", { class: "muted small" }, "Итог главы: 20 % лабы + 30 % аттестация + 50 % устный ответ. Без устного ответа итога нет.")));
+  if (action) requestAnimationFrame(() => action.focus());
 }
 
 // ======================= аттестация (без отклика, spec п. 9.1; §13.1 — классический тест) =======================
@@ -456,7 +444,7 @@ export function examFinale(ch: ChapterDetail, exam: ExamAttemptState, result: Ex
     tone: ok ? "ok" : "bad", digits: `${result.scorePct}%`, stamp: ok ? "ЗАЧЁТ" : "НЕ ЗАЧЁТ",
     kicker: `Аттестация · Глава ${ch.no} «${ch.title}»`,
     title: ok ? "Аттестация сдана." : "Аттестация не сдана.",
-    lead: ok ? (result.actId ? "Следующий шаг — устная защита акта на паре." : "Допуск к следующей главе получен.") : `Нужно ${result.passPct} %. Пересдача — на паре, другим вариантом.`,
+    lead: ok ? (result.actId ? "Следующий шаг — устный ответ преподавателю на паре: без него итога главы нет." : "Допуск к следующей главе получен.") : `Нужно ${result.passPct} %. Пересдачу откроет преподаватель — другим вариантом.`,
     stats, primary, secondary,
     extra: review.length ? h("div", { class: "fin-review" }, h("h2", {}, "Что повторить"),
       h("ul", { class: "review", role: "list" }, review.slice(0, REVIEW_MAX).map((l) => h("li", {}, lectureLink(l, false)))),
@@ -471,7 +459,9 @@ export async function actScreen(c: Ctx): Promise<void> {
   const { act } = await c.api.act(Number(c.params.id));
   const chNo = /\d+/.exec(act.chapter)?.[0] ?? "1";
   const num = `${chNo}-${pad3(act.variant)}-${act.code.slice(0, 4)}`;
-  const state = act.oral.ok === true ? "Защищён" : act.oral.ok === false ? "Не защищён" : "Готов к защите";
+  // §26: устный ответ — третья оценка главы (из кабинета); «не ответил» — результаты главы аннулированы
+  const state = act.oral.status === "graded" ? `Устный ответ: ${act.oral.enteredPct} %` : act.oral.status === "no_answer" ? "Не ответил устно — итог аннулирован"
+    : act.oral.ok === true ? "Защищён" : act.oral.ok === false ? "Не защищён" : "Ждёт устного ответа";
   c.title(`Акт № ${num}`);
   const paper = h("article", { class: "act-paper", "aria-label": "Печатная форма акта A4" },
     h("header", { class: "act-top" },
@@ -487,19 +477,19 @@ export async function actScreen(c: Ctx): Promise<void> {
           h("tbody", {}, act.workOrders.map((w) => h("tr", {}, h("td", { class: "mono" }, w.no), h("td", {}, w.title), h("td", { class: "mono" }, w.firstTryPct == null ? "—" : `${w.firstTryPct} %`), h("td", { class: "ok mono" }, "ЗАКРЫТ")))),
           h("tfoot", {}, h("tr", {}, h("td", { colspan: 3 }, h("strong", {}, `Аттестация главы: ${act.scorePct} % · нужно 80 %`)), h("td", { class: "mono" }, act.scorePct >= 80 ? "ЗАЧЁТ" : "—")))),
         h("div", { class: "act-code" }, h("div", { class: "qr", "aria-hidden": "true" }, "КОД"), h("div", {}, h("small", {}, "Код проверки акта"), h("p", { class: "mono code" }, act.code), h("small", {}, "Преподаватель вводит код в кабинете.")))),
-      h("div", {}, h("h2", {}, "Устная защита · вопросы по варианту"),
+      h("div", {}, h("h2", {}, "Устный ответ · вопросы по варианту"),
         h("ol", { class: "oral" }, act.oral.questions.map((q) => h("li", {}, h("p", {}, q), h("p", { class: "boxes" }, h("span", { class: "box" }, act.oral.ok === true ? icon("check") : null), "зачтено", h("span", { class: "box" }), "не зачтено")))))),
     h("footer", { class: "act-foot" },
-      h("div", {}, h("p", {}, h("strong", {}, `Защита: ${act.oral.ok === true ? "зачтено" : act.oral.ok === false ? "не зачтено" : "зачтено / не зачтено"}`)), h("p", { class: "small" }, "Комментарий преподавателя: ", act.oral.comment ?? "______________________________")),
+      h("div", {}, h("p", {}, h("strong", {}, `Устный ответ: ${act.oral.status === "graded" ? `${act.oral.enteredPct} %` : act.oral.status === "no_answer" ? "не ответил" : act.oral.ok === true ? "зачтено" : act.oral.ok === false ? "не зачтено" : "______ %"}`)), h("p", { class: "small" }, "Комментарий преподавателя: ", act.oral.comment ?? "______________________________")),
       h("table", { class: "gost" }, h("tbody", {},
         h("tr", {}, h("td", {}, "Разраб."), h("td", {}, `${act.student.last} ${act.student.first[0] ?? ""}.`), h("td", {}, fmtDate(act.date)), h("td", { rowspan: 2, class: "gost-title" }, h("strong", { class: "mono" }, num), h("br"), `Акт выполненных работ · Глава ${chNo}`)),
         h("tr", {}, h("td", {}, "Пров."), h("td", {}, "преподаватель"), h("td", {}, "")),
-        h("tr", {}, h("td", { colspan: 3 }, "Аттестация главы. Устная защита"), h("td", {}, `Мастерская КСиК · гр. ${act.group}`))))));
+        h("tr", {}, h("td", { colspan: 3 }, "Аттестация главы. Устный ответ"), h("td", {}, `Мастерская КСиК · гр. ${act.group}`))))));
   c.root.className = "page act-page";
   c.root.append(paper, h("aside", { class: "act-side no-print" },
     h("a", { class: "back", href: isStaff(c.me) ? "#/t" : "#/profile" }, icon("back"), isStaff(c.me) ? "Кабинет" : "Мои работы"),
     h("p", { class: "caps" }, `Акт · ${state}`),
-    h("p", {}, "Покажи акт преподавателю на паре. Он проверит код, задаст вопросы и отметит защиту."),
+    h("p", {}, "Покажи акт преподавателю на паре. Он проверит код, задаст вопросы и поставит оценку за устный ответ (без неё итога главы нет)."),
     btn("Печать A4", { kind: "primary", icon: "print", cls: "wide", onclick: () => window.print() }),
     btn("Сохранить PDF", { icon: "download", cls: "wide", onclick: () => { toast("В окне печати выбери «Сохранить как PDF»."); window.print(); } })));
 }

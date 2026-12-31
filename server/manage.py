@@ -76,7 +76,7 @@ def load_bank(con, folder: Path) -> str:
                             [(bid, key, v + 1, n) for v, n in enumerate(t["variantMap"])])
         con.execute("INSERT INTO structure VALUES (?, ?)", (bid, json.dumps(pub["chapters"], ensure_ascii=False)))
         for k, v in ((f"plan:{bid}", pub.get("plan", [])), (f"errors:{bid}", ans.get("errorCodes", {})),
-                     (f"oral:{bid}", ans.get("oral", {})),
+                     (f"oral:{bid}", ans.get("oral", {})), (f"captcha:{bid}", ans.get("captcha", {})),
                      (f"lectures:{bid}", {"chapters": pub.get("lectureChapters", []), "items": pub.get("lectures", {})})):
             con.execute("INSERT OR REPLACE INTO setting(key, value) VALUES (?, ?)", (k, json.dumps(v, ensure_ascii=False)))
         con.execute("UPDATE bank_version SET is_current = (id = ?)", (bid,))

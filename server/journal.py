@@ -7,9 +7,11 @@
 
 Формат — Office Open XML SpreadsheetML (ECMA-376), собирается модулем zipfile (docs.python.org/3/library/zipfile.html).
 Лист на каждую группу (как файл заказчика на группу) + «Подробно» + «Соответствие».
-Столбцы листа группы: №, ФИО, Итого, Предварительная оценка, Билет (скрыт), ОЦЕНКА (скрыт), Финал, итого ПР, ПР №1…,
-итого ЛР, Лаб №1…, ВЕС ОЦЕНОК (ИТОГО, Лаб, Практ, Финал). Посещаемости нет (правка заказчика): Итого =
-(итого ПР·Практ + итого ЛР·Лаб + Финал·Финал) / (Лаб + Практ + Финал) — веса делятся на свою сумму.
+Столбцы листа группы: №, ФИО, Итого, Предварительная оценка, Билет (скрыт), ОЦЕНКА (скрыт), Финал, Устно, итого ПР,
+ПР №1…, итого ЛР, Лаб №1…, ВЕС ОЦЕНОК (ИТОГО, Лаб, Практ, Финал, Устно). Посещаемости нет (правка заказчика). §26 (31.12):
+Итого = (итого ПР·Практ + итого ЛР·Лаб + Финал·Финал + MIN(Устно, итого ЛР, Финал)·Устно) / ИТОГО — веса из
+server/grading.json (20 лабы / 30 аттестация / 50 устно, Практ 0); устно «не ответил» → Итого «аннулировано»,
+устного нет → «ждёт устного ответа».
 Дата и время закрытия, попытки и последняя попытка — примечание (comment) к ячейке оценки.
 """
 from __future__ import annotations
@@ -21,9 +23,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 AUTHOR = "Мастерская КСиК"
-DEFAULT_MAP = {"version": 1, "prCols": 18, "labCols": 5, "weights": {"lab": 30, "pr": 25, "final": 20},
-               "grade": [[85, "5"], [75, "4"], [50, "3"]], "gradeElse": "2", "lab": ["wo-1.9", "wo-1.10"], "pr": None,
+DEFAULT_MAP = {"version": 1, "prCols": 18, "labCols": 5, "lab": ["wo-1.9", "wo-1.10"], "pr": None,
                "final": ["ch1"], "blankNotStarted": False}
+# §26: веса итога и пороги оценки — только в server/grading.json (load_map подставляет их в модель); Практ — 0
+NO_ORAL, WAIT_ORAL, ANNULLED = "не ответил", "ждёт устного ответа", "аннулировано"
 
 
 # ---------------------------------------------------------------- общие помощники (зеркало в xlsx.ts)
@@ -65,9 +68,14 @@ def avg(vals: list) -> float:
 
 def layout(m: dict) -> dict:
     p, l = m["prCols"], m["labCols"]
-    lrt = 9 + p
+    lrt = 10 + p
     w0 = lrt + l + 1
-    return {"pr0": 9, "prN": 8 + p, "lrt": lrt, "lab0": lrt + 1, "labN": lrt + l, "w0": w0, "last": w0 + 3}
+    return {"pr0": 10, "prN": 9 + p, "lrt": lrt, "lab0": lrt + 1, "labN": lrt + l, "w0": w0, "last": w0 + 4}
+
+
+def pctx(x) -> str:
+    """72 → «72», 72.5 → «72,5» (зеркало pctx в xlsx.ts)."""
+    return num(x).replace(".", ",")
 
 
 def grade_of(m: dict, c: float) -> str:
@@ -113,6 +121,28 @@ def flag_lines(slot: dict, flags: list) -> list[str]:
                  + (" …" if len(nos) > FLAG_NOS_MAX else "")) if nos else "место неизвестно"
         out.append(f"Флаг «{FLAG_NAMES.get(f.get('kind'), f.get('kind'))}»: {f.get('n', 0)} — {where}")
     return out
+
+
+def oral_comment(m: dict, info: dict) -> str | None:
+    """§26: примечание к «Устно» — по главам: введено/учтено, «не ответил», когда и кто поставил."""
+    parts = (info or {}).get("parts") or []
+    if not any(p.get("status") in ("graded", "no_answer") for p in parts):
+        return None
+    out = []
+    for p in parts:
+        head = f"Устный ответ, глава {p['no']}: "
+        when = (f" · {dt(p.get('at'), m['tzMin'])}" if p.get("at") else "") + (f" · {p['by']}" if p.get("by") else "")
+        if p.get("status") == "no_answer":
+            out.append(head + "не ответил — результаты главы аннулированы" + when)
+        elif p.get("status") == "graded":
+            if p.get("capped"):
+                out.append(head + f"введено {pctx(p['enteredPct'])} %, учтено {pctx(p['countedPct'])} % (не выше меньшей из "
+                           f"лаб {pctx(p['labPct'])} % и аттестации {pctx(p['examPct'])} %)" + when)
+            else:
+                out.append(head + f"{pctx(p['countedPct'])} %" + when)
+        else:
+            out.append(head + WAIT_ORAL)
+    return "\n".join(out)
 
 
 def final_comment(m: dict, info: dict) -> str | None:
@@ -194,8 +224,8 @@ def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]
     P, LB, W0 = L["pr0"], L["lab0"], L["w0"]
     lrt, prN, labN, last = L["lrt"], L["prN"], L["labN"], L["last"]
     head1 = {1: "№", 2: "ФИО", 3: "Итого", 4: "Предварительная оценка", 5: "Билет", 6: "ОЦЕНКА", 7: "Финал",
-             8: "итого ПР", P: "Практические работы", lrt: "итого ЛР", LB: "Лабораторные работы", W0: "ВЕС ОЦЕНОК"}
-    head2 = {W0: "ИТОГО", W0 + 1: "Лаб", W0 + 2: "Практ", W0 + 3: "Финал"}
+             8: "Устно", 9: "итого ПР", P: "Практические работы", lrt: "итого ЛР", LB: "Лабораторные работы", W0: "ВЕС ОЦЕНОК"}
+    head2 = {W0: "ИТОГО", W0 + 1: "Лаб", W0 + 2: "Практ", W0 + 3: "Финал", W0 + 4: "Устно"}
     for i in range(m["prCols"]):
         head2[P + i] = f"ПР №{i + 1}"
     for i in range(m["labCols"]):
@@ -205,7 +235,7 @@ def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]
             row(2, [c_str(f"{col(c)}2", head2[c], S_HEAD) if c in head2 else c_empty(f"{col(c)}2", S_HEAD)
                     for c in range(1, last + 1)], 19.5)]
     w = m["weights"]
-    wsum = w["lab"] + w["pr"] + w["final"]
+    wsum = w["lab"] + w["pr"] + w["final"] + w["oral"]
     comments: list[tuple[str, int, int, str]] = []
     students = g["students"]
     n_rows = max(1, len(students))
@@ -242,16 +272,26 @@ def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]
                 lab_cells.append(c_empty(ref, S_VAL))
         fin = (st or {}).get("final") or {}
         fin_v = fin.get("score") if st else None
+        oral = (st or {}).get("oral") or {}
         h_v, lr_v = avg(pr_vals), avg(lab_vals)
         g_v = fin_v if fin_v is not None else 0
-        c_v = 0 if wsum == 0 else (h_v * w["pr"] + lr_v * w["lab"] + g_v * w["final"]) / wsum
+        if oral.get("text") == NO_ORAL:
+            c_v = ANNULLED
+        elif oral.get("score") is None:
+            c_v = WAIT_ORAL
+        else:
+            c_v = 0 if wsum == 0 else (h_v * w["pr"] + lr_v * w["lab"] + g_v * w["final"]
+                                       + min(oral["score"], lr_v, g_v) * w["oral"]) / wsum
         cells.append(c_f(f"A{r}", f"ROW(A{r - 2})", r - 2, S_NO))
         cells.append(c_str(f"B{r}", st["name"], S_FIO) if st else c_empty(f"B{r}", S_FIO))
         if st:
-            cells.append(c_f(f"C{r}", f"IF(${col(W0)}$3=0,0,(H{r}*${col(W0 + 2)}$3+{col(lrt)}{r}*${col(W0 + 1)}$3"
-                                      f"+G{r}*${col(W0 + 3)}$3)/${col(W0)}$3)", c_v, S_TOTAL))
-            gf = "".join(f'IF(C{r}>={th},"{gr}",' for th, gr in m["grade"]) + f'"{m["gradeElse"]}"' + ")" * len(m["grade"])
-            cells.append(c_f(f"D{r}", gf, grade_of(m, c_v), S_TOTAL, text=True))
+            cells.append(c_f(f"C{r}", f'IF(H{r}="{NO_ORAL}","{ANNULLED}",IF(H{r}="","{WAIT_ORAL}",IF(${col(W0)}$3=0,0,'
+                                      f"(I{r}*${col(W0 + 2)}$3+{col(lrt)}{r}*${col(W0 + 1)}$3+G{r}*${col(W0 + 3)}$3"
+                                      f"+MIN(H{r},{col(lrt)}{r},N(G{r}))*${col(W0 + 4)}$3)/${col(W0)}$3)))", c_v, S_TOTAL,
+                             text=isinstance(c_v, str)))
+            gf = (f"IF(ISNUMBER(C{r})," + "".join(f'IF(C{r}>={th},"{gr}",' for th, gr in m["grade"]) + f'"{m["gradeElse"]}"'
+                  + ")" * len(m["grade"]) + ',"")')
+            cells.append(c_f(f"D{r}", gf, "" if isinstance(c_v, str) else grade_of(m, c_v), S_TOTAL, text=True))
         else:
             cells += [c_empty(f"C{r}", S_TOTAL), c_empty(f"D{r}", S_TOTAL)]
         cells += [c_empty(f"E{r}", S_VAL), c_empty(f"F{r}", S_VAL)]
@@ -262,10 +302,18 @@ def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]
                 comments.append((f"G{r}", r - 1, 6, cm))
         else:
             cells.append(c_empty(f"G{r}", S_VAL))
-        if st:
-            cells.append(c_f(f"H{r}", f"IFERROR(AVERAGE({col(P)}{r}:{col(prN)}{r}),0)", h_v, S_AVG))
+        if st and (oral.get("score") is not None or oral.get("text")):
+            cells.append(c_num(f"H{r}", oral["score"], S_VAL) if oral.get("score") is not None
+                         else c_str(f"H{r}", oral["text"], S_VAL))
+            cm = oral_comment(m, oral)
+            if cm:
+                comments.append((f"H{r}", r - 1, 7, cm))
         else:
-            cells.append(c_empty(f"H{r}", S_AVG))
+            cells.append(c_empty(f"H{r}", S_VAL))
+        if st:
+            cells.append(c_f(f"I{r}", f"IFERROR(AVERAGE({col(P)}{r}:{col(prN)}{r}),0)", h_v, S_AVG))
+        else:
+            cells.append(c_empty(f"I{r}", S_AVG))
         cells += pr_cells
         if st:
             cells.append(c_f(f"{col(lrt)}{r}", f"IFERROR(AVERAGE({col(LB)}{r}:{col(labN)}{r}),0)", lr_v, S_AVG))
@@ -273,22 +321,22 @@ def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]
             cells.append(c_empty(f"{col(lrt)}{r}", S_AVG))
         cells += lab_cells
         if r == 3:
-            cells.append(c_f(f"{col(W0)}3", f"{col(W0 + 1)}3+{col(W0 + 2)}3+{col(W0 + 3)}3", wsum, S_W))
+            cells.append(c_f(f"{col(W0)}3", f"{col(W0 + 1)}3+{col(W0 + 2)}3+{col(W0 + 3)}3+{col(W0 + 4)}3", wsum, S_W))
             cells += [c_num(f"{col(W0 + 1)}3", w["lab"], S_W), c_num(f"{col(W0 + 2)}3", w["pr"], S_W),
-                      c_num(f"{col(W0 + 3)}3", w["final"], S_W)]
+                      c_num(f"{col(W0 + 3)}3", w["final"], S_W), c_num(f"{col(W0 + 4)}3", w["oral"], S_W)]
         rows.append(row(r, cells))
     last_r = 2 + n_rows
-    widths = {1: 4.5546875, 2: 33.6640625, 3: 8.6640625, 4: 10.109375, 5: 8.5546875, 6: 10.6640625, 7: 8.5546875,
-              8: 9.44140625, lrt: 8.44140625}
+    widths = {1: 4.5546875, 2: 33.6640625, 3: 12.6640625, 4: 10.109375, 5: 8.5546875, 6: 10.6640625, 7: 8.5546875,
+              8: 9.5546875, 9: 9.44140625, lrt: 8.44140625}
     cols_xml = []
     for c in range(1, last + 1):
         wd = widths.get(c, 7.88671875 if P <= c <= prN else 8.109375 if LB <= c <= labN else 8.5546875)
         hid = ' hidden="1"' if c in (5, 6) else ""
         cols_xml.append(f'<col min="{c}" max="{c}" width="{num(wd)}"{hid} customWidth="1"/>')
-    merges = [f"{x}1:{x}2" for x in ("A", "B", "C", "D", "E", "F", "G", "H")] + [
+    merges = [f"{x}1:{x}2" for x in ("A", "B", "C", "D", "E", "F", "G", "H", "I")] + [
         f"{col(P)}1:{col(prN)}1", f"{col(lrt)}1:{col(lrt)}2", f"{col(LB)}1:{col(labN)}1", f"{col(W0)}1:{col(last)}1"]
     merges_xml = "".join('<mergeCell ref="' + x + '"/>' for x in merges)
-    cf = f"G3:G{last_r} {col(P)}3:{col(prN)}{last_r} {col(LB)}3:{col(labN)}{last_r}"
+    cf = f"G3:H{last_r} {col(P)}3:{col(prN)}{last_r} {col(LB)}3:{col(labN)}{last_r}"
     xml = (HDR + f'<worksheet xmlns="{X_MAIN}" xmlns:r="{X_REL}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
            f'<dimension ref="A1:{col(last)}{last_r}"/>'
            '<sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/>'
@@ -384,6 +432,13 @@ def detail_body(m: dict) -> list[list]:
                 out.append([st["name"], g["name"], "Финал", f"Аттестация главы {p['no']}", p.get("title", ""),
                             p.get("scorePct"), ("сдана" if p.get("passed") else "не сдана") if p.get("scorePct") is not None else "не сдавал",
                             dt(p.get("at"), m["tzMin"]), p.get("attempts", 0), "", "", None, ""])
+            for p in (st.get("oral") or {}).get("parts") or []:   # §26
+                stt = p.get("status")
+                out.append([st["name"], g["name"], "Устно", f"Устный ответ, глава {p['no']}", p.get("title", ""),
+                            p.get("countedPct") if stt == "graded" else None,
+                            ("аннулировано: не ответил" if stt == "no_answer" else
+                             (f"учтено (введено {pctx(p['enteredPct'])})" if p.get("capped") else "учтено") if stt == "graded"
+                             else WAIT_ORAL), dt(p.get("at"), m["tzMin"]), "", "", "", None, ""])
     return out
 
 
@@ -397,18 +452,22 @@ def map_body(m: dict) -> list[list]:
                         slot["title"] if slot else "(не используется)", slot["woId"] if slot else "",
                         slot.get("chapterTitle", "") if slot else ""])
     out.append(["Финал", "G", "Аттестация", ", ".join(f"глава {x}" for x in m.get("finalNos", [])) or "—", "", ""])
+    out.append(["Устно", "H", "Устный ответ", ", ".join(f"глава {x}" for x in m.get("finalNos", [])) or "—", "", ""])
     return out
 
 
 def map_notes(m: dict) -> list[str]:
     w = m["weights"]
-    s = w["lab"] + w["pr"] + w["final"]
+    s = w["lab"] + w["pr"] + w["final"] + w["oral"]
     pct = (lambda x: f"{round(100 * x / s, 1):g}".replace(".", ",") if s else "0")
     th = ", ".join(f"≥ {t} — «{g}»" for t, g in m["grade"])
     return [
         f"Выгружено {dt(m['generatedAt'], m['tzMin'])} (МСК). Лист на каждую группу; посещаемость убрана.",
-        f"Итого = (итого ПР × Практ + итого ЛР × Лаб + Финал × Финал) / (Лаб + Практ + Финал). Веса {w['lab']}/{w['pr']}/{w['final']} "
-        f"(как в образце без посещения) → доли: ЛР {pct(w['lab'])} %, ПР {pct(w['pr'])} %, Финал {pct(w['final'])} %. Веса меняются в строке 3 справа («ВЕС ОЦЕНОК»).",
+        f"Итого = (итого ПР × Практ + итого ЛР × Лаб + Финал × Финал + Устно × Устно) / ИТОГО. Веса: Лаб {w['lab']}, Практ {w['pr']}, "
+        f"Финал (аттестация) {w['final']}, Устно {w['oral']} → доли: ЛР {pct(w['lab'])} %, ПР {pct(w['pr'])} %, Финал {pct(w['final'])} %, "
+        f"Устно {pct(w['oral'])} %. Веса меняются в строке 3 справа («ВЕС ОЦЕНОК»); в игре — server/grading.json.",
+        f"Устно учитывается не выше меньшей из оценок «итого ЛР» и «Финал» (формула MIN). «{NO_ORAL}» — Итого «{ANNULLED}» "
+        f"(результаты не удалены); пусто — «{WAIT_ORAL}». Примечание к «Устно»: введено и учтено, когда и кто поставил.",
         f"Предварительная оценка: {th}, иначе «{m['gradeElse']}» (как в образце).",
         "Оценка за работу (0–100) — % заданий, решённых с первой попытки, когда работа закрыта; не закрыта или не начата — 0 (как «не сдано» в образце). "
         "Итого ПР / итого ЛР — среднее по столбцам, где стоит работа игры. Финал — % аттестации главы.",
@@ -534,6 +593,13 @@ def load_map(path: str | None = None) -> dict:
     return m
 
 
+def with_grading(m: dict, g: dict) -> dict:
+    """§26: веса и пороги ведомости — из server/grading.json (единственное место): Лаб, Финал = аттестация, Устно; Практ 0."""
+    w = g["weights"]
+    return {**m, "weights": {"lab": w["lab"], "pr": 0, "final": w["exam"], "oral": w["oral"]},
+            "grade": g["grade"], "gradeElse": g["gradeElse"]}
+
+
 def resolve_map(mp: dict, chapters: list[dict]) -> dict:
     """Списки id работ → слоты {woId, no, title, chapter, chapterTitle} по банку; неизвестные id → None."""
     wo = {w["id"]: (w, ch) for ch in chapters for w in ch["workOrders"]}
@@ -554,12 +620,31 @@ def resolve_map(mp: dict, chapters: list[dict]) -> dict:
             "final": [ch["id"] for ch in final], "finalNos": [ch["no"] for ch in final]}
 
 
+def oral_model(final_ids: list[str], ch_by: dict, fins: dict) -> dict:
+    """§26: «Устно» по главам из final: score — среднее учтённых, text «не ответил», если хоть в одной главе не ответил;
+    пусто (score None, text None) — ждёт устного ответа хотя бы в одной главе. Зеркало oralModel в mock-server.ts."""
+    parts = []
+    for cid in final_ids:
+        f = fins.get(cid)
+        o = (f or {}).get("oral") or {}
+        parts.append({"chapter": cid, "no": ch_by[cid]["no"], "title": f"Глава {ch_by[cid]['no']}. {ch_by[cid]['title']}",
+                      "status": o.get("status") or "none", "enteredPct": o.get("enteredPct"), "countedPct": o.get("countedPct"),
+                      "capped": bool(o.get("capped")), "labPct": (f or {}).get("labPct"), "examPct": (f or {}).get("examPct"),
+                      "at": o.get("at"), "by": o.get("by")})
+    if any(p["status"] == "no_answer" for p in parts):
+        return {"score": None, "text": NO_ORAL, "parts": parts}
+    if not parts or any(p["status"] != "graded" for p in parts):
+        return {"score": None, "text": None, "parts": parts}
+    vals = [p["countedPct"] for p in parts]
+    return {"score": sum(vals) / len(vals), "text": None, "parts": parts}
+
+
 def _sort_key(name: str) -> str:
     return name.lower().replace("ё", "е")
 
 
 def build_model(con, chapters: list[dict], mp: dict, students: list[dict], tz_min: int, now_iso: str) -> dict:
-    """students: [{id, name, group, cells: {woId: cell}, att: {chapterId: cell}}] — cell как в таблице кабинета;
+    """students: [{id, name, group, cells: {woId: cell}, att: {chapterId: cell}, fin: {chapterId: ChapterFinal}}] — cell как в таблице кабинета;
     + статистика попыток добавляется здесь из БД (attempt/run, exam_attempt)."""
     rm = resolve_map(mp, chapters)
     uids = [s["id"] for s in students]
@@ -609,6 +694,7 @@ def build_model(con, chapters: list[dict], mp: dict, students: list[dict], tz_mi
         took = [p["scorePct"] for p in parts if p["scorePct"] is not None]
         fscore = round(sum(took) / len(took)) if took else (None if blank or not parts else 0)
         out["final"] = {"score": fscore, "parts": parts} if parts else {"score": None, "parts": []}
+        out["oral"] = oral_model(rm["final"], ch_by, s.get("fin") or {})
         groups.setdefault(s["group"], []).append(out)
     return {"title": "Оценочная ведомость — Мастерская КСиК", "generatedAt": now_iso, "tzMin": tz_min,
             "prCols": mp["prCols"], "labCols": mp["labCols"], "weights": mp["weights"], "grade": mp["grade"],
@@ -633,8 +719,9 @@ def export_xlsx(req):
             ids = [int(x) for x in req.query["ids"].split(",") if x.strip()][:500]
         except ValueError:
             raise bad("ids — числа через запятую")
+    from . import grading
     b = bankmod.current(con)
-    mp = load_map(config.JOURNAL_MAP_FILE)
+    mp = with_grading(load_map(config.JOURNAL_MAP_FILE), grading.load())
     rm = resolve_map(mp, b.chapters)
     need = {s["chapter"] for s in rm["pr"] + rm["lab"] if s} | set(rm["final"])
     studs: dict = {}
@@ -644,9 +731,11 @@ def export_xlsx(req):
         data = _table_data(req, gids, ch, ids)
         for r in data["rows"]:
             s = r["_row"]
-            e = studs.setdefault(s["id"], {"id": s["id"], "name": _fio(s), "group": r["group"]["name"], "cells": {}, "att": {}})
+            e = studs.setdefault(s["id"], {"id": s["id"], "name": _fio(s), "group": r["group"]["name"], "cells": {}, "att": {},
+                                           "fin": {}})
             e["cells"].update({k: v for k, v in r["cells"].items() if k != "attestation"})
             e["att"][ch["id"]] = r["cells"].get("attestation") or {}
+            e["fin"][ch["id"]] = r.get("final")
     tz_min = int(LOCAL_TZ.utcoffset(None).total_seconds() // 60)
     model = build_model(con, b.chapters, mp, list(studs.values()), tz_min, iso(now_dt()))
     body = to_xlsx(render_parts(model))

@@ -36,3 +36,16 @@ export function mskTomorrowAt(now: Date, hh: number, mm = 0): string {
   const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, hh, mm) - MSK_OFFSET_MIN * 60_000;
   return new Date(t).toISOString().replace(".000Z", "Z");
 }
+
+/** §26: «16:00», если тот же день по Москве, что now, иначе «10.09.2027 в 16:00» — для «Идёт до …». */
+export function fmtMskUntil(iso: string, now: Date = new Date()): string {
+  const a = fmtMsk(iso), b = fmtMsk(now.toISOString());
+  return a.slice(0, 10) === b.slice(0, 10) ? a.slice(11) : a.replace(" ", " в ");
+}
+/** §26: что студент видит про аттестацию: «Откроется 09.09.2027 в 15:00» / «Идёт до 16:00» / «Закрыта» / «Откроет преподаватель». */
+export function examAccessText(a: { state: "open" | "locked" | "closed"; opensAt: string | null; closesAt: string | null } | null | undefined, now: Date = new Date()): string {
+  if (!a) return "Откроет преподаватель";
+  if (a.state === "open") return a.closesAt ? `Идёт до ${fmtMskUntil(a.closesAt, now)}` : "Идёт";
+  if (a.state === "locked") return a.opensAt ? `Откроется ${fmtMskAt(a.opensAt)}` : "Откроет преподаватель";
+  return "Закрыта";
+}

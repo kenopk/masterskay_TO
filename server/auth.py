@@ -166,6 +166,8 @@ def login(req: Request):
     guard.housekeeping(con)
     guard.hit(req, "login_ip", ip)
     guard.check(req, "login_fail_ip", ip)
+    from . import captcha
+    captcha.verify(req, body, "login", login_)   # §26: доказательство работы + вопрос по фото при подозрении
     if len(password) > security.MAX_PASSWORD or len(login_) > 100:
         raise ApiError(401, "bad_credentials", "Неверный логин или пароль")
     u = con.execute("SELECT * FROM user WHERE login = ?", (login_.strip(),)).fetchone()  # COLLATE NOCASE
@@ -316,6 +318,8 @@ def register(req: Request):
         raise forbidden("Регистрация закрыта. Логин выдаёт преподаватель.")
     body = req.json()
     req.commit_anyway = True   # §22: счётчик регистраций с адреса растёт и при ошибке (перебор занятых логинов)
+    from . import captcha
+    captcha.verify(req, body, "register")   # §26: доказательство работы + вопрос по фото при подозрении
     guard.hit(req, "register_ip", guard.client_ip(req), "Слишком много регистраций с этого адреса. Попробуй через час.")
     name = body.get("name")  # {name:{last,first,middle}} по контракту; плоские last/first/middle тоже принимаются
     if isinstance(name, dict):

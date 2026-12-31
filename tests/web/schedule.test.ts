@@ -6,7 +6,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MockApi, MemoryKV, DEMO_CODE, DEMO_STUDENT, DEMO_TEACHER } from "../../web/src/api/mock.ts";
+import { openExam } from "./exam-open.ts";
+import { MockApi, MemoryKV, DEMO_STUDENT, DEMO_TEACHER } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import { legacyBank } from "./legacy.ts";
 import { ApiError } from "../../web/src/api/types.ts";
@@ -220,7 +221,7 @@ test("§14.3 расписание: откроется/закрыт, 403 closed, 
   assert.deepEqual(back.draft, wrong);
 });
 
-test("§14.3 аттестация: закрыта — не войти по коду; закрыли во время сдачи — сдаётся сама с имеющимися ответами", async () => {
+test("§14.3 аттестация: закрыта — не войти; закрыли во время сдачи — сдаётся сама с имеющимися ответами", async () => {
   let now = new Date("2026-12-23T09:00:00Z");
   const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
@@ -228,7 +229,7 @@ test("§14.3 аттестация: закрыта — не войти по ко�
   await api.tSetSchedule(g.id, "ch1", [{ kind: "exam", target: "ch1", state: "closed" }]);
   await api.logout();
   await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
-  await assert.rejects(api.attestationJoin(DEMO_CODE), isErr("closed"));
+  await assert.rejects(api.attestationJoin("ch1"), isErr("closed"));
   const card = (await api.chapters()).chapters.find((c) => c.id === "ch1")!;
   assert.equal(card.attestation.access!.state, "closed");
   await api.logout();
@@ -236,7 +237,7 @@ test("§14.3 аттестация: закрыта — не войти по ко�
   await api.tSetSchedule(g.id, "ch1", [{ kind: "exam", target: "ch1", state: "open" }]);
   await api.logout();
   await api.login("novy", "Гайка-Шпиль-7");
-  const { exam } = await api.attestationJoin(DEMO_CODE);
+  const { exam } = await api.attestationJoin("ch1");
   const o = bundle(await api.openTask(exam.runId, 1));
   const ok = respond(o.attempt, true);
   for (const p of ok.inspect) await api.inspect(o.attempt.id, p);

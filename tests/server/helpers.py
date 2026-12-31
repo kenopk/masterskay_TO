@@ -24,6 +24,8 @@ from tools.build_bank import main as build_main
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 security.SCRYPT_N = 2 ** 12  # быстрее в тестах; параметры хранятся в строке хеша, проверка честная
+os.environ.setdefault("KSIK_POW_BITS", "4")  # §26: доказательство работы в тестах лёгкое (проверка та же)
+AUTH_PATHS = {"/api/auth/login": "login", "/api/auth/register": "register"}
 _BANK_DIR = None
 PW = "Гайка-Шпиль-7"
 
@@ -133,13 +135,43 @@ class World:
                              "inspected": item["answer"].get("mustInspect", [])})["result"] == "correct"
 
 
+def captcha_answer(token: str) -> dict:
+    """Ответ на вопрос капчи из БД теста (текстовая альтернатива) — только для помощника тестов."""
+    import hashlib
+    con = db.connect()
+    try:
+        r = con.execute("SELECT answer_json FROM challenge WHERE id = ?", (hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
+    finally:
+        con.close()
+    return {"text": json.loads(r[0])["alt"]} if r and r[0] else {}
+
+
 class Client:
-    def __init__(self, host: str = "localhost"):
+    def __init__(self, host: str = "localhost", auto_captcha: bool = True):
         self.jar: dict[str, str] = {}
         self.host = host
         self.last_headers: list[tuple[str, str]] = []
+        self.auto_captcha = auto_captcha   # §26: вход/регистрация сами берут вызов, решают его и отвечают на вопрос
 
-    def call(self, method: str, path: str, body=None, headers=None, raw: bool = False):
+    def proof(self, purpose: str, login_=None, challenge: dict | None = None) -> dict:
+        from server import captcha
+        ch = challenge or self.call("POST", "/api/auth/challenge", {"purpose": purpose, "login": login_}, auto=False)[1]["challenge"]
+        out = {"id": ch["id"], "nonce": captcha.solve(ch["id"], ch["bits"])}
+        if ch.get("question"):
+            out["answer"] = captcha_answer(ch["id"])
+        return out
+
+    def call(self, method: str, path: str, body=None, headers=None, raw: bool = False, auto: bool = True):
+        purpose = AUTH_PATHS.get(path)
+        if auto and self.auto_captcha and purpose and method == "POST" and isinstance(body, dict) and "proof" not in body:
+            lg = body.get("login") if isinstance(body.get("login"), str) and len(body["login"]) <= 100 else None
+            st, js = self.call(method, path, {**body, "proof": self.proof(purpose, lg)}, headers, raw, auto=False)
+            for _ in range(2):   # вопрос по фото «при подозрении» — ответить и повторить
+                err = (js or {}).get("error") if isinstance(js, dict) else None
+                if not err or err.get("code") not in ("captcha_required", "captcha_wrong", "captcha_failed") or not err.get("challenge"):
+                    break
+                st, js = self.call(method, path, {**body, "proof": self.proof(purpose, lg, err["challenge"])}, headers, raw, auto=False)
+            return st, js
         env: dict = {}
         setup_testing_defaults(env)
         query = ""

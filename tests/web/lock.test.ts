@@ -11,14 +11,14 @@ import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, PayloadPinout, TaskBundle } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
-import { instanceOf, trackedKv } from "./instance.ts";
+import { instanceOf, trackedKv, wholeWork } from "./instance.ts";
 import { samePayload, shufflePayload } from "../../web/src/core/shuffle.ts";
 
 let bank: DemoBank;
 before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
   execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
-  bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
+  bank = wholeWork(JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8")));   // §27: механика — на всей базе работы
   rmSync(out, { recursive: true, force: true });   // 30.12 (раунд безопасности): не оставлять 220 МБ в /tmp
 });
 const fresh = (seed = false) => new MockApi({ bank, kv: trackedKv(), seed });   // правка 31.12: экземпляр попытки — из хранилища (instance.ts)

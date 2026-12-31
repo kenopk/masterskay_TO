@@ -460,7 +460,7 @@ export async function actScreen(c: Ctx): Promise<void> {
   const chNo = /\d+/.exec(act.chapter)?.[0] ?? "1";
   const num = `${chNo}-${pad3(act.variant)}-${act.code.slice(0, 4)}`;
   // §26: устный ответ — третья оценка главы (из кабинета); «не ответил» — результаты главы аннулированы
-  const state = act.oral.status === "graded" ? `Устный ответ: ${act.oral.enteredPct} %` : act.oral.status === "no_answer" ? "Не ответил устно — итог аннулирован"
+  const state = act.oral.status === "graded" ? `Устный ответ: ${act.oral.enteredPoints} из 5` : act.oral.status === "no_answer" ? "Не ответил устно — итог аннулирован"
     : act.oral.ok === true ? "Защищён" : act.oral.ok === false ? "Не защищён" : "Ждёт устного ответа";
   c.title(`Акт № ${num}`);
   const paper = h("article", { class: "act-paper", "aria-label": "Печатная форма акта A4" },
@@ -480,7 +480,7 @@ export async function actScreen(c: Ctx): Promise<void> {
       h("div", {}, h("h2", {}, "Устный ответ · вопросы по варианту"),
         h("ol", { class: "oral" }, act.oral.questions.map((q) => h("li", {}, h("p", {}, q), h("p", { class: "boxes" }, h("span", { class: "box" }, act.oral.ok === true ? icon("check") : null), "зачтено", h("span", { class: "box" }), "не зачтено")))))),
     h("footer", { class: "act-foot" },
-      h("div", {}, h("p", {}, h("strong", {}, `Устный ответ: ${act.oral.status === "graded" ? `${act.oral.enteredPct} %` : act.oral.status === "no_answer" ? "не ответил" : act.oral.ok === true ? "зачтено" : act.oral.ok === false ? "не зачтено" : "______ %"}`)), h("p", { class: "small" }, "Комментарий преподавателя: ", act.oral.comment ?? "______________________________")),
+      h("div", {}, h("p", {}, h("strong", {}, `Устный ответ: ${act.oral.status === "graded" ? `${act.oral.enteredPoints} из 5` : act.oral.status === "no_answer" ? "не ответил" : act.oral.ok === true ? "зачтено" : act.oral.ok === false ? "не зачтено" : "____ из 5"}`)), h("p", { class: "small" }, "Комментарий преподавателя: ", act.oral.comment ?? "______________________________")),
       h("table", { class: "gost" }, h("tbody", {},
         h("tr", {}, h("td", {}, "Разраб."), h("td", {}, `${act.student.last} ${act.student.first[0] ?? ""}.`), h("td", {}, fmtDate(act.date)), h("td", { rowspan: 2, class: "gost-title" }, h("strong", { class: "mono" }, num), h("br"), `Акт выполненных работ · Глава ${chNo}`)),
         h("tr", {}, h("td", {}, "Пров."), h("td", {}, "преподаватель"), h("td", {}, "")),

@@ -39,9 +39,8 @@ export class TaskNav {
     this.prev.disabled = cur == null || this.cur <= 1;
     this.next.disabled = cur == null || this.cur >= n;
     this.segs.classList.toggle("many", n > 12);
-    // правка 30.12: в работах по 280–340 заданий полоса в одну строку растягивала страницу вширь (340 × 6 px) — переносим рядами
+    // правка 31.12 (§27): больше 60 заданий — полоса в одну строку с прокруткой внутри себя (раньше — рядами, верх рос)
     this.segs.classList.toggle("lots", n > 60);
-    this.el.classList.toggle("lots", n > 60);   // полоса — под кнопками, во всю ширину блока
     this.segs.replaceChildren(...slots.map((s) => {
       const here = cur != null && s.no === this.cur;
       const m = s.mandatory ? ` · обязательный${s.firstOk === false ? ", была ошибка — работа не будет зачтена" : s.firstOk ? ", с первой попытки" : ""}` : "";
@@ -50,16 +49,29 @@ export class TaskNav {
         "aria-label": `Задание ${s.no}: ${SLOT_WORDS[s.status]}${m}`, title: `${s.no} · ${SLOT_WORDS[s.status]}${m}`, onclick: () => this.go(s.no) },
         s.status === "retry" ? icon("returns") : null);
     }));
+    if (n > 60) this.centerCurrent();
     const ms = slots.filter((x) => x.mandatory);
     this.mand.hidden = !ms.length;
     if (ms.length) {
       const ok = ms.filter((x) => x.firstOk === true).length;
       const bad = ms.filter((x) => x.firstOk === false).map((x) => x.no);
-      this.mand.replaceChildren(h("span", { class: "nav-mand-k" }, "!"),
-        h("span", {}, `Обязательные — № ${noRange(ms.map((x) => x.no))}: без них работа не зачтена. С первой попытки ${ok} из ${ms.length}`
-          + (bad.length ? `, с ошибкой № ${bad.join(", ")}.` : ".")));
+      const txt = `Обязательные — № ${noRange(ms.map((x) => x.no))}: без них работа не зачтена. С первой попытки ${ok} из ${ms.length}`
+        + (bad.length ? `, с ошибкой № ${bad.join(", ")}.` : ".");
+      this.mand.title = txt;   // §27: строка в одну линию (обрезается «…»), полный текст — при наведении и для диктора
+      this.mand.replaceChildren(h("span", { class: "nav-mand-k" }, "!"), h("span", {}, txt));
       this.mand.classList.toggle("bad", bad.length > 0);
     }
+  }
+  /** Текущий сегмент — в середину прокручиваемой полосы (только сама полоса, страница не двигается). */
+  private centerCurrent() {
+    const run = () => {
+      const c = this.segs.querySelector<HTMLElement>(".nseg-cur");
+      if (!c || !this.segs.clientWidth) return;
+      const left = c.offsetLeft - (this.segs.clientWidth - c.offsetWidth) / 2;   // полоса — offsetParent (position: relative)
+      this.segs.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+    };
+    run();
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
   }
   /** Клавиатура ←/→, когда фокус не в поле ввода, не в группе переключателей и не на фото (там стрелки свои). */
   static keyTarget(e: KeyboardEvent): boolean {

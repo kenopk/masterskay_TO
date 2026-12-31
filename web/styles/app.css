@@ -1191,13 +1191,12 @@
   .nav-step:focus-visible, .nseg:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
   .nav-segs { display: flex; gap: 4px; width: 100%; min-width: 0; }
   .nav-segs.many { gap: 2px; }
-  /* правка 30.12: > 60 заданий — сегменты рядами фиксированной ширины, страница не растягивается вширь */
-  .nav-segs.lots { flex-wrap: wrap; gap: 6px 2px; max-height: 8.5rem; overflow-y: auto; }
-  .nav-segs.lots .nseg { flex: 0 0 10px; min-width: 0; height: 18px; }
-  .nav-segs.lots .nseg::before { height: 8px; }
-  .nav-segs.lots .nseg-cur::before { height: 14px; }
-  .run-prog.nav.lots { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .run-prog.nav.lots .nav-row { justify-content: flex-start; }
+  /* правка 31.12 (§27): > 60 заданий — одна строка, как раньше: сегменты фиксированной ширины прокручиваются внутри
+     своей полосы (текущий — по центру), а не переносятся рядами; страница не растягивается ни вширь, ни вниз */
+  .nav-segs.lots { position: relative; flex-wrap: nowrap; gap: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain; scroll-behavior: smooth; }
+  .nav-segs.lots .nseg { flex: 0 0 8px; min-width: 8px; }
+  .nav-mand { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .nav-mand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
   .nseg { flex: 1 1 0; min-width: 6px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
   .nseg::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); border: 1.5px solid var(--border-strong); background: var(--surface-default); box-sizing: border-box; }
   .nseg-todo::before { opacity: .55; }
@@ -1710,6 +1709,10 @@
   .help-pop.flip { left: auto; right: -8px; }
   .tbl th.name .flag-set { display: flex; margin: 3px 0 0; }
   .help-line { display: flex; align-items: center; gap: 4px; margin: 0; color: var(--text-secondary, #545565); font-size: .92rem; }
+  /* §26.4: в окне (диалог «Устный ответ») пояснение «?» раскрывается под строкой на всю ширину окна — не обрезается краем диалога */
+  dialog.modal .help-line { flex-wrap: wrap; }
+  dialog.modal .help-line > .help { display: contents; }
+  dialog.modal .help-line .help-pop { position: static; flex: 1 0 100%; width: auto; margin-top: 6px; color: var(--text-primary); font-size: 1rem; }
   .xl-card { padding: 16px 18px; margin: 12px 0 20px; display: grid; gap: 10px; }
   .xl-card .sec-h { display: flex; align-items: center; margin: 0; }
 }

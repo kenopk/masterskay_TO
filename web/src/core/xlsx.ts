@@ -10,25 +10,31 @@ export type JInfo = { score: number | null; status?: string; closedAt?: string |
   /** §25: флаги по видам с номерами заданий (как у студента) */ flags?: JournalFlag[] };
 export type JFinalPart = { chapter: string; no: number; title?: string; scorePct: number | null; passed?: boolean; at?: string | null; attempts?: number };
 /** §26: устный ответ по главе (для «Устно» и примечания) */
-export type JOralPart = { chapter: string; no: number; title?: string; status: "none" | "graded" | "no_answer"; enteredPct: number | null;
-  countedPct: number | null; capped: boolean; labPct: number | null; examPct: number | null; at: string | null; by: string | null };
+export type JOralPart = { chapter: string; no: number; title?: string; status: "none" | "graded" | "no_answer"; enteredPoints: number | null;
+  countedPoints: number | null; capped: boolean; labPct: number | null; examPct: number | null; labPoints?: number | null; examPoints?: number | null;
+  at: string | null; by: string | null };
 export type JOral = { score: number | null; text: string | null; parts: JOralPart[] };
 export type JStudent = { name: string; pr: Record<string, JInfo>; lab: Record<string, JInfo>; final?: { score: number | null; parts: JFinalPart[] }; oral?: JOral };
 export type JSlot = { woId: string; no: string; title: string; chapter: string; chapterTitle?: string } | null;
 export type JournalModel = { title: string; generatedAt: string; tzMin: number; prCols: number; labCols: number;
   weights: { lab: number; pr: number; final: number; oral: number }; grade: [number, string][]; gradeElse: string;
+  /** §26.4: устно — балл 0..oralMax; перевод балла в % итога */ oralMax?: number; oralToPct?: [number, number][] | null;
   pr: JSlot[]; lab: JSlot[]; finalNos: number[]; groups: { name: string; students: JStudent[] }[] };
 export type JournalMap = { prCols?: number; labCols?: number; lab?: (string | null)[]; pr?: (string | null)[] | null; final?: string[]; blankNotStarted?: boolean };
 /** §26: настройки итога (server/grading.json → bank.demo.json.grading) */
-export type Grading = { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string };
+export type Grading = { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string;
+  oral?: { max: number; toPct: [number, number][] } };
+const DEFAULT_TO_PCT: [number, number][] = [[5, 100], [4, 80], [3, 60], [2, 40], [1, 20], [0, 0]];
 
 export const AUTHOR = "Мастерская КСиК";
 export const DEFAULT_MAP: Required<Omit<JournalMap, "pr">> & { pr: (string | null)[] | null } = { prCols: 18, labCols: 5,
   lab: ["wo-1.9", "wo-1.10", "wo-1.11"], pr: null, final: ["ch1"], blankNotStarted: false };
 export const NO_ORAL = "не ответил", WAIT_ORAL = "ждёт устного ответа", ANNULLED = "аннулировано";
 /** §26: веса и пороги ведомости — из grading (Лаб, Финал = аттестация, Устно; Практ 0) — зеркало journal.with_grading. */
-export function withGrading<T extends object>(m: T, g: Grading): T & { weights: JournalModel["weights"]; grade: [number, string][]; gradeElse: string } {
-  return { ...m, weights: { lab: g.weights.lab, pr: 0, final: g.weights.exam, oral: g.weights.oral }, grade: g.grade, gradeElse: g.gradeElse };
+export function withGrading<T extends object>(m: T, g: Grading): T & { weights: JournalModel["weights"]; grade: [number, string][]; gradeElse: string;
+  oralMax: number; oralToPct: [number, number][] } {
+  return { ...m, weights: { lab: g.weights.lab, pr: 0, final: g.weights.exam, oral: g.weights.oral }, grade: g.grade, gradeElse: g.gradeElse,
+    oralMax: g.oral?.max ?? 5, oralToPct: g.oral?.toPct?.length ? g.oral.toPct : DEFAULT_TO_PCT };
 }
 
 // ---------------------------------------------------------------- помощники (зеркало journal.py)
@@ -60,6 +66,27 @@ function gradeOf(m: JournalModel, c: number): string {
   for (const [th, g] of m.grade) if (c >= th) return String(g);
   return String(m.gradeElse);
 }
+/** §26.4: процент → балл по порогам оценки (как journal.pts_of); оценка не числом → 0. */
+function ptsOf(m: JournalModel, c: number): number {
+  const v = Number(gradeOf(m, c));
+  return Number.isInteger(v) ? v : 0;
+}
+/** §26.4: перевод устного балла в % — по возрастанию, с 0 → 0 %, если в настройках нет строки для 0 (journal.oral_scale). */
+function oralScale(m: JournalModel): [number, number][] {
+  const sc = (m.oralToPct ?? DEFAULT_TO_PCT).map(([p, v]) => [Math.trunc(p), v] as [number, number]).sort((a, b) => a[0] - b[0]);
+  return sc.length && sc[0]![0] <= 0 ? sc : [[0, 0], ...sc];
+}
+function oralToPct(m: JournalModel, pts: number): number {
+  let v = 0;
+  for (const [p, pct] of oralScale(m)) if (pts >= p) v = pct;
+  return v;
+}
+/** §26.4: формула «процент → балл»: IF(x>=85,5,IF(x>=75,4,IF(x>=50,3,2))) (journal.pts_f). */
+function ptsF(m: JournalModel, x: string): string {
+  const n = (gr: string | number) => { const v = Number(gr); return Number.isInteger(v) && String(gr).trim() !== "" ? String(v) : "0"; };
+  return m.grade.map(([th, gr]) => `IF(${x}>=${th},${n(gr)},`).join("") + n(m.gradeElse) + ")".repeat(m.grade.length);
+}
+const pctOrDash = (x: number | null | undefined) => (x == null ? "—" : `${pctx(x)} %`);
 function cellComment(m: JournalModel, slot: NonNullable<JSlot>, info: JInfo | undefined): string | null {
   const tz = m.tzMin;
   if (!info || (info.status === "not_started" && !info.answers)) return null;
@@ -80,9 +107,10 @@ function oralComment(m: JournalModel, info: JOral | undefined): string | null {
     const head = `Устный ответ, глава ${p.no}: `;
     const when = (p.at ? ` · ${dt(p.at, m.tzMin)}` : "") + (p.by ? ` · ${p.by}` : "");
     if (p.status === "no_answer") return head + "не ответил — результаты главы аннулированы" + when;
+    const mx = m.oralMax ?? 5;
     if (p.status === "graded") return head + (p.capped
-      ? `введено ${pctx(p.enteredPct)} %, учтено ${pctx(p.countedPct)} % (не выше меньшей из лаб ${pctx(p.labPct)} % и аттестации ${pctx(p.examPct)} %)`
-      : `${pctx(p.countedPct)} %`) + when;
+      ? `введено ${p.enteredPoints} из ${mx}, учтено ${p.countedPoints} (не выше меньшей из оценок: лабы ${p.labPoints} (${pctOrDash(p.labPct)}), аттестация ${p.examPoints} (${pctOrDash(p.examPct)}))`
+      : `${p.countedPoints} из ${mx}`) + when;
     return head + WAIT_ORAL;
   }).join("\n");
 }
@@ -169,13 +197,15 @@ function groupSheet(m: JournalModel, g: { name: string; students: JStudent[] }):
     const oral: Partial<JOral> = st?.oral ?? {};
     const hV = avg(prVals), lrV = avg(labVals), gV = finV ?? 0;
     const cV: number | string = oral.text === NO_ORAL ? ANNULLED : oral.score == null ? WAIT_ORAL
-      : wsum === 0 ? 0 : (hV * w.pr + lrV * w.lab + gV * w.final + Math.min(oral.score, lrV, gV) * w.oral) / wsum;
+      : wsum === 0 ? 0 : (hV * w.pr + lrV * w.lab + gV * w.final + oralToPct(m, Math.max(0, Math.min(oral.score, ptsOf(m, lrV), ptsOf(m, gV)))) * w.oral) / wsum;
     cells.push(cF(`A${r}`, `ROW(A${r - 2})`, r - 2, S_NO));
     cells.push(st ? cStr(`B${r}`, st.name, S_FIO) : cEmpty(`B${r}`, S_FIO));
     if (st) {
+      const sc = oralScale(m);
+      const oF = `LOOKUP(MAX(0,MIN(H${r},${ptsF(m, `${col(lrt)}${r}`)},${ptsF(m, `N(G${r})`)})),{${sc.map(([p]) => p).join(",")}},{${sc.map(([, v]) => num(v)).join(",")}})`;
       cells.push(cF(`C${r}`, `IF(H${r}="${NO_ORAL}","${ANNULLED}",IF(H${r}="","${WAIT_ORAL}",IF($${col(W0)}$3=0,0,`
         + `(I${r}*$${col(W0 + 2)}$3+${col(lrt)}${r}*$${col(W0 + 1)}$3+G${r}*$${col(W0 + 3)}$3`
-        + `+MIN(H${r},${col(lrt)}${r},N(G${r}))*$${col(W0 + 4)}$3)/$${col(W0)}$3)))`, cV, S_TOTAL, typeof cV === "string"));
+        + `+${oF}*$${col(W0 + 4)}$3)/$${col(W0)}$3)))`, cV, S_TOTAL, typeof cV === "string"));
       const gf = `IF(ISNUMBER(C${r}),` + m.grade.map(([th, gr]) => `IF(C${r}>=${th},"${gr}",`).join("") + `"${m.gradeElse}"` + ")".repeat(m.grade.length) + ',"")';
       cells.push(cF(`D${r}`, gf, typeof cV === "string" ? "" : gradeOf(m, cV), S_TOTAL, true));
     } else cells.push(cEmpty(`C${r}`, S_TOTAL), cEmpty(`D${r}`, S_TOTAL));
@@ -285,8 +315,8 @@ function detailBody(m: JournalModel): TVal[][] {
       out.push([st.name, g.name, "Финал", `Аттестация главы ${p.no}`, p.title ?? "", p.scorePct ?? null,
         p.scorePct != null ? (p.passed ? "сдана" : "не сдана") : "не сдавал", dt(p.at, m.tzMin), p.attempts ?? 0, "", "", null, ""]);
     for (const p of st.oral?.parts ?? [])   // §26
-      out.push([st.name, g.name, "Устно", `Устный ответ, глава ${p.no}`, p.title ?? "", p.status === "graded" ? p.countedPct : null,
-        p.status === "no_answer" ? "аннулировано: не ответил" : p.status === "graded" ? (p.capped ? `учтено (введено ${pctx(p.enteredPct)})` : "учтено") : WAIT_ORAL,
+      out.push([st.name, g.name, "Устно", `Устный ответ, глава ${p.no}`, p.title ?? "", p.status === "graded" ? p.countedPoints : null,
+        p.status === "no_answer" ? "аннулировано: не ответил" : p.status === "graded" ? (p.capped ? `балл учтён (введено ${p.enteredPoints})` : "балл учтён") : WAIT_ORAL,
         dt(p.at, m.tzMin), "", "", "", null, ""]);
   }
   return out;
@@ -312,8 +342,11 @@ function mapNotes(m: JournalModel): string[] {
     `Итого = (итого ПР × Практ + итого ЛР × Лаб + Финал × Финал + Устно × Устно) / ИТОГО. Веса: Лаб ${w.lab}, Практ ${w.pr}, `
       + `Финал (аттестация) ${w.final}, Устно ${w.oral} → доли: ЛР ${pct(w.lab)} %, ПР ${pct(w.pr)} %, Финал ${pct(w.final)} %, `
       + `Устно ${pct(w.oral)} %. Веса меняются в строке 3 справа («ВЕС ОЦЕНОК»); в игре — server/grading.json.`,
-    `Устно учитывается не выше меньшей из оценок «итого ЛР» и «Финал» (формула MIN). «${NO_ORAL}» — Итого «${ANNULLED}» `
-      + `(результаты не удалены); пусто — «${WAIT_ORAL}». Примечание к «Устно»: введено и учтено, когда и кто поставил.`,
+    `Устно — балл от 0 до ${m.oralMax ?? 5}. Учитывается не выше меньшей из оценок «итого ЛР» и «Финал», переведённых `
+      + `в балл по порогам оценки (формула MIN). В Итого балл идёт процентом: `
+      + [...oralScale(m)].sort((a, b) => b[0] - a[0]).map(([p, v]) => `${p} → ${num(v)} %`).join(", ") + " (формула LOOKUP). "
+      + `«${NO_ORAL}» — Итого «${ANNULLED}» (результаты не удалены); пусто — «${WAIT_ORAL}». `
+      + "Примечание к «Устно»: введено и учтено, когда и кто поставил.",
     `Предварительная оценка: ${th}, иначе «${m.gradeElse}» (как в образце).`,
     "Оценка за работу (0–100) — % заданий, решённых с первой попытки, когда работа закрыта; не закрыта или не начата — 0 (как «не сдано» в образце). "
       + "Итого ПР / итого ЛР — среднее по столбцам, где стоит работа игры. Финал — % аттестации главы.",

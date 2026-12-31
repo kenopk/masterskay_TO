@@ -67,7 +67,9 @@ class Journal(Base):
         self.assertIn('<c r="Q2" s="1" t="inlineStr"><is><t xml:space="preserve">ИТОГО</t>', s1)
         self.assertIn('<c r="U2" s="1" t="inlineStr"><is><t xml:space="preserve">Устно</t>', s1)
         self.assertIn("<f>IF(H3=&quot;не ответил&quot;,&quot;аннулировано&quot;,IF(H3=&quot;&quot;,&quot;ждёт устного ответа&quot;,"
-                      "IF($Q$3=0,0,(I3*$S$3+N3*$R$3+G3*$T$3+MIN(H3,N3,N(G3))*$U$3)/$Q$3)))</f><v>ждёт устного ответа</v>", s1)
+                      "IF($Q$3=0,0,(I3*$S$3+N3*$R$3+G3*$T$3+LOOKUP(MAX(0,MIN(H3,IF(N3&gt;=85,5,IF(N3&gt;=75,4,IF(N3&gt;=50,3,2))),"
+                      "IF(N(G3)&gt;=85,5,IF(N(G3)&gt;=75,4,IF(N(G3)&gt;=50,3,2))))),{0,1,2,3,4,5},{0,20,40,60,80,100})*$U$3)/$Q$3)))</f>"
+                      "<v>ждёт устного ответа</v>", s1)   # §26.4: устно — балл, предел в баллах, в итог — LOOKUP по таблице
         self.assertIn('<f>IF(ISNUMBER(C3),IF(C3&gt;=85,&quot;5&quot;,IF(C3&gt;=75,&quot;4&quot;,IF(C3&gt;=50,&quot;3&quot;,&quot;2&quot;))),&quot;&quot;)</f>', s1)
         self.assertIn("<f>IFERROR(AVERAGE(J3:M3),0)</f>", s1)
         self.assertIn("<f>IFERROR(AVERAGE(O3:P3),0)</f>", s1)
@@ -101,23 +103,23 @@ class Journal(Base):
         self.assertIn(">ПР №1<", p["xl/worksheets/sheet3.xml"])
 
     def test_oral_column_capped_and_annulled(self):
-        """§26: «Устно» — учтённое (не выше лаб и аттестации), примечание введено/учтено; «не ответил» → «аннулировано»."""
+        """§26, §26.4: «Устно» — учтённый балл (не выше лаб и аттестации в баллах), примечание введено/учтено; «не ответил» → «аннулировано»."""
         core.clock = at(2026, 12, 30, 9, 0)
         self.student(login_="ivanov")
         self.student(login_="sidorov", last="Сидоров", first="Олег")
         t = self.teacher()
         ids = {r["login"]: r["id"] for r in self.w.q("SELECT id, login FROM user WHERE role = 'student'")}
-        r = t.ok("PUT", f"/api/t/students/{ids['ivanov']}/oral", {"chapterId": "ch1", "pct": 90})
-        self.assertEqual((r["final"]["oral"]["countedPct"], r["final"]["oral"]["capped"]), (0, True))
+        r = t.ok("PUT", f"/api/t/students/{ids['ivanov']}/oral", {"chapterId": "ch1", "points": 5})
+        self.assertEqual((r["final"]["oral"]["countedPoints"], r["final"]["oral"]["countedPct"], r["final"]["oral"]["capped"]), (2, 40, True))
         self.assertIn("не может быть выше", r["hint"])
         t.ok("PUT", f"/api/t/students/{ids['sidorov']}/oral", {"chapterId": "ch1", "noAnswer": True})
         p = self.xlsx(t, g=self.w.g1)
         s1 = p["xl/worksheets/sheet1.xml"]
-        self.assertIn('<c r="H3" s="3"><v>0</v></c>', s1)                    # Иванов: учтено 0 (аттестации нет)
+        self.assertIn('<c r="H3" s="3"><v>2</v></c>', s1)                    # Иванов: учтено 2 (лабы 0 % и аттестации нет → 2)
         self.assertIn('t="inlineStr"><is><t xml:space="preserve">не ответил</t>', s1)
         self.assertIn("<v>аннулировано</v>", s1)
         cm = p["xl/comments1.xml"]
-        self.assertIn("введено 90 %, учтено 0 %", cm)
+        self.assertIn("введено 5 из 5, учтено 2 (не выше меньшей из оценок: лабы 2 (0 %), аттестация 2 (—))", cm)
         self.assertIn("не ответил — результаты главы аннулированы", cm)
         self.assertIn(">Устно<", p["xl/worksheets/sheet2.xml"])            # «Подробно» (одна группа → лист 2)
         self.assertIn("аннулировано: не ответил", p["xl/worksheets/sheet2.xml"])

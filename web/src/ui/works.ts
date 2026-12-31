@@ -79,7 +79,8 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
     }
     if (ch.final && (ch.attestation.attempts > 0 || ch.final.oral.status !== "none")) {   // §26: как считается итог
       const f = ch.final, w = f.weights;
-      const oralPart = f.oral.status === "graded" ? pctText(f.oral.countedPct) : f.oral.status === "no_answer" ? "не ответил" : "ждёт";
+      // §26.4: устно — балл 0..5; в итог идёт процентом по таблице настроек (4 → 80 %)
+      const oralPart = f.oral.status === "graded" ? `${f.oral.countedPoints} из ${f.oral.max} → ${pctText(f.oral.countedPct)}` : f.oral.status === "no_answer" ? "не ответил" : "ждёт";
       const r = h("tr", { class: "tw-note tw-formula", hidden: !started }, h("td", { colspan: cols },
         `Итог = ${w.lab} % лабы (${pctText(f.labPct)}) + ${w.exam} % аттестация (${pctText(f.examPct)}) + ${w.oral} % устно (${oralPart})`,
         f.status === "ready" ? ` = ${pctText(f.totalPct)} → ${f.grade}` : f.status === "annulled" ? " → аннулировано" : " → ждёт устного ответа"));
@@ -124,9 +125,9 @@ export function worksTable(p: StudentProfile, o: WorksOpts): HTMLElement {
     if (fo) {   // §26: устный ответ — третья оценка
       const oralRow = h("tr", { class: `tw-oral-row${fo.status === "no_answer" ? " annulled" : ""}`, hidden: !started },
         h("th", { scope: "row" }, `Устный ответ, глава ${ch.no}`),
-        h("td", {}, fo.status === "graded" ? h("span", { class: "gr" }, h("span", { class: "mono gr-p" }, pctText(fo.countedPct))) : "—"),
+        h("td", {}, fo.status === "graded" ? h("span", { class: "gr" }, h("span", { class: "mono gr-p" }, `${fo.countedPoints} из ${fo.max}`)) : "—"),
         h("td", {}, fo.status === "no_answer" ? verdict("bad", "Не ответил")
-          : fo.status === "graded" ? verdict("ok", fo.capped ? `Учтено, введено ${pctText(fo.enteredPct)}` : "Учтено")
+          : fo.status === "graded" ? verdict("ok", fo.capped ? `Учтено ${fo.countedPoints}, введено ${fo.enteredPoints}` : "Учтено")
           : verdict("none", "Ждёт устного ответа")),
         h("td", { class: "tw-time mono small" }, fo.at ? fmtDate(fo.at, true) : "—"),
         withMenu ? h("td", { class: "tw-m" }, o.menu!({ kind: "oral", ch })) : null);

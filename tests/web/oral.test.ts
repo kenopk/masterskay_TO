@@ -10,7 +10,8 @@ import { MockApi, MemoryKV, DEMO_STUDENT, DEMO_TEACHER } from "../../web/src/api
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { Challenge } from "../../web/src/api/types.ts";
-import { capHint, finalOf, labPct, loadGrading, oralText, totalText, DEFAULT_GRADING } from "../../web/src/core/grading.ts";
+import { capHint, capLine, finalOf, gradingOf, howTotal, labPct, loadGrading, oralPct, oralText, pctToPoints, pointsOf, scaleText, totalText, DEFAULT_GRADING } from "../../web/src/core/grading.ts";
+import { MemoryKV as KV2, STORE_KEY } from "../../web/src/api/mock.ts";
 import { leadingZeroBits, powOk, solvePow } from "../../web/src/core/pow.ts";
 import { examAccessText, fmtMskUntil } from "../../web/src/core/msk.ts";
 import { answerOk, inside } from "../../web/src/api/mock-captcha.ts";
@@ -18,7 +19,8 @@ import { openExam, execOf } from "./exam-open.ts";
 
 const CASES = JSON.parse(readFileSync(new URL("../fixtures/grading-cases.json", import.meta.url), "utf8")) as {
   grading: typeof DEFAULT_GRADING; final: { name: string; lab: number | null; exam: number | null; oral: Record<string, unknown> | null; expect: Record<string, unknown> }[];
-  lab: { name: string; works: { status: string; firstTryPct: number | null }[]; expect: number | null }[] };
+  lab: { name: string; works: { status: string; firstTryPct: number | null }[]; expect: number | null }[];
+  pctToPoints: [number, number][]; oralPct: [number, number][]; scaleText: string; howTotal: string[] };
 let bank: DemoBank;
 before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
@@ -31,16 +33,30 @@ const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code 
 test("§26 итог: те же случаи, что у сервера (grading-cases.json)", () => {
   for (const c of CASES.final) {
     const f = finalOf(c.lab, c.exam, c.oral as never, CASES.grading);
-    const got = { status: f.status, totalPct: f.totalPct, grade: f.grade, countedPct: f.oral.countedPct, capPct: f.oral.capPct, capped: f.oral.capped,
-      oralText: oralText(f), totalText: totalText(f), hint: capHint(f) };
+    const o = f.oral;
+    const got = { status: f.status, totalPct: f.totalPct, grade: f.grade, enteredPoints: o.enteredPoints, countedPoints: o.countedPoints,
+      capPoints: o.capPoints, labPoints: o.labPoints, examPoints: o.examPoints, countedPct: o.countedPct, capped: o.capped,
+      oralText: oralText(f), totalText: totalText(f), hint: capHint(f), capLine: capLine(f) };
     assert.deepEqual(got, c.expect, c.name);
   }
   for (const w of CASES.lab) assert.equal(labPct(w.works), w.expect, w.name);
   assert.deepEqual(loadGrading({ weights: { lab: "x" } }).weights, DEFAULT_GRADING.weights);
+  // §26.4: перевод балла, миграция %, текст «Как считается итог» — те же, что у сервера
+  const g = loadGrading(CASES.grading);
+  assert.deepEqual(g, DEFAULT_GRADING);
+  for (const [pct, pts] of CASES.pctToPoints) assert.equal(pctToPoints(g, pct), pts, String(pct));
+  for (const [pts, pct] of CASES.oralPct) assert.equal(oralPct(g, pts), pct, String(pts));
+  assert.equal(scaleText(g), CASES.scaleText);
+  assert.deepEqual(howTotal(g), CASES.howTotal);
+  assert.deepEqual(howTotal(gradingOf(finalOf(80, 80, null, g))), CASES.howTotal, "кабинет берёт настройки из ChapterFinal.rules");
+  assert.equal(pointsOf(g, null), 2);
+  assert.deepEqual(loadGrading({ oral: { max: 5, toPct: [[5, 100], [3, 50], [0, 10]] } }).oral.toPct, [[5, 100], [3, 50], [0, 10]]);
+  assert.deepEqual(loadGrading({ oral: { max: "пять", toPct: [[5, "сто"]] } }).oral, DEFAULT_GRADING.oral);
 });
 
 test("§26 веса — из bank.demo.json → grading (копия server/grading.json)", () => {
   assert.deepEqual(bank.grading?.weights, { lab: 20, exam: 30, oral: 50 });
+  assert.deepEqual(bank.grading?.oral, { max: 5, toPct: [[5, 100], [4, 80], [3, 60], [2, 40], [1, 20], [0, 0]] });
   assert.ok((bank.captcha?.items.length ?? 0) > 50, "пары «фото × деталь» для вопроса капчи");
   assert.ok(["verified", "checked"].includes(bank.captcha!.tier));
 });
@@ -86,21 +102,28 @@ test("§26 демо: устный ответ — не выше меньшей и
   assert.ok(statuses.has("waiting_oral") && statuses.has("annulled") && statuses.has("ready"), [...statuses].join(","));
   assert.ok(t.rows.some((r) => r.final!.oral.capped), "в демо есть устная выше лаб/аттестации — учтено меньше");
   const demo = t.rows.find((r) => r.student.login === DEMO_STUDENT.login)!;
-  await assert.rejects(api.tSetOral(demo.student.id, "ch1", { pct: 101 }), isErr("bad_request"));
-  const r1 = await api.tSetOral(demo.student.id, "ch1", { pct: 100 });
-  const cap = Math.min(r1.final.labPct ?? 0, r1.final.examPct ?? 0);
-  assert.equal(r1.final.oral.countedPct, Math.min(100, cap));
-  if (cap < 100) assert.match(r1.hint!, /не может быть выше/);
-  const r2 = await api.tSetOral(demo.student.id, "ch1", { pct: null, noAnswer: true, comment: "не пришёл" });
+  // §26.4: балл 0..5 целый; прежнее поле pct — 400
+  for (const bad of [{ points: 6 }, { points: -1 }, { points: 4.5 }, { points: "4" as unknown as number }, { pct: 90 } as unknown as { points: number }])
+    await assert.rejects(api.tSetOral(demo.student.id, "ch1", bad), (e: unknown) => e instanceof ApiError && e.code === "bad_request" && e.extra.field === "points", JSON.stringify(bad));
+  const r1 = await api.tSetOral(demo.student.id, "ch1", { points: 5 });
+  const g = loadGrading(bank.grading);
+  const cap = Math.min(pointsOf(g, r1.final.labPct), pointsOf(g, r1.final.examPct));
+  assert.equal(r1.final.oral.capPoints, cap);
+  assert.deepEqual([r1.final.oral.enteredPoints, r1.final.oral.countedPoints, r1.final.oral.countedPct], [5, cap, oralPct(g, cap)]);
+  if (cap < 5) assert.match(r1.hint!, /не может быть выше.*введено 5, учтено/);
+  const r0 = await api.tSetOral(demo.student.id, "ch1", { points: 0 });
+  assert.deepEqual([r0.final.oral.countedPoints, r0.final.oral.countedPct, r0.final.oral.capped], [0, 0, false]);
+  const r2 = await api.tSetOral(demo.student.id, "ch1", { points: null, noAnswer: true, comment: "не пришёл" });
   assert.equal(r2.final.status, "annulled");
   const prof = (await api.tStudentProfile(demo.student.id)).profile.chapters[0]!;
   assert.equal(prof.total.status, "annulled");
   assert.equal(prof.total.grade, null);
   assert.ok(prof.workOrders.some((w) => w.status !== "not_started"), "данные не удалены");
-  const r3 = await api.tSetOral(demo.student.id, "ch1", { pct: null });
+  const r3 = await api.tSetOral(demo.student.id, "ch1", { points: null });
   assert.equal(r3.final.status, "waiting_oral");
   const hist = (await api.tStudent(demo.student.id, "ch1")).account!.history.map((h) => h.text);
   assert.ok(hist.some((x) => /не ответил/.test(x)) && hist.some((x) => /отметка снята/.test(x)), hist.join(" | "));
+  assert.ok(hist.some((x) => /Устный ответ \(глава 1\): 5 из 5/.test(x)), hist.join(" | "));
   const csv = await (await api.tExportFile!("all", "ch1", "grades")).text();
   assert.match(csv, /Устно;Итог/);
   await api.logout();
@@ -166,4 +189,28 @@ test("§26 капча в демо: без доказательства — captc
   const sum = W.indexOf(m[1]!) + W.indexOf(m[2]!);
   const ok = await api.login("ivanov", "Гайка-Шпиль-7", await solveCh(ch2, { text: String(sum) }));
   assert.equal(ok.user.login, "ivanov");
+});
+
+test("§26.4 демо: прежние устные 0..100 % в хранилище → балл по порогам (как миграция v10 сервера)", async () => {
+  const kv = new KV2();
+  const api = new MockApi({ bank, kv, seed: true });
+  await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
+  const t0 = await api.tGroupTable("all", "ch1");
+  assert.ok(t0.rows.some((r) => r.final?.oral.status === "graded"), "в демо есть устные оценки");
+  // старый формат: enteredPct вместо enteredPoints
+  const raw = JSON.parse(kv.getItem(STORE_KEY)!);
+  assert.ok((raw.orals as { noAnswer: boolean }[]).filter((o) => !o.noAnswer).length >= 2, "в хранилище несколько устных оценок");
+  const pcts = [90, 78, 30];
+  let k = 0;
+  for (const o of raw.orals as Record<string, unknown>[]) {
+    if (o.noAnswer) { o.enteredPct = null; delete o.enteredPoints; continue; }
+    o.enteredPct = pcts[k++ % pcts.length]; delete o.enteredPoints;
+  }
+  kv.setItem(STORE_KEY, JSON.stringify(raw));
+  const t1 = await api.tGroupTable("all", "ch1");
+  const after = JSON.parse(kv.getItem(STORE_KEY)!).orals as { enteredPoints: number | null; legacyPct?: number | null; noAnswer: boolean; enteredPct?: number }[];
+  assert.ok(after.every((o) => o.enteredPct === undefined), "старое поле убрано");
+  const want: Record<number, number> = { 90: 5, 78: 4, 30: 2 };
+  for (const o of after) if (!o.noAnswer) assert.equal(o.enteredPoints, want[o.legacyPct!], String(o.legacyPct));
+  assert.ok(t1.rows.filter((r) => r.final?.oral.status === "graded").every((r) => [5, 4, 2].includes(r.final!.oral.enteredPoints!)));
 });

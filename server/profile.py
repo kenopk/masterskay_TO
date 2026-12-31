@@ -37,14 +37,16 @@ def _wo_profile(con, b, user_id: int, wo: dict) -> dict:
                              "AND answered_at IS NOT NULL ORDER BY id", (run["id"],)):
             per_task[a["task_key"]].append(a)
     tasks = []
-    for key in wo["tasks"]:
+    # §27: задания этого прохождения (perRun из базы) с номерами, как их видел студент; не начата — пусто
+    keys = [k for k in st["tasks"] if k in b.tasks] if st else []
+    for i, key in enumerate(keys):
         t = b.task(key)
         lst = per_task.get(key, [])
         ok = [a for a in lst if a["result"] == "correct"]
         first = (lst[0]["result"] == "correct") if lst else None
         pct = None if first is None else (100 if first else 0)
         solved = bool(ok)
-        tasks.append({"key": key, "no": t["no"], "title": bankmod.plain_rich(t["title"]), "type": t["type"],
+        tasks.append({"key": key, "no": i + 1, "title": bankmod.plain_rich(t["title"]), "type": t["type"],
                       "status": "closed" if solved else ("in_progress" if lst else "not_started"),
                       "attempts": len(lst), "firstTry": first, "firstTryPct": pct,
                       "passed": solved, "grade": config.grade_for(pct) if solved else None,
@@ -58,7 +60,7 @@ def _wo_profile(con, b, user_id: int, wo: dict) -> dict:
     passed = closed  # config.WO_PASS_RULE == "closed": зачёт = работа закрыта на 100 %
     return {"id": wo["id"], "no": wo["no"], "title": wo["title"],
             "status": "closed" if closed else ("in_progress" if run else "not_started"),
-            "solved": sum(1 for x in tasks if x["passed"]), "total": len(tasks),
+            "solved": sum(1 for x in tasks if x["passed"]), "total": len(tasks) or int(wo.get("perRun") or len(wo["tasks"])),
             "returns": st["returns"] if st else 0, "firstTryPct": ftp,
             "passed": passed, "grade": config.grade_for(ftp) if passed else None,
             "closedAt": run["closed_at"] if closed else None, "lectureId": wo.get("lectureId"), "tasks": tasks,

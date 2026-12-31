@@ -1,6 +1,7 @@
 {
  "$schema": "schema/bank.schema.json",
  "bankVersion": "2027.1-dev",
+ "tasksPerRun": 100,
  "chapters": [
   "chapter-1",
   "chapter-2",

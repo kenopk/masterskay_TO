@@ -15,7 +15,7 @@ import type {
 import { toScope } from "./types.ts";
 import { FLAG_VIEW_ORDER, placeLabel, whereLabel } from "../core/flags.ts";
 import type { JournalFlag } from "../core/flags.ts";
-import type { BankChapter, BankInstance, BankTask, DemoBank } from "./bank.ts";
+import type { BankChapter, BankInstance, BankTask, BankWorkOrder, DemoBank } from "./bank.ts";
 import { errorLabel, locateTask } from "./bank.ts";
 import { check, locate, zoneAt } from "../core/check.ts";
 import type { PhotoCtx, PinoutDetail, Zone } from "../core/check.ts";
@@ -24,13 +24,14 @@ import { hexBinText, taktText } from "../core/takt.ts";
 import { answerSig, shufflePayload } from "../core/shuffle.ts";
 import { loadMap, resolveMap, withGrading, NO_ORAL } from "../core/xlsx.ts";
 import type { JInfo, JOral, JournalMap, JournalModel, JStudent } from "../core/xlsx.ts";
-import { capHint, finalOf, labPct, loadGrading, oralText, totalText } from "../core/grading.ts";
+import { capHint, finalOf, labPct, loadGrading, oralText, pctToPoints, totalText } from "../core/grading.ts";
 import type { ChapterFinal } from "./types.ts";
 import { ENGINES12, answerText12, feedback12, okInfo12 } from "../core/check12.ts";   // раунд B 30.12 (§20)
 import type { Result12 } from "../core/check12.ts";
 import { isGroup } from "../core/group.ts";
 import { actCanon, actCode } from "../core/actcode.ts";
 import { choosePhoto } from "../core/photos.ts";
+import { pickTasks } from "../core/pick.ts";
 import { fmtMskAt } from "../core/msk.ts";
 import { nameProblem, normalizeName, passwordMessage, passwordProblems, tempPassword as policyTempPassword } from "../core/policy.ts";   // §24
 
@@ -82,7 +83,9 @@ export type ExamAttempt = {
   windowAt?: string;
 };
 /** §26: устный ответ по главе (как таблица oral_grade сервера) */
-export type OralRow = { userId: number; chapterId: string; enteredPct: number | null; noAnswer: boolean; comment: string | null; by: number; at: string };
+export type OralRow = { userId: number; chapterId: string; enteredPoints: number | null; noAnswer: boolean; comment: string | null; by: number; at: string;
+  /** до 31.12.2026 (вечер) — проценты 0..100; migrateOralPoints переводит в балл по порогам и оставляет прежний % здесь */ legacyPct?: number | null;
+  /** (старый формат хранилища) */ enteredPct?: number | null };
 /** §13.2: лимит времени (как таблица time_limit сервера): groupId или (groupId null + teacherId) — «для всех моих групп». */
 export type LimitRow = { groupId: number | null; teacherId: number | null; kind: "wo" | "exam"; target: string; minutes: number; by: number; at: string };
 export type ActRow = { id: number; examAttemptId: number; code: string; date: string };
@@ -567,9 +570,9 @@ export class DemoServer {
     const retake = this.retakeInfo(u, runs, lock);
     retake.available = retake.available && access.state === "open";
     return {
-      id: w.id, no: w.no, title: w.title, client: w.client, request: w.request, types: w.types, taskCount: w.tasks.length,
+      id: w.id, no: w.no, title: w.title, client: w.client, request: w.request, types: w.types, taskCount: this.perRun(w), bankCount: w.tasks.length,
       status: closed.length ? "closed" : open ? "in_progress" : "not_started",
-      correct: st?.correct ?? 0, total: st?.total ?? w.tasks.length, returns: st?.returns ?? 0,
+      correct: st?.correct ?? 0, total: st?.total ?? this.perRun(w), returns: st?.returns ?? 0,
       firstTryPct: first ? this.runState(first).firstTryPct : (st?.firstTryPct ?? null),
       closedAt: first?.closedAt ?? null, runId: cur?.id ?? null, lectureId: w.lectureId ?? null,
       draft: !!w.draft, access, retake, lock, pass: runs.length ? runs[runs.length - 1]!.pass ?? 1 : 0,
@@ -1009,6 +1012,28 @@ export class DemoServer {
     return r;
   }
 
+  /** §27: сколько заданий выдаётся за прохождение (bank.json → tasksPerRun, по умолчанию 100; не больше базы) */
+  perRun(w: BankWorkOrder): number { return w.perRun ?? w.tasks.length; }
+  /** §27: задания нового прохождения (core/pick.ts = server/pick.py): все обязательные, ≥ 70 % интерактивных, по участкам
+   *  лекции; сначала невиденные студентом задания, затем с невиденными фото. В работе ≤ perRun — все. */
+  private async runKeys(u: User, w: BankWorkOrder, pass: number, reopens: number): Promise<string[]> {
+    const keys = w.tasks.filter((k) => this.bank.tasks[k]);
+    const n = this.perRun(w);
+    if (keys.length <= n) return keys;
+    const seen = new Set(this.st.attempts.filter((a) => a.userId === u.id).map((a) => a.taskKey));
+    const pseen = new Set(this.st.photoSeen.filter((x) => x.userId === u.id).map((x) => x.photoId));
+    const stale = new Set<string>();
+    for (const k of keys) {
+      const pics = this.bank.tasks[k]!.instances.map((i) => this.photosOf(i)).filter((ps) => ps.length);
+      if (pics.length && !pics.some((ps) => ps.every((p) => !pseen.has(p)))) stale.add(k);
+    }
+    return pickTasks({ keys, meta: (k) => this.bank.tasks[k]!, n, seed: `pick|${u.id}|${w.id}|${pass}|${reopens}`, seen, stale });
+  }
+  /** §27: в прохождении ничего не начато (ни ответа, ни черновика, ни осмотра) */
+  private untouched(r: Run): boolean {
+    return !this.st.attempts.some((a) => a.runId === r.id && (a.answeredAt || a.draft != null || a.inspected.length));
+  }
+
   async startWorkOrder(woId: string): Promise<{ run: RunState }> {
     const u = this.sessionUser();
     const ch = this.bank.chapters.find((c) => c.workOrders.some((w) => w.id === woId));
@@ -1018,7 +1043,15 @@ export class DemoServer {
     this.requireOpen(u, ch);
     this.requireAccess(u, "wo", woId, w.no);   // §14.3
     const mine = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
-    const open = mine.find((r) => r.status === "in_progress");
+    let open = mine.find((r) => r.status === "in_progress");
+    let pass = 1;
+    if (open && open.items.length > this.perRun(w) && this.untouched(open)) {
+      // §27: прохождение со старым числом заданий (281, 340…), в котором ничего не начато, — в архив (ничего не удаляется),
+      // новое — на perRun заданий; начатые доводятся как есть
+      open.archived = true; pass = open.pass ?? 1;
+      this.st.audit.push({ at: this.iso(), who: u.id, what: "run_repick", n: open.items.length });
+      open = undefined;
+    }
     if (open) { await this.refreshUnanswered(open); return { run: this.runState(await this.live(open)) }; }  // §14.1а
     // §14.2: закрытую работу — итог; новое прохождение — только «Пройти заново»
     const last = mine.filter((r) => r.status === "closed").pop();
@@ -1026,7 +1059,7 @@ export class DemoServer {
     const v0 = await this.variant(u, ch.id);
     const k = (this.st.reopens ?? []).filter((x) => x.userId === u.id && x.woId === woId).length;
     const v = k ? 1 + ((v0 - 1 + 37 * k) % 100) : v0;   // §17: после «Открыть снова» — другой вариант (как возврат §6.5)
-    return { run: this.runState(await this.live(this.newRun(u, "train", ch.id, woId, w.tasks, v))) };
+    return { run: this.runState(await this.live(this.newRun(u, "train", ch.id, woId, await this.runKeys(u, w, pass, k), v, 0, pass))) };
   }
 
   /** §14.2: POST /work-orders/{id}/retake */
@@ -1047,7 +1080,8 @@ export class DemoServer {
     if (rt.used >= rt.limit) throw err(409, "conflict", `Пройти заново можно ${rt.limit} ${[2, 3, 4].includes(rt.limit % 10) && ![12, 13, 14].includes(rt.limit % 100) ? "раза" : "раз"} — попытки закончились`, { retake: rt });
     const v = await this.variant(u, ch.id);
     const pass = Math.max(...runs.map((r) => r.pass ?? 1)) + 1;
-    const r = this.newRun(u, "train", ch.id, woId, w.tasks, v, 0, pass);
+    const k = (this.st.reopens ?? []).filter((x) => x.userId === u.id && x.woId === woId).length;
+    const r = this.newRun(u, "train", ch.id, woId, await this.runKeys(u, w, pass, k), v, 0, pass);
     this.st.audit.push({ at: this.iso(), who: u.id, what: "wo_retake", n: pass });
     return { run: this.runState(await this.live(r)) };
   }
@@ -1670,8 +1704,8 @@ export class DemoServer {
       oral: (() => {   // §26: устный ответ — из третьей оценки главы
         const o = (this.st.orals ?? []).find((x) => x.userId === u.id && x.chapterId === ch.id);
         const q = this.oralQuestions(u, ch, r.items[0]?.variant ?? 0);
-        if (!o && ea.oralOk != null) return { questions: q, ok: ea.oralOk, comment: ea.oralComment, status: "legacy" as const, enteredPct: null };
-        return { questions: q, ok: o ? !o.noAnswer : null, comment: o?.comment ?? null, status: !o ? "none" as const : o.noAnswer ? "no_answer" as const : "graded" as const, enteredPct: o?.enteredPct ?? null };
+        if (!o && ea.oralOk != null) return { questions: q, ok: ea.oralOk, comment: ea.oralComment, status: "legacy" as const, enteredPoints: null };
+        return { questions: q, ok: o ? !o.noAnswer : null, comment: o?.comment ?? null, status: !o ? "none" as const : o.noAnswer ? "no_answer" as const : "graded" as const, enteredPoints: o?.enteredPoints ?? null };
       })(),
     };
   }
@@ -1888,7 +1922,8 @@ export class DemoServer {
           const cells: Record<string, Cell> = { wo: r.cells[sc.wo!] ?? { status: "not_started", firstTryPct: null, correct: 0, total: 0, flags: 0, closedAt: null } };
           for (const k of keys) cells[k] = cellOf(mine?.get(k) ?? []);
           const solved = keys.filter((k) => cells[k]!.status === "closed").length;
-          return { ...r, cells, progressPct: keys.length ? Math.round((100 * solved) / keys.length) : 0, ...(sc.task ? { task: statOf(mine?.get(sc.task) ?? []) } : {}) };
+          const den = sc.task ? keys.length : (cells.wo!.total || keys.length);   // §27: от выданных, а не от всей базы
+          return { ...r, cells, progressPct: den ? Math.min(100, Math.round((100 * solved) / den)) : 0, ...(sc.task ? { task: statOf(mine?.get(sc.task) ?? []) } : {}) };
         });
       }
     }
@@ -2048,7 +2083,7 @@ export class DemoServer {
     }
     const key = (s: string) => s.toLowerCase().replace(/ё/g, "е");
     return { title: "Оценочная ведомость — Мастерская КСиК", generatedAt: this.iso(), tzMin: 180, prCols: mp.prCols, labCols: mp.labCols,
-      weights: mp.weights, grade: mp.grade, gradeElse: mp.gradeElse, pr: rm.pr, lab: rm.lab, finalNos: rm.finalNos,
+      weights: mp.weights, grade: mp.grade, gradeElse: mp.gradeElse, oralMax: mp.oralMax, oralToPct: mp.oralToPct, pr: rm.pr, lab: rm.lab, finalNos: rm.finalNos,
       groups: [...groups.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
         .map(([name, st]) => ({ name, students: st.sort((a, b) => (key(a.name) < key(b.name) ? -1 : key(a.name) > key(b.name) ? 1 : 0)) })) };
   }
@@ -2101,22 +2136,25 @@ export class DemoServer {
     return act ? { valid: true, act: this.actView(act) } : { valid: false };
   }
   /** §26: устный ответ по главе — третья оценка (как teacher.set_oral сервера). */
-  async tSetOral(userId: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }): Promise<{ final: ChapterFinal; hint: string | null }> {
+  async tSetOral(userId: number, chapterId: string, body: { points: number | null; noAnswer?: boolean; comment?: string }): Promise<{ final: ChapterFinal; hint: string | null }> {
     const t = this.teacher();
     const u = this.studentOf(userId);
     const ch = this.chapterOf(chapterId);
-    const noAnswer = body?.noAnswer ?? false, pct = body?.pct ?? null;
+    const noAnswer = body?.noAnswer ?? false, points = body?.points ?? null;
+    const top = loadGrading(this.bank.grading).oral.max;
+    if (body && "pct" in (body as object)) throw err(400, "bad_request", "Устная оценка теперь балл от 0 до 5 (поле points)", { field: "points" });
     if (typeof noAnswer !== "boolean") throw err(400, "bad_request", "noAnswer — true или false", { field: "noAnswer" });
-    if (pct !== null && (typeof pct !== "number" || !Number.isInteger(pct) || pct < 0 || pct > 100)) throw err(400, "bad_request", "Устная оценка — целое число от 0 до 100 %", { field: "pct" });
+    if (points !== null && (typeof points !== "number" || !Number.isInteger(points) || points < 0 || points > top))
+      throw err(400, "bad_request", `Устная оценка — целый балл от 0 до ${top}`, { field: "points" });
     const comment = typeof body?.comment === "string" && body.comment.trim() ? body.comment.trim().slice(0, 500) : null;
     await this.settle([u.id]);
     const orals = (this.st.orals ??= []);
     const old = orals.find((o) => o.userId === u.id && o.chapterId === ch.id) ?? null;
     this.st.orals = orals.filter((o) => !(o.userId === u.id && o.chapterId === ch.id));
-    const next = noAnswer ? { enteredPct: null, noAnswer: true } : pct !== null ? { enteredPct: pct, noAnswer: false } : null;
+    const next = noAnswer ? { enteredPoints: null, noAnswer: true } : points !== null ? { enteredPoints: points, noAnswer: false } : null;
     if (next) this.st.orals.push({ userId: u.id, chapterId: ch.id, ...next, comment, by: t.id, at: this.iso() });
     const fin = this.finalFor(u, ch);
-    this.st.history.push({ userId: u.id, at: this.iso(), action: "oral_set", by: t.id, text: oralHistText(ch.no, next ? { pct: next.enteredPct, noAnswer: next.noAnswer } : null, fin.oral.countedPct) });
+    this.st.history.push({ userId: u.id, at: this.iso(), action: "oral_set", by: t.id, text: oralHistText(ch.no, next ? { points: next.enteredPoints, noAnswer: next.noAnswer } : null, fin.oral.countedPoints, top) });
     void old;
     return { final: fin, hint: capHint(fin) };
   }
@@ -2127,7 +2165,7 @@ export class DemoServer {
     const done = this.st.examAttempts.filter((e) => e.userId === u.id && e.chapterId === ch.id && e.result);
     const exam = done.length ? Math.max(...done.map((e) => Math.round(e.result!.scorePct))) : null;
     const o = (this.st.orals ?? []).find((x) => x.userId === u.id && x.chapterId === ch.id);
-    return finalOf(lab, exam, o ? { enteredPct: o.enteredPct, noAnswer: o.noAnswer, at: o.at, by: this.fio(o.by)?.split(" ").slice(0, 2).join(" ") ?? null, comment: o.comment } : null,
+    return finalOf(lab, exam, o ? { enteredPoints: o.enteredPoints, noAnswer: o.noAnswer, at: o.at, by: this.fio(o.by)?.split(" ").slice(0, 2).join(" ") ?? null, comment: o.comment } : null,
       loadGrading(this.bank.grading));
   }
   tResetRun(runId: number): { ok: true } {
@@ -2488,20 +2526,22 @@ export class DemoServer {
   private woProfile(u: User, w: BankChapter["workOrders"][number]): WorkOrderProfile {
     const run = this.baseRun(u, w.id);
     const st = run ? this.runState(run) : null;
-    const tasks = w.tasks.filter((k) => this.bank.tasks[k]).map((key) => {
+    // §27: задания этого прохождения с номерами, как их видел студент; не начата — пусто
+    const keys = run ? [...new Set(run.items.map((it) => it.taskKey))].filter((k) => this.bank.tasks[k]) : [];
+    const tasks = keys.map((key, i) => {
       const t = this.task(key);
       const atts = run ? this.st.attempts.filter((a) => a.runId === run.id && a.taskKey === key && a.answeredAt).sort((a, z) => a.id - z.id) : [];
       const ok = atts.filter((a) => a.result === "correct");
       const first = atts.length ? atts[0]!.result === "correct" : null;
       const pct = first == null ? null : first ? 100 : 0;
-      return { key, no: t.no, title: t.title, type: t.type, status: (ok.length ? "closed" : atts.length ? "in_progress" : "not_started") as WorkOrderCard["status"],
+      return { key, no: i + 1, title: t.title, type: t.type, status: (ok.length ? "closed" : atts.length ? "in_progress" : "not_started") as WorkOrderCard["status"],
         attempts: atts.length, firstTry: first, firstTryPct: pct, passed: ok.length > 0, grade: ok.length ? gradeFor(pct) : null,
         closedAt: ok[0]?.answeredAt ?? null, ...(t.mandatory ? { mandatory: true } : {}) };
     });
     const closed = run?.status === "closed";
     const ftp = st?.firstTryPct ?? null;
     return { id: w.id, no: w.no, title: w.title, status: closed ? "closed" : run ? "in_progress" : "not_started",
-      solved: tasks.filter((x) => x.passed).length, total: tasks.length, returns: st?.returns ?? 0, firstTryPct: ftp,
+      solved: tasks.filter((x) => x.passed).length, total: tasks.length || this.perRun(w), returns: st?.returns ?? 0, firstTryPct: ftp,
       passed: closed, grade: closed ? gradeFor(ftp) : null, closedAt: closed ? run!.closedAt : null, lectureId: w.lectureId ?? null, tasks,
       time: this.workTime(run) };
   }
@@ -2589,20 +2629,32 @@ export function pinoutFeedback(d: PinoutDetail, level: number, takt1?: string, k
 }
 
 /** §26: строка истории устного ответа (= teacher.oral_hist_text сервера). */
-export function oralHistText(chNo: number, to: { pct: number | null; noAnswer: boolean } | null, counted: number | null): string {
+export function oralHistText(chNo: number, to: { points: number | null; noAnswer: boolean } | null, counted: number | null, max = 5): string {
   const where = ` (глава ${chNo})`;
   if (!to) return `Устный ответ${where}: отметка снята — ждёт устного ответа`;
   if (to.noAnswer) return `Устный ответ${where}: не ответил — результаты главы аннулированы`;
-  let t = `Устный ответ${where}: ${to.pct} %`;
-  if (counted != null && to.pct != null && counted < to.pct) t += `, учтено ${String(counted).replace(".", ",")} % (не выше лаб и аттестации)`;
+  let t = `Устный ответ${where}: ${to.points} из ${max}`;
+  if (counted != null && to.points != null && counted < to.points) t += `, учтено ${counted} (не выше лаб и аттестации)`;
   return t;
+}
+/** §26.4: устные оценки хранилища демо до перехода на баллы (enteredPct 0..100) → балл по порогам (как миграция v10 сервера).
+ *  Прежний процент остаётся в legacyPct; история не переписывается (в ней прежние «90 %» — так и было). */
+export function migrateOralPoints(st: Store, bank: DemoBank): void {
+  const g = loadGrading(bank.grading);
+  for (const o of st.orals ?? []) {
+    if (o.enteredPct === undefined) continue;
+    o.legacyPct = o.enteredPct;
+    o.enteredPoints = o.noAnswer ? null : pctToPoints(g, o.enteredPct);
+    delete o.enteredPct;
+  }
 }
 /** §26: «Устно» ведомости по главам из final (= journal.oral_model сервера). */
 export function oralModel(parts0: { cid: string; no: number; title: string; fin: ChapterFinal }[]): JOral {
-  const parts = parts0.map(({ cid, no, title, fin }) => ({ chapter: cid, no, title: `Глава ${no}. ${title}`, status: fin.oral.status, enteredPct: fin.oral.enteredPct,
-    countedPct: fin.oral.countedPct, capped: fin.oral.capped, labPct: fin.labPct, examPct: fin.examPct, at: fin.oral.at, by: fin.oral.by }));
+  const parts = parts0.map(({ cid, no, title, fin }) => ({ chapter: cid, no, title: `Глава ${no}. ${title}`, status: fin.oral.status,
+    enteredPoints: fin.oral.enteredPoints, countedPoints: fin.oral.countedPoints, capped: fin.oral.capped, labPct: fin.labPct, examPct: fin.examPct,
+    labPoints: fin.oral.labPoints, examPoints: fin.oral.examPoints, at: fin.oral.at, by: fin.oral.by }));
   if (parts.some((p) => p.status === "no_answer")) return { score: null, text: NO_ORAL, parts };
   if (!parts.length || parts.some((p) => p.status !== "graded")) return { score: null, text: null, parts };
-  const v = parts.map((p) => p.countedPct!);
+  const v = parts.map((p) => p.countedPoints!);
   return { score: v.reduce((a, b) => a + b, 0) / v.length, text: null, parts };
 }

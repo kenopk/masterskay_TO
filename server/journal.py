@@ -9,9 +9,10 @@
 Лист на каждую группу (как файл заказчика на группу) + «Подробно» + «Соответствие».
 Столбцы листа группы: №, ФИО, Итого, Предварительная оценка, Билет (скрыт), ОЦЕНКА (скрыт), Финал, Устно, итого ПР,
 ПР №1…, итого ЛР, Лаб №1…, ВЕС ОЦЕНОК (ИТОГО, Лаб, Практ, Финал, Устно). Посещаемости нет (правка заказчика). §26 (31.12):
-Итого = (итого ПР·Практ + итого ЛР·Лаб + Финал·Финал + MIN(Устно, итого ЛР, Финал)·Устно) / ИТОГО — веса из
-server/grading.json (20 лабы / 30 аттестация / 50 устно, Практ 0); устно «не ответил» → Итого «аннулировано»,
-устного нет → «ждёт устного ответа».
+Итого = (итого ПР·Практ + итого ЛР·Лаб + Финал·Финал + %(MIN(Устно, балл(итого ЛР), балл(Финал)))·Устно) / ИТОГО — веса
+из server/grading.json (20 лабы / 30 аттестация / 50 устно, Практ 0); §26.4: «Устно» — балл 0–5, балл(…) — процент по
+порогам оценки (85 → 5, 75 → 4, 50 → 3, иначе 2), %(…) — перевод балла в итог (oral.toPct: 5 → 100 %, 4 → 80 %, …);
+устно «не ответил» → Итого «аннулировано», устного нет → «ждёт устного ответа».
 Дата и время закрытия, попытки и последняя попытка — примечание (comment) к ячейке оценки.
 """
 from __future__ import annotations
@@ -85,6 +86,30 @@ def grade_of(m: dict, c: float) -> str:
     return str(m["gradeElse"])
 
 
+def pts_of(m: dict, c: float) -> int:
+    """§26.4: процент → балл по порогам оценки (как grading.points_of); оценка не числом → 0."""
+    try:
+        return int(grade_of(m, c))
+    except ValueError:
+        return 0
+
+
+def oral_scale(m: dict) -> list[list]:
+    """§26.4: перевод устного балла в % — по возрастанию балла, с 0 → 0 %, если в настройках нет строки для 0."""
+    sc = sorted(([int(p), v] for p, v in m.get("oralToPct") or [[5, 100], [4, 80], [3, 60], [2, 40], [1, 20], [0, 0]]),
+                key=lambda x: x[0])
+    return sc if sc and sc[0][0] <= 0 else [[0, 0]] + sc
+
+
+def oral_to_pct(m: dict, pts: float) -> float:
+    """LOOKUP(балл, баллы, проценты) — наибольшая строка не выше балла (как формула листа и grading.oral_pct)."""
+    v = 0
+    for p, pct in oral_scale(m):
+        if pts >= p:
+            v = pct
+    return v
+
+
 def cell_comment(m: dict, slot: dict, info: dict) -> str | None:
     tz = m["tzMin"]
     if not info or (info.get("status") == "not_started" and not info.get("answers")):
@@ -123,6 +148,10 @@ def flag_lines(slot: dict, flags: list) -> list[str]:
     return out
 
 
+def pct_or_dash(x) -> str:
+    return "—" if x is None else f"{pctx(x)} %"
+
+
 def oral_comment(m: dict, info: dict) -> str | None:
     """§26: примечание к «Устно» — по главам: введено/учтено, «не ответил», когда и кто поставил."""
     parts = (info or {}).get("parts") or []
@@ -135,11 +164,13 @@ def oral_comment(m: dict, info: dict) -> str | None:
         if p.get("status") == "no_answer":
             out.append(head + "не ответил — результаты главы аннулированы" + when)
         elif p.get("status") == "graded":
+            mx = m.get("oralMax", 5)
             if p.get("capped"):
-                out.append(head + f"введено {pctx(p['enteredPct'])} %, учтено {pctx(p['countedPct'])} % (не выше меньшей из "
-                           f"лаб {pctx(p['labPct'])} % и аттестации {pctx(p['examPct'])} %)" + when)
+                out.append(head + f"введено {p['enteredPoints']} из {mx}, учтено {p['countedPoints']} (не выше меньшей из "
+                           f"оценок: лабы {p['labPoints']} ({pct_or_dash(p['labPct'])}), аттестация {p['examPoints']} "
+                           f"({pct_or_dash(p['examPct'])}))" + when)
             else:
-                out.append(head + f"{pctx(p['countedPct'])} %" + when)
+                out.append(head + f"{p['countedPoints']} из {mx}" + when)
         else:
             out.append(head + WAIT_ORAL)
     return "\n".join(out)
@@ -218,6 +249,16 @@ def row(r: int, cells: list[str], ht: float | None = None) -> str:
     return f'<row r="{r}"{h}>{"".join(cells)}</row>'
 
 
+def pts_f(m: dict, x: str) -> str:
+    """§26.4: формула «процент → балл» по порогам: IF(x>=85,5,IF(x>=75,4,IF(x>=50,3,2)))."""
+    def n(gr) -> str:
+        try:
+            return str(int(gr))
+        except ValueError:
+            return "0"
+    return "".join(f"IF({x}>={th},{n(gr)}," for th, gr in m["grade"]) + n(m["gradeElse"]) + ")" * len(m["grade"])
+
+
 def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]:
     """Лист группы. Возвращает XML листа и примечания [(ref, row0, col0, text)]."""
     L = layout(m)
@@ -280,14 +321,17 @@ def group_sheet(m: dict, g: dict) -> tuple[str, list[tuple[str, int, int, str]]]
         elif oral.get("score") is None:
             c_v = WAIT_ORAL
         else:
-            c_v = 0 if wsum == 0 else (h_v * w["pr"] + lr_v * w["lab"] + g_v * w["final"]
-                                       + min(oral["score"], lr_v, g_v) * w["oral"]) / wsum
+            o_pct = oral_to_pct(m, max(0, min(oral["score"], pts_of(m, lr_v), pts_of(m, g_v))))
+            c_v = 0 if wsum == 0 else (h_v * w["pr"] + lr_v * w["lab"] + g_v * w["final"] + o_pct * w["oral"]) / wsum
         cells.append(c_f(f"A{r}", f"ROW(A{r - 2})", r - 2, S_NO))
         cells.append(c_str(f"B{r}", st["name"], S_FIO) if st else c_empty(f"B{r}", S_FIO))
         if st:
+            sc = oral_scale(m)
+            o_f = (f"LOOKUP(MAX(0,MIN(H{r},{pts_f(m, f'{col(lrt)}{r}')},{pts_f(m, f'N(G{r})')})),"
+                   "{" + ",".join(str(p) for p, _ in sc) + "},{" + ",".join(num(v) for _, v in sc) + "})")
             cells.append(c_f(f"C{r}", f'IF(H{r}="{NO_ORAL}","{ANNULLED}",IF(H{r}="","{WAIT_ORAL}",IF(${col(W0)}$3=0,0,'
                                       f"(I{r}*${col(W0 + 2)}$3+{col(lrt)}{r}*${col(W0 + 1)}$3+G{r}*${col(W0 + 3)}$3"
-                                      f"+MIN(H{r},{col(lrt)}{r},N(G{r}))*${col(W0 + 4)}$3)/${col(W0)}$3)))", c_v, S_TOTAL,
+                                      f"+{o_f}*${col(W0 + 4)}$3)/${col(W0)}$3)))", c_v, S_TOTAL,
                              text=isinstance(c_v, str)))
             gf = (f"IF(ISNUMBER(C{r})," + "".join(f'IF(C{r}>={th},"{gr}",' for th, gr in m["grade"]) + f'"{m["gradeElse"]}"'
                   + ")" * len(m["grade"]) + ',"")')
@@ -435,9 +479,9 @@ def detail_body(m: dict) -> list[list]:
             for p in (st.get("oral") or {}).get("parts") or []:   # §26
                 stt = p.get("status")
                 out.append([st["name"], g["name"], "Устно", f"Устный ответ, глава {p['no']}", p.get("title", ""),
-                            p.get("countedPct") if stt == "graded" else None,
+                            p.get("countedPoints") if stt == "graded" else None,
                             ("аннулировано: не ответил" if stt == "no_answer" else
-                             (f"учтено (введено {pctx(p['enteredPct'])})" if p.get("capped") else "учтено") if stt == "graded"
+                             (f"балл учтён (введено {p['enteredPoints']})" if p.get("capped") else "балл учтён") if stt == "graded"
                              else WAIT_ORAL), dt(p.get("at"), m["tzMin"]), "", "", "", None, ""])
     return out
 
@@ -466,8 +510,11 @@ def map_notes(m: dict) -> list[str]:
         f"Итого = (итого ПР × Практ + итого ЛР × Лаб + Финал × Финал + Устно × Устно) / ИТОГО. Веса: Лаб {w['lab']}, Практ {w['pr']}, "
         f"Финал (аттестация) {w['final']}, Устно {w['oral']} → доли: ЛР {pct(w['lab'])} %, ПР {pct(w['pr'])} %, Финал {pct(w['final'])} %, "
         f"Устно {pct(w['oral'])} %. Веса меняются в строке 3 справа («ВЕС ОЦЕНОК»); в игре — server/grading.json.",
-        f"Устно учитывается не выше меньшей из оценок «итого ЛР» и «Финал» (формула MIN). «{NO_ORAL}» — Итого «{ANNULLED}» "
-        f"(результаты не удалены); пусто — «{WAIT_ORAL}». Примечание к «Устно»: введено и учтено, когда и кто поставил.",
+        f"Устно — балл от 0 до {m.get('oralMax', 5)}. Учитывается не выше меньшей из оценок «итого ЛР» и «Финал», переведённых "
+        f"в балл по порогам оценки (формула MIN). В Итого балл идёт процентом: "
+        + ", ".join(f"{p} → {num(v)} %" for p, v in sorted(oral_scale(m), key=lambda x: -x[0])) + " (формула LOOKUP). "
+        f"«{NO_ORAL}» — Итого «{ANNULLED}» (результаты не удалены); пусто — «{WAIT_ORAL}». "
+        "Примечание к «Устно»: введено и учтено, когда и кто поставил.",
         f"Предварительная оценка: {th}, иначе «{m['gradeElse']}» (как в образце).",
         "Оценка за работу (0–100) — % заданий, решённых с первой попытки, когда работа закрыта; не закрыта или не начата — 0 (как «не сдано» в образце). "
         "Итого ПР / итого ЛР — среднее по столбцам, где стоит работа игры. Финал — % аттестации главы.",
@@ -596,8 +643,10 @@ def load_map(path: str | None = None) -> dict:
 def with_grading(m: dict, g: dict) -> dict:
     """§26: веса и пороги ведомости — из server/grading.json (единственное место): Лаб, Финал = аттестация, Устно; Практ 0."""
     w = g["weights"]
+    o = g.get("oral") or {}
     return {**m, "weights": {"lab": w["lab"], "pr": 0, "final": w["exam"], "oral": w["oral"]},
-            "grade": g["grade"], "gradeElse": g["gradeElse"]}
+            "grade": g["grade"], "gradeElse": g["gradeElse"], "oralMax": o.get("max", 5),
+            "oralToPct": o.get("toPct") or [[5, 100], [4, 80], [3, 60], [2, 40], [1, 20], [0, 0]]}
 
 
 def resolve_map(mp: dict, chapters: list[dict]) -> dict:
@@ -628,14 +677,16 @@ def oral_model(final_ids: list[str], ch_by: dict, fins: dict) -> dict:
         f = fins.get(cid)
         o = (f or {}).get("oral") or {}
         parts.append({"chapter": cid, "no": ch_by[cid]["no"], "title": f"Глава {ch_by[cid]['no']}. {ch_by[cid]['title']}",
-                      "status": o.get("status") or "none", "enteredPct": o.get("enteredPct"), "countedPct": o.get("countedPct"),
-                      "capped": bool(o.get("capped")), "labPct": (f or {}).get("labPct"), "examPct": (f or {}).get("examPct"),
+                      "status": o.get("status") or "none", "enteredPoints": o.get("enteredPoints"),
+                      "countedPoints": o.get("countedPoints"), "capped": bool(o.get("capped")),
+                      "labPct": (f or {}).get("labPct"), "examPct": (f or {}).get("examPct"),
+                      "labPoints": o.get("labPoints"), "examPoints": o.get("examPoints"),
                       "at": o.get("at"), "by": o.get("by")})
     if any(p["status"] == "no_answer" for p in parts):
         return {"score": None, "text": NO_ORAL, "parts": parts}
     if not parts or any(p["status"] != "graded" for p in parts):
         return {"score": None, "text": None, "parts": parts}
-    vals = [p["countedPct"] for p in parts]
+    vals = [p["countedPoints"] for p in parts]
     return {"score": sum(vals) / len(vals), "text": None, "parts": parts}
 
 
@@ -698,7 +749,8 @@ def build_model(con, chapters: list[dict], mp: dict, students: list[dict], tz_mi
         groups.setdefault(s["group"], []).append(out)
     return {"title": "Оценочная ведомость — Мастерская КСиК", "generatedAt": now_iso, "tzMin": tz_min,
             "prCols": mp["prCols"], "labCols": mp["labCols"], "weights": mp["weights"], "grade": mp["grade"],
-            "gradeElse": mp["gradeElse"], "pr": rm["pr"], "lab": rm["lab"], "finalNos": rm["finalNos"],
+            "gradeElse": mp["gradeElse"], "oralMax": mp.get("oralMax", 5), "oralToPct": mp.get("oralToPct"),
+            "pr": rm["pr"], "lab": rm["lab"], "finalNos": rm["finalNos"],
             "groups": [{"name": g, "students": sorted(v, key=lambda x: _sort_key(x["name"]))}
                        for g, v in sorted(groups.items(), key=lambda kv: kv[0])]}
 

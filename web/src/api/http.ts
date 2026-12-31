@@ -107,7 +107,7 @@ export class HttpApi implements Api {
   tResetLink(u: number) { return this.req<Awaited<ReturnType<Api["tResetLink"]>>>("POST", `/t/students/${u}/reset-link`); }
   tSecurityLog(group: number | "all", days = 7) { return this.req<Awaited<ReturnType<Api["tSecurityLog"]>>>("GET", `/t/security-log${this.q({ group: String(group), days: String(days) })}`); }
   tActCheck(code: string) { return this.req<Awaited<ReturnType<Api["tActCheck"]>>>("GET", `/t/acts/check/${encodeURIComponent(code)}`); }
-  tSetOral(u: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }) {
+  tSetOral(u: number, chapterId: string, body: { points: number | null; noAnswer?: boolean; comment?: string }) {
     return this.req<Awaited<ReturnType<Api["tSetOral"]>>>("PUT", `/t/students/${u}/oral`, { chapterId, ...body });
   }
   tResetRun(runId: number) { return this.req<{ ok: true }>("POST", `/t/runs/${runId}/reset`); }

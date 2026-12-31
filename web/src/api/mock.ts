@@ -5,7 +5,7 @@ import { ApiError } from "./types.ts";
 import type { Action, Api, BehaviorEvent, CaptchaProof, Challenge, Grade, Me, RegisterBody, Response, ScheduleChange, Scope, StudentPatch } from "./types.ts";
 import { DemoCaptcha } from "./mock-captcha.ts";
 import type { DemoBank } from "./bank.ts";
-import { DemoServer, applyMerges, checkNewPassword, compactStore, emptyStore, expandStore, pwCheck, pwHash, reconcileRuns } from "./mock-server.ts";
+import { DemoServer, applyMerges, checkNewPassword, compactStore, emptyStore, expandStore, migrateOralPoints, pwCheck, pwHash, reconcileRuns } from "./mock-server.ts";
 import type { Store } from "./mock-server.ts";
 import { seedDemo, DEMO_STUDENT, DEMO_TEACHER, LEGACY_DEMO_PASSWORDS } from "./mock-seed.ts";
 import { ensureCommonPasswords, setCommonPasswords } from "../core/policy.ts";
@@ -70,11 +70,15 @@ export class MockApi implements Api {
       let st = this.load();
       if (!st) {
         st = emptyStore();
+        // §27: в новом хранилище переносить нечего — слияния текущего банка считаем применёнными (иначе выданные
+        // по 100 заданий прохождения сида выглядели бы «прохождениями прежнего банка» и уходили бы в архив)
+        st.merges = bank.chapters.flatMap((c) => (c.merge ? [c.merge.id] : []));
         if (this.seed) await seedDemo(st, bank, this.now());
         else st.seeded = true;
       }
       applyMerges(st, bank, this.now());   // правка 30.12 (§23.1): работы главы слиты — прежние прохождения в архив, вход не ломается
       reconcileRuns(st, bank, this.now()); // §24: ссылки на исчезнувшие задания — по карте переноса или тихо в архив
+      migrateOralPoints(st, bank);         // §26.4: устные оценки 0..100 % → балл 0..5 по порогам (как миграция v10 сервера)
       const srv = new DemoServer(st, bank, this.now);
       try {
         return await fn(srv);
@@ -183,7 +187,7 @@ export class MockApi implements Api {
   resetInfo(token: string) { return this.exec((s) => s.resetInfo(token)); }
   resetPassword(token: string, newPassword: string) { return this.exec((s) => s.resetPassword(token, newPassword)); }
   tActCheck(code: string) { return this.exec((s) => s.tActCheck(code)); }
-  tSetOral(u: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }) { return this.exec((s) => s.tSetOral(u, chapterId, body)); }
+  tSetOral(u: number, chapterId: string, body: { points: number | null; noAnswer?: boolean; comment?: string }) { return this.exec((s) => s.tSetOral(u, chapterId, body)); }
   tResetRun(runId: number) { return this.exec((s) => s.tResetRun(runId)); }
   tReopen(woId: string, target: ({ ids: number[] } | { groupId: number }) & { reason?: string }) { return this.exec((s) => s.tReopen(woId, target)); }
   tReopenLog(group: number | "all", chapterId: string) { return this.exec((s) => s.tReopenLog(group, chapterId)); }

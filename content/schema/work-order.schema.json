@@ -12,6 +12,7 @@
   "title": {"type": "string"},
   "client": {"type": "string"},
   "request": {"type": "string"},
+  "perRun": {"type": "integer", "minimum": 1, "description": "§27: заданий за прохождение у этой работы (иначе tasksPerRun из bank.json, по умолчанию 100)"},
   "tasks": {"type": "array", "items": {"$ref": "task.schema.json"}, "minItems": 1}
  },
  "additionalProperties": false

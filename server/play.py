@@ -15,7 +15,7 @@ import re
 from datetime import timedelta
 
 from . import bank as bankmod
-from . import checks, config, flags, guard, locks, photos, schedule, settings, timing
+from . import checks, config, flags, guard, locks, photos, pick, schedule, settings, timing
 from . import checks12  # раунд B 30.12: движки работы 1.2
 from .auth import audit, require_user
 from .core import ApiError, Request, bad, canon, dumps, forbidden, iso, ms_between, not_found, now, parse_iso
@@ -161,10 +161,11 @@ def wo_card(con, b, user_id: int, wo: dict) -> dict:
     rt = retake_info(con, user, runs, lock)
     rt["available"] = rt["available"] and acc["state"] == "open"
     return {"id": wo["id"], "no": wo["no"], "title": wo["title"], "client": wo["client"], "request": wo["request"],
-            "types": wo["types"], "taskCount": len(wo["tasks"]),
+            "types": wo["types"], "taskCount": per_run(wo),   # §27: выдаётся за прохождение (база — bankCount)
+            "bankCount": len(wo["tasks"]),
             **({"mandatoryCount": len(wo["mandatory"])} if wo.get("mandatory") else {}),   # правка 30.12
             "status": p["status"] if p else "not_started", "correct": p["correct"] if p else 0,
-            "total": len(wo["tasks"]), "returns": p["returns"] if p else 0,
+            "total": p["total"] if p and p["total"] else per_run(wo), "returns": p["returns"] if p else 0,
             "firstTryPct": (round(p["first_try_pct"]) if p and p["first_try_pct"] is not None else None),
             "closedAt": p["closed_at"] if p else None,
             "lectureId": wo.get("lectureId"),   # §12.4: работа N.M ↔ лекция N.M (кнопка «Лекция» в работе)
@@ -300,6 +301,37 @@ def _new_run(con, b, user, mode: str, chapter_id: str, wo_id: str | None, varian
     return rid
 
 
+# ---------- правка 31.12 (§27): 100 заданий за прохождение ----------
+def per_run(wo: dict) -> int:
+    return int(wo.get("perRun") or len(wo["tasks"]))
+
+
+def run_keys(con, b, user, wo: dict, pass_no: int, reopens: int) -> list[str]:
+    """Задания нового прохождения (server/pick.py): все обязательные, ≥ 70 % интерактивных, по участкам лекции,
+    сначала невиденные студентом задания и задания с невиденными фото. В работе ≤ perRun заданий — все."""
+    keys = [k for k in wo["tasks"] if k in b.tasks]
+    n = per_run(wo)
+    if len(keys) <= n:
+        return keys
+    seen = {r[0] for r in con.execute("SELECT DISTINCT task_key FROM attempt WHERE user_id = ?", (user["id"],))}
+    pseen = photos.seen_map(con, user["id"])
+    stale = set()
+    for k in keys:
+        pics = [b.photos_of(b.items[(k, i)]) for i in b.instances.get(k, [])]
+        pics = [ps for ps in pics if ps]
+        if pics and not any(all(p not in pseen for p in ps) for ps in pics):
+            stale.add(k)
+    return pick.pick(keys, b.tasks, n, f"pick|{user['id']}|{wo['id']}|{pass_no}|{reopens}", seen, stale)
+
+
+def _untouched(con, run) -> bool:
+    """В прохождении ничего не начато: ни ответа, ни черновика, ни осмотра (его можно тихо заменить)."""
+    return not con.execute("SELECT 1 FROM attempt a LEFT JOIN answer_draft d ON d.attempt_id = a.id WHERE a.run_id = ? "
+                           "AND (a.answered_at IS NOT NULL OR d.attempt_id IS NOT NULL "
+                           "OR (a.inspected_json IS NOT NULL AND a.inspected_json NOT IN ('', '[]'))) "
+                           "LIMIT 1", (run["id"],)).fetchone()
+
+
 def start_work_order(req: Request):
     u = require_user(req)
     con = req.con
@@ -316,11 +348,20 @@ def start_work_order(req: Request):
     if not r:  # §14.2: работа уже закрыта — отдаём закрытое прохождение (итог), новое — только «Пройти заново»
         r = con.execute("SELECT * FROM run WHERE user_id = ? AND work_order_id = ? AND mode = 'train' AND archived = 0 "
                         "AND status = 'closed' ORDER BY id DESC LIMIT 1", (u["id"], wo["id"])).fetchone()
+    if r and r["status"] == "in_progress" and len(slot_keys(_queue(con, r["id"]))) > per_run(wo) and _untouched(con, r):
+        # §27: прохождение со старым числом заданий (281, 340…), в котором ещё ничего не начато, — тихо в архив
+        # (ничего не удаляется) и новое на perRun заданий; начатые доводятся как есть
+        con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
+        audit(con, u["id"], "run_repick", f"run:{r['id']}", {"workOrder": wo["id"], "was": len(slot_keys(_queue(con, r["id"])))})
+        pass_no = r["pass_no"]
+        r = None
+    else:
+        pass_no = 1
     if not r:
         v = bankmod.student_variant(con, u, ch["id"])
         k = con.execute("SELECT COUNT(*) FROM wo_reopen WHERE user_id = ? AND wo_id = ?", (u["id"], wo["id"])).fetchone()[0]
         v = locks.shifted_variant(v, k)   # §17: после «Открыть снова» — другой вариант
-        rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, wo["tasks"])
+        rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, run_keys(con, b, u, wo, pass_no, k), pass_no=pass_no)
         r = con.execute("SELECT * FROM run WHERE id = ?", (rid,)).fetchone()
         recompute_progress(con, u["id"], wo["id"])
     else:
@@ -356,7 +397,8 @@ def retake_work_order(req: Request):
                        retake=rt)
     v = bankmod.student_variant(con, u, ch["id"])
     pass_no = max(r["pass_no"] for r in runs) + 1
-    rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, wo["tasks"], pass_no=pass_no)
+    k = con.execute("SELECT COUNT(*) FROM wo_reopen WHERE user_id = ? AND wo_id = ?", (u["id"], wo["id"])).fetchone()[0]
+    rid = _new_run(con, b, u, "train", ch["id"], wo["id"], v, run_keys(con, b, u, wo, pass_no, k), pass_no=pass_no)
     audit(con, u["id"], "wo_retake", f"run:{rid}", {"workOrder": wo["id"], "pass": pass_no})
     r = _live_run(con, con.execute("SELECT * FROM run WHERE id = ?", (rid,)).fetchone())
     return 200, {"run": run_state(con, r)}
@@ -1509,11 +1551,11 @@ def _act_oral(con, b, run, ch: dict, ea) -> dict:
     o = grading.oral_row(con, ea["user_id"], ch["id"])
     if o is None and ea["oral_ok"] is not None:   # отметка «защита акта» до 31.12.2026 (без процента)
         return {"questions": oral_questions(con, b, run, ch), "ok": bool(ea["oral_ok"]), "comment": ea["oral_comment"],
-                "status": "legacy", "enteredPct": None}
+                "status": "legacy", "enteredPoints": None}
     return {"questions": oral_questions(con, b, run, ch),
             "ok": None if o is None else (not o["noAnswer"]), "comment": o["comment"] if o else None,
             "status": "none" if o is None else ("no_answer" if o["noAnswer"] else "graded"),
-            "enteredPct": o["enteredPct"] if o else None}
+            "enteredPoints": o["enteredPoints"] if o else None}
 
 
 def act_get(req: Request):

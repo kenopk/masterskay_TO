@@ -68,7 +68,8 @@ export type Coincidence = { taskKey: string; label: string; group: string; answe
 export type WoPass = { no: number; status: "in_progress" | "closed"; startedAt: string; closedAt: string | null; firstTryPct: number | null };
 export type WorkOrderCard = {
   id: string; no: string; title: string; client: string; request: string; types: string[];
-  taskCount: number; status: WoStatus; correct: number; total: number; returns: number; firstTryPct: number | null;
+  /** §27: taskCount — заданий за прохождение (perRun, обычно 100); bankCount — заданий в базе работы */
+  taskCount: number; bankCount?: number; status: WoStatus; correct: number; total: number; returns: number; firstTryPct: number | null;
   /** правка 30.12: сколько в работе обязательных вопросов */
   mandatoryCount?: number;
   /** §11.3: дата и время закрытия работы */
@@ -248,13 +249,17 @@ export type Act = {
   id: number; code: string; student: Name; group: string; chapter: string; date: string; variant: number; scorePct: number;
   workOrders: { no: string; title: string; firstTryPct: number | null }[];
   /** §26: устный ответ — из третьей оценки (status none|graded|no_answer; legacy — отметка «защита» до 31.12) */
-  oral: { questions: string[]; ok: boolean | null; comment: string | null; status?: "none" | "graded" | "no_answer" | "legacy"; enteredPct?: number | null };
+  oral: { questions: string[]; ok: boolean | null; comment: string | null; status?: "none" | "graded" | "no_answer" | "legacy"; enteredPoints?: number | null };
 };
 /** §26: итог главы — 20 % лабы + 30 % аттестация + 50 % устно (веса — server/grading.json). */
-export type OralGrade = { status: "none" | "graded" | "no_answer"; enteredPct: number | null; countedPct: number | null;
-  /** не выше меньшей из лаб и аттестации */ capPct: number; capped: boolean; at: string | null; by: string | null; comment: string | null };
+/** Устная оценка — балл 0..max (5), учтённый — не выше меньшей из оценок за лабы и аттестацию в баллах; countedPct — что идёт в итог (oral.toPct). */
+export type OralGrade = { status: "none" | "graded" | "no_answer"; enteredPoints: number | null; countedPoints: number | null;
+  /** не выше меньшей из лаб и аттестации, в баллах */ capPoints: number; labPoints: number; examPoints: number; max: number;
+  countedPct: number | null; capped: boolean; at: string | null; by: string | null; comment: string | null };
 export type ChapterFinal = { weights: { lab: number; exam: number; oral: number }; labPct: number | null; examPct: number | null; oral: OralGrade;
-  status: "waiting_oral" | "annulled" | "ready"; totalPct: number | null; grade: string | null };
+  status: "waiting_oral" | "annulled" | "ready"; totalPct: number | null; grade: string | null;
+  /** §26.4: пороги оценки и перевод устного балла (server/grading.json) — для «Как считается итог» */
+  rules?: { grade: [number, string][]; gradeElse: string; oral: { max: number; toPct: [number, number][] } } };
 
 // преподаватель (§4.4)
 export type StudentRef = { id: number; login: string; name: Name; variant: number;
@@ -359,7 +364,8 @@ export type StudentAccount = {
 export type StudentPatch = { last?: string; first?: string; middle?: string | null; group?: string; login?: string; blocked?: boolean };
 export type Grade = 2 | 3 | 4 | 5;
 export type GradeRules = { thresholds: { minPct: number; grade: Grade }[]; minGrade: number; woPass: string; admitPct: number; chapterGrade: string;
-  /** §26: веса итога и пороги (server/grading.json) */ final?: { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string } };
+  /** §26: веса итога, пороги и перевод устного балла (server/grading.json) */ final?: { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string;
+    oral?: { max: number; toPct: [number, number][] } } };
 export type TaskProfile = { key: string; no: number; title: string; type: TaskType; status: WoStatus; attempts: number;
   firstTry: boolean | null; firstTryPct: number | null; passed: boolean; grade: Grade | null; closedAt: string | null;
   /** правка 30.12: обязательный вопрос */
@@ -549,7 +555,7 @@ export interface Api {
   tResetPassword(userId: number): Promise<ResetLink>;
   tActCheck(code: string): Promise<{ valid: boolean; act?: Act }>;
   /** §26: устный ответ по главе — pct 0..100, noAnswer (аннулирует результаты главы), pct null без noAnswer — снять */
-  tSetOral(userId: number, chapterId: string, body: { pct: number | null; noAnswer?: boolean; comment?: string }): Promise<{ final: ChapterFinal; hint: string | null }>;
+  tSetOral(userId: number, chapterId: string, body: { points: number | null; noAnswer?: boolean; comment?: string }): Promise<{ final: ChapterFinal; hint: string | null }>;
   tResetRun(runId: number): Promise<{ ok: true }>;
   /** §17: «Открыть снова» закрытую (≥ 80 %) работу — студентам по id или всей группе */
   tReopen(woId: string, target: ({ ids: number[] } | { groupId: number }) & { reason?: string }): Promise<{ reopened: number; skipped: number; ids: number[] }>;

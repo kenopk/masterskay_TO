@@ -178,14 +178,15 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       const { result } = await srv.attestationFinish(exam.id);
       // §26: устный ответ — третья оценка: часть ответила (у некоторых введённое выше лаб/аттестации — учтено меньше),
       // один «не ответил» (итог аннулирован), остальные ждут устного ответа
-      // по порядку сдавших: 1-й — 95 % (выше лаб — учтено меньше), 2-й — 70 %, 3-й — «не ответил», дальше: 4-й ждёт, 5-й — 80 %…
+      // §26.4: балл 0..5. По порядку сдавших: 1-й — 5 (выше лаб — учтено меньше), 2-й — 4 (не сдал аттестацию — 2), 3-й — «не ответил»,
+      // дальше: 4-й ждёт, 5-й — 3…
       const n = examNo++ % 5;
-      const oral = n === 2 ? { enteredPct: null, noAnswer: true } : n === 0 ? { enteredPct: 95, noAnswer: false } : n === 1 ? { enteredPct: result.passed ? 70 : 40, noAnswer: false }
-        : n === 4 ? { enteredPct: 80, noAnswer: false } : null;
+      const oral = n === 2 ? { enteredPoints: null, noAnswer: true } : n === 0 ? { enteredPoints: 5, noAnswer: false } : n === 1 ? { enteredPoints: result.passed ? 4 : 2, noAnswer: false }
+        : n === 4 ? { enteredPoints: 3, noAnswer: false } : null;
       if (oral) {
         const at = new Date(Math.min(clock + 86400_000, realNow.getTime() - 3600_000)).toISOString();
         (st.orals ??= []).push({ userId: u.id, chapterId: ch.id, ...oral, comment: oral.noAnswer ? "не пришёл на устный ответ" : null, by: teacher.id, at });
-        st.history.push({ userId: u.id, at, action: "oral_set", by: teacher.id, text: oralHistText(ch.no, { pct: oral.enteredPct, noAnswer: oral.noAnswer }, null) });
+        st.history.push({ userId: u.id, at, action: "oral_set", by: teacher.id, text: oralHistText(ch.no, { points: oral.enteredPoints, noAnswer: oral.noAnswer }, null) });
       }
     }
     // §25: флаги с местом (прохождение · номер задания, как у студента) — по попыткам этого студента, без rnd()
@@ -249,16 +250,22 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
   const moved = (k: string) => ch.merge?.tasks[k] ?? k;
   const keys0 = ["t5", "t7", "t8"].map((t) => moved(`ch1/wo-1.2/${t}`));
   const w12 = wos.find((w) => keys0.some((k) => w.tasks.includes(k)));
-  const keys = w12 ? keys0.filter((k) => w12.tasks.includes(k) && bank.tasks[k]?.engine === "choice") : [];
-  if (pair && w12 && keys.length) {
+  const plain = (k: string) => bank.tasks[k]?.engine === "choice" && !bank.tasks[k]?.mandatory && !bank.tasks[k]?.instances.some((x) => x.photo);
+  if (pair && w12 && keys0.some((k) => w12.tasks.includes(k) && plain(k))) {
     clock = realNow.getTime() - 2 * 86400_000;
     for (const u of pair) u.variants[ch.id] = 7;
-    for (const u of pair) {
+    // §27: у каждого своя выборка из 100 заданий — берём задания без фото, выданные обоим (сначала прежние t5, t7, t8)
+    const runs: number[] = [];
+    for (const u of pair) { st.session = u.id; runs.push((await srv.startWorkOrder(w12.id)).run.id); }
+    const itemsOf = (id: number) => st.runs.find((r) => r.id === id)?.items.map((it) => it.taskKey) ?? [];
+    const both = itemsOf(runs[0]!).filter((k) => plain(k) && itemsOf(runs[1]!).includes(k));
+    const keys = [...keys0.filter((k) => both.includes(k)), ...both.filter((k) => !keys0.includes(k))].slice(0, 3);
+    for (const [j, u] of pair.entries()) {
       st.session = u.id;
-      const { run } = await srv.startWorkOrder(w12.id);
+      const run = { id: runs[j]! };
       for (const k of keys) {
         clock += 70_000;
-        const b = await srv.openTask(run.id, w12.tasks.indexOf(k) + 1);
+        const b = await srv.openTask(run.id, itemsOf(run.id).indexOf(k) + 1);
         if (!("attempt" in b)) continue;
         const key = bank.answers[k]?.[instanceOf(srv, b.attempt)] ?? {};
         const wrong = ((b.attempt.payload as { options?: { id: string }[] }).options ?? []).map((o) => o.id).filter((x) => !(key.correct ?? []).includes(x)).sort()[0];

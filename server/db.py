@@ -490,7 +490,39 @@ def migrate_v9(con: sqlite3.Connection) -> None:
 migrate_v9.fk_off = True   # type: ignore[attr-defined]
 
 
-MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7, migrate_v8, migrate_v9]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
+# ---------- v10 (31.12.2026, CONTRACT §26.4): устная оценка — балл 0..5 вместо 0..100 % ----------
+SCHEMA_V10 = r"""
+-- entered_points — балл, который ввёл преподаватель (0..5, целый; верх — oral.max в server/grading.json, проверяет API);
+-- учитывается не выше меньшей из оценок за лабы и аттестацию в баллах (считается при каждом запросе, server/grading.py).
+-- legacy_pct — прежняя оценка 0..100 % до перевода в балл (только для истории; в расчёте не участвует).
+CREATE TABLE oral_grade_v10 (
+  user_id INTEGER NOT NULL REFERENCES user(id), chapter_id TEXT NOT NULL,
+  entered_points INTEGER CHECK (entered_points IS NULL OR entered_points BETWEEN 0 AND 100),
+  legacy_pct INTEGER CHECK (legacy_pct IS NULL OR legacy_pct BETWEEN 0 AND 100),
+  no_answer INTEGER NOT NULL DEFAULT 0 CHECK (no_answer IN (0, 1)),
+  comment TEXT, set_by INTEGER REFERENCES user(id), set_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, chapter_id),
+  CHECK (no_answer = 1 OR entered_points IS NOT NULL)
+)
+"""
+
+
+def migrate_v10(con: sqlite3.Connection) -> None:
+    """Прежние устные оценки 0..100 % → балл по тем же порогам оценки, что в server/grading.json (85 → 5, 75 → 4,
+    50 → 3, иначе 2); прежний процент сохраняется в legacy_pct. На oral_grade никто не ссылается — внешние ключи не трогаем."""
+    from . import grading
+    g = grading.load()
+    con.execute(SCHEMA_V10)
+    for r in con.execute("SELECT * FROM oral_grade").fetchall():
+        con.execute("INSERT INTO oral_grade_v10(user_id, chapter_id, entered_points, legacy_pct, no_answer, comment, set_by, set_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (r["user_id"], r["chapter_id"], None if r["no_answer"] else grading.pct_to_points(g, r["entered_pct"]),
+                     r["entered_pct"], r["no_answer"], r["comment"], r["set_by"], r["set_at"]))
+    con.execute("DROP TABLE oral_grade")
+    con.execute("ALTER TABLE oral_grade_v10 RENAME TO oral_grade")
+
+
+MIGRATIONS = [SCHEMA_V1, migrate_v2, migrate_v3, migrate_v4, migrate_v5, migrate_v6, migrate_v7, migrate_v8, migrate_v9, migrate_v10]  # индекс + 1 = user_version после применения; строка — SQL, функция — код
 
 
 def _private_file(p: Path) -> None:

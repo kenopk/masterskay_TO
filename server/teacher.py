@@ -275,7 +275,8 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
                 closed += 1
             cells[w["id"]] = {"status": p["status"] if p else "not_started",
                               "firstTryPct": round(p["first_try_pct"]) if p and p["first_try_pct"] is not None else None,
-                              "correct": p["correct"] if p else 0, "total": len(w["tasks"]),
+                              "correct": p["correct"] if p else 0,
+                              "total": p["total"] if p and p["total"] else int(w.get("perRun") or len(w["tasks"])),   # §27
                               "flags": flags[s["id"]][w["id"]], "closedAt": p["closed_at"] if p else None,
                               "time": times.get((s["id"], w["id"])),
                               "lock": _cell_lock(con, s["id"], w["id"]) if p and p["status"] == "closed" else None}
@@ -319,7 +320,9 @@ def _table_data(req: Request, gids: list[int], ch: dict, ids_filter: list[int] |
                 r["cells"] = {k: _task_cell(by[r["student"]["id"]].get(k, [])) for k in keys}
                 r["cells"]["wo"] = woc
                 solved = sum(1 for k in keys if r["cells"][k]["status"] == "closed")
-                r["progressPct"] = round(100 * solved / len(keys)) if keys else 0
+                # §27: у студента выдано perRun заданий из базы — процент от выданных (ячейка работы), не от всей базы
+                den = woc.get("total") or len(keys)
+                r["progressPct"] = min(100, round(100 * solved / den)) if den else 0
         elif sc["level"] == "task":
             t = b.task(sc["task"])
             columns = [{"id": sc["task"], "no": str(t["no"]), "title": bankmod.plain_rich(t["title"]), "kind": "task", "type": t["type"]}]
@@ -679,7 +682,7 @@ HISTORY_ACTIONS = {"register": "Зарегистрировался", "student_cr
 
 
 def oral_hist_text(d: dict) -> str:
-    """§26: строка истории устного ответа (зеркало oralHistText демо)."""
+    """§26: строка истории устного ответа (зеркало oralHistText демо). Записи до перехода на баллы — с процентами."""
     ch = d.get("chapter") or ""
     to = d.get("to")
     where = f" (глава {ch.removeprefix('ch')})" if ch else ""
@@ -688,6 +691,11 @@ def oral_hist_text(d: dict) -> str:
     if to.get("noAnswer"):
         return f"Устный ответ{where}: не ответил — результаты главы аннулированы"
     cnt = d.get("counted")
+    if "points" in to:
+        txt = f"Устный ответ{where}: {to.get('points')} из {d.get('max') or 5}"
+        if cnt is not None and to.get("points") is not None and cnt < to["points"]:
+            txt += f", учтено {cnt} (не выше лаб и аттестации)"
+        return txt
     txt = f"Устный ответ{where}: {to.get('pct')} %"
     if cnt is not None and to.get("pct") is not None and cnt < to["pct"]:
         txt += f", учтено {str(cnt).removesuffix('.0').replace('.', ',')} % (не выше лаб и аттестации)"
@@ -1296,10 +1304,11 @@ def act_check(req: Request):
 
 
 def set_oral(req: Request):
-    """PUT /t/students/{userId}/oral {chapterId, pct: 0..100 | null, noAnswer?: bool, comment?} (§26) — устный ответ,
-    третья оценка главы. noAnswer: true — «не ответил»: все результаты по главе аннулируются (данные не удаляются);
-    pct: null и без noAnswer — снять оценку/отметку («ждёт устного ответа»). Введённое выше меньшей из оценок за лабы и
-    аттестацию учитывается ограниченным (видно и введённое, и учтённое) — ответ несёт подсказку `hint`."""
+    """PUT /t/students/{userId}/oral {chapterId, points: 0..5 | null, noAnswer?: bool, comment?} (§26, §26.4) — устный
+    ответ, третья оценка главы, балл от 0 до 5 (верх — oral.max в server/grading.json). noAnswer: true — «не ответил»:
+    все результаты по главе аннулируются (данные не удаляются); points: null и без noAnswer — снять оценку/отметку
+    («ждёт устного ответа»). Балл выше меньшей из оценок за лабы и аттестацию (в баллах) учитывается ограниченным
+    (видно и введённое, и учтённое) — ответ несёт подсказку `hint`."""
     from .profile import chapter_final
     u = require_staff(req)
     con = req.con
@@ -1309,32 +1318,35 @@ def set_oral(req: Request):
     cid = body.get("chapterId")
     ch = b.chapter(cid if isinstance(cid, str) else "")
     no_answer = body.get("noAnswer", False)
-    pct = body.get("pct")
+    if "pct" in body:   # до 31.12.2026 (вечер) — проценты; шкала теперь 0..5
+        raise bad("Устная оценка теперь балл от 0 до 5 (поле points)", field="points")
+    points = body.get("points")
+    top = grading.load()["oral"]["max"]
     if not isinstance(no_answer, bool):
         raise bad("noAnswer — true или false", field="noAnswer")
-    if pct is not None and (not isinstance(pct, int) or isinstance(pct, bool) or not 0 <= pct <= 100):
-        raise bad("Устная оценка — целое число от 0 до 100 %", field="pct")
+    if points is not None and (not isinstance(points, int) or isinstance(points, bool) or not 0 <= points <= top):
+        raise bad(f"Устная оценка — целый балл от 0 до {top}", field="points")
     comment = opt_str(body, "comment", max_len=500, label="Комментарий")
     settle_exams(con, [s["id"]])
     old = grading.oral_row(con, s["id"], ch["id"])
     if no_answer:
-        new = {"enteredPct": None, "noAnswer": True}
-    elif pct is not None:
-        new = {"enteredPct": pct, "noAnswer": False}
+        new = {"enteredPoints": None, "noAnswer": True}
+    elif points is not None:
+        new = {"enteredPoints": points, "noAnswer": False}
     else:
         new = None
     if new is None:
         con.execute("DELETE FROM oral_grade WHERE user_id = ? AND chapter_id = ?", (s["id"], ch["id"]))
     else:
-        con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_pct, no_answer, comment, set_by, set_at) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, chapter_id) DO UPDATE SET "
-                    "entered_pct = excluded.entered_pct, no_answer = excluded.no_answer, comment = excluded.comment, "
-                    "set_by = excluded.set_by, set_at = excluded.set_at",
-                    (s["id"], ch["id"], new["enteredPct"], int(new["noAnswer"]), comment, u["id"], now()))
+        con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_points, legacy_pct, no_answer, comment, set_by, set_at) "
+                    "VALUES (?, ?, ?, NULL, ?, ?, ?, ?) ON CONFLICT(user_id, chapter_id) DO UPDATE SET "
+                    "entered_points = excluded.entered_points, legacy_pct = NULL, no_answer = excluded.no_answer, "
+                    "comment = excluded.comment, set_by = excluded.set_by, set_at = excluded.set_at",
+                    (s["id"], ch["id"], new["enteredPoints"], int(new["noAnswer"]), comment, u["id"], now()))
     fin = chapter_final(con, s["id"], ch)
     audit(con, u["id"], "oral_set", f"user:{s['id']}", {
         "chapter": ch["id"],
-        "from": None if old is None else {"pct": old["enteredPct"], "noAnswer": old["noAnswer"]},
-        "to": None if new is None else {"pct": new["enteredPct"], "noAnswer": new["noAnswer"]},
-        "counted": fin["oral"]["countedPct"], "cap": fin["oral"]["capPct"]})
+        "from": None if old is None else {"points": old["enteredPoints"], "noAnswer": old["noAnswer"]},
+        "to": None if new is None else {"points": new["enteredPoints"], "noAnswer": new["noAnswer"]},
+        "counted": fin["oral"]["countedPoints"], "cap": fin["oral"]["capPoints"], "max": top})
     return 200, {"final": fin, "hint": grading.cap_hint(fin)}

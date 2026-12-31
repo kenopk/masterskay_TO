@@ -18,7 +18,9 @@ export type BankWorkOrder = { id: string; no: string; section: string; title: st
   /** §12.6: в работе есть задания-черновики */
   draft?: boolean;
   /** правка 30.12: ключи обязательных вопросов работы */
-  mandatory?: string[] };
+  mandatory?: string[];
+  /** §27 (31.12): сколько заданий выдаётся за одно прохождение (bank.json → tasksPerRun, по умолчанию 100; ≤ базы) */
+  perRun?: number };
 export type BankChapter = {
   id: string; no: number; title: string; room: string; pk: string[];
   /** §12.6: глава-черновик (текст пометки) и просмотр без допуска */
@@ -46,8 +48,8 @@ export type DemoBank = {
   lectures?: Record<string, Lecture>;
   /** §26 капча: пары «фото × деталь» (зоны verified, пока их нет — checked) */
   captcha?: { tier: string; items: { id: string; photo: string; ask: string; zones: [number, number][][] }[] };
-  /** §26: веса итога и пороги (копия server/grading.json) */
-  grading?: { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string };
+  /** §26: веса итога, пороги и перевод устного балла (копия server/grading.json) */
+  grading?: { weights: { lab: number; exam: number; oral: number }; grade: [number, string][]; gradeElse: string; oral?: { max: number; toPct: [number, number][] } };
 };
 
 /** Человеческое описание кода ошибки, если методист положил словарь в банк. */

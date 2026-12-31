@@ -481,10 +481,10 @@ class Exam(Base):
         t2 = self.teacher("sidorova")
         self.assertEqual(t2.ok("GET", f"/api/t/acts/check/{act['code']}"), {"valid": True})  # без ПДн чужой группы
         uid = self.w.q("SELECT id FROM user WHERE login = 'ivanov'")[0][0]
-        self.assertEqual(t2.call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 90})[0], 404)
-        t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 90, "comment": "Ответил уверенно"})
+        self.assertEqual(t2.call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": 4})[0], 404)
+        t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": 4, "comment": "Ответил уверенно"})
         oral = self.s_ok(s, "GET", f"/api/acts/{res['actId']}")["act"]["oral"]
-        self.assertEqual((oral["ok"], oral["status"], oral["enteredPct"]), (True, "graded", 90))
+        self.assertEqual((oral["ok"], oral["status"], oral["enteredPoints"]), (True, "graded", 4))
         self.assertEqual(t.ok("GET", f"/api/acts/{res['actId']}")["act"]["id"], act["id"])
         # подделка строки в БД → код не сходится
         self.w.con.execute("UPDATE exam_attempt SET score_pct = 99 WHERE id = ?", (ex["id"],))

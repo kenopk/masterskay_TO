@@ -1,6 +1,6 @@
 // Генератор ответов по ключу — ТОЛЬКО для демо-данных (сгенерированные студенты в кабинете) и тестов.
 // В сборке колледжа ключей в браузере нет, этот модуль там ничего не делает.
-import { bitReverse8, pointInPoly } from "./check.ts";
+import { bitReverse8, pointInPoly, zoneAt } from "./check.ts";
 import { ENGINES12, solve12 } from "./check12.ts";   // раунд B 30.12 (§20)
 
 type Obj = Record<string, any>;
@@ -73,8 +73,12 @@ export function solve(engine: string, payload: Obj, answer: Obj, ok: boolean, zo
         const ts: string[] = payload.mode === "single" ? [answer.targets[0]] : answer.targets;
         return { response: { marks: ts.map((t) => byId(t)).filter(Boolean).map((z) => centroid(z!.poly!)) }, inspect: [] };
       }
-      const wrongZone = Object.keys(answer.errors ?? {}).map(byId).find(Boolean)
-        ?? zones.find((z) => z.poly && !answer.targets.includes(z.id));
+      // неверная отметка не должна попасть в зону-цель или рядом с ней (зоны перекрываются; проверка прощает промах
+      // на долю кадра) — иначе «неверный» ответ иногда засчитывался (нестабильная «лестница ТАКТ» в api.test.ts)
+      const targetZones = zones.filter((z) => z.poly && answer.targets.includes(z.id));
+      const clear = (z: Zone | undefined) => !!z?.poly && !answer.targets.includes(z.id)
+        && zoneAt(centroid(z.poly).x, centroid(z.poly).y, targetZones as never, 1, 1, 0.05) === "background";
+      const wrongZone = Object.keys(answer.errors ?? {}).map(byId).find(clear) ?? zones.find(clear);
       return { response: { marks: [wrongZone ? centroid(wrongZone.poly!) : { x: 0.03, y: 0.03 }] }, inspect: [] };
     }
     case "label": {

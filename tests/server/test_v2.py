@@ -222,12 +222,14 @@ class Profile(Base):
         # §26: итог ждёт устного ответа (третья оценка), пока преподаватель её не поставит
         self.assertEqual((tot["autoGrade"], tot["status"], ch["final"]["status"]), (None, "waiting_oral", "waiting_oral"))
         sid = self.w.q("SELECT id FROM user WHERE login = 'ivanov'")[0][0]
-        r = t.ok("PUT", f"/api/t/students/{sid}/oral", {"chapterId": "ch1", "pct": 100})
+        r = t.ok("PUT", f"/api/t/students/{sid}/oral", {"chapterId": "ch1", "points": 5})
         fin = r["final"]
+        g = grading.load()
         lab = grading.lab_pct([{"status": w["status"], "firstTryPct": w["firstTryPct"]} for w in ch["workOrders"]])
         self.assertEqual(fin["labPct"], lab)
-        self.assertEqual(fin["oral"]["countedPct"], min(100, lab))
-        self.assertEqual(fin["totalPct"], grading.r1(0.2 * lab + 0.3 * 100 + 0.5 * min(100, lab)))
+        pts = min(5, grading.points_of(g, lab), grading.points_of(g, 100))   # §26.4: балл не выше лаб и аттестации в баллах
+        self.assertEqual((fin["oral"]["countedPoints"], fin["oral"]["countedPct"]), (pts, grading.oral_pct(g, pts)))
+        self.assertEqual(fin["totalPct"], grading.r1((20 * lab + 30 * 100 + 50 * grading.oral_pct(g, pts)) / 100))
         tot = self.s_ok(s, "GET", "/api/me/profile")["profile"]["chapters"][0]["total"]
         self.assertEqual((tot["source"], tot["grade"], tot["autoGrade"]), ("auto", int(fin["grade"]), int(fin["grade"])))
         # ручная оценка после устной защиты — видна студенту с пометкой

@@ -1,5 +1,5 @@
 {
- "about": "§26: итог главы — общие случаи для server/grading.py и web/src/core/grading.ts (веса 20/30/50, пороги 85/75/50).",
+ "about": "§26, §26.4: итог главы — общие случаи для server/grading.py и web/src/core/grading.ts (веса 20/30/50, пороги 85/75/50, устно — балл 0..5, в итог 5 → 100 %, 4 → 80 %, 3 → 60 %, 2 → 40 %, 1 → 20 %, 0 → 0 %). Ожидания посчитаны вручную.",
  "grading": {
   "weights": {
    "lab": 20,
@@ -20,100 +20,276 @@
     "3"
    ]
   ],
-  "gradeElse": "2"
+  "gradeElse": "2",
+  "oral": {
+   "max": 5,
+   "toPct": [
+    [
+     5,
+     100
+    ],
+    [
+     4,
+     80
+    ],
+    [
+     3,
+     60
+    ],
+    [
+     2,
+     40
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  }
  },
  "final": [
   {
-   "name": "пример заказчика: устно выше — учтено не выше меньшей",
-   "lab": 72,
-   "exam": 85,
+   "name": "пример: устно 5, лабы 78 % (4), аттестация 91 % (5) — учтено 4",
+   "lab": 78,
+   "exam": 91,
    "oral": {
-    "enteredPct": 90
+    "enteredPoints": 5
    },
    "expect": {
     "status": "ready",
-    "totalPct": 75.9,
+    "totalPct": 82.9,
     "grade": "4",
-    "countedPct": 72.0,
-    "capPct": 72.0,
+    "enteredPoints": 5,
+    "countedPoints": 4,
+    "capPoints": 4,
+    "labPoints": 4,
+    "examPoints": 5,
+    "countedPct": 80,
     "capped": true,
-    "oralText": "72 % (введено 90 %)",
-    "totalText": "75,9 % · 4",
-    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (72 %) и аттестацию (85 %): введено 90 %, учтено 72 %."
+    "oralText": "4 (введено 5)",
+    "totalText": "82,9 % · 4",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы и аттестацию (лабы 4 (78 %), аттестация 5 (91 %)): введено 5, учтено 4.",
+    "capLine": "Не выше 4 — меньшая из оценок: лабы 4 (78 %), аттестация 5 (91 %)."
    }
   },
   {
    "name": "устно ниже обеих — учтено как введено",
    "lab": 90,
-   "exam": 80,
+   "exam": 88,
    "oral": {
-    "enteredPct": 60
+    "enteredPoints": 3
    },
    "expect": {
     "status": "ready",
-    "totalPct": 72.0,
+    "totalPct": 74.4,
     "grade": "3",
-    "countedPct": 60.0,
-    "capPct": 80.0,
+    "enteredPoints": 3,
+    "countedPoints": 3,
+    "capPoints": 5,
+    "labPoints": 5,
+    "examPoints": 5,
+    "countedPct": 60,
     "capped": false,
-    "oralText": "60 %",
-    "totalText": "72 % · 3",
-    "hint": null
+    "oralText": "3",
+    "totalText": "74,4 % · 3",
+    "hint": null,
+    "capLine": "Не выше 5 — меньшая из оценок: лабы 5 (90 %), аттестация 5 (88 %)."
    }
   },
   {
    "name": "устно ровно на пределе",
    "lab": 80,
-   "exam": 80,
+   "exam": 76,
    "oral": {
-    "enteredPct": 80
+    "enteredPoints": 4
    },
    "expect": {
     "status": "ready",
-    "totalPct": 80.0,
+    "totalPct": 78.8,
     "grade": "4",
-    "countedPct": 80.0,
-    "capPct": 80.0,
+    "enteredPoints": 4,
+    "countedPoints": 4,
+    "capPoints": 4,
+    "labPoints": 4,
+    "examPoints": 4,
+    "countedPct": 80,
     "capped": false,
-    "oralText": "80 %",
-    "totalText": "80 % · 4",
-    "hint": null
+    "oralText": "4",
+    "totalText": "78,8 % · 4",
+    "hint": null,
+    "capLine": "Не выше 4 — меньшая из оценок: лабы 4 (80 %), аттестация 4 (76 %)."
    }
   },
   {
-   "name": "нет аттестации — предел 0",
-   "lab": 75,
-   "exam": null,
-   "oral": {
-    "enteredPct": 70
-   },
-   "expect": {
-    "status": "ready",
-    "totalPct": 15.0,
-    "grade": "2",
-    "countedPct": 0.0,
-    "capPct": 0.0,
-    "capped": true,
-    "oralText": "0 % (введено 70 %)",
-    "totalText": "15 % · 2",
-    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (75 %) и аттестацию (—): введено 70 %, учтено 0 %."
-   }
-  },
-  {
-   "name": "нет устного — ждёт",
+   "name": "всё на 5",
    "lab": 100,
    "exam": 100,
-   "oral": null,
+   "oral": {
+    "enteredPoints": 5
+   },
    "expect": {
-    "status": "waiting_oral",
-    "totalPct": null,
-    "grade": null,
-    "countedPct": null,
-    "capPct": 100.0,
+    "status": "ready",
+    "totalPct": 100,
+    "grade": "5",
+    "enteredPoints": 5,
+    "countedPoints": 5,
+    "capPoints": 5,
+    "labPoints": 5,
+    "examPoints": 5,
+    "countedPct": 100,
     "capped": false,
-    "oralText": "",
-    "totalText": "ждёт устного ответа",
-    "hint": null
+    "oralText": "5",
+    "totalText": "100 % · 5",
+    "hint": null,
+    "capLine": "Не выше 5 — меньшая из оценок: лабы 5 (100 %), аттестация 5 (100 %)."
+   }
+  },
+  {
+   "name": "нет аттестации — как 0 % → 2, предел 2",
+   "lab": 90,
+   "exam": null,
+   "oral": {
+    "enteredPoints": 4
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 38,
+    "grade": "2",
+    "enteredPoints": 4,
+    "countedPoints": 2,
+    "capPoints": 2,
+    "labPoints": 5,
+    "examPoints": 2,
+    "countedPct": 40,
+    "capped": true,
+    "oralText": "2 (введено 4)",
+    "totalText": "38 % · 2",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы и аттестацию (лабы 5 (90 %), аттестация 2 (—)): введено 4, учтено 2.",
+    "capLine": "Не выше 2 — меньшая из оценок: лабы 5 (90 %), аттестация 2 (—)."
+   }
+  },
+  {
+   "name": "нет работ — лабы как 0 % → 2",
+   "lab": null,
+   "exam": 80,
+   "oral": {
+    "enteredPoints": 3
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 44,
+    "grade": "2",
+    "enteredPoints": 3,
+    "countedPoints": 2,
+    "capPoints": 2,
+    "labPoints": 2,
+    "examPoints": 4,
+    "countedPct": 40,
+    "capped": true,
+    "oralText": "2 (введено 3)",
+    "totalText": "44 % · 2",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы и аттестацию (лабы 2 (—), аттестация 4 (80 %)): введено 3, учтено 2.",
+    "capLine": "Не выше 2 — меньшая из оценок: лабы 2 (—), аттестация 4 (80 %)."
+   }
+  },
+  {
+   "name": "ноль устно",
+   "lab": 60,
+   "exam": 60,
+   "oral": {
+    "enteredPoints": 0
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 30,
+    "grade": "2",
+    "enteredPoints": 0,
+    "countedPoints": 0,
+    "capPoints": 3,
+    "labPoints": 3,
+    "examPoints": 3,
+    "countedPct": 0,
+    "capped": false,
+    "oralText": "0",
+    "totalText": "30 % · 2",
+    "hint": null,
+    "capLine": "Не выше 3 — меньшая из оценок: лабы 3 (60 %), аттестация 3 (60 %)."
+   }
+  },
+  {
+   "name": "граница порога: 84,9 % → 4",
+   "lab": 84.9,
+   "exam": 85,
+   "oral": {
+    "enteredPoints": 5
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 82.5,
+    "grade": "4",
+    "enteredPoints": 5,
+    "countedPoints": 4,
+    "capPoints": 4,
+    "labPoints": 4,
+    "examPoints": 5,
+    "countedPct": 80,
+    "capped": true,
+    "oralText": "4 (введено 5)",
+    "totalText": "82,5 % · 4",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы и аттестацию (лабы 4 (84,9 %), аттестация 5 (85 %)): введено 5, учтено 4.",
+    "capLine": "Не выше 4 — меньшая из оценок: лабы 4 (84,9 %), аттестация 5 (85 %)."
+   }
+  },
+  {
+   "name": "дробные лабы",
+   "lab": 66.7,
+   "exam": 90,
+   "oral": {
+    "enteredPoints": 5
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 70.3,
+    "grade": "3",
+    "enteredPoints": 5,
+    "countedPoints": 3,
+    "capPoints": 3,
+    "labPoints": 3,
+    "examPoints": 5,
+    "countedPct": 60,
+    "capped": true,
+    "oralText": "3 (введено 5)",
+    "totalText": "70,3 % · 3",
+    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы и аттестацию (лабы 3 (66,7 %), аттестация 5 (90 %)): введено 5, учтено 3.",
+    "capLine": "Не выше 3 — меньшая из оценок: лабы 3 (66,7 %), аттестация 5 (90 %)."
+   }
+  },
+  {
+   "name": "ровно 50 % → 3",
+   "lab": 50,
+   "exam": 50,
+   "oral": {
+    "enteredPoints": 3
+   },
+   "expect": {
+    "status": "ready",
+    "totalPct": 55,
+    "grade": "3",
+    "enteredPoints": 3,
+    "countedPoints": 3,
+    "capPoints": 3,
+    "labPoints": 3,
+    "examPoints": 3,
+    "countedPct": 60,
+    "capped": false,
+    "oralText": "3",
+    "totalText": "55 % · 3",
+    "hint": null,
+    "capLine": "Не выше 3 — меньшая из оценок: лабы 3 (50 %), аттестация 3 (50 %)."
    }
   },
   {
@@ -127,126 +303,39 @@
     "status": "annulled",
     "totalPct": null,
     "grade": null,
+    "enteredPoints": null,
+    "countedPoints": null,
+    "capPoints": 5,
+    "labPoints": 5,
+    "examPoints": 5,
     "countedPct": null,
-    "capPct": 100.0,
     "capped": false,
     "oralText": "не ответил",
     "totalText": "аннулировано",
-    "hint": null
+    "hint": null,
+    "capLine": "Не выше 5 — меньшая из оценок: лабы 5 (100 %), аттестация 5 (100 %)."
    }
   },
   {
-   "name": "всё 100",
+   "name": "нет устного — ждёт",
    "lab": 100,
    "exam": 100,
-   "oral": {
-    "enteredPct": 100
-   },
+   "oral": null,
    "expect": {
-    "status": "ready",
-    "totalPct": 100.0,
-    "grade": "5",
-    "countedPct": 100.0,
-    "capPct": 100.0,
+    "status": "waiting_oral",
+    "totalPct": null,
+    "grade": null,
+    "enteredPoints": null,
+    "countedPoints": null,
+    "capPoints": 5,
+    "labPoints": 5,
+    "examPoints": 5,
+    "countedPct": null,
     "capped": false,
-    "oralText": "100 %",
-    "totalText": "100 % · 5",
-    "hint": null
-   }
-  },
-  {
-   "name": "дробные лабы",
-   "lab": 66.7,
-   "exam": 90,
-   "oral": {
-    "enteredPct": 95
-   },
-   "expect": {
-    "status": "ready",
-    "totalPct": 73.7,
-    "grade": "3",
-    "countedPct": 66.7,
-    "capPct": 66.7,
-    "capped": true,
-    "oralText": "66,7 % (введено 95 %)",
-    "totalText": "73,7 % · 3",
-    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (66,7 %) и аттестацию (90 %): введено 95 %, учтено 66,7 %."
-   }
-  },
-  {
-   "name": "нет работ",
-   "lab": null,
-   "exam": 50,
-   "oral": {
-    "enteredPct": 40
-   },
-   "expect": {
-    "status": "ready",
-    "totalPct": 15.0,
-    "grade": "2",
-    "countedPct": 0.0,
-    "capPct": 0.0,
-    "capped": true,
-    "oralText": "0 % (введено 40 %)",
-    "totalText": "15 % · 2",
-    "hint": "Устная оценка не может быть выше меньшей из оценок за лабы (—) и аттестацию (50 %): введено 40 %, учтено 0 %."
-   }
-  },
-  {
-   "name": "граница оценки 85",
-   "lab": 85,
-   "exam": 85,
-   "oral": {
-    "enteredPct": 85
-   },
-   "expect": {
-    "status": "ready",
-    "totalPct": 85.0,
-    "grade": "5",
-    "countedPct": 85.0,
-    "capPct": 85.0,
-    "capped": false,
-    "oralText": "85 %",
-    "totalText": "85 % · 5",
-    "hint": null
-   }
-  },
-  {
-   "name": "граница 74,9 → 3",
-   "lab": 74.9,
-   "exam": 74.9,
-   "oral": {
-    "enteredPct": 74
-   },
-   "expect": {
-    "status": "ready",
-    "totalPct": 74.5,
-    "grade": "3",
-    "countedPct": 74.0,
-    "capPct": 74.9,
-    "capped": false,
-    "oralText": "74 %",
-    "totalText": "74,5 % · 3",
-    "hint": null
-   }
-  },
-  {
-   "name": "ноль устно",
-   "lab": 90,
-   "exam": 90,
-   "oral": {
-    "enteredPct": 0
-   },
-   "expect": {
-    "status": "ready",
-    "totalPct": 45.0,
-    "grade": "2",
-    "countedPct": 0.0,
-    "capPct": 90.0,
-    "capped": false,
-    "oralText": "0 %",
-    "totalText": "45 % · 2",
-    "hint": null
+    "oralText": "",
+    "totalText": "ждёт устного ответа",
+    "hint": null,
+    "capLine": "Не выше 5 — меньшая из оценок: лабы 5 (100 %), аттестация 5 (100 %)."
    }
   }
  ],
@@ -302,5 +391,88 @@
    ],
    "expect": 66.7
   }
+ ],
+ "pctToPoints": [
+  [
+   100,
+   5
+  ],
+  [
+   90,
+   5
+  ],
+  [
+   85,
+   5
+  ],
+  [
+   84,
+   4
+  ],
+  [
+   78,
+   4
+  ],
+  [
+   75,
+   4
+  ],
+  [
+   74,
+   3
+  ],
+  [
+   60,
+   3
+  ],
+  [
+   50,
+   3
+  ],
+  [
+   49,
+   2
+  ],
+  [
+   10,
+   2
+  ],
+  [
+   0,
+   2
+  ]
+ ],
+ "oralPct": [
+  [
+   5,
+   100
+  ],
+  [
+   4,
+   80
+  ],
+  [
+   3,
+   60
+  ],
+  [
+   2,
+   40
+  ],
+  [
+   1,
+   20
+  ],
+  [
+   0,
+   0
+  ]
+ ],
+ "scaleText": "5 → 100 %, 4 → 80 %, 3 → 60 %, 2 → 40 %, 1 → 20 %, 0 → 0 %",
+ "howTotal": [
+  "Итог = 20 % лабы + 30 % аттестация + 50 % устно.",
+  "Устная оценка — балл от 0 до 5, целый. В итог балл идёт так: 5 → 100 %, 4 → 80 %, 3 → 60 %, 2 → 40 %, 1 → 20 %, 0 → 0 %.",
+  "Устный балл не может быть выше меньшей из оценок за лабы и аттестацию, но может быть ниже. Проценты лаб и аттестации переводятся в балл по порогам оценки: 85 % и выше → 5, 75 % → 4, 50 % → 3, ниже → 2.",
+  "Оценка итога — по тем же порогам."
  ]
 }

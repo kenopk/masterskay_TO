@@ -28,12 +28,23 @@ class Grading(unittest.TestCase):
         for c in CASES["final"]:
             f = grading.final(c["lab"], c["exam"], c["oral"], CASES["grading"])
             e = c["expect"]
-            got = {"status": f["status"], "totalPct": f["totalPct"], "grade": f["grade"], "countedPct": f["oral"]["countedPct"],
-                   "capPct": f["oral"]["capPct"], "capped": f["oral"]["capped"], "oralText": grading.oral_text(f),
-                   "totalText": grading.total_text(f), "hint": grading.cap_hint(f)}
+            o = f["oral"]
+            got = {"status": f["status"], "totalPct": f["totalPct"], "grade": f["grade"], "enteredPoints": o["enteredPoints"],
+                   "countedPoints": o["countedPoints"], "capPoints": o["capPoints"], "labPoints": o["labPoints"],
+                   "examPoints": o["examPoints"], "countedPct": o["countedPct"], "capped": o["capped"],
+                   "oralText": grading.oral_text(f), "totalText": grading.total_text(f), "hint": grading.cap_hint(f),
+                   "capLine": grading.cap_line(f)}
             self.assertEqual(got, e, c["name"])
         for w in CASES["lab"]:
             self.assertEqual(grading.lab_pct(w["works"]), w["expect"], w["name"])
+        g = grading.load()
+        self.assertEqual({k: v for k, v in g.items()}, CASES["grading"])   # server/grading.json = фикстура
+        for pct, pts in CASES["pctToPoints"]:
+            self.assertEqual(grading.pct_to_points(g, pct), pts, pct)
+        for pts, pct in CASES["oralPct"]:
+            self.assertEqual(grading.oral_pct(g, pts), pct, pts)
+        self.assertEqual(grading.scale_text(g), CASES["scaleText"])
+        self.assertEqual(grading.how_total(g), CASES["howTotal"])
 
     def test_weights_in_one_file(self):
         g = grading.load()
@@ -43,8 +54,14 @@ class Grading(unittest.TestCase):
             p.write_text("{не json", encoding="utf-8")
             self.assertEqual(grading.load(str(p))["weights"], grading.DEFAULT["weights"])
             p.write_text(json.dumps({"weights": {"lab": 10, "exam": 10, "oral": 80}}), encoding="utf-8")
-            f = grading.final(50, 50, {"enteredPct": 50}, grading.load(str(p)))
-            self.assertEqual(f["totalPct"], 50)
+            f = grading.final(50, 50, {"enteredPoints": 3}, grading.load(str(p)))
+            self.assertEqual(f["totalPct"], 58)   # 50·10 % + 50·10 % + 60·80 %
+            # §26.4: перевод балла — тоже из файла; кривая таблица → по умолчанию
+            p.write_text(json.dumps({"oral": {"max": 5, "toPct": [[5, 100], [3, 50], [0, 10]]}}), encoding="utf-8")
+            g2 = grading.load(str(p))
+            self.assertEqual([grading.oral_pct(g2, x) for x in (5, 4, 3, 2, 0)], [100, 50, 50, 10, 10])
+            p.write_text(json.dumps({"oral": {"max": "пять", "toPct": [[5, "сто"]]}}), encoding="utf-8")
+            self.assertEqual(grading.load(str(p))["oral"], grading.DEFAULT["oral"])
 
 
 class ExamSchedule(Base):
@@ -103,16 +120,32 @@ class Oral(Base):
         self.assertEqual(prof["final"]["status"], "waiting_oral")
         row = t.ok("GET", f"/api/t/groups/{self.w.g1}/table?chapter=ch1")["rows"][0]
         self.assertEqual(row["final"]["status"], "waiting_oral")
-        for bad in ({"chapterId": "ch1", "pct": 101}, {"chapterId": "ch1", "pct": "90"}, {"chapterId": "ch1", "noAnswer": "да"},
-                    {"chapterId": "ch1", "pct": True}):
-            self.assertEqual(t.call("PUT", f"/api/t/students/{uid}/oral", bad)[0], 400, bad)
-        self.assertEqual(s.call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 50})[0], 403)
-        r = t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 95})
+        # §26.4: балл 0..5 целый; прежнее поле pct (проценты) — 400
+        for bad in ({"chapterId": "ch1", "points": 6}, {"chapterId": "ch1", "points": -1}, {"chapterId": "ch1", "points": "4"},
+                    {"chapterId": "ch1", "points": 4.5}, {"chapterId": "ch1", "points": True}, {"chapterId": "ch1", "noAnswer": "да"},
+                    {"chapterId": "ch1", "pct": 90}):
+            st_, body_ = t.call("PUT", f"/api/t/students/{uid}/oral", bad)
+            self.assertEqual(st_, 400, bad)
+            self.assertEqual(body_["error"].get("field"), "noAnswer" if "noAnswer" in bad else "points", bad)
+        self.assertEqual(s.call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": 3})[0], 403)
+        r = t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": 5})
         f = r["final"]
-        cap = min(f["labPct"], f["examPct"] or 0)
-        self.assertEqual((f["oral"]["enteredPct"], f["oral"]["countedPct"], f["oral"]["capped"]), (95, cap, True))
-        self.assertIn("введено 95 %", r["hint"])
+        g = grading.load()
+        cap = min(grading.points_of(g, f["labPct"]), grading.points_of(g, f["examPct"]))
+        self.assertLess(cap, 5)   # аттестации нет → 2
+        self.assertEqual((f["oral"]["enteredPoints"], f["oral"]["countedPoints"], f["oral"]["capPoints"], f["oral"]["capped"]),
+                         (5, cap, cap, True))
+        self.assertEqual(f["oral"]["countedPct"], grading.oral_pct(g, cap))
+        self.assertIn("введено 5, учтено", r["hint"])
         self.assertEqual(f["status"], "ready")
+        row = t.ok("GET", f"/api/t/groups/{self.w.g1}/table?chapter=ch1")["rows"][0]
+        self.assertEqual((row["final"]["oral"]["enteredPoints"], row["final"]["oral"]["countedPoints"]), (5, cap))
+        self.assertEqual(row["final"]["rules"]["oral"]["toPct"][0], [5, 100])
+        db_row = self.w.q("SELECT entered_points, legacy_pct FROM oral_grade")[0]
+        self.assertEqual(tuple(db_row), (5, None))
+        # балл ниже предела — учтён как введён
+        f = t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": 0})["final"]
+        self.assertEqual((f["oral"]["countedPoints"], f["oral"]["countedPct"], f["oral"]["capped"]), (0, 0, False))
         # не ответил — аннулировано; данные не удаляются
         n_att = self.w.q("SELECT COUNT(*) FROM attempt")[0][0]
         f = t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "noAnswer": True, "comment": "не пришёл"})["final"]
@@ -122,13 +155,14 @@ class Oral(Base):
         self.assertEqual(self.w.q("SELECT COUNT(*) FROM attempt")[0][0], n_att)
         self.assertEqual(me["workOrders"][2]["status"] if len(me["workOrders"]) > 2 else "closed", "closed")
         # снять отметку — снова «ждёт устного ответа»
-        f = t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": None})["final"]
+        f = t.ok("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": None})["final"]
         self.assertEqual(f["status"], "waiting_oral")
         hist = [x["text"] for x in t.ok("GET", f"/api/t/students/{uid}?chapter=ch1")["account"]["history"]]
         self.assertTrue(any("не ответил" in x for x in hist), hist)
         self.assertTrue(any("отметка снята" in x for x in hist), hist)
-        self.assertEqual(len(self.w.q("SELECT * FROM audit_log WHERE action = 'oral_set'")), 3)
-        self.assertEqual(self.teacher("sidorova").call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "pct": 1})[0], 404)
+        self.assertTrue(any(f"Устный ответ (глава 1): 5 из 5, учтено {cap}" in x for x in hist), hist)
+        self.assertEqual(len(self.w.q("SELECT * FROM audit_log WHERE action = 'oral_set'")), 4)
+        self.assertEqual(self.teacher("sidorova").call("PUT", f"/api/t/students/{uid}/oral", {"chapterId": "ch1", "points": 1})[0], 404)
         # CSV: столбцы «Устно» и «Итог»
         st, body = t.call("GET", f"/api/t/groups/{self.w.g1}/export.csv?chapter=ch1&kind=grades", raw=True)
         txt = body.decode("utf-8-sig")
@@ -258,7 +292,7 @@ class Migration(unittest.TestCase):
             con.execute("INSERT INTO exam_attempt(id, exam_id, user_id, run_id, started_at, finished_at, score_pct, passed) "
                         "VALUES (5, 7, 1, 3, '2026-12-01T09:01:00Z', '2026-12-01T09:40:00Z', 85, 1)")
             con.commit()
-            self.assertEqual(db.migrate(con), 9)
+            self.assertEqual(db.migrate(con), len(db.MIGRATIONS))
             cols = [r[1] for r in con.execute("PRAGMA table_info(exam)")]
             self.assertNotIn("code_sha256", cols)
             self.assertEqual(tuple(con.execute("SELECT id, opens_at, closes_at FROM exam").fetchone()), (7, "2026-12-01T09:00:00Z", "2026-12-01T10:30:00Z"))
@@ -268,7 +302,36 @@ class Migration(unittest.TestCase):
             for t in ("oral_grade", "challenge"):
                 self.assertTrue(con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (t,)).fetchone(), t)
             with self.assertRaises(sqlite3.IntegrityError):
-                con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_pct, no_answer, set_at) VALUES (1, 'ch1', 120, 0, 'x')")
+                con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_points, no_answer, set_at) VALUES (1, 'ch1', 120, 0, 'x')")
+            con.close()
+
+    def test_migration_v10_oral_pct_to_points(self):
+        """§26.4: прежние устные 0..100 % → балл по порогам server/grading.json; прежний % — в legacy_pct."""
+        with tempfile.TemporaryDirectory() as d:
+            con = db.connect(Path(d) / "v9.db")
+            for i, m in enumerate(db.MIGRATIONS[:9]):
+                if callable(m):
+                    con.execute("BEGIN IMMEDIATE"); m(con); con.execute(f"PRAGMA user_version = {i + 1}"); con.commit()
+                else:
+                    con.executescript(m); con.execute(f"PRAGMA user_version = {i + 1}"); con.commit()
+            con.execute("INSERT INTO study_group(id, name) VALUES (1, '52-55')")
+            rows = [(1, 90, 0), (2, 78, 0), (3, 60, 0), (4, 30, 0), (5, 0, 0), (6, None, 1), (7, 85, 0), (8, 74, 0)]
+            for uid, pct, na in rows:
+                con.execute("INSERT INTO user(id, login, role, group_id, last_name, first_name, pw_hash, created_at) "
+                            "VALUES (?, ?, 'student', 1, 'А', 'Б', 'x', '2026-12-01T00:00:00Z')", (uid, f"s{uid}"))
+                con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_pct, no_answer, comment, set_at) "
+                            "VALUES (?, 'ch1', ?, ?, 'к', '2026-12-31T10:00:00Z')", (uid, pct, na))
+            con.commit()
+            self.assertEqual(db.migrate(con), 10)
+            got = {r["user_id"]: (r["entered_points"], r["legacy_pct"], r["no_answer"], r["comment"])
+                   for r in con.execute("SELECT * FROM oral_grade")}
+            self.assertEqual(got, {1: (5, 90, 0, "к"), 2: (4, 78, 0, "к"), 3: (3, 60, 0, "к"), 4: (2, 30, 0, "к"),
+                                   5: (2, 0, 0, "к"), 6: (None, None, 1, "к"), 7: (5, 85, 0, "к"), 8: (3, 74, 0, "к")})
+            cols = [r[1] for r in con.execute("PRAGMA table_info(oral_grade)")]
+            self.assertNotIn("entered_pct", cols)
+            with self.assertRaises(sqlite3.IntegrityError):
+                con.execute("INSERT INTO oral_grade(user_id, chapter_id, entered_points, no_answer, set_at) VALUES (1, 'ch2', NULL, 0, 'x')")
+            self.assertEqual(db.migrate(con), 10)   # повторно — ничего
             con.close()
 
 

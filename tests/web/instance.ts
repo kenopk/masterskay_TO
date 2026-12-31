@@ -32,3 +32,11 @@ export function instanceOf(t: TaskLike, a: AttemptView, withSub = true): number 
   if (stored != null && t.instances[stored] && same(t.instances[stored]!)) return stored;
   return t.instances.findIndex(same);
 }
+
+// ---------- §27 (31.12): тесты движков обращаются к заданиям по номеру в базе работы ----------
+/** Банк без выборки perRun: прохождение = вся база работы (как до §27). Для тестов механики движков, расписания,
+ *  замков, которые открывают конкретное задание по его месту в работе. Выборка 100 заданий — tests/web/pick.test.ts. */
+export function wholeWork<B extends { chapters: { workOrders: { perRun?: number }[] }[] }>(bank: B): B {
+  for (const ch of bank.chapters) for (const w of ch.workOrders) delete w.perRun;
+  return bank;
+}

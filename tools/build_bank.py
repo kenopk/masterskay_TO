@@ -806,6 +806,57 @@ class Build:
                 lid = ((secs.get(w["section"]) or {}).get("lecture") or {}).get("lectureId")
                 w["lectureId"] = lid if lid in self.lectures else None
 
+    # ---------- правка 31.12 (§27): 100 заданий за прохождение, номер работы = номер её лекции ----------
+    PER_RUN_DEFAULT = 100
+
+    def per_run_setting(self, bank: dict) -> int:
+        """bank.json → tasksPerRun (одна настройка на весь банк; по умолчанию 100)."""
+        v = bank.get("tasksPerRun", self.PER_RUN_DEFAULT)
+        if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+            self.err("bank.json", f"tasksPerRun = {v!r}: нужно целое ≥ 1")
+            return self.PER_RUN_DEFAULT
+        return v
+
+    def per_run(self, wo: dict, total: int, where: str) -> int:
+        """Сколько заданий выдаётся за прохождение: perRun работы (если задан) или tasksPerRun банка; не больше базы."""
+        v = wo.get("perRun", self.per_run_default)
+        if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+            self.err(where, f"perRun = {v!r}: нужно целое ≥ 1")
+            v = self.per_run_default
+        mand = sum(1 for t in wo.get("tasks", []) if t.get("mandatory"))
+        if mand > v:
+            self.warn(where, f"обязательных {mand} > perRun {v}: в прохождение пойдут все обязательные")
+        return min(v, total)
+
+    def number_by_lecture(self, chapters: list[dict], lecture_chapters: list[dict]) -> None:
+        """Правка заказчика 31.12: «у лекций и работ должен быть один и тот же номер». Номер работы = номер лекции её
+        участка (lectureId); работа без лекции сохраняет номер по позиции. id работ не меняются (на них прогресс).
+        Лекция знает свою работу (workOrderId / workOrderNo) по той же связи, а не по совпадению имени файла."""
+        by_lec: dict[str, tuple[str, str]] = {}
+        for ch in chapters:
+            used: dict[str, str] = {}
+            for w in ch["workOrders"]:
+                lid = w.get("lectureId")
+                if lid and lid not in used:
+                    w["no"] = lid
+                elif lid:
+                    self.warn(f"chapter {ch['id']}", f"лекция {lid} у двух работ ({used[lid]}, {w['id']}): "
+                                                     f"{w['id']} оставлен номер {w['no']}")
+                if w["no"] in used and used[w["no"]] != w["id"]:
+                    self.err(f"chapter {ch['id']}", f"номер работы {w['no']} у {used[w['no']]} и {w['id']}")
+                used[w["no"]] = w["id"]
+                if lid and w["no"] == lid:
+                    by_lec[lid] = (w["id"], w["no"])
+        for lid, lec in self.lectures.items():
+            wid, wno = by_lec.get(lid, (lec.get("workOrderId"), lec.get("workOrderNo")))
+            if wid and not any(w["id"] == wid for ch in chapters for w in ch["workOrders"]):
+                wid, wno = None, None
+            lec["workOrderId"], lec["workOrderNo"] = wid, wno
+        for entry in lecture_chapters:
+            for card in entry.get("lectures", []):
+                lec = self.lectures.get(card["id"]) or {}
+                card["workOrderId"], card["workOrderNo"] = lec.get("workOrderId"), lec.get("workOrderNo")
+
     def check_photo_zones(self, pid: str, ph: dict) -> None:
         """Фото общей базы (поле base): у каждой зоны kind из словаря базы и статус draft|checked|verified."""
         base = ph.get("base")
@@ -941,6 +992,7 @@ class Build:
 
     def run(self) -> dict:
         bank = self.load("bank.json")
+        self.per_run_default = self.per_run_setting(bank)
         self.photos = self.load("media/photos.json").get("photos", {})
         if (self.content / "media" / "zone-kinds.json").is_file():
             self.kinds = self.load("media/zone-kinds.json").get("bases", {})
@@ -985,7 +1037,9 @@ class Build:
                 card = {"id": wo["id"], "no": wo["no"], "section": wo["section"], "title": wo["title"],
                         "client": wo["client"], "request": wo["request"],
                         "types": sorted({t["type"] for t in wo["tasks"]}), "tasks": keys,
-                        "draft": any(bool(t.get("draft")) for t in wo["tasks"])}
+                        "draft": any(bool(t.get("draft")) for t in wo["tasks"]),
+                        # правка 31.12 (§27): сколько заданий выдаётся за одно прохождение (база не урезается)
+                        "perRun": self.per_run(wo, len(keys), wo_file)}
                 mand = [k for k in keys if self.tasks.get(k, {}).get("mandatory")]
                 if mand:   # правка 30.12: обязательные вопросы работы (зачёт — только когда все решены с первой попытки)
                     card["mandatory"] = mand
@@ -996,6 +1050,7 @@ class Build:
                 wo_cards.append(card)
             # правка заказчика 24.12.2026: номер работы = позиция в главе («1.1», «1.2», …), а не «Лаба 1»/номер лекции.
             # id работ не меняются (прогресс студентов), поле no в content/*.json больше не показывается.
+            # правка 31.12 (§27): после сборки лекций номер заменяется номером лекции работы (number_by_lecture).
             for i, card in enumerate(wo_cards):
                 card["no"] = f"{ch['no']}.{i + 1}"
             pools = {}
@@ -1056,6 +1111,7 @@ class Build:
                              "workOrders": wo_cards, **pools, **extra})
         lecture_chapters = self.build_lectures(bank, chapters)
         self.link_lectures(chapters)
+        self.number_by_lecture(chapters, lecture_chapters)
         public_photos = {pid: {"id": pid, "src": f"media/{ph['file']}", "width": ph["width"],
                                "height": ph["height"], "caption": ph["caption"], "credit": ph["credit"]}
                          for pid, ph in self.photos.items() if pid in self.used_photos}

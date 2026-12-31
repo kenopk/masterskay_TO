@@ -12,7 +12,7 @@ import { nameHint, passwordRules } from "../ui/policy-ui.ts";
 import { nameProblem, normalizeName, passwordMessage } from "../core/policy.ts";
 import { FLAG_META, flagBadge, flagBadges, flagTally } from "../ui/flags.ts";
 import { attestHelp, captchaHelp, coincHelp, exportHelp, flagsHelp, mandatoryHelp, oralHelp, reopenHelp, tableHelp, trashHelp } from "./teacher-help.ts";
-import { capHint, oralText, pctText, totalText } from "../core/grading.ts";
+import { capHint, capLine as capLine0, capParts, oralText, pctText, totalText } from "../core/grading.ts";
 import { groupField } from "../ui/group-field.ts";
 import { timeCell, worksTable } from "../ui/works.ts";
 import type { WorksTarget } from "../ui/works.ts";
@@ -151,18 +151,22 @@ export async function attestDialog(c: Ctx, groups: Group[], outline: Outline, g:
 /** §26: устный ответ — третья оценка главы. Не выше меньшей из лаб и аттестации (подсказка сразу при вводе);
  *  «Не ответил» аннулирует результаты главы (данные не удаляются); «Снять» — снова «ждёт устного ответа». */
 export async function oralDialog(c: Ctx, uid: number, who: string, chId: string, chNo: number, fin: ChapterFinal | undefined): Promise<boolean> {
-  const cap = fin?.oral.capPct ?? null;
-  const inp = h("input", { id: "oral-pct", type: "text", inputmode: "numeric", class: "mono tl-min", maxlength: 3, autocomplete: "off",
-    value: fin?.oral.status === "graded" ? String(fin.oral.enteredPct) : "", "aria-describedby": "oral-cap" }) as HTMLInputElement;
+  // §26.4: балл 0..5 (целый); предел — меньшая из оценок за лабы и аттестацию, переведённых в балл по порогам
+  const top = fin?.oral.max ?? 5;
+  const cap = fin?.oral.capPoints ?? null;
+  const inp = h("input", { id: "oral-pts", type: "text", inputmode: "numeric", class: "mono tl-min oral-pts", maxlength: String(top).length, autocomplete: "off",
+    value: fin?.oral.status === "graded" ? String(fin.oral.enteredPoints) : "", "aria-describedby": "oral-scale oral-cap" }) as HTMLInputElement;
   const cm = h("textarea", { id: "oral-cm", rows: 2, maxlength: 500 }, fin?.oral.comment ?? "") as HTMLTextAreaElement;
   const capLine = h("p", { class: "small", id: "oral-cap", "aria-live": "polite" });
   const err = h("p", { class: "field-err", role: "alert", hidden: true });
+  const okVal = (raw: string) => /^\d{1,2}$/.test(raw) && Number(raw) <= top;
   const upd = () => {
-    const v = Number(inp.value.trim());
-    if (inp.value.trim() && /^\d{1,3}$/.test(inp.value.trim()) && cap != null && v > cap && v <= 100)
-      capLine.replaceChildren(icon("lock"), ` Выше предела: учтём ${pctText(cap)} — не выше меньшей из лаб (${pctText(fin?.labPct)}) и аттестации (${pctText(fin?.examPct)}). Введённое ${v} % тоже сохранится.`);
-    else capLine.replaceChildren(`Не выше ${pctText(cap)} — меньшая из оценок за лабы (${pctText(fin?.labPct)}) и аттестацию (${pctText(fin?.examPct)}).`);
-    capLine.className = `small ${inp.value.trim() && cap != null && v > cap ? "warn-t" : "muted"}`;
+    const raw = inp.value.trim(), v = Number(raw);
+    const over = !!raw && okVal(raw) && cap != null && v > cap;
+    if (raw && !okVal(raw)) capLine.replaceChildren(icon("cross"), ` Балл — целое число от 0 до ${top}.`);
+    else if (over && fin) capLine.replaceChildren(icon("lock"), ` Выше предела: учтём ${cap} — не выше меньшей из оценок: ${capParts(fin)}. Введённый балл ${v} тоже сохранится.`);
+    else capLine.replaceChildren(fin ? capLine0(fin) : `Не выше меньшей из оценок за лабы и аттестацию.`);
+    capLine.className = `small ${raw && !okVal(raw) ? "bad-t" : over ? "warn-t" : "muted"}`;
   };
   inp.addEventListener("input", upd);
   upd();
@@ -170,8 +174,8 @@ export async function oralDialog(c: Ctx, uid: number, who: string, chId: string,
   const v = await modal({ title: `Устный ответ · глава ${chNo}`, cls: "oral-modal",
     body: h("div", { class: "form-stack" },
       h("p", {}, who, " — ", fin ? `сейчас: ${totalText(fin)}` : ""),
-      h("p", { class: "help-line" }, "Как считается итог", oralHelp()),
-      field("Устная оценка, %", h("span", { class: "tl-cell" }, inp, h("span", { class: "muted small" }, "от 0 до 100"))), capLine,
+      h("p", { class: "help-line" }, "Как считается итог", oralHelp(fin)),
+      field("Устная оценка, балл", h("span", { class: "tl-cell" }, inp, h("span", { class: "muted small", id: "oral-scale" }, `от 0 до ${top}`))), capLine,
       field("Комментарий (необязательно)", cm), err,
       h("p", { class: "muted small" }, "«Не ответил» — все результаты студента по главе аннулируются (итог «аннулировано»). Работы и аттестация не удаляются; отметку можно снять.")),
     actions: [{ label: "Отмена", value: "cancel" }, ...(has ? [{ label: "Снять отметку", value: "clear" }] : []),
@@ -179,12 +183,11 @@ export async function oralDialog(c: Ctx, uid: number, who: string, chId: string,
     onOpen: () => requestAnimationFrame(() => inp.focus()) });
   if (v !== "ok" && v !== "no" && v !== "clear") return false;
   const raw = inp.value.trim();
-  if (v === "ok" && !/^\d{1,3}$/.test(raw)) { toast("Устная оценка — целое число от 0 до 100.", "error"); return false; }
-  if (v === "ok" && Number(raw) > 100) { toast("Устная оценка — не больше 100 %.", "error"); return false; }
+  if (v === "ok" && !okVal(raw)) { toast(`Устная оценка — целый балл от 0 до ${top}.`, "error"); return false; }
   try {
-    const r = await c.api.tSetOral(uid, chId, v === "ok" ? { pct: Number(raw), comment: cm.value.trim() || undefined }
-      : v === "no" ? { pct: null, noAnswer: true, comment: cm.value.trim() || undefined } : { pct: null });
-    toast(v === "no" ? "Отмечено: не ответил — итог аннулирован" : v === "clear" ? "Отметка снята — ждёт устного ответа" : r.hint ?? `Сохранено: ${oralText(r.final)} · итог ${totalText(r.final)}`);
+    const r = await c.api.tSetOral(uid, chId, v === "ok" ? { points: Number(raw), comment: cm.value.trim() || undefined }
+      : v === "no" ? { points: null, noAnswer: true, comment: cm.value.trim() || undefined } : { points: null });
+    toast(v === "no" ? "Отмечено: не ответил — итог аннулирован" : v === "clear" ? "Отметка снята — ждёт устного ответа" : r.hint ?? `Сохранено: устно ${oralText(r.final)} · итог ${totalText(r.final)}`);
     return true;
   } catch (e) { toast(e instanceof ApiError ? e.message : "Не удалось сохранить", "error"); return false; }
 }
@@ -769,12 +772,12 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
     // §26: устный ответ — кнопка в ячейке (быстро поставить на паре), итог — словами и цветом
     const oralCell = (r: Row) => {
       const f = r.final;
-      const txt = !f || f.oral.status === "none" ? "Поставить" : f.oral.status === "no_answer" ? "не ответил" : pctText(f.oral.countedPct);
+      const txt = !f || f.oral.status === "none" ? "Поставить" : f.oral.status === "no_answer" ? "не ответил" : String(f.oral.countedPoints);
       return h("button", { type: "button", class: `oral-btn ${f?.oral.status ?? "none"}${f?.oral.capped ? " capped" : ""}`,
-        title: f?.oral.capped ? `введено ${pctText(f.oral.enteredPct)}, учтено ${pctText(f.oral.countedPct)} (не выше лаб и аттестации)` : "Устный ответ",
+        title: f?.oral.capped ? `введено ${f.oral.enteredPoints}, учтено ${f.oral.countedPoints} (не выше лаб и аттестации)` : f?.oral.status === "graded" ? `Устный ответ: ${f.oral.countedPoints} из ${f.oral.max}` : "Устный ответ",
         "aria-label": `Устный ответ: ${fullName(r.student.name)} — ${!f || f.oral.status === "none" ? "не выставлен" : txt}`,
         onclick: () => void oralDialog(c, r.student.id, fullName(r.student.name), sc.ch, ch?.no ?? 1, f).then((ok) => { if (ok) void load(); }) },
-        txt, f?.oral.capped ? h("small", { class: "muted" }, ` из ${f.oral.enteredPct}`) : null);
+        txt, f?.oral.capped ? h("small", { class: "muted" }, ` (введено ${f.oral.enteredPoints})`) : null);
     };
     const menuCell = (r: Row) => h("td", { class: "act-cell" }, rowMenu(`Действия: ${fullName(r.student.name)}`, [
       { label: "Карточка студента", icon: "user", href: studentHref(r.student.id) },
@@ -796,7 +799,7 @@ export async function teacherGroupScreen(c: Ctx): Promise<void> {
     if (level === "chapter") {
       const wos = data.columns.filter((x) => x.kind === "wo");
       head = [...leadHead(), ...wos.map((x) => drillTh(x.no, `${woName(x.no, true)} «${x.title}» по заданиям`, { ...sc, wo: x.id, task: null }, "wo-col")),
-        sortTh("Глава", "progress"), sortTh("Аттестация", "attestation"), h("th", { scope: "col", class: "oral-col" }, "Устно", oralHelp()), sortTh("Итог", "final"),
+        sortTh("Глава", "progress"), sortTh("Аттестация", "attestation"), h("th", { scope: "col", class: "oral-col" }, "Устно", oralHelp(rows.find((x) => x.final)?.final)), sortTh("Итог", "final"),
         sortTh("Дата прохождения", "completed"), menuHead];
       body = (r) => {
         const a = r.cells.attestation;
@@ -1094,12 +1097,13 @@ function finalBox(f: ChapterFinal, chNo: number, edit: () => void): HTMLElement 
   const o = f.oral;
   const kv = (dt: string, dd: Kid, cls = "") => h("div", { class: cls }, h("dt", {}, dt), h("dd", { class: "mono" }, dd));
   return h("section", { class: `final-box ${f.status}`, "aria-labelledby": "fb-h" },
-    h("h2", { id: "fb-h" }, `Итог главы ${chNo}`, oralHelp()),
+    h("h2", { id: "fb-h" }, `Итог главы ${chNo}`, oralHelp(f)),
     h("dl", { class: "sc-kv fb-kv" },
       kv(`Лабы · ${f.weights.lab} %`, pctText(f.labPct)), kv(`Аттестация · ${f.weights.exam} %`, pctText(f.examPct)),
-      kv(`Устно · ${f.weights.oral} %`, o.status === "no_answer" ? "не ответил" : o.status === "graded" ? (o.capped ? [pctText(o.countedPct), h("small", { class: "muted" }, ` (введено ${pctText(o.enteredPct)})`)] : pctText(o.countedPct)) : "—", o.capped ? "warn" : ""),
+      kv(`Устно · ${f.weights.oral} %`, o.status === "no_answer" ? "не ответил" : o.status === "graded"
+        ? [`${o.countedPoints} из ${o.max}`, h("small", { class: "muted" }, o.capped ? ` (введено ${o.enteredPoints}) → ${pctText(o.countedPct)}` : ` → ${pctText(o.countedPct)}`)] : "—", o.capped ? "warn" : ""),
       kv("Итог", totalText(f), `fb-total ${f.status}`)),
-    o.capped ? h("p", { class: "small warn-t" }, icon("lock"), ` Устная оценка не выше меньшей из лаб и аттестации: учтено ${pctText(o.countedPct)} из введённых ${pctText(o.enteredPct)}.`) : null,
+    o.capped ? h("p", { class: "small warn-t" }, icon("lock"), ` Устная оценка не выше меньшей из оценок (${capParts(f)}): учтено ${o.countedPoints}, введено ${o.enteredPoints}.`) : null,
     f.status === "annulled" ? h("p", { class: "small bad-t" }, icon("cross"), " Не ответил устно — результаты главы аннулированы. Работы и аттестация сохранены; отметку можно снять.") : null,
     o.at ? h("p", { class: "muted small" }, `Поставлено ${fmtDate(o.at, true)}${o.by ? ` · ${o.by}` : ""}${o.comment ? ` · «${o.comment}»` : ""}`) : null,
     btn(o.status === "none" ? "Поставить устную оценку…" : "Изменить устный ответ…", { kind: o.status === "none" ? "primary" : "secondary", icon: "check", cls: "sm", onclick: edit }));
@@ -1278,7 +1282,7 @@ function actSummary(a: Act): HTMLElement {
   return h("div", { class: "act-sum" },
     h("p", {}, icon("check"), h("strong", {}, " Акт подлинный "), `№ ${a.code} · ${fullName(a.student)} · гр. ${a.group} · ${a.chapter} · ${fmtDate(a.date)} · ${a.scorePct} %`),
     h("ol", {}, a.oral.questions.map((q) => h("li", {}, q))),
-    h("p", {}, `Устный ответ: ${a.oral.status === "no_answer" ? "не ответил (итог аннулирован)" : a.oral.status === "graded" ? `${a.oral.enteredPct} %` : a.oral.status === "legacy" ? (a.oral.ok ? "зачтено" : "не зачтено") : "ещё нет"}`),
+    h("p", {}, `Устный ответ: ${a.oral.status === "no_answer" ? "не ответил (итог аннулирован)" : a.oral.status === "graded" ? `${a.oral.enteredPoints} из 5` : a.oral.status === "legacy" ? (a.oral.ok ? "зачтено" : "не зачтено") : "ещё нет"}`),
     link("Открыть акт", `#/act/${a.id}`, { kind: "secondary", icon: "print" }));
 }
 

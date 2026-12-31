@@ -78,7 +78,7 @@ for (const mergesApplied of [false, true]) {
       // «Продолжить» работу 1.1: новое прохождение по текущему банку, задание открывается
       const { run } = await api.startWorkOrder(w11.id);
       assert.ok(![501, 502].includes(run.id));
-      assert.equal(run.total, w11.tasks.length);
+      assert.equal(run.total, w11.perRun ?? w11.tasks.length);   // §27: выдаётся perRun (100) из базы
       const nx = await api.next(run.id);
       assert.ok(!("done" in nx) && nx.attempt.task.key.startsWith(`${ch.id}/${w11.id}/`));
       const o = await api.openTask(run.id, 2);

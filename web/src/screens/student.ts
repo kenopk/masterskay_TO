@@ -2,7 +2,7 @@
 // читалка лекций (п. 4.4, CONTRACT.md §12.4), профиль «Мои работы» (п. 11, §12.3), источники фото, доступность.
 import type { ChapterCard, ChapterDetail, LectureChapter, WorkOrderCard } from "../api/types.ts";
 import { ApiError } from "../api/types.ts";
-import { badge, btn, field, h, icon, link, segments, toast } from "../ui/dom.ts";
+import { badge, btn, field, h, icon, link, toast } from "../ui/dom.ts";
 import { isStaff, prefControls } from "../ui/shell.ts";
 import { posterDigits, chapterHeader, creditLine, CUTOUT_CREDITS, sourceLabel, sourceName } from "../ui/poster.ts";
 import { block, inline, lectureHref } from "../ui/lecture.ts";
@@ -35,9 +35,6 @@ export function accessText(a: WorkOrderCard["access"]): string {
   return a.state === "locked" && a.opensAt ? `Откроется ${fmtMskAt(a.opensAt)}` : "Закрыта преподавателем";
 }
 const draftBadge = () => badge("draft", "Черновик на проверку");
-function woSegs(w: WorkOrderCard): HTMLElement {
-  return segments(Array.from({ length: w.total }, (_, i) => (i < w.correct ? "done" : i === w.correct ? "current" : "todo")), `Решено ${w.correct} из ${w.total}`);
-}
 function bar(pct: number, label: string): HTMLElement {
   const fill = h("span", { class: "bar-fill" });
   fill.style.setProperty("width", `${Math.max(0, Math.min(100, pct))}%`);
@@ -65,7 +62,8 @@ export async function chaptersScreen(c: Ctx): Promise<void> {
       h("div", { class: "cont-text" },
         h("p", { class: "caps" }, started ? "Продолжить" : "Начать"),
         h("h2", { id: "cont-h" }, `Глава ${cont.ch.no} · ${woName(w.no)} «${w.title}»`),
-        started ? h("div", { class: "cont-prog" }, h("span", { class: "muted" }, `Задание ${Math.min(w.correct + 1, w.total)} из ${w.total}`), woSegs(w)) : h("p", { class: "muted" }, `${w.taskCount} ${plural(w.taskCount, "задание", "задания", "заданий")}`)),
+        // правка 31.12 (§27): полоску квадратиков на баннере убрали — только «Задание N из M» и кнопка
+        started ? h("div", { class: "cont-prog" }, h("span", { class: "muted" }, `Задание ${Math.min(w.correct + 1, w.total)} из ${w.total}`)) : h("p", { class: "muted" }, `${w.taskCount} ${plural(w.taskCount, "задание", "задания", "заданий")}`)),
       link(started ? "Продолжить" : "Начать", `#/work-order/${w.id}`, { kind: "primary", iconEnd: "arrow", cls: "cont-btn" }),
       bigDigits(nn2(cont.ch.no), "cc-digits"));
   } else if (cont && !staff && waitingWo(cont.ch)) {

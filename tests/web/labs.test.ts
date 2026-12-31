@@ -16,11 +16,13 @@ import { choosePhoto } from "../../web/src/core/photos.ts";
 import { solve } from "../../web/src/core/solve.ts";
 import { samePayload } from "../../web/src/core/shuffle.ts";
 
+import { wholeWork } from "./instance.ts";
+
 let bank: DemoBank;
 before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
   execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
-  bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
+  bank = wholeWork(JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8")));   // §27: механика — на всей базе работы
   rmSync(out, { recursive: true, force: true });   // раунд C: не оставлять папки в /tmp
 });
 

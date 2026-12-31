@@ -92,7 +92,7 @@ before(() => {
   rmSync(out, { recursive: true, force: true });
 });
 
-test("кристаллы (правка 30.12): «Что на кристалле» целиком в работе 1.1 (wo-1.9), дублей split_dies нет; в главе две работы", () => {
+test("кристаллы (правка 30.12): «Что на кристалле» целиком в работе 1.1 (wo-1.9), дублей split_dies нет; работы главы — как в chapter.json", () => {
   // раунд B делил кристаллы: cpu-* → wo-1.9, chip-* → wo-1.10 (tools/split_dies.py). В раунде «структура главы» МЕТОДИСТ
   // слил главу в две работы и вернул кристаллы одним блоком в 1.1 (w1-*, все типы) — дубли cpu-/chip- убраны.
   const photosOf = (key: string) => bank.tasks[key]!.instances.flatMap((i) => [i.photo, ...((i as { photos?: string[] }).photos ?? [])]).filter(Boolean) as string[];
@@ -105,8 +105,12 @@ test("кристаллы (правка 30.12): «Что на кристалле�
   for (const [o, n] of Object.entries(ch.merge?.tasks ?? {}))
     if (/\/wo-1\.(9\/cpu-|10\/chip-)/.test(o)) assert.ok(n.startsWith("ch1/wo-1.9/"), `${o} → ${n}`);
   const wos = ch.workOrders;
-  assert.deepEqual(wos.map((w) => w.id), ["wo-1.9", "wo-1.10"]);
-  assert.deepEqual([wos[0]!.no, wos[1]!.no], ["1.1", "1.2"]);
+  // правка 31.12: число работ берётся из content/chapter-1/chapter.json (сейчас три: 1.1, 1.2, 1.3 = wo-1.11), номер — по позиции
+  const listed = (JSON.parse(readFileSync(new URL("../../content/chapter-1/chapter.json", import.meta.url), "utf8")) as { workOrders: string[] })
+    .workOrders.map((f) => f.replace(/\.json$/, ""));
+  assert.deepEqual(wos.map((w) => w.id), listed);
+  assert.deepEqual(wos.map((w) => w.no), listed.map((_, k) => `1.${k + 1}`));
+  assert.deepEqual(listed.slice(0, 2), ["wo-1.9", "wo-1.10"], "1.1 и 1.2 на месте");
   // обязательные — по-прежнему в конце работы 1.1
   const nos = wos[0]!.tasks.map((k) => [k, bank.tasks[k]!.mandatory === true] as const);
   const firstM = nos.findIndex(([, m]) => m);

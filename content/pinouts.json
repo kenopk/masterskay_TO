@@ -2253,6 +2253,1578 @@
     "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
     "note": "Адресные светодиоды WS2812B, до 3 А при 5 В."
    }
+  },
+  "usbc": {
+   "name": "USB Type-C — гнездо (24 контакта)",
+   "view": "Гнездо спереди: ряд A сверху (A1…A12), ряд B снизу (B12…B1)",
+   "grid": {
+    "rows": 2,
+    "cols": 12
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "GND",
+     "label": "A1"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "TX+",
+     "label": "A2"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "TX-",
+     "label": "A3"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "VBUS",
+     "label": "A4"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "CC",
+     "label": "A5"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "D+",
+     "label": "A6"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 6,
+     "signal": "D-",
+     "label": "A7"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 7,
+     "signal": "SBU",
+     "label": "A8"
+    },
+    {
+     "no": 9,
+     "row": 0,
+     "col": 8,
+     "signal": "VBUS",
+     "label": "A9"
+    },
+    {
+     "no": 10,
+     "row": 0,
+     "col": 9,
+     "signal": "RX-",
+     "label": "A10"
+    },
+    {
+     "no": 11,
+     "row": 0,
+     "col": 10,
+     "signal": "RX+",
+     "label": "A11"
+    },
+    {
+     "no": 12,
+     "row": 0,
+     "col": 11,
+     "signal": "GND",
+     "label": "A12"
+    },
+    {
+     "no": 24,
+     "row": 1,
+     "col": 0,
+     "signal": "GND",
+     "label": "B12"
+    },
+    {
+     "no": 23,
+     "row": 1,
+     "col": 1,
+     "signal": "RX+",
+     "label": "B11"
+    },
+    {
+     "no": 22,
+     "row": 1,
+     "col": 2,
+     "signal": "RX-",
+     "label": "B10"
+    },
+    {
+     "no": 21,
+     "row": 1,
+     "col": 3,
+     "signal": "VBUS",
+     "label": "B9"
+    },
+    {
+     "no": 20,
+     "row": 1,
+     "col": 4,
+     "signal": "SBU",
+     "label": "B8"
+    },
+    {
+     "no": 19,
+     "row": 1,
+     "col": 5,
+     "signal": "D-",
+     "label": "B7"
+    },
+    {
+     "no": 18,
+     "row": 1,
+     "col": 6,
+     "signal": "D+",
+     "label": "B6"
+    },
+    {
+     "no": 17,
+     "row": 1,
+     "col": 7,
+     "signal": "CC",
+     "label": "B5"
+    },
+    {
+     "no": 16,
+     "row": 1,
+     "col": 8,
+     "signal": "VBUS",
+     "label": "B4"
+    },
+    {
+     "no": 15,
+     "row": 1,
+     "col": 9,
+     "signal": "TX-",
+     "label": "B3"
+    },
+    {
+     "no": 14,
+     "row": 1,
+     "col": 10,
+     "signal": "TX+",
+     "label": "B2"
+    },
+    {
+     "no": 13,
+     "row": 1,
+     "col": 11,
+     "signal": "GND",
+     "label": "B1"
+    }
+   ],
+   "signals": {
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "VBUS": {
+     "text": "VBUS (питание 5–20 В)",
+     "kind": "power"
+    },
+    "CC": {
+     "text": "CC1 / CC2 (конфигурация: ориентация, мощность)",
+     "kind": "sense"
+    },
+    "D+": {
+     "text": "D+ (USB 2.0)",
+     "kind": "data"
+    },
+    "D-": {
+     "text": "D− (USB 2.0)",
+     "kind": "data"
+    },
+    "TX+": {
+     "text": "TX+ (SuperSpeed, передача)",
+     "kind": "data"
+    },
+    "TX-": {
+     "text": "TX− (SuperSpeed, передача)",
+     "kind": "data"
+    },
+    "RX+": {
+     "text": "RX+ (SuperSpeed, приём)",
+     "kind": "data"
+    },
+    "RX-": {
+     "text": "RX− (SuperSpeed, приём)",
+     "kind": "data"
+    },
+    "SBU": {
+     "text": "SBU1 / SBU2 (доп. сигналы, напр. AUX DisplayPort)",
+     "kind": "signal"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+12V"
+   ],
+   "facts": {
+    "pins": 24
+   },
+   "source": {
+    "title": "USB-IF, USB Type-C Cable and Connector Specification R2.0 (август 2019); разд. 3.2.3, табл. 3-4 «USB Type-C Receptacle Interface Pin Assignments», с. 68; рис. 2-1, с. 30",
+    "url": "https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf",
+    "note": "То же назначение — в руководстве NCR CX7 (7772), с. 61. Ряд A сверху слева направо A1…A12, ряд B снизу — B12…B1 (вид на гнездо спереди). Разъём симметричный: вилку можно вставить любой стороной."
+   }
+  },
+  "usba2": {
+   "name": "USB 2.0 Type-A — гнездо (4 контакта)",
+   "view": "Схема: контакты по порядку номеров 1 → 4",
+   "grid": {
+    "rows": 1,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "VBUS"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "D-"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "D+"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "GND"
+    }
+   ],
+   "signals": {
+    "VBUS": {
+     "text": "VBUS (+5 В)",
+     "kind": "power"
+    },
+    "D-": {
+     "text": "D− (данные)",
+     "kind": "data"
+    },
+    "D+": {
+     "text": "D+ (данные)",
+     "kind": "data"
+    },
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    },
+    "+3.3V": {
+     "text": "+3,3 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+12V",
+    "+3.3V"
+   ],
+   "facts": {
+    "pins": 4
+   },
+   "source": {
+    "title": "Sony, VPL-FHZ85 Help Guide — «Pin Assignment (USB Terminal)», Type A, Female (руководство производителя устройства)",
+    "url": "https://helpguide.sony.net/vpl/fhz85/v1/en/contents/TP1000435526.html",
+    "note": "Контакты показаны по порядку номеров 1→4 (схема). На реальном гнезде порядок зеркален тому, что видно на вилке."
+   }
+  },
+  "usba3": {
+   "name": "USB 3.x Type-A — гнездо (9 контактов)",
+   "view": "Схема: вверху SuperSpeed 5–9, внизу USB 2.0 1–4",
+   "grid": {
+    "rows": 2,
+    "cols": 5
+   },
+   "pins": [
+    {
+     "no": 5,
+     "row": 0,
+     "col": 0,
+     "signal": "SSRX-"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 1,
+     "signal": "SSRX+"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 2,
+     "signal": "GND_DRAIN"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 3,
+     "signal": "SSTX-"
+    },
+    {
+     "no": 9,
+     "row": 0,
+     "col": 4,
+     "signal": "SSTX+"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 0,
+     "signal": "VBUS"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 1,
+     "signal": "D-"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 2,
+     "signal": "D+"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 3,
+     "signal": "GND"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "blocked": true
+    }
+   ],
+   "signals": {
+    "VBUS": {
+     "text": "VBUS (+5 В)",
+     "kind": "power"
+    },
+    "D-": {
+     "text": "D− (USB 2.0)",
+     "kind": "data"
+    },
+    "D+": {
+     "text": "D+ (USB 2.0)",
+     "kind": "data"
+    },
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "GND_DRAIN": {
+     "text": "GND_DRAIN (земля сигнальных пар)",
+     "kind": "ground"
+    },
+    "SSRX-": {
+     "text": "SSRX− (SuperSpeed, приём)",
+     "kind": "data"
+    },
+    "SSRX+": {
+     "text": "SSRX+ (SuperSpeed, приём)",
+     "kind": "data"
+    },
+    "SSTX-": {
+     "text": "SSTX− (SuperSpeed, передача)",
+     "kind": "data"
+    },
+    "SSTX+": {
+     "text": "SSTX+ (SuperSpeed, передача)",
+     "kind": "data"
+    },
+    "ID": {
+     "text": "ID (режим хост/устройство)",
+     "kind": "signal"
+    }
+   },
+   "extra": [
+    "ID"
+   ],
+   "facts": {
+    "pins": 9
+   },
+   "source": {
+    "title": "Beckhoff, CX8290 — «USB 3.0 interface X002», назначение контактов Standard-A (руководство производителя устройства)",
+    "url": "https://infosys.beckhoff.com/content/1033/cx8290/17448487819.html",
+    "note": "Ряды показаны условно: внизу контакты USB 2.0 (1–4), вверху — SuperSpeed (5–9). На гнезде USB 3.x они в два ряда на одном язычке; часто язычок синий."
+   }
+  },
+  "vga": {
+   "name": "VGA (D-Sub 15, DE-15) — гнездо видеокарты",
+   "view": "Гнездо со стороны контактов: 1 — справа вверху",
+   "grid": {
+    "rows": 3,
+    "cols": 5
+   },
+   "pins": [
+    {
+     "no": 5,
+     "row": 0,
+     "col": 0,
+     "signal": "RES"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 1,
+     "signal": "GND"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "B"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 3,
+     "signal": "G"
+    },
+    {
+     "no": 1,
+     "row": 0,
+     "col": 4,
+     "signal": "R"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 0,
+     "signal": "GND"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 1,
+     "signal": "DDC5V"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 2,
+     "signal": "B_RTN"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 3,
+     "signal": "G_RTN"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 4,
+     "signal": "R_RTN"
+    },
+    {
+     "no": 15,
+     "row": 2,
+     "col": 0,
+     "signal": "SCL"
+    },
+    {
+     "no": 14,
+     "row": 2,
+     "col": 1,
+     "signal": "VS"
+    },
+    {
+     "no": 13,
+     "row": 2,
+     "col": 2,
+     "signal": "HS"
+    },
+    {
+     "no": 12,
+     "row": 2,
+     "col": 3,
+     "signal": "SDA"
+    },
+    {
+     "no": 11,
+     "row": 2,
+     "col": 4,
+     "signal": "GND"
+    }
+   ],
+   "signals": {
+    "R": {
+     "text": "R — красный (аналоговый)",
+     "kind": "signal"
+    },
+    "G": {
+     "text": "G — зелёный (аналоговый)",
+     "kind": "signal"
+    },
+    "B": {
+     "text": "B — синий (аналоговый)",
+     "kind": "signal"
+    },
+    "R_RTN": {
+     "text": "земля красного",
+     "kind": "ground"
+    },
+    "G_RTN": {
+     "text": "земля зелёного",
+     "kind": "ground"
+    },
+    "B_RTN": {
+     "text": "земля синего",
+     "kind": "ground"
+    },
+    "GND": {
+     "text": "GND (общая земля)",
+     "kind": "ground"
+    },
+    "RES": {
+     "text": "резерв",
+     "kind": "nc"
+    },
+    "DDC5V": {
+     "text": "+5 В для DDC (EDID монитора)",
+     "kind": "power"
+    },
+    "SDA": {
+     "text": "DDC SDA (данные EDID, I²C)",
+     "kind": "data"
+    },
+    "SCL": {
+     "text": "DDC SCL (такт EDID, I²C)",
+     "kind": "data"
+    },
+    "HS": {
+     "text": "HSync — строчная синхронизация",
+     "kind": "signal"
+    },
+    "VS": {
+     "text": "VSync — кадровая синхронизация",
+     "kind": "signal"
+    },
+    "AUDIO": {
+     "text": "звук",
+     "kind": "signal"
+    }
+   },
+   "extra": [
+    "AUDIO"
+   ],
+   "facts": {
+    "pins": 15
+   },
+   "source": {
+    "title": "Sony, VPL-FHZ85 Help Guide — «Pin Assignment (RGB Input Terminal)», Mini D-sub 15 pin, Female",
+    "url": "https://helpguide.sony.net/vpl/fhz85/v1/en/contents/TP1000435472.html",
+    "note": "Три ряда по 5 контактов: 1–5, 6–10, 11–15. Показано гнездо (как на видеокарте) со стороны контактов: 1 — справа вверху. Смещение рядов D-sub показано сеткой условно."
+   }
+  },
+  "dvid": {
+   "name": "DVI-D (24 контакта) — цифровой видеовыход",
+   "view": "Схема: три ряда по порядку номеров 1–8, 9–16, 17–24",
+   "grid": {
+    "rows": 3,
+    "cols": 8
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "D2-"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "D2+"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "SH"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "NC"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "NC"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "SCL"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 6,
+     "signal": "SDA"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 7,
+     "signal": "NC"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 0,
+     "signal": "D1-"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 1,
+     "signal": "D1+"
+    },
+    {
+     "no": 11,
+     "row": 1,
+     "col": 2,
+     "signal": "SH"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 3,
+     "signal": "NC"
+    },
+    {
+     "no": 13,
+     "row": 1,
+     "col": 4,
+     "signal": "NC"
+    },
+    {
+     "no": 14,
+     "row": 1,
+     "col": 5,
+     "signal": "5V"
+    },
+    {
+     "no": 15,
+     "row": 1,
+     "col": 6,
+     "signal": "GND"
+    },
+    {
+     "no": 16,
+     "row": 1,
+     "col": 7,
+     "signal": "HPD"
+    },
+    {
+     "no": 17,
+     "row": 2,
+     "col": 0,
+     "signal": "D0-"
+    },
+    {
+     "no": 18,
+     "row": 2,
+     "col": 1,
+     "signal": "D0+"
+    },
+    {
+     "no": 19,
+     "row": 2,
+     "col": 2,
+     "signal": "SH"
+    },
+    {
+     "no": 20,
+     "row": 2,
+     "col": 3,
+     "signal": "NC"
+    },
+    {
+     "no": 21,
+     "row": 2,
+     "col": 4,
+     "signal": "NC"
+    },
+    {
+     "no": 22,
+     "row": 2,
+     "col": 5,
+     "signal": "SH"
+    },
+    {
+     "no": 23,
+     "row": 2,
+     "col": 6,
+     "signal": "CK+"
+    },
+    {
+     "no": 24,
+     "row": 2,
+     "col": 7,
+     "signal": "CK-"
+    }
+   ],
+   "signals": {
+    "D2+": {
+     "text": "TMDS Data2+",
+     "kind": "data"
+    },
+    "D2-": {
+     "text": "TMDS Data2−",
+     "kind": "data"
+    },
+    "D1+": {
+     "text": "TMDS Data1+",
+     "kind": "data"
+    },
+    "D1-": {
+     "text": "TMDS Data1−",
+     "kind": "data"
+    },
+    "D0+": {
+     "text": "TMDS Data0+",
+     "kind": "data"
+    },
+    "D0-": {
+     "text": "TMDS Data0−",
+     "kind": "data"
+    },
+    "CK+": {
+     "text": "TMDS Clock+ (такт)",
+     "kind": "data"
+    },
+    "CK-": {
+     "text": "TMDS Clock− (такт)",
+     "kind": "data"
+    },
+    "SH": {
+     "text": "экран пары TMDS (Shield)",
+     "kind": "ground"
+    },
+    "NC": {
+     "text": "не используется (N.C.)",
+     "kind": "nc"
+    },
+    "SCL": {
+     "text": "DDC Clock (EDID)",
+     "kind": "data"
+    },
+    "SDA": {
+     "text": "DDC Data (EDID)",
+     "kind": "data"
+    },
+    "5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "GND": {
+     "text": "земля (возврат +5 В)",
+     "kind": "ground"
+    },
+    "HPD": {
+     "text": "Hot Plug Detect (монитор подключён)",
+     "kind": "sense"
+    },
+    "R": {
+     "text": "R — аналоговый красный",
+     "kind": "signal"
+    }
+   },
+   "extra": [
+    "R"
+   ],
+   "facts": {
+    "pins": 24
+   },
+   "source": {
+    "title": "Sony, VPL-FHZ85 Help Guide — «Pin Assignment (DVI-D Terminal)»",
+    "url": "https://helpguide.sony.net/vpl/fhz85/v1/en/contents/TP1000518832.html",
+    "note": "Три ряда по 8 контактов (1–8, 9–16, 17–24) показаны по порядку номеров; плоский контакт земли рядом с ними не показан. У DVI-D нет аналоговых контактов C1–C4."
+   }
+  },
+  "hdmi": {
+   "name": "HDMI Type A (19 контактов)",
+   "view": "Схема: нечётные контакты сверху, чётные снизу, по порядку номеров",
+   "grid": {
+    "rows": 2,
+    "cols": 10
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "D2+"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 1,
+     "signal": "D2-"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 2,
+     "signal": "SH"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 3,
+     "signal": "D0+"
+    },
+    {
+     "no": 9,
+     "row": 0,
+     "col": 4,
+     "signal": "D0-"
+    },
+    {
+     "no": 11,
+     "row": 0,
+     "col": 5,
+     "signal": "SH"
+    },
+    {
+     "no": 13,
+     "row": 0,
+     "col": 6,
+     "signal": "CEC"
+    },
+    {
+     "no": 15,
+     "row": 0,
+     "col": 7,
+     "signal": "SCL"
+    },
+    {
+     "no": 17,
+     "row": 0,
+     "col": 8,
+     "signal": "DDCGND"
+    },
+    {
+     "no": 19,
+     "row": 0,
+     "col": 9,
+     "signal": "HPD"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 0,
+     "signal": "SH"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 1,
+     "signal": "D1+"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 2,
+     "signal": "D1-"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 3,
+     "signal": "SH"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 4,
+     "signal": "CK+"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 5,
+     "signal": "CK-"
+    },
+    {
+     "no": 14,
+     "row": 1,
+     "col": 6,
+     "signal": "RES"
+    },
+    {
+     "no": 16,
+     "row": 1,
+     "col": 7,
+     "signal": "SDA"
+    },
+    {
+     "no": 18,
+     "row": 1,
+     "col": 8,
+     "signal": "5V"
+    }
+   ],
+   "signals": {
+    "D2+": {
+     "text": "TMDS Data2+",
+     "kind": "data"
+    },
+    "D2-": {
+     "text": "TMDS Data2−",
+     "kind": "data"
+    },
+    "D1+": {
+     "text": "TMDS Data1+",
+     "kind": "data"
+    },
+    "D1-": {
+     "text": "TMDS Data1−",
+     "kind": "data"
+    },
+    "D0+": {
+     "text": "TMDS Data0+",
+     "kind": "data"
+    },
+    "D0-": {
+     "text": "TMDS Data0−",
+     "kind": "data"
+    },
+    "CK+": {
+     "text": "TMDS Clock+ (такт)",
+     "kind": "data"
+    },
+    "CK-": {
+     "text": "TMDS Clock− (такт)",
+     "kind": "data"
+    },
+    "SH": {
+     "text": "экран пары TMDS (Shield)",
+     "kind": "ground"
+    },
+    "CEC": {
+     "text": "CEC (управление техникой)",
+     "kind": "signal"
+    },
+    "RES": {
+     "text": "резерв",
+     "kind": "nc"
+    },
+    "SCL": {
+     "text": "DDC SCL (EDID, I²C)",
+     "kind": "data"
+    },
+    "SDA": {
+     "text": "DDC SDA (EDID, I²C)",
+     "kind": "data"
+    },
+    "DDCGND": {
+     "text": "земля DDC/CEC",
+     "kind": "ground"
+    },
+    "5V": {
+     "text": "+5 В",
+     "kind": "power"
+    },
+    "HPD": {
+     "text": "Hot Plug Detect (монитор подключён)",
+     "kind": "sense"
+    },
+    "R": {
+     "text": "R — аналоговый красный",
+     "kind": "signal"
+    }
+   },
+   "extra": [
+    "R"
+   ],
+   "facts": {
+    "pins": 19
+   },
+   "source": {
+    "title": "Sony, VPL-FHZ85 Help Guide — «Pin Assignment (HDMI Terminal)»",
+    "url": "https://helpguide.sony.net/vpl/fhz85/v1/en/contents/TP1000435479.html",
+    "note": "Нечётные контакты (1…19) — верхний ряд, чётные (2…18) — нижний, по порядку номеров (схема). Контакт 13 по спецификации HDMI — CEC (управление техникой); у проектора Sony он не используется (N.C.)."
+   }
+  },
+  "dp": {
+   "name": "DisplayPort (20 контактов)",
+   "view": "Схема: нечётные контакты сверху, чётные снизу, по порядку номеров",
+   "grid": {
+    "rows": 2,
+    "cols": 10
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "L0+"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 1,
+     "signal": "L0-"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 2,
+     "signal": "GND"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 3,
+     "signal": "L2+"
+    },
+    {
+     "no": 9,
+     "row": 0,
+     "col": 4,
+     "signal": "L2-"
+    },
+    {
+     "no": 11,
+     "row": 0,
+     "col": 5,
+     "signal": "GND"
+    },
+    {
+     "no": 13,
+     "row": 0,
+     "col": 6,
+     "signal": "CFG"
+    },
+    {
+     "no": 15,
+     "row": 0,
+     "col": 7,
+     "signal": "AUX+"
+    },
+    {
+     "no": 17,
+     "row": 0,
+     "col": 8,
+     "signal": "AUX-"
+    },
+    {
+     "no": 19,
+     "row": 0,
+     "col": 9,
+     "signal": "RET"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 0,
+     "signal": "GND"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 1,
+     "signal": "L1+"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 2,
+     "signal": "L1-"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 3,
+     "signal": "GND"
+    },
+    {
+     "no": 10,
+     "row": 1,
+     "col": 4,
+     "signal": "L3+"
+    },
+    {
+     "no": 12,
+     "row": 1,
+     "col": 5,
+     "signal": "L3-"
+    },
+    {
+     "no": 14,
+     "row": 1,
+     "col": 6,
+     "signal": "CFG"
+    },
+    {
+     "no": 16,
+     "row": 1,
+     "col": 7,
+     "signal": "GND"
+    },
+    {
+     "no": 18,
+     "row": 1,
+     "col": 8,
+     "signal": "HPD"
+    },
+    {
+     "no": 20,
+     "row": 1,
+     "col": 9,
+     "signal": "PWR"
+    }
+   ],
+   "signals": {
+    "L0+": {
+     "text": "ML_Lane0+ (линия 0)",
+     "kind": "data"
+    },
+    "L0-": {
+     "text": "ML_Lane0− (линия 0)",
+     "kind": "data"
+    },
+    "L1+": {
+     "text": "ML_Lane1+ (линия 1)",
+     "kind": "data"
+    },
+    "L1-": {
+     "text": "ML_Lane1− (линия 1)",
+     "kind": "data"
+    },
+    "L2+": {
+     "text": "ML_Lane2+ (линия 2)",
+     "kind": "data"
+    },
+    "L2-": {
+     "text": "ML_Lane2− (линия 2)",
+     "kind": "data"
+    },
+    "L3+": {
+     "text": "ML_Lane3+ (линия 3)",
+     "kind": "data"
+    },
+    "L3-": {
+     "text": "ML_Lane3− (линия 3)",
+     "kind": "data"
+    },
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "CFG": {
+     "text": "CONFIG1 / CONFIG2",
+     "kind": "signal"
+    },
+    "AUX+": {
+     "text": "AUX CH+ (служебный канал)",
+     "kind": "data"
+    },
+    "AUX-": {
+     "text": "AUX CH− (служебный канал)",
+     "kind": "data"
+    },
+    "HPD": {
+     "text": "Hot Plug Detect",
+     "kind": "sense"
+    },
+    "RET": {
+     "text": "Return (возврат DP_PWR)",
+     "kind": "ground"
+    },
+    "PWR": {
+     "text": "DP_PWR (питание +3,3 В для адаптера)",
+     "kind": "power"
+    },
+    "CLK": {
+     "text": "отдельная линия такта",
+     "kind": "data"
+    }
+   },
+   "extra": [
+    "CLK"
+   ],
+   "facts": {
+    "pins": 20
+   },
+   "source": {
+    "title": "NCR VOYIX, CX7 All-in-One POS User Guide (7772), Issue AF — «DisplayPort», с. 80 (руководство производителя)",
+    "url": "https://onlinehelp.ncrvoyix.com/Retail/Workstations/7772/PDF/5363.pdf",
+    "note": "Нечётные контакты — верхний ряд, чётные — нижний, по порядку номеров (схема). Скошенный угол корпуса DisplayPort — ключ."
+   }
+  },
+  "com9": {
+   "name": "COM (RS-232, DE-9) — вилка на компьютере",
+   "view": "Вилка со стороны контактов: сверху 1–5, снизу 6–9",
+   "grid": {
+    "rows": 2,
+    "cols": 5
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "DCD"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "RXD"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "TXD"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "DTR"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "GND"
+    },
+    {
+     "no": 6,
+     "row": 1,
+     "col": 0,
+     "signal": "DSR"
+    },
+    {
+     "no": 7,
+     "row": 1,
+     "col": 1,
+     "signal": "RTS"
+    },
+    {
+     "no": 8,
+     "row": 1,
+     "col": 2,
+     "signal": "CTS"
+    },
+    {
+     "no": 9,
+     "row": 1,
+     "col": 3,
+     "signal": "RI"
+    }
+   ],
+   "signals": {
+    "DCD": {
+     "text": "DCD — есть несущая",
+     "kind": "signal"
+    },
+    "RXD": {
+     "text": "RXD — приём данных",
+     "kind": "data"
+    },
+    "TXD": {
+     "text": "TXD — передача данных",
+     "kind": "data"
+    },
+    "DTR": {
+     "text": "DTR — терминал готов",
+     "kind": "signal"
+    },
+    "GND": {
+     "text": "GND (сигнальная земля)",
+     "kind": "ground"
+    },
+    "DSR": {
+     "text": "DSR — устройство готово",
+     "kind": "signal"
+    },
+    "RTS": {
+     "text": "RTS — запрос передачи",
+     "kind": "signal"
+    },
+    "CTS": {
+     "text": "CTS — готов к приёму",
+     "kind": "signal"
+    },
+    "RI": {
+     "text": "RI — звонок (модем)",
+     "kind": "signal"
+    },
+    "+5V": {
+     "text": "+5 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+5V"
+   ],
+   "facts": {
+    "pins": 9
+   },
+   "source": {
+    "title": "NCR VOYIX, CX7 All-in-One POS User Guide (7772), Issue AF — «DB-9 Serial (Standard UART)», с. 85",
+    "url": "https://onlinehelp.ncrvoyix.com/Retail/Workstations/7772/PDF/5363.pdf",
+    "note": "Вилка DE-9 на компьютере со стороны контактов: верхний ряд 1–5 слева направо, нижний 6–9."
+   }
+  },
+  "rj45": {
+   "name": "RJ-45 (Ethernet, 8 контактов, TIA-568B)",
+   "view": "Вилка контактами к себе, защёлкой от себя: 1 слева",
+   "grid": {
+    "rows": 1,
+    "cols": 8
+   },
+   "pins": [
+    {
+     "no": 1,
+     "row": 0,
+     "col": 0,
+     "signal": "TD+",
+     "color": "#f5f5f5"
+    },
+    {
+     "no": 2,
+     "row": 0,
+     "col": 1,
+     "signal": "TD-",
+     "color": "#f07800"
+    },
+    {
+     "no": 3,
+     "row": 0,
+     "col": 2,
+     "signal": "RD+",
+     "color": "#f5f5f5"
+    },
+    {
+     "no": 4,
+     "row": 0,
+     "col": 3,
+     "signal": "P3",
+     "color": "#1f5fbf"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 4,
+     "signal": "P3",
+     "color": "#f5f5f5"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 5,
+     "signal": "RD-",
+     "color": "#2e9e3e"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 6,
+     "signal": "P4",
+     "color": "#f5f5f5"
+    },
+    {
+     "no": 8,
+     "row": 0,
+     "col": 7,
+     "signal": "P4",
+     "color": "#7a4a1e"
+    }
+   ],
+   "signals": {
+    "TD+": {
+     "text": "TD+ — передача + (пара 1-2)",
+     "kind": "data"
+    },
+    "TD-": {
+     "text": "TD− — передача − (пара 1-2)",
+     "kind": "data"
+    },
+    "RD+": {
+     "text": "RD+ — приём + (пара 3-6)",
+     "kind": "data"
+    },
+    "RD-": {
+     "text": "RD− — приём − (пара 3-6)",
+     "kind": "data"
+    },
+    "P3": {
+     "text": "3-я пара (4-5): нужна для 1 Гбит/с",
+     "kind": "data"
+    },
+    "P4": {
+     "text": "4-я пара (7-8): нужна для 1 Гбит/с",
+     "kind": "data"
+    },
+    "+12V": {
+     "text": "+12 В",
+     "kind": "power"
+    }
+   },
+   "extra": [
+    "+12V"
+   ],
+   "facts": {
+    "pins": 8
+   },
+   "source": {
+    "title": "Beckhoff, Ethernet cabling — «Notes on Ethernet components – plug connections» (назначение по IEC 61918, прил. H; цвета — TIA-568B)",
+    "url": "https://infosys.beckhoff.com/content/1033/ethernetcabling/1952410379.html",
+    "note": "Контакты 1–8 по порядку (вилка контактами к себе, защёлкой от себя — 1 слева). Для 100 Мбит/с хватает пар 1-2 и 3-6, для 1 Гбит/с работают все четыре пары."
+   }
+  },
+  "spifl": {
+   "name": "Микросхема BIOS/UEFI — SPI-флеш в корпусе SOIC-8 (W25Q64JV)",
+   "view": "Вид сверху, ключ (точка) у вывода 1 слева внизу",
+   "grid": {
+    "rows": 2,
+    "cols": 4
+   },
+   "pins": [
+    {
+     "no": 8,
+     "row": 0,
+     "col": 0,
+     "signal": "VCC"
+    },
+    {
+     "no": 7,
+     "row": 0,
+     "col": 1,
+     "signal": "HOLD"
+    },
+    {
+     "no": 6,
+     "row": 0,
+     "col": 2,
+     "signal": "CLK"
+    },
+    {
+     "no": 5,
+     "row": 0,
+     "col": 3,
+     "signal": "DI"
+    },
+    {
+     "no": 1,
+     "row": 1,
+     "col": 0,
+     "signal": "CS"
+    },
+    {
+     "no": 2,
+     "row": 1,
+     "col": 1,
+     "signal": "DO"
+    },
+    {
+     "no": 3,
+     "row": 1,
+     "col": 2,
+     "signal": "WP"
+    },
+    {
+     "no": 4,
+     "row": 1,
+     "col": 3,
+     "signal": "GND"
+    }
+   ],
+   "signals": {
+    "CS": {
+     "text": "/CS — выбор микросхемы (активный 0)",
+     "kind": "signal"
+    },
+    "DO": {
+     "text": "DO (IO1) — данные из микросхемы",
+     "kind": "data"
+    },
+    "WP": {
+     "text": "/WP (IO2) — защита от записи",
+     "kind": "signal"
+    },
+    "GND": {
+     "text": "GND (земля)",
+     "kind": "ground"
+    },
+    "DI": {
+     "text": "DI (IO0) — данные в микросхему",
+     "kind": "data"
+    },
+    "CLK": {
+     "text": "CLK — такт SPI",
+     "kind": "data"
+    },
+    "HOLD": {
+     "text": "/HOLD или /RESET (IO3)",
+     "kind": "signal"
+    },
+    "VCC": {
+     "text": "VCC (питание 3,3 В)",
+     "kind": "power"
+    },
+    "SDA": {
+     "text": "SDA (I²C)",
+     "kind": "data"
+    }
+   },
+   "extra": [
+    "SDA"
+   ],
+   "facts": {
+    "pins": 8
+   },
+   "source": {
+    "title": "Winbond, W25Q64JV — даташит, ред. J (27.03.2018); разд. 3.3 «Pin Description», корпус SOIC 8",
+    "url": "https://www.pjrc.com/teensy/winbond_w25q64jvxgim.pdf",
+    "note": "Вид сверху на микросхему: точка (ключ) у вывода 1 слева внизу, выводы 1–4 снизу слева направо, 8–5 сверху слева направо. Такая же раскладка у большинства микросхем SPI-флеш 25-й серии, где хранится BIOS/UEFI."
+   }
   }
  }
 }

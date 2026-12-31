@@ -427,7 +427,10 @@ test("§12.3 ручная оценка у преподавателя видна 
   const api = fresh(true);
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   const rows = (await api.tGroupTable("all", "ch1")).rows;
-  const done = rows.find((r) => r.completedAt && r.final?.status === "ready")!;   // §26: итог есть — устный ответ поставлен
+  // §26: итог есть — устный ответ поставлен; правка 31.12: и глава пройдена (все работы, их теперь три, зачтены) — в демо это самый сильный студент
+  let done = rows[0]!;
+  for (const r of rows.filter((x) => x.completedAt && x.final?.status === "ready"))
+    if ((await api.tStudentProfile(r.student.id)).profile.chapters[0]!.total.passed) { done = r; break; }
   const before = (await api.tStudentProfile(done.student.id)).profile.chapters[0]!.total;
   assert.equal(before.passed, true);
   assert.equal(before.source, "auto");

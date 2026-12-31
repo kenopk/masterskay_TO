@@ -217,7 +217,7 @@ export function applyMerges(st: Store, bank: DemoBank, now: Date = new Date()): 
         const closed = rs.filter((r) => r.status === "closed");
         const pct = (r: Run) => (r.items.length ? (100 * r.items.filter((i) => i.solved && i.firstTry === true).length) / r.items.length : 0);
         const reopen = Math.max(0, ...(st.reopens ?? []).filter((x) => x.userId === userId && x.woId === wo).map((x) => x.lastRunId));
-        works.push({ workOrder: wo, no: m.old?.[wo]?.no ?? null, to: m.workOrders[wo] ?? wo, status: closed.length ? "closed" : "in_progress",
+        works.push({ workOrder: wo, no: m.old?.[wo]?.no ?? null, title: m.old?.[wo]?.title ?? null, to: m.workOrders[wo] ?? wo, status: closed.length ? "closed" : "in_progress",
           closedAt: closed[0]?.closedAt ?? null, firstTryPct: closed.length ? Math.round(pct(closed[0]!)) : null,
           locked: closed.some((r) => r.id > reopen && pct(r) >= LOCKS.pct), runs: rs.map((r) => r.id),
           answers: st.attempts.filter((a) => rs.some((r) => r.id === a.runId) && a.answeredAt).length });
@@ -287,16 +287,17 @@ export function reconcileRuns(st: Store, bank: DemoBank, now: Date = new Date())
   return fixed;
 }
 
-export type MergeWork = { workOrder: string; no: string | null; to: string; status: "closed" | "in_progress"; closedAt: string | null;
+export type MergeWork = { workOrder: string; no: string | null; title?: string | null; to: string; status: "closed" | "in_progress"; closedAt: string | null;
   firstTryPct: number | null; locked: boolean; runs: number[]; answers: number };
-/** = server/teacher.py merge_text */
+/** = server/teacher.py merge_text. Правка 31.12: номера — прежние (до объединения), с названием: номер 1.3 теперь у новой работы
+ *  («Интерфейсы, слоты и разъёмы…»), а прежняя wo-1.1 тоже звалась «1.3» — без пометки строка путала. */
 export function mergeText(works: MergeWork[]): string {
   const parts = works.map((w) => {
     let st = w.status === "closed" ? (w.firstTryPct != null ? `закрыта ${w.firstTryPct} %` : "закрыта") : "начата";
     if (w.locked) st += ", зачтена 80 %";
-    return `${w.no ?? w.workOrder} ${st}`;
+    return `${w.no ?? w.workOrder}${w.title ? ` «${w.title}»` : ""} ${st}`;
   });
-  return "Работы главы объединены — прежние прохождения в архиве" + (parts.length ? ` (${parts.join("; ")})` : "");
+  return "Работы главы объединены — прежние прохождения в архиве" + (parts.length ? ` (номера до объединения: ${parts.join("; ")})` : "");
 }
 
 /** Правила оценивания — зеркало server/config.py (§12.3). */

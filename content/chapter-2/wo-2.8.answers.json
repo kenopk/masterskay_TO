@@ -351,9 +351,9 @@
      "tol": 0.2
     },
     "errors": {
-     "166,7": "E-PC-VRM-NODIV",
      "166.7": "E-PC-VRM-NODIV",
      "167": "E-PC-VRM-NODIV",
+     "166,7": "E-PC-VRM-NODIV",
      "25": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -368,9 +368,9 @@
      "209,1": "E-PC-VRM-NODIV",
      "209": "E-PC-VRM-NODIV",
      "209.1": "E-PC-VRM-NODIV",
+     "12.8": "E-PC-VRM-CALC",
      "12,8": "E-PC-VRM-CALC",
-     "13": "E-PC-VRM-CALC",
-     "12.8": "E-PC-VRM-CALC"
+     "13": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 230 ÷ 1,1 ≈ 209,1 А; на фазу ≈ 11,6 А, предел фазы 50 А."
@@ -381,13 +381,13 @@
      "tol": 0.2
     },
     "errors": {
+     "95.5": "E-PC-VRM-NODIV",
      "96": "E-PC-VRM-NODIV",
      "95,5": "E-PC-VRM-NODIV",
-     "95.5": "E-PC-VRM-NODIV",
      "95": "E-PC-VRM-NODIV",
-     "8.8": "E-PC-VRM-CALC",
      "8,8": "E-PC-VRM-CALC",
-     "9": "E-PC-VRM-CALC"
+     "9": "E-PC-VRM-CALC",
+     "8.8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,1 ≈ 95,5 А; на фазу ≈ 8 А, предел фазы 40 А."
@@ -423,9 +423,9 @@
      "105,2": "E-PC-VRM-NODIV",
      "105.2": "E-PC-VRM-NODIV",
      "105": "E-PC-VRM-NODIV",
+     "7": "E-PC-VRM-CALC",
      "7,1": "E-PC-VRM-CALC",
-     "7.1": "E-PC-VRM-CALC",
-     "7": "E-PC-VRM-CALC"
+     "7.1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 142 ÷ 1,35 ≈ 105,2 А; на фазу ≈ 5,3 А, предел фазы 40 А."
@@ -437,8 +437,8 @@
     },
     "errors": {
      "131": "E-PC-VRM-NODIV",
-     "130.8": "E-PC-VRM-NODIV",
      "130,8": "E-PC-VRM-NODIV",
+     "130.8": "E-PC-VRM-NODIV",
      "17": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -454,8 +454,8 @@
      "209": "E-PC-VRM-NODIV",
      "209.1": "E-PC-VRM-NODIV",
      "11.5": "E-PC-VRM-CALC",
-     "11,5": "E-PC-VRM-CALC",
-     "12": "E-PC-VRM-CALC"
+     "12": "E-PC-VRM-CALC",
+     "11,5": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 230 ÷ 1,1 ≈ 209,1 А; на фазу ≈ 10,5 А, предел фазы 90 А."
@@ -467,11 +467,11 @@
     },
     "errors": {
      "78": "E-PC-VRM-NODIV",
-     "77.8": "E-PC-VRM-NODIV",
      "77,8": "E-PC-VRM-NODIV",
-     "5,2": "E-PC-VRM-CALC",
+     "77.8": "E-PC-VRM-NODIV",
+     "5": "E-PC-VRM-CALC",
      "5.2": "E-PC-VRM-CALC",
-     "5": "E-PC-VRM-CALC"
+     "5,2": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,35 ≈ 77,8 А; на фазу ≈ 3,9 А, предел фазы 40 А."
@@ -504,12 +504,12 @@
      "tol": 0.2
     },
     "errors": {
-     "202": "E-PC-VRM-NODIV",
-     "202.4": "E-PC-VRM-NODIV",
      "202,4": "E-PC-VRM-NODIV",
+     "202.4": "E-PC-VRM-NODIV",
+     "202": "E-PC-VRM-NODIV",
+     "31,6": "E-PC-VRM-CALC",
      "31.6": "E-PC-VRM-CALC",
-     "32": "E-PC-VRM-CALC",
-     "31,6": "E-PC-VRM-CALC"
+     "32": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,25 ≈ 202,4 А; на фазу ≈ 25,3 А, предел фазы 50 А."
@@ -520,8 +520,8 @@
      "tol": 0.2
     },
     "errors": {
-     "142,9": "E-PC-VRM-NODIV",
      "143": "E-PC-VRM-NODIV",
+     "142,9": "E-PC-VRM-NODIV",
      "142.9": "E-PC-VRM-NODIV",
      "25": "E-PC-VRM-CALC"
     },
@@ -534,12 +534,12 @@
      "tol": 0.2
     },
     "errors": {
-     "46.4": "E-PC-VRM-NODIV",
-     "46": "E-PC-VRM-NODIV",
      "46,4": "E-PC-VRM-NODIV",
-     "6.5": "E-PC-VRM-CALC",
+     "46": "E-PC-VRM-NODIV",
+     "46.4": "E-PC-VRM-NODIV",
+     "6,5": "E-PC-VRM-CALC",
      "6": "E-PC-VRM-CALC",
-     "6,5": "E-PC-VRM-CALC"
+     "6.5": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,4 ≈ 46,4 А; на фазу ≈ 4,6 А, предел фазы 90 А."
@@ -550,12 +550,12 @@
      "tol": 0.2
     },
     "errors": {
-     "73": "E-PC-VRM-NODIV",
      "73,1": "E-PC-VRM-NODIV",
+     "73": "E-PC-VRM-NODIV",
      "73.1": "E-PC-VRM-NODIV",
+     "6": "E-PC-VRM-CALC",
      "5,9": "E-PC-VRM-CALC",
-     "5.9": "E-PC-VRM-CALC",
-     "6": "E-PC-VRM-CALC"
+     "5.9": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,3 ≈ 73,1 А; на фазу ≈ 4,6 А, предел фазы 70 А."
@@ -566,12 +566,12 @@
      "tol": 0.2
     },
     "errors": {
-     "67,9": "E-PC-VRM-NODIV",
      "67.9": "E-PC-VRM-NODIV",
      "68": "E-PC-VRM-NODIV",
+     "67,9": "E-PC-VRM-NODIV",
      "6.8": "E-PC-VRM-CALC",
-     "6,8": "E-PC-VRM-CALC",
-     "7": "E-PC-VRM-CALC"
+     "7": "E-PC-VRM-CALC",
+     "6,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,4 ≈ 67,9 А; на фазу ≈ 4,8 А, предел фазы 60 А."
@@ -593,12 +593,12 @@
      "tol": 0.2
     },
     "errors": {
-     "87.5": "E-PC-VRM-NODIV",
      "88": "E-PC-VRM-NODIV",
      "87,5": "E-PC-VRM-NODIV",
-     "8.8": "E-PC-VRM-CALC",
+     "87.5": "E-PC-VRM-NODIV",
      "8,8": "E-PC-VRM-CALC",
-     "9": "E-PC-VRM-CALC"
+     "9": "E-PC-VRM-CALC",
+     "8.8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,2 ≈ 87,5 А; на фазу ≈ 7,3 А, предел фазы 90 А."
@@ -609,12 +609,12 @@
      "tol": 0.2
     },
     "errors": {
-     "87.5": "E-PC-VRM-NODIV",
      "88": "E-PC-VRM-NODIV",
      "87,5": "E-PC-VRM-NODIV",
-     "13": "E-PC-VRM-CALC",
+     "87.5": "E-PC-VRM-NODIV",
+     "13,1": "E-PC-VRM-CALC",
      "13.1": "E-PC-VRM-CALC",
-     "13,1": "E-PC-VRM-CALC"
+     "13": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,2 ≈ 87,5 А; на фазу ≈ 10,9 А, предел фазы 40 А."
@@ -628,9 +628,9 @@
      "105,2": "E-PC-VRM-NODIV",
      "105.2": "E-PC-VRM-NODIV",
      "105": "E-PC-VRM-NODIV",
-     "8.9": "E-PC-VRM-CALC",
      "8,9": "E-PC-VRM-CALC",
-     "9": "E-PC-VRM-CALC"
+     "9": "E-PC-VRM-CALC",
+     "8.9": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 142 ÷ 1,35 ≈ 105,2 А; на фазу ≈ 6,6 А, предел фазы 60 А."
@@ -641,12 +641,12 @@
      "tol": 0.2
     },
     "errors": {
-     "104.2": "E-PC-VRM-NODIV",
      "104,2": "E-PC-VRM-NODIV",
      "104": "E-PC-VRM-NODIV",
-     "8.9": "E-PC-VRM-CALC",
+     "104.2": "E-PC-VRM-NODIV",
      "8,9": "E-PC-VRM-CALC",
-     "9": "E-PC-VRM-CALC"
+     "9": "E-PC-VRM-CALC",
+     "8.9": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 125 ÷ 1,2 ≈ 104,2 А; на фазу ≈ 7,4 А, предел фазы 60 А."
@@ -657,12 +657,12 @@
      "tol": 0.2
     },
     "errors": {
+     "79.2": "E-PC-VRM-NODIV",
      "79": "E-PC-VRM-NODIV",
      "79,2": "E-PC-VRM-NODIV",
-     "79.2": "E-PC-VRM-NODIV",
      "6.8": "E-PC-VRM-CALC",
-     "6,8": "E-PC-VRM-CALC",
-     "7": "E-PC-VRM-CALC"
+     "7": "E-PC-VRM-CALC",
+     "6,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,2 ≈ 79,2 А; на фазу ≈ 5,7 А, предел фазы 70 А."
@@ -674,11 +674,11 @@
     },
     "errors": {
      "129,3": "E-PC-VRM-NODIV",
-     "129": "E-PC-VRM-NODIV",
      "129.3": "E-PC-VRM-NODIV",
-     "15,1": "E-PC-VRM-CALC",
+     "129": "E-PC-VRM-NODIV",
      "15": "E-PC-VRM-CALC",
-     "15.1": "E-PC-VRM-CALC"
+     "15.1": "E-PC-VRM-CALC",
+     "15,1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 181 ÷ 1,4 ≈ 129,3 А; на фазу ≈ 10,8 А, предел фазы 50 А."
@@ -692,9 +692,9 @@
      "192": "E-PC-VRM-NODIV",
      "191,7": "E-PC-VRM-NODIV",
      "191.7": "E-PC-VRM-NODIV",
+     "12.8": "E-PC-VRM-CALC",
      "12,8": "E-PC-VRM-CALC",
-     "13": "E-PC-VRM-CALC",
-     "12.8": "E-PC-VRM-CALC"
+     "13": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 230 ÷ 1,2 ≈ 191,7 А; на фазу ≈ 10,6 А, предел фазы 90 А."
@@ -706,8 +706,8 @@
     },
     "errors": {
      "100": "E-PC-VRM-NODIV",
-     "12,5": "E-PC-VRM-CALC",
      "12.5": "E-PC-VRM-CALC",
+     "12,5": "E-PC-VRM-CALC",
      "12": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -719,9 +719,9 @@
      "tol": 0.2
     },
     "errors": {
-     "166,7": "E-PC-VRM-NODIV",
      "166.7": "E-PC-VRM-NODIV",
      "167": "E-PC-VRM-NODIV",
+     "166,7": "E-PC-VRM-NODIV",
      "14,3": "E-PC-VRM-CALC",
      "14.3": "E-PC-VRM-CALC",
      "14": "E-PC-VRM-CALC"
@@ -735,12 +735,12 @@
      "tol": 0.2
     },
     "errors": {
-     "114": "E-PC-VRM-NODIV",
      "113.6": "E-PC-VRM-NODIV",
      "113,6": "E-PC-VRM-NODIV",
+     "114": "E-PC-VRM-NODIV",
+     "16": "E-PC-VRM-CALC",
      "15.6": "E-PC-VRM-CALC",
-     "15,6": "E-PC-VRM-CALC",
-     "16": "E-PC-VRM-CALC"
+     "15,6": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 125 ÷ 1,1 ≈ 113,6 А; на фазу ≈ 14,2 А, предел фазы 50 А."
@@ -751,11 +751,11 @@
      "tol": 0.2
     },
     "errors": {
-     "142,9": "E-PC-VRM-NODIV",
      "143": "E-PC-VRM-NODIV",
+     "142,9": "E-PC-VRM-NODIV",
      "142.9": "E-PC-VRM-NODIV",
-     "33,3": "E-PC-VRM-CALC",
      "33": "E-PC-VRM-CALC",
+     "33,3": "E-PC-VRM-CALC",
      "33.3": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -779,8 +779,8 @@
     },
     "errors": {
      "181,8": "E-PC-VRM-NODIV",
-     "181.8": "E-PC-VRM-NODIV",
      "182": "E-PC-VRM-NODIV",
+     "181.8": "E-PC-VRM-NODIV",
      "20": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -792,9 +792,9 @@
      "tol": 0.2
     },
     "errors": {
-     "166,7": "E-PC-VRM-NODIV",
      "166.7": "E-PC-VRM-NODIV",
      "167": "E-PC-VRM-NODIV",
+     "166,7": "E-PC-VRM-NODIV",
      "50": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -806,12 +806,12 @@
      "tol": 0.2
     },
     "errors": {
-     "176,9": "E-PC-VRM-NODIV",
      "177": "E-PC-VRM-NODIV",
      "176.9": "E-PC-VRM-NODIV",
+     "176,9": "E-PC-VRM-NODIV",
      "14,4": "E-PC-VRM-CALC",
-     "14": "E-PC-VRM-CALC",
-     "14.4": "E-PC-VRM-CALC"
+     "14.4": "E-PC-VRM-CALC",
+     "14": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 230 ÷ 1,3 ≈ 176,9 А; на фазу ≈ 11,1 А, предел фазы 50 А."
@@ -834,12 +834,12 @@
      "tol": 0.2
     },
     "errors": {
+     "129.1": "E-PC-VRM-NODIV",
      "129": "E-PC-VRM-NODIV",
      "129,1": "E-PC-VRM-NODIV",
-     "129.1": "E-PC-VRM-NODIV",
+     "24": "E-PC-VRM-CALC",
      "23.7": "E-PC-VRM-CALC",
-     "23,7": "E-PC-VRM-CALC",
-     "24": "E-PC-VRM-CALC"
+     "23,7": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 142 ÷ 1,1 ≈ 129,1 А; на фазу ≈ 21,5 А, предел фазы 90 А."
@@ -853,9 +853,9 @@
      "192": "E-PC-VRM-NODIV",
      "191,7": "E-PC-VRM-NODIV",
      "191.7": "E-PC-VRM-NODIV",
-     "28.8": "E-PC-VRM-CALC",
      "28,8": "E-PC-VRM-CALC",
-     "29": "E-PC-VRM-CALC"
+     "29": "E-PC-VRM-CALC",
+     "28.8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 230 ÷ 1,2 ≈ 191,7 А; на фазу ≈ 24 А, предел фазы 40 А."
@@ -866,8 +866,8 @@
      "tol": 0.2
     },
     "errors": {
-     "81": "E-PC-VRM-NODIV",
      "80,8": "E-PC-VRM-NODIV",
+     "81": "E-PC-VRM-NODIV",
      "80.8": "E-PC-VRM-NODIV",
      "8": "E-PC-VRM-CALC",
      "7,5": "E-PC-VRM-CALC",
@@ -882,9 +882,9 @@
      "tol": 0.2
     },
     "errors": {
-     "176,9": "E-PC-VRM-NODIV",
      "177": "E-PC-VRM-NODIV",
      "176.9": "E-PC-VRM-NODIV",
+     "176,9": "E-PC-VRM-NODIV",
      "23": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -899,9 +899,9 @@
      "48": "E-PC-VRM-NODIV",
      "48,1": "E-PC-VRM-NODIV",
      "48.1": "E-PC-VRM-NODIV",
-     "10,8": "E-PC-VRM-CALC",
+     "10.8": "E-PC-VRM-CALC",
      "11": "E-PC-VRM-CALC",
-     "10.8": "E-PC-VRM-CALC"
+     "10,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,35 ≈ 48,1 А; на фазу ≈ 8 А, предел фазы 60 А."
@@ -913,11 +913,11 @@
     },
     "errors": {
      "78": "E-PC-VRM-NODIV",
-     "77.8": "E-PC-VRM-NODIV",
      "77,8": "E-PC-VRM-NODIV",
-     "6.6": "E-PC-VRM-CALC",
+     "77.8": "E-PC-VRM-NODIV",
+     "7": "E-PC-VRM-CALC",
      "6,6": "E-PC-VRM-CALC",
-     "7": "E-PC-VRM-CALC"
+     "6.6": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,35 ≈ 77,8 А; на фазу ≈ 4,9 А, предел фазы 105 А."
@@ -929,9 +929,9 @@
     },
     "errors": {
      "75": "E-PC-VRM-NODIV",
-     "5,2": "E-PC-VRM-CALC",
+     "5": "E-PC-VRM-CALC",
      "5.2": "E-PC-VRM-CALC",
-     "5": "E-PC-VRM-CALC"
+     "5,2": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,4 ≈ 75 А; на фазу ≈ 3,8 А, предел фазы 105 А."
@@ -942,12 +942,12 @@
      "tol": 0.2
     },
     "errors": {
-     "148.1": "E-PC-VRM-NODIV",
      "148,1": "E-PC-VRM-NODIV",
+     "148.1": "E-PC-VRM-NODIV",
      "148": "E-PC-VRM-NODIV",
+     "16,7": "E-PC-VRM-CALC",
      "16.7": "E-PC-VRM-CALC",
-     "17": "E-PC-VRM-CALC",
-     "16,7": "E-PC-VRM-CALC"
+     "17": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 200 ÷ 1,35 ≈ 148,1 А; на фазу ≈ 12,3 А, предел фазы 70 А."
@@ -971,9 +971,9 @@
     },
     "errors": {
      "50": "E-PC-VRM-NODIV",
-     "4.1": "E-PC-VRM-CALC",
      "4": "E-PC-VRM-CALC",
-     "4,1": "E-PC-VRM-CALC"
+     "4,1": "E-PC-VRM-CALC",
+     "4.1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,3 ≈ 50 А; на фазу ≈ 3,1 А, предел фазы 70 А."
@@ -998,9 +998,9 @@
      "48": "E-PC-VRM-NODIV",
      "48,1": "E-PC-VRM-NODIV",
      "48.1": "E-PC-VRM-NODIV",
-     "4.1": "E-PC-VRM-CALC",
      "4": "E-PC-VRM-CALC",
-     "4,1": "E-PC-VRM-CALC"
+     "4,1": "E-PC-VRM-CALC",
+     "4.1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,35 ≈ 48,1 А; на фазу ≈ 3 А, предел фазы 60 А."
@@ -1011,12 +1011,12 @@
      "tol": 0.2
     },
     "errors": {
-     "86.4": "E-PC-VRM-NODIV",
-     "86": "E-PC-VRM-NODIV",
      "86,4": "E-PC-VRM-NODIV",
-     "4,8": "E-PC-VRM-CALC",
+     "86": "E-PC-VRM-NODIV",
+     "86.4": "E-PC-VRM-NODIV",
+     "5": "E-PC-VRM-CALC",
      "4.8": "E-PC-VRM-CALC",
-     "5": "E-PC-VRM-CALC"
+     "4,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,1 ≈ 86,4 А; на фазу ≈ 4,3 А, предел фазы 90 А."
@@ -1027,12 +1027,12 @@
      "tol": 0.2
     },
     "errors": {
-     "73": "E-PC-VRM-NODIV",
      "73,1": "E-PC-VRM-NODIV",
+     "73": "E-PC-VRM-NODIV",
      "73.1": "E-PC-VRM-NODIV",
      "6.8": "E-PC-VRM-CALC",
-     "6,8": "E-PC-VRM-CALC",
-     "7": "E-PC-VRM-CALC"
+     "7": "E-PC-VRM-CALC",
+     "6,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,3 ≈ 73,1 А; на фазу ≈ 5,2 А, предел фазы 60 А."
@@ -1044,10 +1044,10 @@
     },
     "errors": {
      "126": "E-PC-VRM-NODIV",
-     "125,9": "E-PC-VRM-NODIV",
      "125.9": "E-PC-VRM-NODIV",
-     "42.5": "E-PC-VRM-CALC",
+     "125,9": "E-PC-VRM-NODIV",
      "42": "E-PC-VRM-CALC",
+     "42.5": "E-PC-VRM-CALC",
      "42,5": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -1059,12 +1059,12 @@
      "tol": 0.2
     },
     "errors": {
+     "180,7": "E-PC-VRM-NODIV",
      "181": "E-PC-VRM-NODIV",
      "180.7": "E-PC-VRM-NODIV",
-     "180,7": "E-PC-VRM-NODIV",
-     "13": "E-PC-VRM-CALC",
      "12.7": "E-PC-VRM-CALC",
-     "12,7": "E-PC-VRM-CALC"
+     "12,7": "E-PC-VRM-CALC",
+     "13": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,4 ≈ 180,7 А; на фазу ≈ 9 А, предел фазы 60 А."
@@ -1075,9 +1075,9 @@
      "tol": 0.2
     },
     "errors": {
-     "166,7": "E-PC-VRM-NODIV",
      "166.7": "E-PC-VRM-NODIV",
      "167": "E-PC-VRM-NODIV",
+     "166,7": "E-PC-VRM-NODIV",
      "10": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -1089,12 +1089,12 @@
      "tol": 0.2
     },
     "errors": {
-     "59.1": "E-PC-VRM-NODIV",
      "59,1": "E-PC-VRM-NODIV",
      "59": "E-PC-VRM-NODIV",
-     "3,6": "E-PC-VRM-CALC",
+     "59.1": "E-PC-VRM-NODIV",
      "3.6": "E-PC-VRM-CALC",
-     "4": "E-PC-VRM-CALC"
+     "4": "E-PC-VRM-CALC",
+     "3,6": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,1 ≈ 59,1 А; на фазу ≈ 3,3 А, предел фазы 70 А."
@@ -1105,11 +1105,11 @@
      "tol": 0.2
     },
     "errors": {
-     "153,8": "E-PC-VRM-NODIV",
      "153.8": "E-PC-VRM-NODIV",
+     "153,8": "E-PC-VRM-NODIV",
      "154": "E-PC-VRM-NODIV",
-     "12,5": "E-PC-VRM-CALC",
      "12.5": "E-PC-VRM-CALC",
+     "12,5": "E-PC-VRM-CALC",
      "12": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -1121,12 +1121,12 @@
      "tol": 0.2
     },
     "errors": {
-     "210,8": "E-PC-VRM-NODIV",
      "211": "E-PC-VRM-NODIV",
+     "210,8": "E-PC-VRM-NODIV",
      "210.8": "E-PC-VRM-NODIV",
+     "15.8": "E-PC-VRM-CALC",
      "16": "E-PC-VRM-CALC",
-     "15,8": "E-PC-VRM-CALC",
-     "15.8": "E-PC-VRM-CALC"
+     "15,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,2 ≈ 210,8 А; на фазу ≈ 13,2 А, предел фазы 50 А."
@@ -1137,9 +1137,9 @@
      "tol": 0.2
     },
     "errors": {
-     "166,7": "E-PC-VRM-NODIV",
      "166.7": "E-PC-VRM-NODIV",
      "167": "E-PC-VRM-NODIV",
+     "166,7": "E-PC-VRM-NODIV",
      "20": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -1163,10 +1163,10 @@
     },
     "errors": {
      "195": "E-PC-VRM-NODIV",
-     "194.6": "E-PC-VRM-NODIV",
      "194,6": "E-PC-VRM-NODIV",
-     "42,2": "E-PC-VRM-CALC",
+     "194.6": "E-PC-VRM-NODIV",
      "42": "E-PC-VRM-CALC",
+     "42,2": "E-PC-VRM-CALC",
      "42.2": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -1189,12 +1189,12 @@
      "tol": 0.2
     },
     "errors": {
-     "145": "E-PC-VRM-NODIV",
      "144,8": "E-PC-VRM-NODIV",
+     "145": "E-PC-VRM-NODIV",
      "144.8": "E-PC-VRM-NODIV",
-     "11.3": "E-PC-VRM-CALC",
+     "11,3": "E-PC-VRM-CALC",
      "11": "E-PC-VRM-CALC",
-     "11,3": "E-PC-VRM-CALC"
+     "11.3": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 181 ÷ 1,25 ≈ 144,8 А; на фазу ≈ 9,1 А, предел фазы 70 А."
@@ -1205,9 +1205,9 @@
      "tol": 0.2
     },
     "errors": {
-     "59.1": "E-PC-VRM-NODIV",
      "59,1": "E-PC-VRM-NODIV",
-     "59": "E-PC-VRM-NODIV"
+     "59": "E-PC-VRM-NODIV",
+     "59.1": "E-PC-VRM-NODIV"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,1 ≈ 59,1 А; на фазу ≈ 3 А, предел фазы 50 А."
@@ -1221,9 +1221,9 @@
      "150.8": "E-PC-VRM-NODIV",
      "150,8": "E-PC-VRM-NODIV",
      "151": "E-PC-VRM-NODIV",
-     "11.3": "E-PC-VRM-CALC",
+     "11,3": "E-PC-VRM-CALC",
      "11": "E-PC-VRM-CALC",
-     "11,3": "E-PC-VRM-CALC"
+     "11.3": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 181 ÷ 1,2 ≈ 150,8 А; на фазу ≈ 9,4 А, предел фазы 40 А."
@@ -1234,13 +1234,13 @@
      "tol": 0.2
     },
     "errors": {
-     "164": "E-PC-VRM-NODIV",
      "164,5": "E-PC-VRM-NODIV",
+     "164": "E-PC-VRM-NODIV",
      "164.5": "E-PC-VRM-NODIV",
      "165": "E-PC-VRM-NODIV",
-     "18.1": "E-PC-VRM-CALC",
      "18,1": "E-PC-VRM-CALC",
-     "18": "E-PC-VRM-CALC"
+     "18": "E-PC-VRM-CALC",
+     "18.1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 181 ÷ 1,1 ≈ 164,5 А; на фазу ≈ 16,5 А, предел фазы 40 А."
@@ -1252,9 +1252,9 @@
     },
     "errors": {
      "230": "E-PC-VRM-NODIV",
-     "18.1": "E-PC-VRM-CALC",
      "18,1": "E-PC-VRM-CALC",
-     "18": "E-PC-VRM-CALC"
+     "18": "E-PC-VRM-CALC",
+     "18.1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,1 ≈ 230 А; на фазу ≈ 16,4 А, предел фазы 60 А."
@@ -1265,12 +1265,12 @@
      "tol": 0.2
     },
     "errors": {
-     "134.1": "E-PC-VRM-NODIV",
      "134,1": "E-PC-VRM-NODIV",
+     "134.1": "E-PC-VRM-NODIV",
      "134": "E-PC-VRM-NODIV",
-     "18.1": "E-PC-VRM-CALC",
      "18,1": "E-PC-VRM-CALC",
-     "18": "E-PC-VRM-CALC"
+     "18": "E-PC-VRM-CALC",
+     "18.1": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 181 ÷ 1,35 ≈ 134,1 А; на фазу ≈ 13,4 А, предел фазы 70 А."
@@ -1282,9 +1282,9 @@
     },
     "errors": {
      "230": "E-PC-VRM-NODIV",
+     "63,2": "E-PC-VRM-CALC",
      "63": "E-PC-VRM-CALC",
-     "63.2": "E-PC-VRM-CALC",
-     "63,2": "E-PC-VRM-CALC"
+     "63.2": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,1 ≈ 230 А; на фазу ≈ 57,5 А, предел фазы 70 А."
@@ -1295,12 +1295,12 @@
      "tol": 0.2
     },
     "errors": {
-     "46.4": "E-PC-VRM-NODIV",
-     "46": "E-PC-VRM-NODIV",
      "46,4": "E-PC-VRM-NODIV",
-     "16.2": "E-PC-VRM-CALC",
+     "46": "E-PC-VRM-NODIV",
+     "46.4": "E-PC-VRM-NODIV",
+     "16,2": "E-PC-VRM-CALC",
      "16": "E-PC-VRM-CALC",
-     "16,2": "E-PC-VRM-CALC"
+     "16.2": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,4 ≈ 46,4 А; на фазу ≈ 11,6 А, предел фазы 60 А."
@@ -1312,11 +1312,11 @@
     },
     "errors": {
      "195": "E-PC-VRM-NODIV",
-     "194.6": "E-PC-VRM-NODIV",
      "194,6": "E-PC-VRM-NODIV",
-     "14": "E-PC-VRM-CALC",
+     "194.6": "E-PC-VRM-NODIV",
+     "14.1": "E-PC-VRM-CALC",
      "14,1": "E-PC-VRM-CALC",
-     "14.1": "E-PC-VRM-CALC"
+     "14": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,3 ≈ 194,6 А; на фазу ≈ 10,8 А, предел фазы 105 А."
@@ -1327,12 +1327,12 @@
      "tol": 0.2
     },
     "errors": {
-     "202": "E-PC-VRM-NODIV",
-     "202.4": "E-PC-VRM-NODIV",
      "202,4": "E-PC-VRM-NODIV",
+     "202.4": "E-PC-VRM-NODIV",
+     "202": "E-PC-VRM-NODIV",
+     "15.8": "E-PC-VRM-CALC",
      "16": "E-PC-VRM-CALC",
-     "15,8": "E-PC-VRM-CALC",
-     "15.8": "E-PC-VRM-CALC"
+     "15,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 253 ÷ 1,25 ≈ 202,4 А; на фазу ≈ 12,7 А, предел фазы 105 А."
@@ -1343,12 +1343,12 @@
      "tol": 0.2
     },
     "errors": {
-     "153,8": "E-PC-VRM-NODIV",
      "153.8": "E-PC-VRM-NODIV",
+     "153,8": "E-PC-VRM-NODIV",
      "154": "E-PC-VRM-NODIV",
      "11,1": "E-PC-VRM-CALC",
-     "11": "E-PC-VRM-CALC",
-     "11.1": "E-PC-VRM-CALC"
+     "11.1": "E-PC-VRM-CALC",
+     "11": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 200 ÷ 1,3 ≈ 153,8 А; на фазу ≈ 8,5 А, предел фазы 90 А."
@@ -1359,9 +1359,9 @@
      "tol": 0.2
     },
     "errors": {
+     "95.5": "E-PC-VRM-NODIV",
      "96": "E-PC-VRM-NODIV",
      "95,5": "E-PC-VRM-NODIV",
-     "95.5": "E-PC-VRM-NODIV",
      "95": "E-PC-VRM-NODIV",
      "8": "E-PC-VRM-CALC",
      "7,5": "E-PC-VRM-CALC",
@@ -1377,10 +1377,10 @@
     },
     "errors": {
      "126": "E-PC-VRM-NODIV",
-     "125,9": "E-PC-VRM-NODIV",
      "125.9": "E-PC-VRM-NODIV",
-     "9.4": "E-PC-VRM-CALC",
+     "125,9": "E-PC-VRM-NODIV",
      "9,4": "E-PC-VRM-CALC",
+     "9.4": "E-PC-VRM-CALC",
      "9": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
@@ -1392,12 +1392,12 @@
      "tol": 0.2
     },
     "errors": {
-     "73": "E-PC-VRM-NODIV",
      "73,1": "E-PC-VRM-NODIV",
+     "73": "E-PC-VRM-NODIV",
      "73.1": "E-PC-VRM-NODIV",
+     "5": "E-PC-VRM-CALC",
      "5,3": "E-PC-VRM-CALC",
-     "5.3": "E-PC-VRM-CALC",
-     "5": "E-PC-VRM-CALC"
+     "5.3": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,3 ≈ 73,1 А; на фазу ≈ 4,1 А, предел фазы 40 А."
@@ -1408,12 +1408,12 @@
      "tol": 0.2
     },
     "errors": {
+     "79.2": "E-PC-VRM-NODIV",
      "79": "E-PC-VRM-NODIV",
      "79,2": "E-PC-VRM-NODIV",
-     "79.2": "E-PC-VRM-NODIV",
+     "15.8": "E-PC-VRM-CALC",
      "16": "E-PC-VRM-CALC",
-     "15,8": "E-PC-VRM-CALC",
-     "15.8": "E-PC-VRM-CALC"
+     "15,8": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,2 ≈ 79,2 А; на фазу ≈ 13,2 А, предел фазы 105 А."
@@ -1438,9 +1438,9 @@
      "139.2": "E-PC-VRM-NODIV",
      "139,2": "E-PC-VRM-NODIV",
      "139": "E-PC-VRM-NODIV",
-     "11.3": "E-PC-VRM-CALC",
+     "11,3": "E-PC-VRM-CALC",
      "11": "E-PC-VRM-CALC",
-     "11,3": "E-PC-VRM-CALC"
+     "11.3": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 181 ÷ 1,3 ≈ 139,2 А; на фазу ≈ 8,7 А, предел фазы 90 А."
@@ -1465,9 +1465,9 @@
      "48": "E-PC-VRM-NODIV",
      "48,1": "E-PC-VRM-NODIV",
      "48.1": "E-PC-VRM-NODIV",
-     "3,6": "E-PC-VRM-CALC",
      "3.6": "E-PC-VRM-CALC",
-     "4": "E-PC-VRM-CALC"
+     "4": "E-PC-VRM-CALC",
+     "3,6": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 65 ÷ 1,35 ≈ 48,1 А; на фазу ≈ 2,7 А, предел фазы 50 А."
@@ -1478,12 +1478,12 @@
      "tol": 0.2
     },
     "errors": {
-     "70.4": "E-PC-VRM-NODIV",
      "70,4": "E-PC-VRM-NODIV",
+     "70.4": "E-PC-VRM-NODIV",
      "70": "E-PC-VRM-NODIV",
+     "6": "E-PC-VRM-CALC",
      "5,9": "E-PC-VRM-CALC",
-     "5.9": "E-PC-VRM-CALC",
-     "6": "E-PC-VRM-CALC"
+     "5.9": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 95 ÷ 1,35 ≈ 70,4 А; на фазу ≈ 4,4 А, предел фазы 50 А."
@@ -1494,8 +1494,8 @@
      "tol": 0.2
     },
     "errors": {
-     "153,8": "E-PC-VRM-NODIV",
      "153.8": "E-PC-VRM-NODIV",
+     "153,8": "E-PC-VRM-NODIV",
      "154": "E-PC-VRM-NODIV",
      "20": "E-PC-VRM-CALC"
     },
@@ -1509,9 +1509,9 @@
     },
     "errors": {
      "75": "E-PC-VRM-NODIV",
-     "26": "E-PC-VRM-CALC",
      "26.2": "E-PC-VRM-CALC",
-     "26,2": "E-PC-VRM-CALC"
+     "26,2": "E-PC-VRM-CALC",
+     "26": "E-PC-VRM-CALC"
     },
     "defaultError": "E-PC-VRM-CALC",
     "okText": "Верно. I = 105 ÷ 1,4 ≈ 75 А; на фазу ≈ 18,8 А, предел фазы 90 А."
@@ -2960,12 +2960,12 @@
      "tol": 0.05
     },
     "errors": {
-     "38": "E-PC-COPY-TIME",
-     "37.5": "E-PC-COPY-TIME",
      "37,5": "E-PC-COPY-TIME",
+     "37.5": "E-PC-COPY-TIME",
+     "38": "E-PC-COPY-TIME",
+     "18.8": "E-PC-COPY-TIME",
      "19": "E-PC-COPY-TIME",
-     "18,8": "E-PC-COPY-TIME",
-     "18.8": "E-PC-COPY-TIME"
+     "18,8": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 150 ÷ 64 ГБ/с ≈ 2,3 с."
@@ -2976,9 +2976,9 @@
      "tol": 0.09
     },
     "errors": {
-     "38": "E-PC-COPY-TIME",
+     "37,5": "E-PC-COPY-TIME",
      "37.5": "E-PC-COPY-TIME",
-     "37,5": "E-PC-COPY-TIME"
+     "38": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 150 ÷ 32 ГБ/с ≈ 4,7 с."
@@ -3000,8 +3000,8 @@
      "tol": 0.05
     },
     "errors": {
-     "2,5": "E-PC-COPY-TIME",
      "2": "E-PC-COPY-TIME",
+     "2,5": "E-PC-COPY-TIME",
      "2.5": "E-PC-COPY-TIME",
      "5": "E-PC-COPY-TIME"
     },
@@ -3084,12 +3084,12 @@
      "tol": 0.08
     },
     "errors": {
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
      "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME",
+     "31.2": "E-PC-COPY-TIME",
      "31,2": "E-PC-COPY-TIME",
-     "31": "E-PC-COPY-TIME",
-     "31.2": "E-PC-COPY-TIME"
+     "31": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 250 ÷ 64 ГБ/с ≈ 3,9 с."
@@ -3122,9 +3122,9 @@
      "tol": 0.62
     },
     "errors": {
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
      "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME",
      "250": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -3137,8 +3137,8 @@
     },
     "errors": {
      "13333": "E-PC-COPY-TIME",
-     "13333.3": "E-PC-COPY-TIME",
-     "13333,3": "E-PC-COPY-TIME"
+     "13333,3": "E-PC-COPY-TIME",
+     "13333.3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 1000 ÷ 0,6 ГБ/с ≈ 1666,7 с."
@@ -3357,9 +3357,9 @@
      "tol": 0.67
     },
     "errors": {
-     "267": "E-PC-COPY-TIME",
+     "266,7": "E-PC-COPY-TIME",
      "266.7": "E-PC-COPY-TIME",
-     "266,7": "E-PC-COPY-TIME"
+     "267": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 20 ÷ 0,6 ГБ/с ≈ 33,3 с."
@@ -3430,9 +3430,9 @@
     },
     "errors": {
      "125": "E-PC-COPY-TIME",
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
-     "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME"
+     "62": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 250 ÷ 32 ГБ/с ≈ 7,8 с."
@@ -3547,8 +3547,8 @@
      "tol": 1.67
     },
     "errors": {
-     "666,7": "E-PC-COPY-TIME",
      "667": "E-PC-COPY-TIME",
+     "666,7": "E-PC-COPY-TIME",
      "666.7": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -3572,9 +3572,9 @@
      "tol": 0.31
     },
     "errors": {
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
      "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME",
      "125": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -3621,9 +3621,9 @@
      "tol": 6.67
     },
     "errors": {
+     "2667": "E-PC-COPY-TIME",
      "2666.7": "E-PC-COPY-TIME",
-     "2666,7": "E-PC-COPY-TIME",
-     "2667": "E-PC-COPY-TIME"
+     "2666,7": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 200 ÷ 0,6 ГБ/с ≈ 333,3 с."
@@ -3659,8 +3659,8 @@
      "tol": 0.06
     },
     "errors": {
-     "12,5": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
@@ -3696,8 +3696,8 @@
      "tol": 0.05
     },
     "errors": {
-     "2,5": "E-PC-COPY-TIME",
      "2": "E-PC-COPY-TIME",
+     "2,5": "E-PC-COPY-TIME",
      "2.5": "E-PC-COPY-TIME",
      "10": "E-PC-COPY-TIME"
     },
@@ -3780,8 +3780,8 @@
     },
     "errors": {
      "25": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -3876,9 +3876,9 @@
     },
     "errors": {
      "75": "E-PC-COPY-TIME",
-     "38": "E-PC-COPY-TIME",
+     "37,5": "E-PC-COPY-TIME",
      "37.5": "E-PC-COPY-TIME",
-     "37,5": "E-PC-COPY-TIME"
+     "38": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 300 ÷ 64 ГБ/с ≈ 4,7 с."
@@ -3924,12 +3924,12 @@
      "tol": 0.05
     },
     "errors": {
-     "2,5": "E-PC-COPY-TIME",
      "2": "E-PC-COPY-TIME",
+     "2,5": "E-PC-COPY-TIME",
      "2.5": "E-PC-COPY-TIME",
      "1,2": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
-     "1.2": "E-PC-COPY-TIME"
+     "1.2": "E-PC-COPY-TIME",
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 10 ÷ 64 ГБ/с ≈ 0,2 с."
@@ -11301,8 +11301,8 @@
     "errors": {
      "110": "E-PC-VRM-CUR",
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1,25 ≈ 70,4 А."
@@ -11372,12 +11372,12 @@
      "tol": 0.06
     },
     "errors": {
+     "138": "E-PC-VRM-CUR",
      "137.5": "E-PC-VRM-CUR",
      "137,5": "E-PC-VRM-CUR",
-     "138": "E-PC-VRM-CUR",
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1,1 ≈ 113,6 А."
@@ -11412,12 +11412,12 @@
      "tol": 0.06
     },
     "errors": {
-     "114": "E-PC-VRM-CUR",
      "114,4": "E-PC-VRM-CUR",
+     "114": "E-PC-VRM-CUR",
      "114.4": "E-PC-VRM-CUR",
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1,3 ≈ 67,7 А."
@@ -11459,8 +11459,8 @@
      "71.5": "E-PC-VRM-CUR",
      "72": "E-PC-VRM-CUR",
      "71,5": "E-PC-VRM-CUR",
-     "5,4": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -11496,9 +11496,9 @@
      "tol": 0.06
     },
     "errors": {
-     "8.8": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1 ≈ 105 А."
@@ -11521,12 +11521,12 @@
      "tol": 0.06
     },
     "errors": {
+     "168.8": "E-PC-VRM-CUR",
      "168,8": "E-PC-VRM-CUR",
      "169": "E-PC-VRM-CUR",
-     "168.8": "E-PC-VRM-CUR",
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1,35 ≈ 92,6 А."
@@ -11539,8 +11539,8 @@
     "errors": {
      "322": "E-PC-VRM-CUR",
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1,4 ≈ 164,3 А."
@@ -11587,12 +11587,12 @@
      "tol": 0.06
     },
     "errors": {
-     "115.5": "E-PC-VRM-CUR",
-     "115,5": "E-PC-VRM-CUR",
      "116": "E-PC-VRM-CUR",
-     "8.8": "E-PC-VRM-CUR",
+     "115,5": "E-PC-VRM-CUR",
+     "115.5": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1,1 ≈ 95,5 А."
@@ -11603,12 +11603,12 @@
      "tol": 0.06
     },
     "errors": {
-     "253": "E-PC-VRM-CUR",
      "253,4": "E-PC-VRM-CUR",
      "253.4": "E-PC-VRM-CUR",
-     "15,1": "E-PC-VRM-CUR",
+     "253": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1,4 ≈ 129,3 А."
@@ -11631,8 +11631,8 @@
      "tol": 0.06
     },
     "errors": {
-     "303.6": "E-PC-VRM-CUR",
      "303,6": "E-PC-VRM-CUR",
+     "303.6": "E-PC-VRM-CUR",
      "304": "E-PC-VRM-CUR",
      "21.1": "E-PC-VRM-CUR",
      "21": "E-PC-VRM-CUR",
@@ -11647,12 +11647,12 @@
      "tol": 0.06
     },
     "errors": {
-     "287,5": "E-PC-VRM-CUR",
      "287.5": "E-PC-VRM-CUR",
      "288": "E-PC-VRM-CUR",
+     "287,5": "E-PC-VRM-CUR",
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1,25 ≈ 184 А."
@@ -11663,11 +11663,11 @@
      "tol": 0.06
     },
     "errors": {
+     "84,5": "E-PC-VRM-CUR",
      "84": "E-PC-VRM-CUR",
      "84.5": "E-PC-VRM-CUR",
-     "84,5": "E-PC-VRM-CUR",
-     "5,4": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -11741,9 +11741,9 @@
      "162.5": "E-PC-VRM-CUR",
      "162": "E-PC-VRM-CUR",
      "162,5": "E-PC-VRM-CUR",
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1,3 ≈ 96,2 А."
@@ -11754,11 +11754,11 @@
      "tol": 0.06
     },
     "errors": {
-     "81.2": "E-PC-VRM-CUR",
      "81": "E-PC-VRM-CUR",
+     "81.2": "E-PC-VRM-CUR",
      "81,2": "E-PC-VRM-CUR",
-     "5,4": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -11785,9 +11785,9 @@
     },
     "errors": {
      "150": "E-PC-VRM-CUR",
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1,2 ≈ 104,2 А."
@@ -11824,9 +11824,9 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1 ≈ 200 А."
@@ -11849,11 +11849,11 @@
     },
     "errors": {
      "136": "E-PC-VRM-CUR",
-     "136,5": "E-PC-VRM-CUR",
      "136.5": "E-PC-VRM-CUR",
-     "8.8": "E-PC-VRM-CUR",
+     "136,5": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1,3 ≈ 80,8 А."
@@ -11865,11 +11865,11 @@
     },
     "errors": {
      "123": "E-PC-VRM-CUR",
-     "123,2": "E-PC-VRM-CUR",
      "123.2": "E-PC-VRM-CUR",
+     "123,2": "E-PC-VRM-CUR",
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1,4 ≈ 62,9 А."
@@ -11881,8 +11881,8 @@
     },
     "errors": {
      "91": "E-PC-VRM-CUR",
-     "5,4": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -11908,8 +11908,8 @@
     "errors": {
      "276": "E-PC-VRM-CUR",
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1,2 ≈ 191,7 А."
@@ -11920,12 +11920,12 @@
      "tol": 0.06
     },
     "errors": {
-     "235.3": "E-PC-VRM-CUR",
      "235": "E-PC-VRM-CUR",
      "235,3": "E-PC-VRM-CUR",
-     "15,1": "E-PC-VRM-CUR",
+     "235.3": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1,3 ≈ 139,2 А."
@@ -11948,11 +11948,11 @@
      "tol": 0.06
     },
     "errors": {
-     "184.6": "E-PC-VRM-CUR",
      "185": "E-PC-VRM-CUR",
+     "184.6": "E-PC-VRM-CUR",
      "184,6": "E-PC-VRM-CUR",
-     "11,8": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -11964,12 +11964,12 @@
      "tol": 0.06
     },
     "errors": {
-     "226.2": "E-PC-VRM-CUR",
-     "226": "E-PC-VRM-CUR",
      "226,2": "E-PC-VRM-CUR",
-     "15,1": "E-PC-VRM-CUR",
+     "226": "E-PC-VRM-CUR",
+     "226.2": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1,25 ≈ 144,8 А."
@@ -12030,9 +12030,9 @@
      "tol": 0.06
     },
     "errors": {
+     "354,2": "E-PC-VRM-CUR",
      "354": "E-PC-VRM-CUR",
      "354.2": "E-PC-VRM-CUR",
-     "354,2": "E-PC-VRM-CUR",
      "21.1": "E-PC-VRM-CUR",
      "21": "E-PC-VRM-CUR",
      "21,1": "E-PC-VRM-CUR"
@@ -12049,9 +12049,9 @@
      "142": "E-PC-VRM-CUR",
      "141.8": "E-PC-VRM-CUR",
      "141,8": "E-PC-VRM-CUR",
-     "8.8": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1,35 ≈ 77,8 А."
@@ -12062,9 +12062,9 @@
      "tol": 0.06
     },
     "errors": {
+     "229,5": "E-PC-VRM-CUR",
      "230": "E-PC-VRM-CUR",
      "229.5": "E-PC-VRM-CUR",
-     "229,5": "E-PC-VRM-CUR",
      "14.2": "E-PC-VRM-CUR",
      "14": "E-PC-VRM-CUR",
      "14,2": "E-PC-VRM-CUR"
@@ -12143,8 +12143,8 @@
     },
     "errors": {
      "78": "E-PC-VRM-CUR",
-     "5,4": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12168,9 +12168,9 @@
     },
     "errors": {
      "260": "E-PC-VRM-CUR",
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1,3 ≈ 153,8 А."
@@ -12181,12 +12181,12 @@
      "tol": 0.06
     },
     "errors": {
-     "156.2": "E-PC-VRM-CUR",
      "156,2": "E-PC-VRM-CUR",
      "156": "E-PC-VRM-CUR",
+     "156.2": "E-PC-VRM-CUR",
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1,25 ≈ 100 А."
@@ -12197,11 +12197,11 @@
      "tol": 0.06
     },
     "errors": {
-     "156.2": "E-PC-VRM-CUR",
      "156,2": "E-PC-VRM-CUR",
      "156": "E-PC-VRM-CUR",
-     "11,8": "E-PC-VRM-CUR",
+     "156.2": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12226,8 +12226,8 @@
     },
     "errors": {
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1 ≈ 88 А."
@@ -12238,8 +12238,8 @@
      "tol": 0.06
     },
     "errors": {
-     "11,8": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12280,9 +12280,9 @@
      "244": "E-PC-VRM-CUR",
      "244,4": "E-PC-VRM-CUR",
      "244.4": "E-PC-VRM-CUR",
-     "15,1": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1,35 ≈ 134,1 А."
@@ -12306,9 +12306,9 @@
     },
     "errors": {
      "270": "E-PC-VRM-CUR",
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1,35 ≈ 148,1 А."
@@ -12332,9 +12332,9 @@
     },
     "errors": {
      "147": "E-PC-VRM-CUR",
-     "8.8": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1,4 ≈ 75 А."
@@ -12345,9 +12345,9 @@
      "tol": 0.06
     },
     "errors": {
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1 ≈ 125 А."
@@ -12359,9 +12359,9 @@
     },
     "errors": {
      "220": "E-PC-VRM-CUR",
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1,1 ≈ 181,8 А."
@@ -12397,12 +12397,12 @@
      "tol": 0.06
     },
     "errors": {
+     "118,8": "E-PC-VRM-CUR",
      "118.8": "E-PC-VRM-CUR",
      "119": "E-PC-VRM-CUR",
-     "118,8": "E-PC-VRM-CUR",
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1,35 ≈ 65,2 А."
@@ -12448,11 +12448,11 @@
      "tol": 0.06
     },
     "errors": {
-     "177.5": "E-PC-VRM-CUR",
      "177,5": "E-PC-VRM-CUR",
+     "177.5": "E-PC-VRM-CUR",
      "178": "E-PC-VRM-CUR",
-     "11,8": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12464,11 +12464,11 @@
      "tol": 0.06
     },
     "errors": {
-     "87.8": "E-PC-VRM-CUR",
-     "88": "E-PC-VRM-CUR",
      "87,8": "E-PC-VRM-CUR",
-     "5,4": "E-PC-VRM-CUR",
+     "88": "E-PC-VRM-CUR",
+     "87.8": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12480,9 +12480,9 @@
      "tol": 0.06
     },
     "errors": {
+     "278,3": "E-PC-VRM-CUR",
      "278": "E-PC-VRM-CUR",
      "278.3": "E-PC-VRM-CUR",
-     "278,3": "E-PC-VRM-CUR",
      "21.1": "E-PC-VRM-CUR",
      "21": "E-PC-VRM-CUR",
      "21,1": "E-PC-VRM-CUR"
@@ -12511,8 +12511,8 @@
      "170,4": "E-PC-VRM-CUR",
      "170": "E-PC-VRM-CUR",
      "170.4": "E-PC-VRM-CUR",
-     "11,8": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12527,8 +12527,8 @@
      "192": "E-PC-VRM-CUR",
      "191,7": "E-PC-VRM-CUR",
      "191.7": "E-PC-VRM-CUR",
-     "11,8": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12553,9 +12553,9 @@
     },
     "errors": {
      "126": "E-PC-VRM-CUR",
-     "8.8": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1,2 ≈ 87,5 А."
@@ -12566,12 +12566,12 @@
      "tol": 0.06
     },
     "errors": {
+     "131,2": "E-PC-VRM-CUR",
      "131": "E-PC-VRM-CUR",
      "131.2": "E-PC-VRM-CUR",
-     "131,2": "E-PC-VRM-CUR",
-     "8.8": "E-PC-VRM-CUR",
      "8,8": "E-PC-VRM-CUR",
-     "9": "E-PC-VRM-CUR"
+     "9": "E-PC-VRM-CUR",
+     "8.8": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 105 ÷ 1,25 ≈ 84 А."
@@ -12582,11 +12582,11 @@
      "tol": 0.06
     },
     "errors": {
+     "198.8": "E-PC-VRM-CUR",
      "199": "E-PC-VRM-CUR",
      "198,8": "E-PC-VRM-CUR",
-     "198.8": "E-PC-VRM-CUR",
-     "11,8": "E-PC-VRM-CUR",
      "11.8": "E-PC-VRM-CUR",
+     "11,8": "E-PC-VRM-CUR",
      "12": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12600,8 +12600,8 @@
     "errors": {
      "299": "E-PC-VRM-CUR",
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1,3 ≈ 176,9 А."
@@ -12661,12 +12661,12 @@
      "tol": 0.06
     },
     "errors": {
-     "217": "E-PC-VRM-CUR",
-     "217,2": "E-PC-VRM-CUR",
      "217.2": "E-PC-VRM-CUR",
-     "15,1": "E-PC-VRM-CUR",
+     "217,2": "E-PC-VRM-CUR",
+     "217": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1,2 ≈ 150,8 А."
@@ -12677,9 +12677,9 @@
      "tol": 0.06
     },
     "errors": {
-     "15,1": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1 ≈ 181 А."
@@ -12703,8 +12703,8 @@
     },
     "errors": {
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1 ≈ 230 А."
@@ -12716,9 +12716,9 @@
     },
     "errors": {
      "280": "E-PC-VRM-CUR",
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1,4 ≈ 142,9 А."
@@ -12729,8 +12729,8 @@
      "tol": 0.06
     },
     "errors": {
-     "328.9": "E-PC-VRM-CUR",
      "328,9": "E-PC-VRM-CUR",
+     "328.9": "E-PC-VRM-CUR",
      "329": "E-PC-VRM-CUR",
      "21.1": "E-PC-VRM-CUR",
      "21": "E-PC-VRM-CUR",
@@ -12746,11 +12746,11 @@
     },
     "errors": {
      "310,5": "E-PC-VRM-CUR",
-     "310": "E-PC-VRM-CUR",
      "310.5": "E-PC-VRM-CUR",
+     "310": "E-PC-VRM-CUR",
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1,35 ≈ 170,4 А."
@@ -12773,12 +12773,12 @@
      "tol": 0.06
     },
     "errors": {
-     "106": "E-PC-VRM-CUR",
-     "105.6": "E-PC-VRM-CUR",
      "105,6": "E-PC-VRM-CUR",
+     "105.6": "E-PC-VRM-CUR",
+     "106": "E-PC-VRM-CUR",
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1,2 ≈ 73,3 А."
@@ -12790,9 +12790,9 @@
     },
     "errors": {
      "250": "E-PC-VRM-CUR",
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1,25 ≈ 160 А."
@@ -12844,9 +12844,9 @@
     },
     "errors": {
      "175": "E-PC-VRM-CUR",
+     "10": "E-PC-VRM-CUR",
      "10,4": "E-PC-VRM-CUR",
-     "10.4": "E-PC-VRM-CUR",
-     "10": "E-PC-VRM-CUR"
+     "10.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 125 ÷ 1,4 ≈ 89,3 А."
@@ -12861,8 +12861,8 @@
      "96,8": "E-PC-VRM-CUR",
      "97": "E-PC-VRM-CUR",
      "7,3": "E-PC-VRM-CUR",
-     "7.3": "E-PC-VRM-CUR",
-     "7": "E-PC-VRM-CUR"
+     "7": "E-PC-VRM-CUR",
+     "7.3": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 88 ÷ 1,1 ≈ 80 А."
@@ -12874,9 +12874,9 @@
     },
     "errors": {
      "240": "E-PC-VRM-CUR",
+     "16,7": "E-PC-VRM-CUR",
      "16.7": "E-PC-VRM-CUR",
-     "17": "E-PC-VRM-CUR",
-     "16,7": "E-PC-VRM-CUR"
+     "17": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 200 ÷ 1,2 ≈ 166,7 А."
@@ -12925,8 +12925,8 @@
     "errors": {
      "253": "E-PC-VRM-CUR",
      "19": "E-PC-VRM-CUR",
-     "19.2": "E-PC-VRM-CUR",
-     "19,2": "E-PC-VRM-CUR"
+     "19,2": "E-PC-VRM-CUR",
+     "19.2": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 230 ÷ 1,1 ≈ 209,1 А."
@@ -12937,8 +12937,8 @@
      "tol": 0.06
     },
     "errors": {
-     "5,4": "E-PC-VRM-CUR",
      "5": "E-PC-VRM-CUR",
+     "5,4": "E-PC-VRM-CUR",
      "5.4": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
@@ -12962,12 +12962,12 @@
      "tol": 0.06
     },
     "errors": {
-     "199": "E-PC-VRM-CUR",
-     "199,1": "E-PC-VRM-CUR",
      "199.1": "E-PC-VRM-CUR",
-     "15,1": "E-PC-VRM-CUR",
+     "199,1": "E-PC-VRM-CUR",
+     "199": "E-PC-VRM-CUR",
      "15": "E-PC-VRM-CUR",
-     "15.1": "E-PC-VRM-CUR"
+     "15.1": "E-PC-VRM-CUR",
+     "15,1": "E-PC-VRM-CUR"
     },
     "defaultError": "E-PC-VRM-CUR",
     "okText": "Верно. I = 181 ÷ 1,1 ≈ 164,5 А."
@@ -18058,9 +18058,9 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "50": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18072,12 +18072,12 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 200 ÷ 0,6 − 200 ÷ 32 ≈ 327,1 с."
@@ -18089,13 +18089,13 @@
     },
     "errors": {
      "1.3": "E-PC-BUS-SPEED",
-     "1": "E-PC-BUS-SPEED",
      "1,3": "E-PC-BUS-SPEED",
+     "1": "E-PC-BUS-SPEED",
      "0.07": "E-PC-BUS-SPEED",
-     "0,1": "E-PC-BUS-SPEED",
      "0.1": "E-PC-BUS-SPEED",
-     "0": "E-PC-BUS-SPEED",
-     "0,07": "E-PC-BUS-SPEED"
+     "0,07": "E-PC-BUS-SPEED",
+     "0,1": "E-PC-BUS-SPEED",
+     "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 8 ÷ 0,6 ≈ 13,3."
@@ -18106,9 +18106,9 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18120,12 +18120,12 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
      "1,2": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
-     "1.2": "E-PC-COPY-TIME"
+     "1.2": "E-PC-COPY-TIME",
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 10 ÷ 0,6 − 10 ÷ 8 ≈ 15,4 с."
@@ -18151,9 +18151,9 @@
      "0.2": "E-PC-BUS-SPEED",
      "0,2": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED",
-     "1": "E-PC-BUS-SPEED",
      "0,6": "E-PC-BUS-SPEED",
-     "0.6": "E-PC-BUS-SPEED"
+     "0.6": "E-PC-BUS-SPEED",
+     "1": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 1 ÷ 0,6 ≈ 1,7."
@@ -18164,12 +18164,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 4 ≈ 35,4 с."
@@ -18180,11 +18180,11 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18196,9 +18196,9 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18230,12 +18230,12 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
      "1,2": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
-     "1.2": "E-PC-COPY-TIME"
+     "1.2": "E-PC-COPY-TIME",
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 10 ÷ 0,6 − 10 ÷ 8 ≈ 15,4 с."
@@ -18246,14 +18246,14 @@
      "tol": 0.06
     },
     "errors": {
+     "0.7": "E-PC-BUS-SPEED",
      "0,7": "E-PC-BUS-SPEED",
      "1": "E-PC-BUS-SPEED",
-     "0.7": "E-PC-BUS-SPEED",
      "0,15": "E-PC-BUS-SPEED",
-     "0,1": "E-PC-BUS-SPEED",
      "0.1": "E-PC-BUS-SPEED",
-     "0": "E-PC-BUS-SPEED",
-     "0.15": "E-PC-BUS-SPEED"
+     "0,1": "E-PC-BUS-SPEED",
+     "0.15": "E-PC-BUS-SPEED",
+     "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 4 ÷ 0,6 ≈ 6,7."
@@ -18265,11 +18265,11 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
+     "16": "E-PC-COPY-TIME",
      "15.6": "E-PC-COPY-TIME",
-     "15,6": "E-PC-COPY-TIME",
-     "16": "E-PC-COPY-TIME"
+     "15,6": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 500 ÷ 0,6 − 500 ÷ 32 ≈ 817,7 с."
@@ -18294,8 +18294,8 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
      "125": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18307,12 +18307,12 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 50 ÷ 0,6 − 50 ÷ 8 ≈ 77,1 с."
@@ -18323,11 +18323,11 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18339,12 +18339,12 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
      "1,2": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
-     "1.2": "E-PC-COPY-TIME"
+     "1.2": "E-PC-COPY-TIME",
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 10 ÷ 0,6 − 10 ÷ 8 ≈ 15,4 с."
@@ -18356,8 +18356,8 @@
     },
     "errors": {
      "500": "E-PC-COPY-TIME",
-     "9.4": "E-PC-COPY-TIME",
      "9,4": "E-PC-COPY-TIME",
+     "9.4": "E-PC-COPY-TIME",
      "9": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18380,9 +18380,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
      "125": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18395,13 +18395,13 @@
     },
     "errors": {
      "1.3": "E-PC-BUS-SPEED",
-     "1": "E-PC-BUS-SPEED",
      "1,3": "E-PC-BUS-SPEED",
+     "1": "E-PC-BUS-SPEED",
      "0.07": "E-PC-BUS-SPEED",
-     "0,1": "E-PC-BUS-SPEED",
      "0.1": "E-PC-BUS-SPEED",
-     "0": "E-PC-BUS-SPEED",
-     "0,07": "E-PC-BUS-SPEED"
+     "0,07": "E-PC-BUS-SPEED",
+     "0,1": "E-PC-BUS-SPEED",
+     "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 8 ÷ 0,6 ≈ 13,3."
@@ -18413,11 +18413,11 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
+     "31.2": "E-PC-COPY-TIME",
      "31,2": "E-PC-COPY-TIME",
-     "31": "E-PC-COPY-TIME",
-     "31.2": "E-PC-COPY-TIME"
+     "31": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 500 ÷ 0,6 − 500 ÷ 16 ≈ 802,1 с."
@@ -18428,12 +18428,12 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 50 ÷ 0,6 − 50 ÷ 8 ≈ 77,1 с."
@@ -18444,12 +18444,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
      "3,1": "E-PC-COPY-TIME",
-     "3": "E-PC-COPY-TIME",
-     "3.1": "E-PC-COPY-TIME"
+     "3.1": "E-PC-COPY-TIME",
+     "3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 8 ≈ 38,5 с."
@@ -18472,12 +18472,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
-     "1,6": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
+     "2": "E-PC-COPY-TIME",
      "1.6": "E-PC-COPY-TIME",
-     "2": "E-PC-COPY-TIME"
+     "1,6": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 16 ≈ 40,1 с."
@@ -18488,12 +18488,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 4 ≈ 35,4 с."
@@ -18505,13 +18505,13 @@
     },
     "errors": {
      "1.3": "E-PC-BUS-SPEED",
-     "1": "E-PC-BUS-SPEED",
      "1,3": "E-PC-BUS-SPEED",
+     "1": "E-PC-BUS-SPEED",
      "0.07": "E-PC-BUS-SPEED",
-     "0,1": "E-PC-BUS-SPEED",
      "0.1": "E-PC-BUS-SPEED",
-     "0": "E-PC-BUS-SPEED",
-     "0,07": "E-PC-BUS-SPEED"
+     "0,07": "E-PC-BUS-SPEED",
+     "0,1": "E-PC-BUS-SPEED",
+     "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 8 ÷ 0,6 ≈ 13,3."
@@ -18522,12 +18522,12 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
      "0,6": "E-PC-COPY-TIME",
-     "0.6": "E-PC-COPY-TIME"
+     "0.6": "E-PC-COPY-TIME",
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 10 ÷ 0,6 − 10 ÷ 16 ≈ 16 с."
@@ -18538,14 +18538,14 @@
      "tol": 0.06
     },
     "errors": {
+     "0.7": "E-PC-BUS-SPEED",
      "0,7": "E-PC-BUS-SPEED",
      "1": "E-PC-BUS-SPEED",
-     "0.7": "E-PC-BUS-SPEED",
      "0,15": "E-PC-BUS-SPEED",
-     "0,1": "E-PC-BUS-SPEED",
      "0.1": "E-PC-BUS-SPEED",
-     "0": "E-PC-BUS-SPEED",
-     "0.15": "E-PC-BUS-SPEED"
+     "0,1": "E-PC-BUS-SPEED",
+     "0.15": "E-PC-BUS-SPEED",
+     "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 4 ÷ 0,6 ≈ 6,7."
@@ -18556,12 +18556,12 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
      "0,6": "E-PC-COPY-TIME",
-     "0.6": "E-PC-COPY-TIME"
+     "0.6": "E-PC-COPY-TIME",
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 10 ÷ 0,6 − 10 ÷ 16 ≈ 16 с."
@@ -18572,11 +18572,11 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18588,12 +18588,12 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "3,1": "E-PC-COPY-TIME",
-     "3": "E-PC-COPY-TIME",
-     "3.1": "E-PC-COPY-TIME"
+     "3.1": "E-PC-COPY-TIME",
+     "3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 100 ÷ 0,6 − 100 ÷ 32 ≈ 163,5 с."
@@ -18615,12 +18615,12 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
-     "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME"
+     "62": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 1000 ÷ 0,6 − 1000 ÷ 16 ≈ 1604,2 с."
@@ -18643,14 +18643,14 @@
      "tol": 0.06
     },
     "errors": {
+     "0.7": "E-PC-BUS-SPEED",
      "0,7": "E-PC-BUS-SPEED",
      "1": "E-PC-BUS-SPEED",
-     "0.7": "E-PC-BUS-SPEED",
      "0,15": "E-PC-BUS-SPEED",
-     "0,1": "E-PC-BUS-SPEED",
      "0.1": "E-PC-BUS-SPEED",
-     "0": "E-PC-BUS-SPEED",
-     "0.15": "E-PC-BUS-SPEED"
+     "0,1": "E-PC-BUS-SPEED",
+     "0.15": "E-PC-BUS-SPEED",
+     "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
     "okText": "Верно. 4 ÷ 0,6 ≈ 6,7."
@@ -18669,11 +18669,11 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18685,12 +18685,12 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
-     "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME"
+     "62": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 1000 ÷ 0,6 − 1000 ÷ 16 ≈ 1604,2 с."
@@ -18701,9 +18701,9 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "50": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18715,8 +18715,8 @@
      "tol": 0.01
     },
     "errors": {
-     "0,5": "E-PC-BUS-SPEED",
      "0.5": "E-PC-BUS-SPEED",
+     "0,5": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
@@ -18728,11 +18728,11 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18745,11 +18745,11 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
-     "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME"
+     "62": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 500 ÷ 0,6 − 500 ÷ 8 ≈ 770,8 с."
@@ -18760,9 +18760,9 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18782,12 +18782,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
      "3,1": "E-PC-COPY-TIME",
-     "3": "E-PC-COPY-TIME",
-     "3.1": "E-PC-COPY-TIME"
+     "3.1": "E-PC-COPY-TIME",
+     "3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 8 ≈ 38,5 с."
@@ -18810,9 +18810,9 @@
     },
     "errors": {
      "500": "E-PC-COPY-TIME",
-     "38": "E-PC-COPY-TIME",
+     "37,5": "E-PC-COPY-TIME",
      "37.5": "E-PC-COPY-TIME",
-     "37,5": "E-PC-COPY-TIME"
+     "38": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 300 ÷ 0,6 − 300 ÷ 8 ≈ 462,5 с."
@@ -18823,11 +18823,11 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18850,9 +18850,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
      "500": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18865,9 +18865,9 @@
     },
     "errors": {
      "500": "E-PC-COPY-TIME",
-     "38": "E-PC-COPY-TIME",
+     "37,5": "E-PC-COPY-TIME",
      "37.5": "E-PC-COPY-TIME",
-     "37,5": "E-PC-COPY-TIME"
+     "38": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 300 ÷ 0,6 − 300 ÷ 8 ≈ 462,5 с."
@@ -18889,9 +18889,9 @@
      "tol": 0.06
     },
     "errors": {
+     "2,7": "E-PC-BUS-SPEED",
      "2.7": "E-PC-BUS-SPEED",
      "3": "E-PC-BUS-SPEED",
-     "2,7": "E-PC-BUS-SPEED",
      "0.04": "E-PC-BUS-SPEED",
      "0,04": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
@@ -18905,9 +18905,9 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "50": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18919,9 +18919,9 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
      "5": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -18933,9 +18933,9 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
      "0.3": "E-PC-COPY-TIME",
      "0,3": "E-PC-COPY-TIME",
      "0": "E-PC-COPY-TIME"
@@ -18949,11 +18949,11 @@
      "tol": 0.06
     },
     "errors": {
+     "10,7": "E-PC-BUS-SPEED",
      "11": "E-PC-BUS-SPEED",
      "10.7": "E-PC-BUS-SPEED",
-     "10,7": "E-PC-BUS-SPEED",
-     "0,01": "E-PC-BUS-SPEED",
      "0.01": "E-PC-BUS-SPEED",
+     "0,01": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
@@ -18977,12 +18977,12 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
+     "31.2": "E-PC-COPY-TIME",
      "31,2": "E-PC-COPY-TIME",
-     "31": "E-PC-COPY-TIME",
-     "31.2": "E-PC-COPY-TIME"
+     "31": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 1000 ÷ 0,6 − 1000 ÷ 32 ≈ 1635,4 с."
@@ -18993,9 +18993,9 @@
      "tol": 0.06
     },
     "errors": {
+     "2,7": "E-PC-BUS-SPEED",
      "2.7": "E-PC-BUS-SPEED",
      "3": "E-PC-BUS-SPEED",
-     "2,7": "E-PC-BUS-SPEED",
      "0.04": "E-PC-BUS-SPEED",
      "0,04": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
@@ -19020,12 +19020,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
      "3,1": "E-PC-COPY-TIME",
-     "3": "E-PC-COPY-TIME",
-     "3.1": "E-PC-COPY-TIME"
+     "3.1": "E-PC-COPY-TIME",
+     "3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 8 ≈ 38,5 с."
@@ -19036,12 +19036,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
+     "0,8": "E-PC-COPY-TIME",
      "0.8": "E-PC-COPY-TIME",
-     "1": "E-PC-COPY-TIME",
-     "0,8": "E-PC-COPY-TIME"
+     "1": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 32 ≈ 40,9 с."
@@ -19086,9 +19086,9 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19112,9 +19112,9 @@
     },
     "errors": {
      "500": "E-PC-COPY-TIME",
+     "18.8": "E-PC-COPY-TIME",
      "19": "E-PC-COPY-TIME",
-     "18,8": "E-PC-COPY-TIME",
-     "18.8": "E-PC-COPY-TIME"
+     "18,8": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 300 ÷ 0,6 − 300 ÷ 16 ≈ 481,2 с."
@@ -19125,9 +19125,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
      "125": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19139,12 +19139,12 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "3,1": "E-PC-COPY-TIME",
-     "3": "E-PC-COPY-TIME",
-     "3.1": "E-PC-COPY-TIME"
+     "3.1": "E-PC-COPY-TIME",
+     "3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 50 ÷ 0,6 − 50 ÷ 16 ≈ 80,2 с."
@@ -19167,9 +19167,9 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19181,9 +19181,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
      "125": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19195,9 +19195,9 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "25": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19210,11 +19210,11 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
-     "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME"
+     "62": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 500 ÷ 0,6 − 500 ÷ 8 ≈ 770,8 с."
@@ -19225,11 +19225,11 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19242,11 +19242,11 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
+     "31.2": "E-PC-COPY-TIME",
      "31,2": "E-PC-COPY-TIME",
-     "31": "E-PC-COPY-TIME",
-     "31.2": "E-PC-COPY-TIME"
+     "31": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 500 ÷ 0,6 − 500 ÷ 16 ≈ 802,1 с."
@@ -19257,12 +19257,12 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 50 ÷ 0,6 − 50 ÷ 8 ≈ 77,1 с."
@@ -19273,11 +19273,11 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
-     "2,5": "E-PC-COPY-TIME",
      "2": "E-PC-COPY-TIME",
+     "2,5": "E-PC-COPY-TIME",
      "2.5": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19300,9 +19300,9 @@
      "tol": 0.06
     },
     "errors": {
+     "2,7": "E-PC-BUS-SPEED",
      "2.7": "E-PC-BUS-SPEED",
      "3": "E-PC-BUS-SPEED",
-     "2,7": "E-PC-BUS-SPEED",
      "0.04": "E-PC-BUS-SPEED",
      "0,04": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
@@ -19316,12 +19316,12 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 100 ÷ 0,6 − 100 ÷ 16 ≈ 160,4 с."
@@ -19343,9 +19343,9 @@
      "tol": 0.06
     },
     "errors": {
+     "333,3": "E-PC-COPY-TIME",
      "333": "E-PC-COPY-TIME",
      "333.3": "E-PC-COPY-TIME",
-     "333,3": "E-PC-COPY-TIME",
      "100": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19358,9 +19358,9 @@
     },
     "errors": {
      "500": "E-PC-COPY-TIME",
+     "18.8": "E-PC-COPY-TIME",
      "19": "E-PC-COPY-TIME",
-     "18,8": "E-PC-COPY-TIME",
-     "18.8": "E-PC-COPY-TIME"
+     "18,8": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 300 ÷ 0,6 − 300 ÷ 16 ≈ 481,2 с."
@@ -19382,11 +19382,11 @@
      "tol": 0.06
     },
     "errors": {
+     "16,7": "E-PC-COPY-TIME",
      "16.7": "E-PC-COPY-TIME",
      "17": "E-PC-COPY-TIME",
-     "16,7": "E-PC-COPY-TIME",
-     "2,5": "E-PC-COPY-TIME",
      "2": "E-PC-COPY-TIME",
+     "2,5": "E-PC-COPY-TIME",
      "2.5": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19429,9 +19429,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
      "250": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19451,12 +19451,12 @@
      "tol": 0.06
     },
     "errors": {
-     "41,7": "E-PC-COPY-TIME",
      "42": "E-PC-COPY-TIME",
      "41.7": "E-PC-COPY-TIME",
-     "1,6": "E-PC-COPY-TIME",
+     "41,7": "E-PC-COPY-TIME",
+     "2": "E-PC-COPY-TIME",
      "1.6": "E-PC-COPY-TIME",
-     "2": "E-PC-COPY-TIME"
+     "1,6": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 25 ÷ 0,6 − 25 ÷ 16 ≈ 40,1 с."
@@ -19478,12 +19478,12 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
      "3,1": "E-PC-COPY-TIME",
-     "3": "E-PC-COPY-TIME",
-     "3.1": "E-PC-COPY-TIME"
+     "3.1": "E-PC-COPY-TIME",
+     "3": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 50 ÷ 0,6 − 50 ÷ 16 ≈ 80,2 с."
@@ -19494,9 +19494,9 @@
      "tol": 0.06
     },
     "errors": {
+     "5": "E-PC-BUS-SPEED",
      "5,3": "E-PC-BUS-SPEED",
      "5.3": "E-PC-BUS-SPEED",
-     "5": "E-PC-BUS-SPEED",
      "0.02": "E-PC-BUS-SPEED",
      "0,02": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
@@ -19510,9 +19510,9 @@
      "tol": 0.06
     },
     "errors": {
+     "5": "E-PC-BUS-SPEED",
      "5,3": "E-PC-BUS-SPEED",
      "5.3": "E-PC-BUS-SPEED",
-     "5": "E-PC-BUS-SPEED",
      "0.02": "E-PC-BUS-SPEED",
      "0,02": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
@@ -19526,12 +19526,12 @@
      "tol": 0.06
     },
     "errors": {
-     "83": "E-PC-COPY-TIME",
-     "83.3": "E-PC-COPY-TIME",
      "83,3": "E-PC-COPY-TIME",
-     "1,6": "E-PC-COPY-TIME",
+     "83.3": "E-PC-COPY-TIME",
+     "83": "E-PC-COPY-TIME",
+     "2": "E-PC-COPY-TIME",
      "1.6": "E-PC-COPY-TIME",
-     "2": "E-PC-COPY-TIME"
+     "1,6": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 50 ÷ 0,6 − 50 ÷ 32 ≈ 81,8 с."
@@ -19543,9 +19543,9 @@
     },
     "errors": {
      "500": "E-PC-COPY-TIME",
-     "38": "E-PC-COPY-TIME",
+     "37,5": "E-PC-COPY-TIME",
      "37.5": "E-PC-COPY-TIME",
-     "37,5": "E-PC-COPY-TIME"
+     "38": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 300 ÷ 0,6 − 300 ÷ 8 ≈ 462,5 с."
@@ -19568,8 +19568,8 @@
      "tol": 0.01
     },
     "errors": {
-     "0,5": "E-PC-BUS-SPEED",
      "0.5": "E-PC-BUS-SPEED",
+     "0,5": "E-PC-BUS-SPEED",
      "0": "E-PC-BUS-SPEED"
     },
     "defaultError": "E-PC-BUS-SPEED",
@@ -19595,8 +19595,8 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
      "250": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19608,9 +19608,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1666.7": "E-PC-COPY-TIME",
      "1666,7": "E-PC-COPY-TIME",
      "1667": "E-PC-COPY-TIME",
-     "1666.7": "E-PC-COPY-TIME",
      "250": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19630,12 +19630,12 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "6,2": "E-PC-COPY-TIME",
-     "6.2": "E-PC-COPY-TIME",
-     "6": "E-PC-COPY-TIME"
+     "6": "E-PC-COPY-TIME",
+     "6.2": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 100 ÷ 0,6 − 100 ÷ 16 ≈ 160,4 с."
@@ -19655,8 +19655,8 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
      "125": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19668,11 +19668,11 @@
      "tol": 0.06
     },
     "errors": {
-     "166,7": "E-PC-COPY-TIME",
      "166.7": "E-PC-COPY-TIME",
      "167": "E-PC-COPY-TIME",
-     "12,5": "E-PC-COPY-TIME",
+     "166,7": "E-PC-COPY-TIME",
      "12.5": "E-PC-COPY-TIME",
+     "12,5": "E-PC-COPY-TIME",
      "12": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
@@ -19696,11 +19696,11 @@
     },
     "errors": {
      "833": "E-PC-COPY-TIME",
-     "833.3": "E-PC-COPY-TIME",
      "833,3": "E-PC-COPY-TIME",
+     "833.3": "E-PC-COPY-TIME",
+     "62.5": "E-PC-COPY-TIME",
      "62,5": "E-PC-COPY-TIME",
-     "62": "E-PC-COPY-TIME",
-     "62.5": "E-PC-COPY-TIME"
+     "62": "E-PC-COPY-TIME"
     },
     "defaultError": "E-PC-COPY-TIME",
     "okText": "Верно. 500 ÷ 0,6 − 500 ÷ 8 ≈ 770,8 с."

@@ -701,8 +701,9 @@ def merge_text(d: dict) -> str:
         st = (f"закрыта {w['firstTryPct']} %" if w.get("firstTryPct") is not None else "закрыта") if w.get("status") == "closed" else "начата"
         if w.get("locked"):
             st += ", зачтена 80 %"
-        parts.append(f"{w.get('no') or w.get('workOrder')} {st}")
-    return "Работы главы объединены — прежние прохождения в архиве" + (f" ({'; '.join(parts)})" if parts else "")
+        title = f" «{w['title']}»" if w.get("title") else ""   # правка 31.12: номер прежний — с названием, чтобы не путать с новой 1.3
+        parts.append(f"{w.get('no') or w.get('workOrder')}{title} {st}")
+    return "Работы главы объединены — прежние прохождения в архиве" + (f" (номера до объединения: {'; '.join(parts)})" if parts else "")
 
 
 def account_json(con, s) -> dict:

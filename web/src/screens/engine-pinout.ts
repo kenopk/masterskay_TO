@@ -2,11 +2,14 @@
 // защёлка, скосы, места без контакта) — это не фото и не генерация.
 //  assign — «Расставь контакты»: подпись перетаскивается на контакт (мышь, перо, палец — Pointer Events),
 //           или контакт → подпись кликами, или выбор из списка у каждого контакта (клавиатура, экранный диктор);
+//           «кисть» (правка 31.12, «пучки»): подпись нажата без выбранного контакта → каждый тап/Enter по контакту ставит её,
+//           Esc или повторное нажатие подписи — снять (core/brush.ts);
 //  short  — «Проверка БП скрепкой»: студент выбирает два контакта, игра пишет, что случилось (по данным сервера).
 // Проверка — только на сервере (в демо — в MockApi), верная распиновка в браузер не приходит.
 import type { AnswerResult, AttemptView, PayloadPinout, PinoutFeedback, PinoutPin, Response } from "../api/types.ts";
 import { announce, btn, css, h, icon, s } from "../ui/dom.ts";
 import { pinLines } from "../core/text.ts";
+import { Brush, brushText } from "../core/brush.ts";
 import type { Engine, EngineHost } from "./engines.ts";
 
 const CELL = 76;          // клетка сетки в единицах SVG
@@ -33,6 +36,7 @@ export class PinoutEngine implements Engine {
   private chips = h("div", { class: "pin-chips", role: "group", "aria-label": "Подписи сигналов — перетащи на контакт; есть лишние" });
   private table = h("div", { class: "pin-table" });
   private ghost: HTMLElement | null = null;
+  private brush = new Brush();
 
   constructor(host: EngineHost) {
     this.host = host;
@@ -50,7 +54,8 @@ export class PinoutEngine implements Engine {
       h("p", { class: "pin-src small muted" }, "Источник распиновки: ",
         src.url ? h("a", { href: src.url, target: "_blank", rel: "noopener" }, src.title) : h("span", {}, src.title),
         src.note ? ` — ${src.note}` : ""));
-    host.work.append(h("div", { class: "pin-work" }, figure));
+    const work = h("div", { class: "pin-work" }, figure);
+    host.work.append(work);
     if (this.p.mode === "assign") {
       this.side.append(this.status, this.chips, h("details", { class: "pin-list", open: true },
         h("summary", {}, "Списком (клавиатура)"), this.table), this.outcome,
@@ -60,7 +65,9 @@ export class PinoutEngine implements Engine {
         btn("Убрать выбор", { kind: "link", onclick: () => { this.picked = []; this.fb = null; this.verdict = null; this.render(); this.host.changed(); } }));
     }
     host.controls.append(this.side);
-    this.sel = this.asked()[0]?.no ?? null;
+    // правка 31.12: сначала контакт не выбран — нажатая подпись станет кистью; Esc снимает кисть, потом выбор контакта
+    this.sel = null;
+    if (this.p.mode === "assign") for (const el of [work, this.side]) el.addEventListener("keydown", (e) => this.onEsc(e as KeyboardEvent));
     this.render();
   }
 
@@ -111,6 +118,15 @@ export class PinoutEngine implements Engine {
     return !f.span || (q.col >= f.span[0] && q.col <= f.span[1]);
   }
   private render(): void {
+    // правка 31.12: перерисовка пересоздаёт контакты и подписи — фокус клавиатуры возвращаем на тот же контакт/подпись
+    // (иначе после Enter кистью фокус уходил в начало страницы, и Esc не доходил до движка)
+    const act = typeof document !== "undefined" ? (document.activeElement as Element | null | undefined) : null;
+    const fPin = act?.getAttribute?.("data-pin") ?? null, fChip = act?.classList?.contains("pin-chip") ? act.getAttribute("data-id") : null;
+    this.renderInner();
+    const back = fPin != null ? this.svg.querySelector(`[data-pin="${fPin}"]`) : fChip != null ? this.chips.querySelector(`[data-id="${fChip}"]`) : null;
+    (back as HTMLElement | SVGElement | null)?.focus?.({ preventScroll: true });
+  }
+  private renderInner(): void {
     const c = this.p.connector;
     const g: SVGElement[] = [this.body()];
     const hintRow = this.verdict === "wrong" ? this.fb?.row : undefined;   // 2-я ступень ТАКТ: ряд первой ошибки
@@ -156,6 +172,7 @@ export class PinoutEngine implements Engine {
     }
     if (this.p.mode === "short" && this.picked.length === 2) g.push(this.clip());
     this.svg.replaceChildren(...g);
+    this.svg.classList.toggle("pin-brushing", this.brush.id !== null);
     this.renderSide();
   }
   /** «Скрепка» между двумя выбранными контактами. */
@@ -176,10 +193,13 @@ export class PinoutEngine implements Engine {
         : this.picked.length === 1 ? `Контакт ${this.pinName(this.picked[0])} — выбери второй.` : `Замкнуть контакты ${this.pinName(this.picked[0])} и ${this.pinName(this.picked[1])}. Нажми «Проверить».`;
     } else {
       const n = this.asked().length, done = this.asked().filter((q) => this.assign[String(q.no)]).length;
-      this.status.textContent = `Подписано ${done} из ${n}` + (this.sel != null ? ` · выбран контакт ${this.pinName(this.sel)}` : "");
+      this.status.textContent = `Подписано ${done} из ${n}` + (this.brush.id !== null ? ` · ${brushText.status(this.label(this.brush.id))} — нажимай контакты`
+        : this.sel != null ? ` · выбран контакт ${this.pinName(this.sel)}` : " · нажми контакт или подпись (подпись без контакта — кисть)");
       const used = (id: string) => Object.values(this.assign).filter((x) => x === id).length;
       this.chips.replaceChildren(...(this.p.labels ?? []).map((l) => {
-        const b = h("button", { type: "button", class: `pin-chip ${used(l.id) ? "used" : ""}`, "data-id": l.id, title: "Перетащи на контакт или нажми, чтобы подписать выбранный контакт" },
+        const on = this.brush.id === l.id;
+        const b = h("button", { type: "button", class: `pin-chip ${used(l.id) ? "used" : ""} ${on ? "brush" : ""}`, "data-id": l.id, "aria-pressed": String(on),
+          title: on ? "Кисть: нажимай контакты. Нажми ещё раз или Esc — снять кисть" : "Перетащи на контакт; нажми — подписать выбранный контакт, а без выбранного — взять кистью" },
           h("span", {}, l.text), used(l.id) ? h("span", { class: "mono cnt" }, used(l.id) > 1 ? `×${used(l.id)}` : "✓") : null);
         this.bindDrag(b, l.id);
         return b;
@@ -205,9 +225,35 @@ export class PinoutEngine implements Engine {
       this.render(); this.host.changed();
       return;
     }
+    const b = this.brush.tap(this.assign[String(no)]);
+    if (b) { this.put(no, b.label); return; }   // кисть: тап ставит подпись (по той же подписи — снимает)
+    if (this.sel === no) {   // повторный тап по выбранному — выбор снят (дальше подпись станет кистью)
+      this.sel = null;
+      announce(`Контакт ${this.pinName(no)}: выбор снят`);
+      this.render();
+      return;
+    }
     this.sel = no;
     this.host.log("select", { data: { pin: no } });
     announce(`Контакт ${no}${this.assign[String(no)] ? `: ${this.label(this.assign[String(no)])}` : ", не подписан"}. Выбери подпись.`);
+    this.render();
+  }
+  /** Нажата подпись (тап, клик, Enter): подписать выбранный контакт или взять/снять кисть. */
+  private chipPress(id: string): void {
+    const a = this.brush.chip(id, this.sel != null);
+    if (a === "put") { this.put(this.sel!, id); return; }
+    if (a === "brush_on") { this.sel = null; announce(brushText.on(this.label(id), "контакты")); }
+    else announce(brushText.off);
+    this.host.log("select", { data: { brush: this.brush.id } });
+    this.render();
+  }
+  private onEsc(e: KeyboardEvent): void {
+    if (e.key !== "Escape") return;
+    if (this.brush.escape()) announce(brushText.off);
+    else if (this.sel != null) { this.sel = null; announce("Контакт не выбран"); }
+    else return;
+    e.preventDefault(); e.stopPropagation();
+    this.host.log("select", { data: { brush: null } });
     this.render();
   }
   private put(no: number, id: string | null): void {
@@ -247,13 +293,13 @@ export class PinoutEngine implements Engine {
       if (was) {
         const no = this.pinAt(e.clientX, e.clientY);
         if (no != null) { this.sel = no; this.put(no, id); } else announce("Отпусти подпись на контакт разъёма");
-      } else if (this.sel != null) this.put(this.sel, id);
-      else announce("Сначала выбери контакт на разъёме");
+      } else this.chipPress(id);
     };
     b.addEventListener("pointerup", end);
     b.addEventListener("pointercancel", end);
-    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (this.sel != null) this.put(this.sel, id); } });
-    b.addEventListener("click", (e) => e.preventDefault());
+    // клавиатура (Enter/Пробел) и экранный диктор нажимают кнопку «кликом» без указателя (detail = 0) — тот же chipPress;
+    // клик мышью/пальцем уже обработан в pointerup (detail ≥ 1)
+    b.addEventListener("click", (e) => { e.preventDefault(); if ((e as MouseEvent).detail === 0) this.chipPress(id); });
   }
   private pinAt(x: number, y: number): number | null {
     const el = document.elementFromPoint(x, y)?.closest("[data-pin]");
@@ -269,7 +315,7 @@ export class PinoutEngine implements Engine {
   // ---------- Engine ----------
   instruction(): string {
     return this.p.mode === "short" ? "Выбери два контакта, которые замкнёшь скрепкой, и нажми «Проверить»."
-      : "Перетащи подпись на контакт (или выбери контакт, потом подпись). Есть лишние подписи.";
+      : "Перетащи подпись на контакт (или выбери контакт, потом подпись). Нажми подпись без выбранного контакта — это кисть: ставь её на все контакты этой линии. Есть лишние подписи.";
   }
   response(): Response | null {
     if (this.p.mode === "short") return this.picked.length === 2 ? { pins: [...this.picked] } : null;
@@ -289,7 +335,7 @@ export class PinoutEngine implements Engine {
     }
     this.render();
   }
-  reset(): void { this.assign = {}; this.picked = []; this.fb = null; this.verdict = null; this.outcome.hidden = true; this.sel = this.asked()[0]?.no ?? null; this.render(); this.host.changed(); }
+  reset(): void { this.assign = {}; this.picked = []; this.fb = null; this.verdict = null; this.outcome.hidden = true; this.sel = null; this.brush.escape(); this.render(); this.host.changed(); }
   feedback(res: AnswerResult): void {
     this.fb = res.feedback.pinout ?? null;
     this.verdict = res.result === "correct" ? "correct" : "wrong";

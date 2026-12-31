@@ -545,12 +545,17 @@
   .lbl-head { display: grid; gap: 6px; }
   .lbl-count { font-weight: 700; }
   .lbl-head .bar { width: 100%; }
+  .lbl-side { display: contents; }   /* правка 31.12: обёртка только для Esc «кисти», раскладку не меняет */
   .lbl-names { display: grid; gap: 6px; }
   .lbl-name { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 40px; padding: 6px 12px; border: 1.5px solid var(--border-control); background: var(--surface-default); text-align: left; cursor: pointer; font-size: .95rem; color: var(--text-primary); }
   .lbl-name:hover { border-color: var(--border-strong); }
   .lbl-name.used { border-color: var(--border-strong); font-weight: 600; }
   .lbl-name.on { background: var(--annot-selected); color: #0D0D1E; border-color: var(--annot-selected); }
   .lbl-name[disabled] { opacity: .5; cursor: not-allowed; }
+  /* правка 31.12: «кисть» — подпись взята, каждый тап по номеру/контакту ставит её (рамка + полоса, не только цвет) */
+  .lbl-name.brush, .pin-chip.brush { background: var(--annot-selected); color: #0D0D1E; border-color: #0D0D1E; box-shadow: inset 5px 0 0 #0D0D1E; font-weight: 700; }
+  .lbl-name.brush::before, .pin-chip.brush::before { content: "Кисть"; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; padding: 1px 5px; background: #0D0D1E; color: #FFFFFF; }
+  .pin-svg.pin-brushing .pin-act, .lbl-brushing { cursor: crosshair; }
   .lbl-name .cnt { font-size: .8rem; }
 
   /* диагностика (spec п. 7) */

@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { crc32, renderParts, toXlsx } from "../../web/src/core/xlsx.ts";
+import { col, crc32, layout, renderParts, toXlsx } from "../../web/src/core/xlsx.ts";
 import type { JournalModel } from "../../web/src/core/xlsx.ts";
 import { MockApi, MemoryKV, DEMO_TEACHER } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
@@ -68,6 +68,17 @@ test("демо: Excel-ведомость из кабинета — лист гр
   assert.ok(s1.includes("<f>IF(H3=&quot;не ответил&quot;,&quot;аннулировано&quot;,IF(H3=&quot;&quot;,&quot;ждёт устного ответа&quot;,IF($AH$3=0,0,(I3*$AJ$3+AB3*$AI$3+G3*$AK$3+MIN(H3,AB3,N(G3))*$AL$3)/$AH$3)))</f>"), "Итого с устным");
   assert.ok(s1.includes('<c r="AI3" s="6"><v>20</v></c><c r="AJ3" s="6"><v>0</v></c><c r="AK3" s="6"><v>30</v></c><c r="AL3" s="6"><v>50</v></c>'));
   assert.ok(Object.values(z).some((v) => v.includes("аннулировано")), "в демо есть «не ответил» → аннулировано");
+  // правка 31.12: Лаб №3 = работа 1.3 (wo-1.11) — столбец заполнен из соответствия банка, итого ЛР — среднее J..N (все лабы)
+  const lab3 = (bank as unknown as { journal: { lab: string[] } }).journal.lab[2];
+  assert.equal(lab3, "wo-1.11");
+  const det = Object.values(z).join("");
+  assert.ok(/Лаб №3<\/t><\/is><\/c><c [^>]*><is><t xml:space="preserve">Работа 1\.3<\/t>/.test(det), "в «Подробно» Лаб №3 = Работа 1.3");
+  assert.ok(det.includes(">Интерфейсы, слоты и разъёмы материнской платы<"), "название работы 1.3 в ведомости");
+  const L = layout({ prCols: 18, labCols: 5 });
+  const c3 = col(L.lab0 + 2);   // столбец «Лаб №3»
+  assert.ok(new RegExp(`<c r="${c3}2"[^>]*><is><t xml:space="preserve">Лаб №3<`).test(s1));
+  assert.ok(Object.values(z).some((v) => new RegExp(`<c r="${c3}\\d+" s="\\d+"><v>\\d+(\\.\\d+)?</v></c>`).test(v)), `значение в столбце Лаб №3 (${c3})`);
+  assert.ok(s1.includes(`<f>IFERROR(AVERAGE(${col(L.lab0)}3:${col(L.labN)}3),0)</f>`), "итого ЛР — среднее по всем столбцам лаб");
   assert.ok(Object.keys(z).some((k) => /^xl\/comments\d+\.xml$/.test(k)), "есть примечания (демо-студент закрыл работы)");
   const cm = Object.entries(z).find(([k]) => /^xl\/comments\d+\.xml$/.test(k))![1];
   assert.match(cm, /Закрыта: \d\d\.\d\d\.\d{4} \d\d:\d\d/);

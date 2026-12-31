@@ -23,6 +23,9 @@ const WOMEN = [["Белова", "Анна"], ["Дмитриева", "София"
 const MID_M = ["Андреевич", "Сергеевич", "Игоревич", "Олегович", "Павлович"];
 const MID_W = ["Андреевна", "Сергеевна", "Игоревна", "Олеговна", "Павловна"];
 
+/** правка 31.12: сколько ответов в каждой работе после второй (1.3 и дальше) у сильных студентов большой главы — «начата» */
+const EXTRA_ANSWERS = 20;
+
 export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Date()): Promise<void> {
   let clock = realNow.getTime() - 12 * 86400_000;
   const srv = new DemoServer(st, bank, () => new Date(clock));
@@ -114,7 +117,11 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
       // не влезает в localStorage. План по уровню: 1–3 — 1.1 начата (8/40/60 ответов); 4 — 1.1 и 1.2 начаты; 5 — 1.1 закрыта,
       // 1.2 начата; 6 — обе закрыты (+ аттестация). Лимит 54-55 — на 1.1, двое (i = 5, 20) сдали её позже срока.
       // хранилище демо ≈ 670 символов на ответ, квота localStorage ~5 млн: закрывают обе работы трое, 1.1 — ещё трое
-      const plan: [number, number][] = [[], [[0, 8]], [[0, 40]], [[0, 60]], [[0, 30], [1, 10]], [[0, Infinity], [1, 15]], [[0, Infinity], [1, Infinity]]][level] as [number, number][];
+      // правка 31.12: работ может быть больше двух (1.3 = wo-1.11 и дальше) — план по позициям: первые две как раньше,
+      // каждая следующая у уровней 5–6 только начата (EXTRA_ANSWERS ответов); самый сильный (i = 6) закрывает все работы —
+      // в кабинете есть пример «глава пройдена» (итог, ручная оценка, полная строка ведомости). Хранилище — в пределах сторожа (< 4,6 млн)
+      const plan: [number, number][] = [...([[], [[0, 8]], [[0, 40]], [[0, 60]], [[0, 30], [1, 10]], [[0, Infinity], [1, 15]], [[0, Infinity], [1, Infinity]]][level] as [number, number][]),
+        ...(level >= 5 ? wos.slice(2).map((_, k) => [k + 2, level === 6 && i === 6 ? Infinity : EXTRA_ANSWERS] as [number, number]) : [])];
       for (const [w, limit] of plan) {
         if (!wos[w]) continue;
         const { run } = await srv.startWorkOrder(wos[w]!.id);
@@ -146,9 +153,11 @@ export async function seedDemo(st: Store, bank: DemoBank, realNow: Date = new Da
     if (level === 6) {
       // правка 30.12: в главе две большие работы (≈150 и ≈200 заданий) — заново только самая короткая (первый — дважды),
       // иначе хранилище демо не влезает в localStorage (тест-сторож roundc < 4,6 млн символов)
-      const small = wos.slice(0, 4).filter((x) => x.tasks.length > 0).sort((x, y) => x.tasks.length - y.tasks.length).slice(0, big ? 1 : 2)
+      // правка 31.12: заново — только из работ, которые этот студент закрыл (сколько бы работ ни было в главе и какой бы длины)
+      const closedByMe = wos.filter((x) => st.runs.some((r) => r.userId === u.id && r.workOrderId === x.id && r.status === "closed"));
+      const small = closedByMe.slice(0, 4).sort((x, y) => x.tasks.length - y.tasks.length).slice(0, big ? 1 : 2)
         .sort((x, y) => wos.indexOf(x) - wos.indexOf(y));
-      for (const w of big ? (i === 6 ? small : []) : i === 6 ? [small[0]!, small[0]!, small[0]!, ...small.slice(1, 2)] : small) {
+      for (const w of big ? (i === 6 ? small : []) : i === 6 && small[0] ? [small[0], small[0], small[0], ...small.slice(1, 2)] : small) {
         clock += 3600_000;
         // §17: закрыта на 80 % — сначала преподаватель открыл её снова (в журнале «кто открыл» видно)
         const lk = srv.lockState(u, w.id);

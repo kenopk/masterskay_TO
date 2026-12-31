@@ -145,7 +145,7 @@ class Journal(Base):
     def test_bad_map_file_falls_back_to_defaults(self):
         Path(config.JOURNAL_MAP_FILE).write_text("{не json", encoding="utf-8")
         m = journal.load_map(config.JOURNAL_MAP_FILE)
-        self.assertEqual((m["prCols"], m["labCols"], m["lab"]), (18, 5, ["wo-1.9", "wo-1.10"]))
+        self.assertEqual((m["prCols"], m["labCols"], m["lab"]), (18, 5, ["wo-1.9", "wo-1.10", "wo-1.11"]))
 
 
 class Golden(Base.__bases__[0]):
@@ -163,5 +163,8 @@ class Golden(Base.__bases__[0]):
         self.assertEqual((m["prCols"], m["labCols"]), (18, 5))
         self.assertNotIn("weights", m)      # §26: веса — только server/grading.json
         self.assertEqual(grading.load(str(ROOT / "server" / "grading.json"))["weights"], {"lab": 20, "exam": 30, "oral": 50})
-        self.assertEqual(m["lab"], ["wo-1.9", "wo-1.10"])
+        # правка 31.12: Лаб №1…№3 = работы главы 1 по порядку (1.3 = wo-1.11) — как в content/chapter-1/chapter.json
+        listed = [f.removesuffix(".json") for f in json.loads((ROOT / "content" / "chapter-1" / "chapter.json").read_text(encoding="utf-8"))["workOrders"]]
+        self.assertEqual(m["lab"], ["wo-1.9", "wo-1.10", "wo-1.11"])
+        self.assertEqual(m["lab"], listed[:m["labCols"]])
         self.assertNotIn("attendance", json.dumps(m))

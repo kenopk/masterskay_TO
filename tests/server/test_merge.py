@@ -95,7 +95,8 @@ class Merge(Base):
         card = t.ok("GET", f"/api/t/students/{uid}")
         hist = [h for h in card["account"]["history"] if h["action"] == "wo_merge"]
         self.assertEqual(len(hist), 1)
-        self.assertIn("1.3 закрыта 100 %, зачтена 80 %", hist[0]["text"])
+        # правка 31.12: прежние номера помечены и подписаны названием (номер 1.3 теперь у новой работы)
+        self.assertRegex(hist[0]["text"], r"\(номера до объединения: [^)]*1\.3 «[^»]+» закрыта 100 %, зачтена 80 %")
         st, body = t.call("GET", f"/api/t/groups/{g}/export.xlsx", raw=True)
         self.assertEqual(st, 200)
         self.assertTrue(body.startswith(b"PK"))

@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 AUTHOR = "Мастерская КСиК"
-DEFAULT_MAP = {"version": 1, "prCols": 18, "labCols": 5, "lab": ["wo-1.9", "wo-1.10"], "pr": None,
+DEFAULT_MAP = {"version": 1, "prCols": 18, "labCols": 5, "lab": ["wo-1.9", "wo-1.10", "wo-1.11"], "pr": None,
                "final": ["ch1"], "blankNotStarted": False}
 # §26: веса итога и пороги оценки — только в server/grading.json (load_map подставляет их в модель); Практ — 0
 NO_ORAL, WAIT_ORAL, ANNULLED = "не ответил", "ждёт устного ответа", "аннулировано"

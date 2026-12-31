@@ -101,7 +101,8 @@ test("§23.1 демо: кабинет после слияния — истори
   const card = await a2.tStudent(uid, "ch1");
   const h = card.account.history.find((x) => x.action === "wo_merge");
   assert.ok(h, "в истории карточки есть слияние");
-  assert.match(h!.text, /1\.3 закрыта 100 %, зачтена 80 %/);
+  // правка 31.12: прежние номера помечены и подписаны названием (номер 1.3 теперь у новой работы)
+  assert.match(h!.text, /\(номера до объединения: [^)]*1\.3 «[^»]+» закрыта 100 %, зачтена 80 %/);
   const groups = await a2.tGroups();
   for (const g of groups.groups) await a2.tGroupTable(g.id, "ch1");
   const blob = await a2.tExportFile("all", "ch1", "xlsx");
@@ -134,12 +135,15 @@ test("structure-round п. 2: на экране главы лекции выше 
   assert.doesNotMatch(css, /\.ch-(lec|wo)\s*\{[^}]*order\s*:/, "CSS не переставляет блоки обратно");
 });
 
-test("structure-round п. 1, 5: в живом банке глава 1 — две работы 1.1 и 1.2, журнал Лаб №1/№2, ПР пусто", () => {
+test("structure-round п. 1, 5: в живом банке работы главы 1 — как в chapter.json (1.1, 1.2, 1.3…), журнал Лаб №N = работа 1.N, ПР пусто", () => {
   const ch = liveBank.chapters.find((c) => c.id === "ch1")!;
   const real = ch.workOrders.filter((w) => w.tasks.length);
-  assert.deepEqual(real.map((w) => [w.id, w.no]), [["wo-1.9", "1.1"], ["wo-1.10", "1.2"]]);
+  // правка 31.12: список работ читается из content (сейчас wo-1.9, wo-1.10, wo-1.11), номер — по позиции
+  const listed = (JSON.parse(readFileSync(join(ROOT, "content/chapter-1/chapter.json"), "utf8")) as { workOrders: string[] }).workOrders.map((f) => f.replace(/\.json$/, ""));
+  assert.ok(listed.length >= 3 && listed[2] === "wo-1.11", "работа 1.3 = wo-1.11");
+  assert.deepEqual(real.map((w) => [w.id, w.no]), listed.map((id, k) => [id, `1.${k + 1}`]));
   const j = (liveBank as unknown as { journal: { lab: string[]; pr: string[] } }).journal;
-  assert.deepEqual(j.lab, ["wo-1.9", "wo-1.10"]);
+  assert.deepEqual(j.lab, listed, "Лаб №1…№N = работы главы по порядку");
   assert.deepEqual(j.pr, []);
   // ссылки аттестации и тренировки — только на задания существующих работ
   const keys = new Set(ch.workOrders.flatMap((w) => w.tasks));
@@ -155,12 +159,14 @@ test("structure-round п. 1, 5: в живом банке глава 1 — две
   }
 });
 
-test("§23.1 демо-сид на живом банке (две большие работы): демо-студент, лимит 54-55 на 1.1 и «позже срока», хранилище влезает", async () => {
+test("§23.1 демо-сид на живом банке (большие работы 1.1–1.3): демо-студент, лимит 54-55 на 1.1 и «позже срока», хранилище влезает", async () => {
   const kv = new MemoryKV();
   const api = new MockApi({ bank: liveBank, kv, seed: true, now: () => new Date("2026-12-30T12:00:00Z") });
   await api.login(DEMO_STUDENT.login, DEMO_STUDENT.password);
   const wos = await wosOf(api);
-  assert.deepEqual(wos.map((w) => [w.id, w.status]), [["wo-1.9", "closed"], ["wo-1.10", "in_progress"]]);
+  // правка 31.12: работы после второй (1.3 = wo-1.11) у демо-студента не начаты
+  assert.deepEqual(wos.slice(0, 2).map((w) => [w.id, w.status]), [["wo-1.9", "closed"], ["wo-1.10", "in_progress"]]);
+  assert.ok(wos.length >= 3 && wos.slice(2).every((w) => w.status === "not_started"), JSON.stringify(wos.map((w) => [w.id, w.status])));
   assert.equal(wos[0]!.lock?.locked, true, "1.1 закрыта без ошибок — зачтена");
   await api.logout();
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
@@ -170,6 +176,11 @@ test("§23.1 демо-сид на живом банке (две большие �
   const tab = await api.tGroupTable(g.id, "ch1");
   assert.ok(tab.rows.filter((r) => (r.cells["wo-1.9"]?.time?.overMin ?? 0) > 0).length >= 2, "двое сдали 1.1 позже срока");
   assert.ok(tab.rows.some((r) => r.cells["wo-1.10"]?.status === "closed"), "кто-то закрыл обе работы");
+  // правка 31.12: работа 1.3 (wo-1.11) в демо начата у сильных студентов (уровни 5–6); самый сильный закрыл все работы главы
+  const all = await Promise.all((await api.tGroups()).groups.map((x) => api.tGroupTable(x.id, "ch1")));
+  const c13 = all.flatMap((t) => t.rows.map((r) => r.cells["wo-1.11"]?.status));
+  assert.ok(c13.filter((x) => x === "in_progress").length >= 3, `1.3 в демо: ${c13.join(",")}`);
+  assert.equal(c13.filter((x) => x === "closed").length, 1, "1.3 закрыл один (пример «глава пройдена»)");
   const raw = kv.getItem(STORE_KEY)!;
   assert.ok(raw.length < 4_600_000, `демо-хранилище ${raw.length} символов`);
   assert.deepEqual(JSON.parse(raw).merges, [liveBank.chapters[0]!.merge!.id], "слияние отмечено применённым (сид уже на новом банке)");

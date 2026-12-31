@@ -24,7 +24,7 @@ export type Grading = { weights: { lab: number; exam: number; oral: number }; gr
 
 export const AUTHOR = "Мастерская КСиК";
 export const DEFAULT_MAP: Required<Omit<JournalMap, "pr">> & { pr: (string | null)[] | null } = { prCols: 18, labCols: 5,
-  lab: ["wo-1.9", "wo-1.10"], pr: null, final: ["ch1"], blankNotStarted: false };
+  lab: ["wo-1.9", "wo-1.10", "wo-1.11"], pr: null, final: ["ch1"], blankNotStarted: false };
 export const NO_ORAL = "не ответил", WAIT_ORAL = "ждёт устного ответа", ANNULLED = "аннулировано";
 /** §26: веса и пороги ведомости — из grading (Лаб, Финал = аттестация, Устно; Практ 0) — зеркало journal.with_grading. */
 export function withGrading<T extends object>(m: T, g: Grading): T & { weights: JournalModel["weights"]; grade: [number, string][]; gradeElse: string } {

@@ -14,6 +14,6 @@ jobs:
       - run: |
           git config user.name "commons-fetch"
           git config user.email "commons-fetch@users.noreply.github.com"
-          git add originals
+          git add originals || true
           git commit -m "Оригиналы фото с Commons для лабы 1.3"
           git push origin HEAD:commons-fetch

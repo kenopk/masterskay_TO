@@ -7,7 +7,9 @@ const SLOT_WORDS: Record<SlotStatus, string> = {
   todo: "без ответа", draft: "ответ выбран, не проверен", retry: "ошибка — ответь ещё раз", solved: "решено верно", answered: "есть ответ",
 };
 
-export type NavOpts = { label: string; onGo: (no: number) => void };
+export type NavOpts = { label: string; onGo: (no: number) => void;
+  /** §28: показывать «Осталось ответить на N вопросов» (работа — да; аттестация — нет, у неё своё «Сдать») */
+  textRule?: boolean };
 
 /** «← Назад · Задание N из M · Вперёд →» и полоска из кнопок-сегментов. */
 export class TaskNav {
@@ -43,7 +45,7 @@ export class TaskNav {
     this.segs.classList.toggle("lots", n > 60);
     this.segs.replaceChildren(...slots.map((s) => {
       const here = cur != null && s.no === this.cur;
-      const m = s.mandatory ? ` · обязательный${s.firstOk === false ? ", была ошибка — работа не будет зачтена" : s.firstOk ? ", с первой попытки" : ""}` : "";
+      const m = (s.text ? " · вопрос" : "") + (s.mandatory ? ` · обязательный${s.firstOk === false ? ", была ошибка — работа не будет зачтена" : s.firstOk ? ", с первой попытки" : ""}` : "");
       return h("button", { type: "button", class: `nseg nseg-${s.status}${here ? " nseg-cur" : ""}${s.mandatory ? " nseg-mand" : ""}${s.firstOk === false ? " nseg-mfail" : ""}`,
         "aria-current": here ? "step" : null,
         "aria-label": `Задание ${s.no}: ${SLOT_WORDS[s.status]}${m}`, title: `${s.no} · ${SLOT_WORDS[s.status]}${m}`, onclick: () => this.go(s.no) },
@@ -51,15 +53,27 @@ export class TaskNav {
     }));
     if (n > 60) this.centerCurrent();
     const ms = slots.filter((x) => x.mandatory);
-    this.mand.hidden = !ms.length;
+    const left = this.o.textRule === false ? [] : textLeft(slots);
+    this.mand.hidden = !ms.length && !left.length;
+    let bad: number[] = [];
+    const leftPart = left.length ? `№ ${noRange(left)} — без ответа работу не закончить (можно и неверно).` : "";
+    let mandPart = "";
     if (ms.length) {
       const ok = ms.filter((x) => x.firstOk === true).length;
-      const bad = ms.filter((x) => x.firstOk === false).map((x) => x.no);
-      const txt = `Обязательные — № ${noRange(ms.map((x) => x.no))}: без них работа не зачтена. С первой попытки ${ok} из ${ms.length}`
+      bad = ms.filter((x) => x.firstOk === false).map((x) => x.no);
+      mandPart = `Обязательные — № ${noRange(ms.map((x) => x.no))}: без них работа не зачтена. С первой попытки ${ok} из ${ms.length}`
         + (bad.length ? `, с ошибкой № ${bad.join(", ")}.` : ".");
-      this.mand.title = txt;   // §27: строка в одну линию (обрезается «…»), полный текст — при наведении и для диктора
-      this.mand.replaceChildren(h("span", { class: "nav-mand-k" }, "!"), h("span", {}, txt));
+    }
+    if (!this.mand.hidden) {
+      // §27: строка в одну линию (обрезается «…»), полный текст — при наведении и для диктора
+      this.mand.title = [left.length ? `${leftText(left.length)}: ${leftPart}` : "", mandPart].filter(Boolean).join(" ");
+      // §28: «Осталось ответить на N вопросов →» — кнопка к первому неотвеченному текстовому вопросу (не текущему)
+      const first = left.find((x) => x !== this.cur) ?? left[0];
+      const jump = first != null ? h("button", { type: "button", class: "nav-left", title: `Перейти к вопросу № ${first}`,
+        "aria-label": `${leftText(left.length)}. Перейти к вопросу № ${first}`, onclick: () => this.go(first) }, `${leftText(left.length)} →`) : null;
+      this.mand.replaceChildren(h("span", { class: "nav-mand-k" }, "!"), ...(jump ? [jump] : []), h("span", {}, [leftPart, mandPart].filter(Boolean).join(" ")));
       this.mand.classList.toggle("bad", bad.length > 0);
+      this.mand.classList.toggle("has-left", left.length > 0);
     }
   }
   /** Текущий сегмент — в середину прокручиваемой полосы (только сама полоса, страница не двигается). */
@@ -81,6 +95,16 @@ export class TaskNav {
     const t = e.target instanceof Element ? e.target : null;
     return !t?.closest("input, textarea, select, [contenteditable=''], [contenteditable='true'], [role=application], [role=radiogroup], [role=slider], .code-cells");
   }
+}
+
+/** §28: номера текстовых вопросов без ответа (работа — нет проверенного ответа, аттестация — нет ответа вовсе). */
+export function textLeft(slots: Slot[]): number[] {
+  return slots.filter((x) => x.text && (x.status === "todo" || x.status === "draft")).map((x) => x.no);
+}
+/** «Осталось ответить на 1 вопрос / 3 вопроса / 12 вопросов» */
+export function leftText(n: number): string {
+  const w = n % 10 === 1 && n % 100 !== 11 ? "вопрос" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "вопроса" : "вопросов";
+  return `Осталось ответить на ${n} ${w}`;
 }
 
 /** 25, 26, 27, 30 → «25–27, 30» */

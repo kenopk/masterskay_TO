@@ -1216,6 +1216,11 @@
     background: var(--brand-oit-deep); color: var(--surface-default); }
   .nav-mand.bad { color: var(--text-primary); }
   .nav-mand.bad .nav-mand-k { background: var(--error-fg, #B00020); }
+  /* §28: «Осталось ответить на N вопросов →» — кнопка к первому текстовому вопросу без ответа */
+  .nav-left { flex: none; padding: 1px 8px; border: 1.5px solid var(--brand-oit-deep); background: var(--surface-default); color: var(--text-primary);
+    font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .nav-left:hover, .nav-left:focus-visible { background: var(--brand-oit-deep); color: var(--surface-default); }
+  .nav-mand.has-left { color: var(--text-primary); }
   .tmr { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; min-height: 40px; border: 1.5px solid var(--border-strong); background: var(--surface-default); white-space: nowrap; }
   .tmr[hidden] { display: none; }
   .tmr > .ic { width: 20px; height: 20px; flex: none; }

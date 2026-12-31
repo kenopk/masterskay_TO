@@ -56,6 +56,9 @@ for f in "${DOCS[@]}"; do
   if ! cmp -s "$SRC/$f" "$REPO/docs/$f"; then echo "  ~ $f: очищено ($(diff "$SRC/$f" "$REPO/docs/$f" | grep -c '^<') строк)"; fi
 done
 
+# Карта проекта и правила работы — ведётся в team/PROJECT_MAP.md, публикуется как docs/PROJECT_MAP.md (ссылка из README).
+[ -f "$SRC/team/PROJECT_MAP.md" ] && cp "$SRC/team/PROJECT_MAP.md" "$REPO/docs/PROJECT_MAP.md"
+
 echo "3/3 генераторы макетов → design/"
 # Структура повторяет проект: kit.py ищет ../../design/color/tokens.json и ../../design/photos от своей папки.
 mkdir -p "$REPO/design/mockups" "$REPO/design/color" "$REPO/design/photos"

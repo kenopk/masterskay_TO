@@ -31,7 +31,7 @@ import type { Result12 } from "../core/check12.ts";
 import { isGroup } from "../core/group.ts";
 import { actCanon, actCode } from "../core/actcode.ts";
 import { choosePhoto } from "../core/photos.ts";
-import { pickTasks } from "../core/pick.ts";
+import { isInteractive, mixOrder, pickTasks } from "../core/pick.ts";
 import { fmtMskAt } from "../core/msk.ts";
 import { nameProblem, normalizeName, passwordMessage, passwordProblems, tempPassword as policyTempPassword } from "../core/policy.ts";   // §24
 
@@ -735,6 +735,7 @@ export class DemoServer {
   async chapters(): Promise<{ chapters: ChapterCard[] }> {
     const u = this.sessionUser();
     await this.settle([u.id]);
+    await this.fitUserRuns(u);   // §28: «Продолжить» и карточки — уже «из 100»
     const cards = this.bank.chapters.map((c) => this.card(u, c));
     for (const p of this.bank.plan) {
       // глава 2 открывается после допуска по главе 1 (в демо — по любой предыдущей главе банка)
@@ -749,6 +750,7 @@ export class DemoServer {
   async chapter(chapterId: string): Promise<{ chapter: ChapterDetail }> {
     const u = this.sessionUser();
     await this.settle([u.id]);
+    await this.fitUserRuns(u);
     const c = this.chapterOf(chapterId);
     await this.variant(u, c.id);
     const detail: ChapterDetail = {
@@ -785,10 +787,12 @@ export class DemoServer {
     for (const a of this.st.attempts) if (a.runId === r.id) { const l = by.get(a.itemIdx); if (l) l.push(a); else by.set(a.itemIdx, [a]); }
     return r.items.map((it, i): Slot => {
       const lst = by.get(i) ?? [];
-      if (r.mode === "exam") return { no: i + 1, status: lst.some((a) => a.draft != null || a.answeredAt) ? "answered" : "todo" };
+      // §28: текстовый вопрос (выбор / ввод) — без ответа (хоть какого-то) работу не закончить
+      const text = !isInteractive(this.bank.tasks[it.taskKey]?.engine) ? { text: true as const } : {};
+      if (r.mode === "exam") return { no: i + 1, status: lst.some((a) => a.draft != null || a.answeredAt) ? "answered" : "todo", ...text };
       const status: Slot["status"] = it.solved ? "solved" : lst.some((a) => a.answeredAt) ? "retry" : lst.some((a) => !a.answeredAt && a.draft != null) ? "draft" : "todo";
       // правка 30.12: обязательный вопрос и решён ли с первой попытки
-      return r.mode === "train" && this.isMandatory(it.taskKey) ? { no: i + 1, status, mandatory: true, firstOk: it.firstTry } : { no: i + 1, status };
+      return r.mode === "train" && this.isMandatory(it.taskKey) ? { no: i + 1, status, ...text, mandatory: true, firstOk: it.firstTry } : { no: i + 1, status, ...text };
     });
   }
 
@@ -1016,7 +1020,7 @@ export class DemoServer {
   perRun(w: BankWorkOrder): number { return w.perRun ?? w.tasks.length; }
   /** §27: задания нового прохождения (core/pick.ts = server/pick.py): все обязательные, ≥ 70 % интерактивных, по участкам
    *  лекции; сначала невиденные студентом задания, затем с невиденными фото. В работе ≤ perRun — все. */
-  private async runKeys(u: User, w: BankWorkOrder, pass: number, reopens: number): Promise<string[]> {
+  private async runKeys(u: User, w: BankWorkOrder, pass: number, reopens: number, keep?: string[]): Promise<string[]> {
     const keys = w.tasks.filter((k) => this.bank.tasks[k]);
     const n = this.perRun(w);
     if (keys.length <= n) return keys;
@@ -1027,7 +1031,84 @@ export class DemoServer {
       const pics = this.bank.tasks[k]!.instances.map((i) => this.photosOf(i)).filter((ps) => ps.length);
       if (pics.length && !pics.some((ps) => ps.every((p) => !pseen.has(p)))) stale.add(k);
     }
-    return pickTasks({ keys, meta: (k) => this.bank.tasks[k]!, n, seed: `pick|${u.id}|${w.id}|${pass}|${reopens}`, seen, stale });
+    const seed = `pick|${u.id}|${w.id}|${pass}|${reopens}`, meta = (k: string) => this.bank.tasks[k]!;
+    // §28: порядок прохождения — вперемешку (пачки интерактивных и текстовых по 1–3), уже отвеченные — первыми
+    return mixOrder(await pickTasks({ keys, meta, n, seed, seen, stale, keep }), meta, seed, keep);
+  }
+  /** §28: идущие прохождения работ со старым числом заданий — на perRun уже при показе глав (баннер «Продолжить»
+   *  и карточки — «из 100», а не «из 281»): не начатое — в архив (новое выдастся при входе), начатое — fitRun. */
+  async fitUserRuns(u: User): Promise<void> {
+    if (u.role !== "student") return;
+    for (const r of this.liveRuns(u).filter((x) => x.mode === "train" && x.status === "in_progress" && x.workOrderId)) {
+      const w = this.bank.chapters.flatMap((c) => c.workOrders).find((x) => x.id === r.workOrderId);
+      if (!w || r.items.length <= this.perRun(w)) continue;
+      if (this.untouched(r)) {
+        r.archived = true;
+        this.st.audit.push({ at: this.iso(), who: u.id, what: "run_repick", n: r.items.length });
+      } else await this.fitRun(u, w, r);
+    }
+  }
+  /** §28: прохождение на 100, выданное до перемешивания (в порядке базы) — пока не начато, его можно выдать заново */
+  private baseOrder(w: BankWorkOrder, keys: string[]): boolean {
+    const pos = new Map(w.tasks.map((k, i) => [k, i] as const));
+    if (keys.length < 20 || w.tasks.length <= keys.length || !keys.every((k) => pos.has(k))) return false;
+    return keys.every((k, i) => i === 0 || pos.get(keys[i - 1]!)! < pos.get(k)!);
+  }
+  /** §28 = server/play.py fit_run: начатое прохождение со старым числом заданий (281, 340, 169) → perRun. Отвеченные
+   *  (и с черновиком) остаются первыми в прежнем порядке со своими попытками, черновиками, флагами; больше perRun —
+   *  первые perRun по времени, остальные — в архивное прохождение. Остальное добирается выборкой и перемешивается. */
+  async fitRun(u: User, w: BankWorkOrder, r: Run): Promise<{ was: number; now: number; kept: number; trimmed: number } | null> {
+    const n = this.perRun(w);
+    if (r.items.length <= n || r.status !== "in_progress" || r.mode !== "train") return null;
+    const mineA = this.st.attempts.filter((a) => a.runId === r.id).sort((a, z) => a.id - z.id);
+    const touched: string[] = [];
+    for (const a of mineA) if ((a.answeredAt || a.draft != null) && !touched.includes(a.taskKey)) touched.push(a.taskKey);
+    const keepSet = new Set(touched.slice(0, n));
+    const old = r.items.map((it) => it.taskKey);
+    const keep = old.filter((k) => keepSet.has(k));
+    const k = (this.st.reopens ?? []).filter((x) => x.userId === u.id && x.woId === w.id).length;
+    const ch = this.bank.chapters.find((c) => c.workOrders.some((x) => x.id === w.id))!;
+    const v0 = await this.variant(u, ch.id);
+    const v = k ? 1 + ((v0 - 1 + 37 * k) % 100) : v0;
+    const keys = (await this.runKeys(u, w, r.pass ?? 1, k, keep)).slice(0, n);
+    const kept = new Set(keys);
+    const byKey = new Map(r.items.map((it, i) => [it.taskKey, i] as const));
+    const items: Item[] = keys.map((key) => { const i = byKey.get(key); return i != null ? r.items[i]! : { taskKey: key, variant: v, shown: [], fails: 0, solved: false, firstTry: null, returns: 0 }; });
+    const map = new Map<number, number>();
+    keys.forEach((key, ni) => { const i = byKey.get(key); if (i != null) map.set(i, ni); });
+    const droppedIdx = r.items.map((it, i) => (kept.has(it.taskKey) ? -1 : i)).filter((i) => i >= 0);
+    const moveIdx = droppedIdx.filter((i) => mineA.some((a) => a.itemIdx === i));
+    const shadowMap = new Map<number, number>();
+    let shadow: Run | null = null;
+    if (moveIdx.length) {
+      shadow = { ...r, id: this.id(), archived: true, items: moveIdx.map((i) => r.items[i]!), queue: [], current: null };
+      moveIdx.forEach((i, si) => shadowMap.set(i, si));
+      this.st.runs.push(shadow);
+    }
+    const oldKeyOfNo = (no: number | null | undefined) => (no != null ? r.items[no - 1]?.taskKey : undefined);
+    for (const f of this.st.flags) {
+      if (f.runId !== r.id) continue;
+      const key = oldKeyOfNo(f.no);
+      if (key == null) continue;
+      const i = byKey.get(key)!;
+      if (map.has(i)) f.no = map.get(i)! + 1;
+      else if (shadow && shadowMap.has(i)) { f.runId = shadow.id; f.no = shadowMap.get(i)! + 1; }
+    }
+    for (const a of mineA) {
+      if (map.has(a.itemIdx)) a.itemIdx = map.get(a.itemIdx)!;
+      else if (shadow && shadowMap.has(a.itemIdx)) { a.runId = shadow.id; a.itemIdx = shadowMap.get(a.itemIdx)!; }
+    }
+    if (r.current != null) {
+      const ca = this.st.attempts.find((a) => a.id === r.current);
+      if (!ca || ca.runId !== r.id) r.current = null;
+    }
+    const q = r.queue.filter((i) => map.has(i)).map((i) => map.get(i)!);
+    const inQ = new Set(q);
+    items.forEach((it, i) => { if (!it.solved && !inQ.has(i) && !byKey.has(it.taskKey)) q.push(i); });
+    r.items = items; r.queue = q;
+    const info = { was: old.length, now: keys.length, kept: keep.length, trimmed: touched.filter((x) => !kept.has(x)).length };
+    this.st.audit.push({ at: this.iso(), who: u.id, what: "run_fit", n: old.length });
+    return info;
   }
   /** §27: в прохождении ничего не начато (ни ответа, ни черновика, ни осмотра) */
   private untouched(r: Run): boolean {
@@ -1045,12 +1126,14 @@ export class DemoServer {
     const mine = this.liveRuns(u).filter((r) => r.mode === "train" && r.workOrderId === woId).sort((a, z) => a.id - z.id);
     let open = mine.find((r) => r.status === "in_progress");
     let pass = 1;
-    if (open && open.items.length > this.perRun(w) && this.untouched(open)) {
-      // §27: прохождение со старым числом заданий (281, 340…), в котором ничего не начато, — в архив (ничего не удаляется),
-      // новое — на perRun заданий; начатые доводятся как есть
+    if (open && (open.items.length > this.perRun(w) || this.baseOrder(w, open.items.map((it) => it.taskKey))) && this.untouched(open)) {
+      // §27/§28: прохождение со старым числом заданий (281, 340…) или на 100 в порядке базы, в котором ничего не начато, —
+      // в архив (ничего не удаляется), новое — на perRun заданий вперемешку
       open.archived = true; pass = open.pass ?? 1;
       this.st.audit.push({ at: this.iso(), who: u.id, what: "run_repick", n: open.items.length });
       open = undefined;
+    } else if (open && open.items.length > this.perRun(w)) {
+      await this.fitRun(u, w, open);   // §28: начатое — на 100: отвеченные остаются, остальное добирается
     }
     if (open) { await this.refreshUnanswered(open); return { run: this.runState(await this.live(open)) }; }  // §14.1а
     // §14.2: закрытую работу — итог; новое прохождение — только «Пройти заново»

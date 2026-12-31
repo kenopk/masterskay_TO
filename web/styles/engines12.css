@@ -28,7 +28,15 @@
   .w12-resname { font-family: var(--font-mono, monospace); font-size: 12px; fill: #333338; }
   .w12-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 32vh; overflow: auto; }
   .w12-li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: .9rem; }
-  .w12-li.sel { font-weight: 700; }
+  .w12-li.sel { font-weight: 700; background: #FFF3C4; color: #111114; outline: 2px solid var(--annot-selected); outline-offset: 0; }
+  .w12-pick { all: unset; cursor: pointer; overflow-wrap: anywhere; padding: 2px 0; }
+  .w12-pick:focus-visible { outline: 2px solid var(--annot-hint); outline-offset: 2px; }
+  /* правка 31.12 (§28.5): выбранная линия — толще, пунктир, поверх остальных; остальные бледнее; её выводы и подписи подсвечены */
+  .w12-wire.dim { opacity: .35; }
+  .w12-wsel-bg { fill: #FFF3C4; stroke: var(--annot-selected); stroke-width: 2; pointer-events: none; }
+  .w12-pin.wsel .w12-dot { fill: var(--annot-selected); stroke: #111114; stroke-width: 4; }
+  .w12-pin.wsel .w12-pin-t { font-weight: 700; fill: #111114; }
+  .w12-delsel { justify-self: start; }
   .w12-sw { width: 14px; height: 4px; }
   .w12-form { display: grid; gap: 8px; margin-top: 8px; }
   .w12-form label { display: grid; gap: 2px; }

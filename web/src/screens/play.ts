@@ -108,7 +108,7 @@ export async function runScreen(c: Ctx): Promise<void> {
   let current: number | null = null;
   let view: TaskView | null = null;
   // §13.1: ← Назад · Задание N из M · Вперёд → и сегменты-кнопки; §13.2: таймер
-  const nav = new TaskNav({ label: endless ? "Вопросы раунда" : "Задания работы", onGo: (no) => void go(no) });
+  const nav = new TaskNav({ label: endless ? "Вопросы раунда" : "Задания работы", onGo: (no) => void go(no), textRule: !endless });
   const timer = new TimerView();
   const refresh = (r: RunState) => {
     run = r;
@@ -347,7 +347,7 @@ export async function examScreen(c: Ctx): Promise<void> {
   let current: number | null = null;
   let view: TaskView | null = null;
   let done = false;
-  const nav = new TaskNav({ label: "Вопросы аттестации", onGo: (no) => void go(no) });
+  const nav = new TaskNav({ label: "Вопросы аттестации", onGo: (no) => void go(no), textRule: false });
   const finish = async (auto = false) => {
     if (done) return;
     done = true;

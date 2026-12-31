@@ -111,10 +111,16 @@ test("кристаллы (правка 30.12): «Что на кристалле�
   assert.deepEqual(wos.map((w) => w.id), listed);
   assert.deepEqual(wos.map((w) => w.no), listed.map((_, k) => `1.${k + 1}`));
   assert.deepEqual(listed.slice(0, 2), ["wo-1.9", "wo-1.10"], "1.1 и 1.2 на месте");
-  // обязательные — по-прежнему в конце работы 1.1
-  const nos = wos[0]!.tasks.map((k) => [k, bank.tasks[k]!.mandatory === true] as const);
-  const firstM = nos.findIndex(([, m]) => m);
-  assert.ok(firstM > 0 && nos.slice(firstM).every(([, m]) => m), "после обязательных обычных нет");
+  // обязательные — в конце базы своей работы (раскладка 31.12: в 1.1 их нет, в 1.2 и 1.3 есть); в прохождении — вперемешку (§28)
+  let withMand = 0;
+  for (const w of wos) {
+    const nos = w.tasks.map((k) => bank.tasks[k]!.mandatory === true);
+    const firstM = nos.indexOf(true);
+    if (firstM < 0) continue;
+    withMand++;
+    assert.ok(firstM > 0 && nos.slice(firstM).every(Boolean), `${w.id}: после обязательных обычных нет`);
+  }
+  assert.ok(withMand >= 1, "обязательные вопросы есть хотя бы в одной работе главы 1");
 });
 
 test("линия данных: генератор и проверка (MSB/LSB, инверсия, частично), SPI режимы 0–3", () => {

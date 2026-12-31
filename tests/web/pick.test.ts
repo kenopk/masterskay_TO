@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { MockApi, MemoryKV, STORE_KEY } from "../../web/src/api/mock.ts";
 import type { DemoBank } from "../../web/src/api/bank.ts";
 import type { AttemptView, RunState } from "../../web/src/api/types.ts";
-import { pickTasks, pickSummary, type PickMeta } from "../../web/src/core/pick.ts";
+import { longestRun, mixOrder, pickTasks, pickSummary, type PickMeta } from "../../web/src/core/pick.ts";
 import { solve } from "../../web/src/core/solve.ts";
 import { samePayload } from "../../web/src/core/shuffle.ts";
 
@@ -95,7 +95,7 @@ test("§27 демо: выдаётся perRun заданий, «Пройти за
   assert.notDeepEqual(second, first, "второе прохождение — другое (невиденное) задание");
 });
 
-test("§27 демо: прежнее прохождение на всю базу — не начатое заменяется, начатое доводится как есть", async () => {
+test("§27/§28 демо: прежнее прохождение на всю базу — не начатое заменяется, начатое переводится на perRun", async () => {
   const kv = new MemoryKV();
   const a1 = new MockApi({ bank: bankAll, kv, seed: false });
   await a1.register({ group: "52-55", last: "Старов", first: "Тест", middle: null, login: "legacy.s", password: "Гайка-Шпиль-7" });
@@ -111,5 +111,105 @@ test("§27 демо: прежнее прохождение на всю базу 
   const st = JSON.parse(kv.getItem(STORE_KEY)!);
   assert.equal(st.runs.find((x: { id: number }) => x.id === r1.id).archived, true, "старое — в архиве, не удалено");
   const c2 = await card(a2, "wo-1.2");
-  assert.ok(c2.total === 2 || c2.status === "closed", "начатое прохождение wo-1.2 — как было");
+  assert.ok(c2.total === 1 || c2.status === "closed", "§28: начатое прохождение wo-1.2 — тоже на perRun");
+});
+
+// ---------- §28: вперемешку (70/30, пачки по 1–3) и перевод начатого прохождения на perRun ----------
+type MixCase = Case & { keep: string[] };
+const MIX: MixCase[] = JSON.parse(readFileSync(join(ROOT, "tests/fixtures/mix-cases.json"), "utf8"));
+
+test("§28 core/pick.ts mixOrder = server/pick.py mix: общие случаи (и с оставленными отвеченными)", async () => {
+  for (const c of MIX) {
+    const meta = (k: string) => c.meta[k]!;
+    const chosen = await pickTasks({ keys: c.keys, meta, n: c.n, seed: c.seed, seen: new Set(c.seen), stale: new Set(c.stale), keep: c.keep.length ? c.keep : undefined });
+    const out = c.keys.length > c.n ? await mixOrder(chosen, meta, c.seed, c.keep) : chosen;
+    assert.deepEqual(out, c.expect, c.title);
+    if (c.keys.length > c.n) assert.ok(longestRun(out.slice(c.keep.length), meta) <= 3, `не больше 3 подряд: ${c.title}`);
+  }
+});
+
+const solveOne = async (api: MockApi, bank: DemoBank, runId: number): Promise<string> => {
+  const nx = await api.next(runId);
+  if ("done" in nx) throw new Error("нет задания");
+  const a = nx.attempt;
+  const i = inst(bank, a);
+  const t = bank.tasks[a.task.key]!.instances[i]!;
+  const { response } = solve(a.task.engine, a.payload as Record<string, any>, bank.answers[a.task.key]![i]!, true, t.photo ? bank.zones[t.photo] ?? [] : [], {});
+  await api.answer(a.id, response as never, []);
+  return a.task.key;
+};
+
+test("§28 демо: начатое прохождение со старым числом — на perRun, отвеченное остаётся первым", async () => {
+  const kv = new MemoryKV();
+  const a1 = new MockApi({ bank: bankAll, kv, seed: false });
+  await a1.register({ group: "52-55", last: "Начатов", first: "Тест", middle: null, login: "fit.s", password: "Гайка-Шпиль-7" });
+  const { run: r1 } = await a1.startWorkOrder("wo-1.3");
+  assert.equal(r1.slots!.length, 2);
+  const done = await solveOne(a1, bankAll, r1.id);
+  const a2 = new MockApi({ bank: bankOne, kv, seed: false });
+  const { run } = await a2.startWorkOrder("wo-1.3");
+  assert.equal(run.id, r1.id, "то же прохождение");
+  assert.equal(run.slots!.length, 1, "«Задание N из 1» вместо «из 2»");
+  assert.equal(run.slots![0]!.status, "solved");
+  assert.deepEqual(runKeys(kv, run.id), [done]);
+  const st = JSON.parse(kv.getItem(STORE_KEY)!);
+  assert.ok(st.audit.some((x: { what: string }) => x.what === "run_fit"));
+  // повторный вход — без изменений
+  const { run: again } = await a2.startWorkOrder("wo-1.3");
+  assert.equal((await card(a2, "wo-1.3")).total, 1, "карточка — «из 1»");
+  assert.deepEqual([again.id, again.slots!.length], [run.id, 1]);
+});
+
+test("§28 демо: отвеченных больше perRun — остаются первые по времени, остальные — в архивном прохождении", async () => {
+  const kv = new MemoryKV();
+  const a1 = new MockApi({ bank: bankAll, kv, seed: false });
+  await a1.register({ group: "52-55", last: "Обрезов", first: "Тест", middle: null, login: "trim.s", password: "Гайка-Шпиль-7" });
+  const { run: r1 } = await a1.startWorkOrder("wo-1.2");
+  assert.equal(r1.slots!.length, 2);
+  // первым отвечаем на № 2, потом на № 1 (с ошибкой — прохождение не закрывается)
+  const o2 = await a1.openTask(r1.id, 2);
+  assert.ok("attempt" in o2);
+  const k2 = o2.attempt.task.key;
+  {
+    const i = inst(bankAll, o2.attempt);
+    const t = bankAll.tasks[k2]!.instances[i]!;
+    const { response } = solve(o2.attempt.task.engine, o2.attempt.payload as Record<string, any>, bankAll.answers[k2]![i]!, true, t.photo ? bankAll.zones[t.photo] ?? [] : [], {});
+    await a1.answer(o2.attempt.id, response as never, []);
+  }
+  const o1 = await a1.openTask(r1.id, 1);
+  assert.ok("attempt" in o1);
+  await a1.answer(o1.attempt.id, (o1.attempt.task.engine === "find" ? { marks: [{ x: 0.001, y: 0.999 }] } : {}) as never, []).catch(() => null);
+  const a2 = new MockApi({ bank: bankOne, kv, seed: false });
+  const { run } = await a2.startWorkOrder("wo-1.2");
+  assert.deepEqual([run.id, run.slots!.length], [r1.id, 1]);
+  assert.deepEqual(runKeys(kv, run.id), [k2], "остаётся первое по времени");
+  const st = JSON.parse(kv.getItem(STORE_KEY)!);
+  const shadow = st.runs.find((x: { id: number; archived: boolean; workOrderId: string }) => x.archived && x.workOrderId === "wo-1.2" && x.id !== r1.id);
+  assert.ok(shadow, "второе — в архивном прохождении, ничего не удалено");
+});
+
+test("§28 «Осталось ответить на N вопросов»: только текстовые без проверенного ответа; склонение", async () => {
+  const { textLeft, leftText } = await import("../../web/src/ui/tasknav.ts");
+  const slots = [
+    { no: 1, status: "todo" as const, text: true }, { no: 2, status: "todo" as const }, { no: 3, status: "draft" as const, text: true },
+    { no: 4, status: "retry" as const, text: true }, { no: 5, status: "solved" as const, text: true }, { no: 6, status: "todo" as const, text: true },
+  ];
+  assert.deepEqual(textLeft(slots), [1, 3, 6], "черновик — ещё не ответ; ответ с ошибкой — ответ");
+  assert.equal(leftText(1), "Осталось ответить на 1 вопрос");
+  assert.equal(leftText(3), "Осталось ответить на 3 вопроса");
+  assert.equal(leftText(12), "Осталось ответить на 12 вопросов");
+  assert.equal(leftText(21), "Осталось ответить на 21 вопрос");
+  assert.equal(leftText(30), "Осталось ответить на 30 вопросов");
+});
+
+test("§28 демо: список глав переводит начатое старое прохождение до входа в работу (баннер «из perRun»)", async () => {
+  const kv = new MemoryKV();
+  const a1 = new MockApi({ bank: bankAll, kv, seed: false });
+  await a1.register({ group: "52-55", last: "Баннеров", first: "Тест", middle: null, login: "banner.s", password: "Гайка-Шпиль-7" });
+  const { run: r1 } = await a1.startWorkOrder("wo-1.3");
+  await solveOne(a1, bankAll, r1.id);
+  const a2 = new MockApi({ bank: bankOne, kv, seed: false });
+  await a2.chapters();
+  assert.equal(runKeys(kv, r1.id).length, 1);
+  assert.equal((await card(a2, "wo-1.3")).total, 1);
 });

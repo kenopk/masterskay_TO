@@ -112,7 +112,9 @@ export type RunState = {
 export type SlotStatus = "todo" | "draft" | "retry" | "solved" | "answered";
 export type Slot = { no: number; status: SlotStatus;
   /** правка 30.12: обязательный вопрос; firstOk — решён с первой попытки (null — ещё не отвечен) */
-  mandatory?: boolean; firstOk?: boolean | null };
+  mandatory?: boolean; firstOk?: boolean | null;
+  /** §28: текстовый вопрос (выбор ответа / ввод) — пока на него нет ответа (хоть неверного), работу не закончить */
+  text?: boolean };
 /** §13.2: leftSec — остаток на момент ответа сервера (клиент досчитывает по performance.now(), часы браузера не важны). */
 export type Timer = { limitMin: number | null; startedAt: string; deadline: string; serverNow: string; leftSec: number | null;
   over: boolean; overMin: number; finishedAt: string | null };

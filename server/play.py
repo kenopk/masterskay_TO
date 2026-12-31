@@ -27,6 +27,7 @@ TOO_FAST_MS = 3000
 SPRAY_MISSES = 5
 CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 PHOTO_ENGINES = {"find", "label", "diag", "series"}
+GONE_FROM_RUN = "В работе теперь 100 заданий — этого задания в твоём прохождении больше нет. Открой задание по номеру."
 
 
 # ---------- состояние прохождения ----------
@@ -80,6 +81,7 @@ def slots_json(con, run, q=None) -> list[dict]:
     for a in atts:
         by.setdefault(a["task_key"], []).append(a)
     mand = locks.mandatory_of(con, run)
+    b = bankmod.by_id(con, run["bank_version_id"])
     out = []
     for i, k in enumerate(keys):
         lst = by.get(k, [])
@@ -94,11 +96,27 @@ def slots_json(con, run, q=None) -> list[dict]:
         else:
             st = "todo"
         slot = {"no": i + 1, "status": st}
+        t = b.tasks.get(k)
+        if t is not None and not pick.is_interactive(t.get("engine")):
+            slot["text"] = True   # §28: текстовый вопрос — без ответа (хоть какого-то) работу не закончить
         if k in mand:   # правка 30.12: обязательный вопрос; firstOk — решён с первой попытки (None — ещё не отвечен)
             fa = next((a for a in lst if a["answered_at"]), None)
             slot.update({"mandatory": True, "firstOk": None if fa is None else fa["result"] == "correct"})
         out.append(slot)
     return out
+
+
+def text_todo(slots: list[dict], exam: bool = False) -> list[int]:
+    """§28: номера текстовых вопросов прохождения, на которые ещё нет ответа (верного или нет). Работа — нет проверенного
+    ответа (todo / draft), аттестация — нет ответа вовсе (todo)."""
+    left = ("todo",) if exam else ("todo", "draft")
+    return [x["no"] for x in slots if x.get("text") and x["status"] in left]
+
+
+def text_todo_text(nos: list[int]) -> str:
+    n = len(nos)
+    w = "вопрос" if n % 10 == 1 and n % 100 != 11 else "вопроса" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "вопросов"
+    return f"Осталось ответить на {n} {w}: № " + ", ".join(str(x) for x in nos[:12]) + ("…" if n > 12 else "")
 
 
 def run_state(con, run) -> dict:
@@ -249,11 +267,30 @@ def chapter_card(con, b, user, ch: dict) -> dict:
                             "inProgress": _exam_in_progress(con, user["id"], ch["id"])}}
 
 
+def fit_user_runs(con, b, u) -> None:
+    """§28: идущие прохождения работ со старым числом заданий — на perRun уже при показе глав (баннер «Продолжить» и
+    карточки — «из 100»): не начатое — в архив (новое выдастся при входе в работу), начатое — fit_run."""
+    if u["role"] != "student":
+        return
+    for r in con.execute("SELECT * FROM run WHERE user_id = ? AND mode = 'train' AND archived = 0 AND status = 'in_progress' "
+                         "AND bank_version_id = ? AND work_order_id IS NOT NULL", (u["id"], b.id)).fetchall():
+        wo = b.wo.get(r["work_order_id"])
+        if not wo or len(slot_keys(_queue(con, r["id"]))) <= per_run(wo):
+            continue
+        if _untouched(con, r):
+            con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
+            audit(con, u["id"], "run_repick", f"run:{r['id']}", {"workOrder": wo["id"], "was": len(slot_keys(_queue(con, r["id"])))})
+            recompute_progress(con, u["id"], wo["id"])
+        else:
+            fit_run(con, b, u, wo, r)
+
+
 def chapters(req: Request):
     u = require_user(req)
     con = req.con
     settle_exams(con, [u["id"]])
     b = bankmod.current(con)
+    fit_user_runs(con, b, u)   # §28
     cards = [chapter_card(con, b, u, ch) for ch in b.chapters]
     for p in b.plan:
         cards.append({"id": f"plan-{p['no']}", "no": p["no"], "title": p["title"], "room": p.get("room", ""),
@@ -268,6 +305,7 @@ def chapter(req: Request):
     con = req.con
     settle_exams(con, [u["id"]])
     b = bankmod.current(con)
+    fit_user_runs(con, b, u)   # §28
     ch = b.chapter(req.params["chapterId"])
     bankmod.student_variant(con, u, ch["id"])
     card = chapter_card(con, b, u, ch)
@@ -306,9 +344,10 @@ def per_run(wo: dict) -> int:
     return int(wo.get("perRun") or len(wo["tasks"]))
 
 
-def run_keys(con, b, user, wo: dict, pass_no: int, reopens: int) -> list[str]:
-    """Задания нового прохождения (server/pick.py): все обязательные, ≥ 70 % интерактивных, по участкам лекции,
-    сначала невиденные студентом задания и задания с невиденными фото. В работе ≤ perRun заданий — все."""
+def run_keys(con, b, user, wo: dict, pass_no: int, reopens: int, keep: list[str] | None = None) -> list[str]:
+    """Задания нового прохождения (server/pick.py): все обязательные, 70 интерактивных + 30 текстовых, по участкам лекции,
+    сначала невиденные студентом задания и задания с невиденными фото; порядок — вперемешку (pick.mix, §28).
+    keep — уже отвеченные задания при переводе прохождения на 100 (идут первыми). В работе ≤ perRun заданий — все."""
     keys = [k for k in wo["tasks"] if k in b.tasks]
     n = per_run(wo)
     if len(keys) <= n:
@@ -321,7 +360,67 @@ def run_keys(con, b, user, wo: dict, pass_no: int, reopens: int) -> list[str]:
         pics = [ps for ps in pics if ps]
         if pics and not any(all(p not in pseen for p in ps) for ps in pics):
             stale.add(k)
-    return pick.pick(keys, b.tasks, n, f"pick|{user['id']}|{wo['id']}|{pass_no}|{reopens}", seen, stale)
+    seed = f"pick|{user['id']}|{wo['id']}|{pass_no}|{reopens}"
+    return pick.mix(pick.pick(keys, b.tasks, n, seed, seen, stale, keep=keep), b.tasks, seed, head=keep)
+
+
+def _base_order(b, wo: dict, keys: list[str]) -> bool:
+    """Прохождение на 100, выданное до §28 (в порядке базы, обязательные в конце), — его можно перемешать, пока не начато."""
+    pos = {k: i for i, k in enumerate(wo["tasks"])}
+    return len(keys) >= 20 and len(wo["tasks"]) > len(keys) and all(k in pos for k in keys) \
+        and [pos[k] for k in keys] == sorted(pos[k] for k in keys)
+
+
+def _touched_keys(con, run) -> list[str]:
+    """Задания прохождения, где уже есть ответ или черновик, — по времени первого такого действия."""
+    rows = con.execute("SELECT a.task_key, MIN(a.id) AS first FROM attempt a LEFT JOIN answer_draft d ON d.attempt_id = a.id "
+                       "WHERE a.run_id = ? AND (a.answered_at IS NOT NULL OR d.attempt_id IS NOT NULL) "
+                       "GROUP BY a.task_key ORDER BY first", (run["id"],)).fetchall()
+    return [r["task_key"] for r in rows]
+
+
+def fit_run(con, b, user, wo: dict, run) -> dict | None:
+    """§28: начатое прохождение со старым числом заданий (281, 340, 169) → perRun (100). Уже отвеченные (и с черновиком)
+    остаются — первыми, в прежнем порядке, со своими попытками, черновиками, флагами и возвратами (их строки очереди
+    не трогаются: попытки с ответом неизменяемы, attempt.queue_pos указывает на них). Если таких больше perRun — остаются
+    первые perRun по времени ответа; у остальных попытки остаются в журнале прохождения, но из номеров они уходят
+    (аудит run_fit: trimmedKeys). Остальное добирается выборкой pick (70/30 с учётом оставленных) и перемешивается —
+    новые строки очереди после оставленных; у неотвеченных попыток добранных заданий queue_pos переводится на новую строку."""
+    n = per_run(wo)
+    q = _queue(con, run["id"])
+    old = slot_keys(q)
+    if len(old) <= n or run["status"] != "in_progress" or run["mode"] != "train":
+        return None
+    touched = _touched_keys(con, run)
+    keep_set = set(touched[:n])
+    keep = [k for k in old if k in keep_set]          # прежний порядок номеров
+    k_re = con.execute("SELECT COUNT(*) FROM wo_reopen WHERE user_id = ? AND wo_id = ?", (user["id"], wo["id"])).fetchone()[0]
+    new_keys = run_keys(con, b, user, wo, run["pass_no"], k_re, keep=keep)[:n]
+    rest = [k for k in new_keys if k not in keep_set]
+    old_rows: dict[str, list] = {}
+    for r in q:
+        old_rows.setdefault(r["task_key"], []).append(r)
+    top = max((r["pos"] for r in q), default=-1)
+    # строки заданий, которые не остаются как есть, — убрать (у добранных будет новая строка после оставленных)
+    con.executemany("DELETE FROM queue WHERE run_id = ? AND pos = ?",
+                    [(run["id"], r["pos"]) for r in q if r["task_key"] not in keep_set])
+    for i, k in enumerate(rest):
+        pos = top + 1 + i
+        prim = next((r for r in old_rows.get(k, []) if not r["is_return"]), None)
+        con.execute("INSERT INTO queue(run_id, pos, task_key, variant, is_return, done) VALUES (?, ?, ?, ?, 0, 0)",
+                    (run["id"], pos, k, prim["variant"] if prim else run["variant"]))
+        # неотвеченные попытки этого задания (было открыто, ответа нет) — на новую строку
+        con.execute("UPDATE attempt SET queue_pos = ? WHERE run_id = ? AND task_key = ? AND answered_at IS NULL",
+                    (pos, run["id"], k))
+    nos = {k: i + 1 for i, k in enumerate(new_keys)}
+    for f in con.execute("SELECT id, task_key FROM flag WHERE run_id = ? AND task_key IS NOT NULL", (run["id"],)).fetchall():
+        con.execute("UPDATE flag SET task_no = ? WHERE id = ?", (nos.get(f["task_key"]), f["id"]))
+    trimmed = [k for k in touched if k not in keep_set]
+    info = {"workOrder": wo["id"], "was": len(old), "now": len(new_keys), "kept": len(keep), "trimmed": len(trimmed),
+            "trimmedKeys": trimmed}
+    audit(con, user["id"], "run_fit", f"run:{run['id']}", info)
+    recompute_progress(con, user["id"], wo["id"])
+    return info
 
 
 def _untouched(con, run) -> bool:
@@ -348,15 +447,20 @@ def start_work_order(req: Request):
     if not r:  # §14.2: работа уже закрыта — отдаём закрытое прохождение (итог), новое — только «Пройти заново»
         r = con.execute("SELECT * FROM run WHERE user_id = ? AND work_order_id = ? AND mode = 'train' AND archived = 0 "
                         "AND status = 'closed' ORDER BY id DESC LIMIT 1", (u["id"], wo["id"])).fetchone()
-    if r and r["status"] == "in_progress" and len(slot_keys(_queue(con, r["id"]))) > per_run(wo) and _untouched(con, r):
-        # §27: прохождение со старым числом заданий (281, 340…), в котором ещё ничего не начато, — тихо в архив
-        # (ничего не удаляется) и новое на perRun заданий; начатые доводятся как есть
-        con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
-        audit(con, u["id"], "run_repick", f"run:{r['id']}", {"workOrder": wo["id"], "was": len(slot_keys(_queue(con, r["id"])))})
-        pass_no = r["pass_no"]
-        r = None
-    else:
-        pass_no = 1
+    pass_no = 1
+    if r and r["status"] == "in_progress":
+        rk = slot_keys(_queue(con, r["id"]))
+        if (len(rk) > per_run(wo) or _base_order(b, wo, rk)) and _untouched(con, r):
+            # §27/§28: прохождение со старым числом заданий (281, 340…) или на 100 в порядке базы, в котором ещё ничего
+            # не начато, — тихо в архив (ничего не удаляется) и новое на perRun заданий вперемешку
+            con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
+            audit(con, u["id"], "run_repick", f"run:{r['id']}", {"workOrder": wo["id"], "was": len(rk)})
+            pass_no = r["pass_no"]
+            r = None
+        elif len(rk) > per_run(wo):
+            # §28: начатое прохождение со старым числом заданий — на 100: отвеченные остаются, остальное добирается
+            fit_run(con, b, u, wo, r)
+            r = con.execute("SELECT * FROM run WHERE id = ?", (r["id"],)).fetchone()
     if not r:
         v = bankmod.student_variant(con, u, ch["id"])
         k = con.execute("SELECT COUNT(*) FROM wo_reopen WHERE user_id = ? AND wo_id = ?", (u["id"], wo["id"])).fetchone()[0]
@@ -455,6 +559,8 @@ def get_run(req: Request):
 def _close_run(con, run) -> None:
     if run["status"] == "closed":
         return
+    if run["mode"] == "train" and text_todo(slots_json(con, run)):
+        return   # §28: работа не закрывается, пока на какой-то текстовый вопрос нет ответа (хоть неверного)
     con.execute("UPDATE run SET status = 'closed', closed_at = ? WHERE id = ?", (now(), run["id"]))
     run2 = con.execute("SELECT * FROM run WHERE id = ?", (run["id"],)).fetchone()
     ftp = run_stats(con, run2)["firstTryPct"]
@@ -720,6 +826,8 @@ def save_draft(req: Request):
     if att["answered_at"]:
         raise ApiError(409, "conflict", "Ответ на это задание уже проверен")
     qrow = con.execute("SELECT * FROM queue WHERE run_id = ? AND pos = ?", (run["id"], att["queue_pos"])).fetchone()
+    if qrow is None:   # §28: задание ушло из прохождения при переводе на 100
+        raise ApiError(409, "conflict", GONE_FROM_RUN)
     newer = con.execute("SELECT 1 FROM attempt WHERE run_id = ? AND queue_pos = ? AND id > ?",
                         (run["id"], att["queue_pos"], att["id"])).fetchone()
     if newer or (run["mode"] != "exam" and qrow["done"] != PENDING):
@@ -1046,6 +1154,8 @@ def answer(req: Request):
                        else "Прохождение уже закрыто")
     _require_run_access(con, u, run)
     qrow = con.execute("SELECT * FROM queue WHERE run_id = ? AND pos = ?", (run["id"], att["queue_pos"])).fetchone()
+    if qrow is None:   # §28: задание ушло из прохождения при переводе на 100
+        raise ApiError(409, "conflict", GONE_FROM_RUN)
     newer = con.execute("SELECT 1 FROM attempt WHERE run_id = ? AND queue_pos = ? AND id > ?",
                         (run["id"], att["queue_pos"], att["id"])).fetchone()
     if (qrow["done"] != PENDING and run["mode"] != "exam") or newer:

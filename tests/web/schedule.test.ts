@@ -115,14 +115,17 @@ test("§14.1–14.2 «Пройти заново»: ни одного повто�
   const seenAll: string[] = [];
   // наряд 1.3: пять заданий на фото (общие базы mb/socket) — 4 прохождения без единого повтора
   const r1 = (await api.startWorkOrder("wo-1.3")).run;
-  // ошибка на первом: тот же экземпляр (то же фото) — не новый показ; возврат после 3 ошибок — другое фото
-  const o = bundle(await api.openTask(r1.id, 1));
+  // ошибка на первом задании с фото: тот же экземпляр (то же фото) — не новый показ; возврат после 3 ошибок — другое фото
+  // (раскладка 31.12: в прежней wo-1.3 первым может оказаться вопрос без фото)
+  let first = 1;
+  while (!bundle(await api.openTask(r1.id, first)).attempt.photo) first++;
+  const o = bundle(await api.openTask(r1.id, first));
   let aid = o.attempt.id;
   let res: AnswerResult | null = null;
   for (let k = 0; k < 3; k++) {
-    const w = respond(bundle(await api.openTask(r1.id, 1)).attempt, false);
+    const w = respond(bundle(await api.openTask(r1.id, first)).attempt, false);
     res = (await api.answer(aid, w.response as Response, [])) as AnswerResult;
-    if (res.retry) { assert.equal(bundle(await api.openTask(r1.id, 1)).attempt.photo?.id, o.attempt.photo?.id); aid = res.retry.attemptId; }
+    if (res.retry) { assert.equal(bundle(await api.openTask(r1.id, first)).attempt.photo?.id, o.attempt.photo?.id); aid = res.retry.attemptId; }
   }
   assert.equal(res!.requeued, true);
   seenAll.push(o.attempt.photo!.id);

@@ -25,12 +25,16 @@ class El {
   addEventListener() {}
   removeEventListener() {}
   querySelectorAll() { return []; }
+  querySelector() { return null; }
+  closest(sel: string): El | null { return /input/.test(sel) && this.tagName === "input" ? this : null; }
   all(pred: (e: El) => boolean, out: El[] = []): El[] { for (const c of this.children) if (c instanceof El) { if (pred(c)) out.push(c); c.all(pred, out); } return out; }
 }
 class Txt { textContent: string; constructor(t: string) { this.textContent = t; } }
 (globalThis as Record<string, unknown>).document = { createElement: (t: string) => new El(t), createElementNS: (_n: string, t: string) => new El(t),
-  createTextNode: (t: string) => new Txt(t), body: new El("body"), activeElement: null };
+  createTextNode: (t: string) => new Txt(t), body: new El("body"), activeElement: null,
+  addEventListener() {}, removeEventListener() {}, querySelector: () => null };
 (globalThis as Record<string, unknown>).Node = El;
+(globalThis as Record<string, unknown>).Element = El;
 
 const ROOT = new URL("../..", import.meta.url).pathname;
 type Dev = { id: string; name: string; kind: string; sub?: string; col?: number; pins: { id: string; name: string }[] };
@@ -75,6 +79,14 @@ async function renderWire(devices: Dev[], compact: boolean) {
   const host = { attempt: { id: 1, payload: { devices }, task: { title: "t" } }, work, controls, exam: false, changed() {}, log() {}, submit() {} };
   new WireEngine(host as never);
   return work;
+}
+async function wireEngine(devices: Dev[]) {
+  (globalThis as Record<string, unknown>).matchMedia = () => ({ matches: false });
+  const { WireEngine } = await import("../../web/src/screens/engine-wire.ts");
+  const work = new El("div"), controls = new El("div");
+  const log: string[] = [];
+  const host = { attempt: { id: 1, payload: { devices }, task: { title: "t" } }, work, controls, exam: false, changed() {}, log(k: string) { log.push(k); }, submit() {} };
+  return { eng: new WireEngine(host as never) as unknown as Record<string, any>, work, controls, log };
 }
 /** все подписи выводов: строки, полная подпись (title), рамка устройства; проверка «в колонку» по числу знаков */
 function checkFit(work: El, compact: boolean, where: string) {
@@ -147,4 +159,43 @@ test("label (pins): булавки — буквы pinMarker, тексты дви
   assert.match(photo, /pin\?: string \}/);
   assert.match(photo, /"text-anchor": "middle" \}, p\.pin\)\);/);
   assert.doesNotMatch(photo, /String\(p\.pin\)/);
+});
+
+test("§28.5 wire: выбранная линия подсвечена на схеме, у выводов и в списке (aria-selected); Delete удаляет, в полях ввода — нет", async () => {
+  const w = wirePayloads.find((x) => x.devices.length >= 2 && x.devices.every((d) => d.pins.length >= 2))!;
+  const { eng, work, controls, log } = await wireEngine(w.devices);
+  const ids = w.devices.flatMap((d) => d.pins.map((p) => `${d.id}.${p.id}`));
+  const a = `${w.devices[0]!.id}.${w.devices[0]!.pins[0]!.id}`, b = `${w.devices[1]!.id}.${w.devices[1]!.pins[0]!.id}`;
+  const c2 = `${w.devices[1]!.id}.${w.devices[1]!.pins[1]!.id}`;
+  assert.ok(ids.includes(a) && ids.includes(b));
+  eng.add(a, b); eng.add(a, c2);
+  eng.pickWire(0);
+  const cls = (e: El) => e.getAttribute("class") ?? "";
+  const wires = work.all((e) => cls(e).startsWith("w12-wire"));
+  assert.deepEqual(wires.map((e) => cls(e)), ["w12-wire dim", "w12-wire sel"], "выбранная — поверх, остальные бледнее");
+  const lit = work.all((e) => cls(e).includes("wsel") && e.getAttribute("data-pin") != null).map((e) => e.getAttribute("data-pin"));
+  assert.deepEqual(lit.sort(), [a, b].sort(), "подсвечены оба вывода выбранной линии");
+  const pinA = work.all((e) => e.getAttribute("data-pin") === a)[0]!;
+  assert.match(pinA.getAttribute("aria-label")!, /конец выбранной линии/);
+  assert.ok(pinA.all((e) => cls(e) === "w12-wsel-bg").length === 1, "подпись вывода с фоном-подсветкой");
+  const lis = controls.all((e) => e.tagName === "li");
+  assert.deepEqual(lis.map((e) => [cls(e), e.getAttribute("aria-selected")]), [["w12-li sel", "true"], ["w12-li", "false"]], "строка в списке выделена");
+  const del = controls.all((e) => cls(e).includes("w12-delsel"))[0]!;
+  assert.equal(del.hidden, false, "кнопка «Удалить линию» видна");
+  assert.match(del.textContent, /Удалить линию/);
+  // Delete в поле ввода — не удаляет
+  const inField = { key: "Delete", target: new El("input"), preventDefault() {} };
+  eng.onKey(inField);
+  assert.equal(eng.wires.length, 2);
+  let prevented = false;
+  eng.onKey({ key: "Delete", target: null, preventDefault() { prevented = true; } });
+  assert.equal(eng.wires.length, 1, "Delete удалил выбранную линию");
+  assert.ok(prevented);
+  assert.deepEqual(eng.wires[0], [a, c2]);
+  assert.equal(eng.selWire, null);
+  assert.ok(log.includes("unmark"), "удаление записано в действия");
+  eng.pickWire(0);
+  eng.onKey({ key: "Backspace", target: null, preventDefault() {} });
+  assert.equal(eng.wires.length, 0, "Backspace — тоже");
+  eng.destroy();
 });

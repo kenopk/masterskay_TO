@@ -1,6 +1,8 @@
 // Движок «Проведи провода» (T29, CONTRACT.md §20): МК, датчики, разъёмы и резисторы рисуются из данных (SVG),
 // студент сам проводит каждый провод: нажать вывод → второй вывод (или протянуть мышью / пальцем от вывода к выводу).
 // С клавиатуры: выводы — кнопки (Tab, Enter), или список «Соединить A с B». Провод удаляется нажатием на него или крестиком в списке.
+// Правка 31.12 (вечер, §28.5): выбранная линия — Delete / Backspace (где бы ни был фокус, кроме полей ввода) или кнопка
+// «Удалить линию»; выбранная линия подсвечена на схеме, её выводы и подписи — тоже, строка в списке — выделена (aria-selected).
 // Проверка — граф соединений на сервере (в демо — MockApi), верная схема в браузер не приходит.
 import type { AnswerResult, AttemptView, PayloadWire, Response, WireDevice } from "../api/types.ts";
 import { announce, btn, h, icon, s } from "../ui/dom.ts";
@@ -54,18 +56,16 @@ export class WireEngine implements Engine {
     this.svg.addEventListener("pointermove", (e) => this.onMove(e));
     this.svg.addEventListener("pointerup", (e) => this.onUp(e));
     this.svg.addEventListener("pointercancel", () => { this.drag = null; this.render(); });
-    this.svg.addEventListener("keydown", (e) => {
-      if ((e.key === "Delete" || e.key === "Backspace") && this.selWire !== null) { e.preventDefault(); this.remove(this.selWire); }
-      if (e.key === "Escape") { this.sel = null; this.selWire = null; this.render(); }
-    });
+    document.addEventListener("keydown", this.onKey);
     host.work.append(h("div", { class: "pin-work" }, h("figure", { class: "pin-figure" },
       h("div", { class: "pin-box w12-box" }, this.svg),
       this.p.note ? h("figcaption", { class: "pin-cap small" }, this.p.note) : null)));
     const opts = () => [h("option", { value: "" }, "— вывод —"), ...[...this.pos.entries()].map(([id, q]) => h("option", { value: id }, `${q.dev.name}: ${q.name}`))];
     this.selA = h("select", { class: "pin-select", "aria-label": "Первый вывод" }, ...opts()) as HTMLSelectElement;
     this.selB = h("select", { class: "pin-select", "aria-label": "Второй вывод" }, ...opts()) as HTMLSelectElement;
-    this.delBtn = btn("Удалить выбранный провод", { kind: "link", onclick: () => { if (this.selWire !== null) this.remove(this.selWire); } }) as HTMLButtonElement;
-    this.side.append(this.status, this.list, this.delBtn,
+    this.delBtn = btn("Удалить линию", { kind: "secondary", icon: "cross", cls: "w12-delsel", title: "Удалить выбранную линию (Delete)",
+      onclick: () => { if (this.selWire !== null) this.remove(this.selWire); } }) as HTMLButtonElement;
+    this.side.append(this.status, this.delBtn, this.list,
       h("details", { class: "pin-list" }, h("summary", {}, "Списком (клавиатура)"),
         h("div", { class: "w12-form" }, h("label", { class: "small" }, "Соединить", this.selA), h("label", { class: "small" }, "с", this.selB),
           btn("Соединить", { kind: "secondary", onclick: () => { if (this.selA.value && this.selB.value) this.add(this.selA.value, this.selB.value); } }))),
@@ -176,29 +176,35 @@ export class WireEngine implements Engine {
       }
     }
     // провода — под выводами, чтобы выводы оставались кликабельными
+    let selG: SVGElement | null = null;
     this.wires.forEach((w, i) => {
       const a = this.pos.get(w[0]), b = this.pos.get(w[1]);
       if (!a || !b) return;
       const d = this.path(a, b.x, b.y, b.dir);
-      const cls = this.verdict === "correct" ? "w12-wire ok" : `w12-wire${this.selWire === i ? " sel" : ""}`;
-      const wg = s("g", { class: "w12-wg", "data-wire": String(i) },
+      const cls = this.verdict === "correct" ? "w12-wire ok" : `w12-wire${this.selWire === i ? " sel" : this.selWire !== null ? " dim" : ""}`;
+      const wg = s("g", { class: `w12-wg${this.selWire === i ? " sel" : ""}`, "data-wire": String(i) },
         s("path", { class: "w12-hit", d }),
         s("path", { class: cls, d, stroke: this.verdict === "correct" ? null : this.color(w, i) }));
-      wg.addEventListener("click", (e) => { e.stopPropagation(); this.selWire = this.selWire === i ? null : i; this.sel = null; this.render(); announce(`Выбран провод ${this.wireName(w)}. Delete — удалить.`); });
+      wg.addEventListener("click", (e) => { e.stopPropagation(); this.pickWire(this.selWire === i ? null : i); });
+      if (this.selWire === i) selG = wg;
       g.push(wg);
     });
+    const top = selG ? g.indexOf(selG) : -1;
+    if (top >= 0) g.push(...g.splice(top, 1));   // выбранная линия — поверх остальных проводов
     if (this.drag) {
       const a = this.pos.get(this.drag.from)!;
       g.push(s("path", { class: "w12-rubber", d: this.path(a, this.drag.x, this.drag.y, -a.dir) }));
     }
     const deg = new Map<string, number>();
     for (const [a, b] of this.wires) { deg.set(a, (deg.get(a) ?? 0) + 1); deg.set(b, (deg.get(b) ?? 0) + 1); }
+    const ends = new Set(this.selWire !== null && this.wires[this.selWire] ? this.wires[this.selWire] : []);
     for (const [id, q] of this.pos) {
       const inside = q.dev.kind !== "res" || this.compact;
       const label = inside ? this.pinLabel(q) : null;
       const n = deg.get(id) ?? 0;
-      const pg = s("g", { class: `w12-pin${this.sel === id ? " sel" : ""}${n ? " on" : ""}`, "data-pin": id, tabindex: "0", role: "button",
-        "aria-pressed": String(this.sel === id), "aria-label": `${q.dev.name}, вывод ${q.name}${n ? `, проводов: ${n}` : ""}${this.sel === id ? ", выбран" : ""}` },
+      const pg = s("g", { class: `w12-pin${this.sel === id ? " sel" : ""}${n ? " on" : ""}${ends.has(id) ? " wsel" : ""}`, "data-pin": id, tabindex: "0", role: "button",
+        "aria-pressed": String(this.sel === id), "aria-label": `${q.dev.name}, вывод ${q.name}${n ? `, проводов: ${n}` : ""}${this.sel === id ? ", выбран" : ""}${ends.has(id) ? ", конец выбранной линии" : ""}` },
+        ends.has(id) && inside ? s("rect", { class: "w12-wsel-bg", x: q.dir > 0 ? q.x - q.avail - PIN_GAP : q.x + 10, y: q.y - ROW / 2 + 3, width: q.avail + 2, height: ROW - 6, rx: 4 }) : null,
         inside ? s("rect", { class: "w12-hitc", x: q.dir > 0 ? q.x - q.avail - PIN_GAP : q.x - 17, y: q.y - ROW / 2 + 1, width: q.avail + PIN_GAP + 17, height: ROW - 2 }) : null,   // подпись тоже нажимается
         s("title", {}, `${q.dev.name}: ${q.name}`),
         s("circle", { class: "w12-hitc", cx: q.x, cy: q.y, r: 17 }),
@@ -223,11 +229,18 @@ export class WireEngine implements Engine {
     return `${n(w[0])} — ${n(w[1])}`;
   }
   private renderSide(): void {
+    const sw = this.selWire !== null ? this.wires[this.selWire] : undefined;
     this.status.textContent = this.sel ? `Вывод ${this.pos.get(this.sel)?.dev.name}:${this.pos.get(this.sel)?.name} — выбери второй вывод.`
+      : sw ? `Выбрана линия: ${this.wireName(sw)}. Delete — удалить, Esc — снять выбор.`
       : `Проводов: ${this.wires.length}. Нажми на вывод, потом на второй.`;
-    this.list.replaceChildren(...this.wires.map((w, i) => h("li", { class: `w12-li${this.selWire === i ? " sel" : ""}` },
-      h("span", { class: "w12-sw", "data-c": String(i) }), h("span", {}, this.wireName(w)),
+    this.list.setAttribute("role", "listbox");
+    this.list.replaceChildren(...this.wires.map((w, i) => h("li", { class: `w12-li${this.selWire === i ? " sel" : ""}`, role: "option",
+      "aria-selected": String(this.selWire === i), "data-wire": String(i) },
+      h("span", { class: "w12-sw", "data-c": String(i) }),
+      h("button", { type: "button", class: "w12-pick", "aria-pressed": String(this.selWire === i),
+        title: this.selWire === i ? "Снять выбор" : "Выбрать линию (потом Delete — удалить)", onclick: () => this.pickWire(this.selWire === i ? null : i) }, this.wireName(w)),
       h("button", { type: "button", class: "mk-del", "aria-label": `Удалить провод ${this.wireName(w)}`, title: "Удалить", onclick: () => this.remove(i) }, icon("cross")))));
+    this.list.querySelector<HTMLElement>(".w12-li.sel")?.scrollIntoView?.({ block: "nearest" });
     this.list.querySelectorAll<HTMLElement>(".w12-sw").forEach((el) => {
       const i = Number(el.dataset.c);
       el.style.setProperty("background", this.color(this.wires[i]!, i));
@@ -269,6 +282,24 @@ export class WireEngine implements Engine {
     if (!moved) { this.tap(d.from); return; }
     this.render();
   }
+  /** выбрать линию (null — снять выбор): подсветка на схеме, у выводов и в списке; объявление для диктора */
+  private pickWire(i: number | null): void {
+    this.selWire = i; this.sel = null;
+    this.render();
+    const w = i !== null ? this.wires[i] : undefined;
+    announce(w ? `Выбрана линия ${this.wireName(w)}. Delete — удалить.` : "Выбор линии снят");
+  }
+  /** Delete / Backspace — удалить выбранную линию, Esc — снять выбор (не в полях ввода и не при открытом окне) */
+  private onKey = (e: KeyboardEvent): void => {
+    if (!this.svg.isConnected) return;
+    const t = e.target instanceof Element ? e.target : null;
+    if (t?.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']") || document.querySelector("dialog[open]")) return;
+    if ((e.key === "Delete" || e.key === "Backspace") && this.selWire !== null && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault(); this.remove(this.selWire);
+    } else if (e.key === "Escape" && (this.sel !== null || this.selWire !== null)) {
+      this.sel = null; this.selWire = null; this.render();
+    }
+  };
   private tap(id: string): void {
     this.selWire = null;
     if (this.sel === null) { this.sel = id; announce(`Выбран вывод ${this.pos.get(id)?.name}. Выбери второй вывод.`); this.render(); return; }
@@ -298,7 +329,7 @@ export class WireEngine implements Engine {
   }
 
   // ---------- Engine ----------
-  instruction(): string { return "Нажми на вывод, потом на второй — появится провод. Нажми на провод, чтобы выбрать и удалить."; }
+  instruction(): string { return "Нажми на вывод, потом на второй — появится провод. Нажми на провод (или на строку в списке), чтобы выбрать; Delete — удалить."; }
   response(): Response | null { return this.wires.length ? { wires: this.wires.map((w) => [w[0], w[1]] as [string, string]) } : null; }
   draft(): Response | null { return this.response(); }
   restore(resp: Response): void {
@@ -314,5 +345,5 @@ export class WireEngine implements Engine {
     this.render();
   }
   newAttempt(a: AttemptView): void { this.host.attempt = a; }
-  destroy(): void { /* ничего не висит вне host.work */ }
+  destroy(): void { document.removeEventListener("keydown", this.onKey); }
 }

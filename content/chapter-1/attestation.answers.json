@@ -387,14 +387,14 @@
      "tol": 0.06
     },
     "errors": {
-     "17": "E-UART-BITTIME",
-     "17.4": "E-UART-BITTIME",
      "17,4": "E-UART-BITTIME",
-     "0,022": "E-UART-UNITS",
-     "0,02": "E-UART-UNITS",
+     "17.4": "E-UART-BITTIME",
+     "17": "E-UART-BITTIME",
      "0.02": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,022": "E-UART-UNITS",
      "0.022": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,02": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 2,17 мкс ≈ 21,7 мкс."
@@ -405,16 +405,16 @@
      "tol": 0.06
     },
     "errors": {
-     "364,6": "E-UART-BITTIME",
      "365": "E-UART-BITTIME",
      "364.6": "E-UART-BITTIME",
+     "364,6": "E-UART-BITTIME",
      "0,5": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "0.5": "E-UART-UNITS",
-     "0.521": "E-UART-UNITS",
-     "0,521": "E-UART-UNITS",
+     "0.52": "E-UART-UNITS",
      "0,52": "E-UART-UNITS",
-     "0.52": "E-UART-UNITS"
+     "1": "E-UART-UNITS",
+     "0,521": "E-UART-UNITS",
+     "0.521": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 52,08 мкс ≈ 520,8 мкс."
@@ -450,15 +450,15 @@
     },
     "errors": {
      "138.9": "E-UART-BITTIME",
-     "138,9": "E-UART-BITTIME",
      "139": "E-UART-BITTIME",
-     "0,191": "E-UART-UNITS",
+     "138,9": "E-UART-BITTIME",
+     "0.19": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,2": "E-UART-UNITS",
      "0.2": "E-UART-UNITS",
      "0.191": "E-UART-UNITS",
-     "0.19": "E-UART-UNITS",
-     "0,19": "E-UART-UNITS",
-     "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,191": "E-UART-UNITS",
+     "0,19": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 17,36 мкс ≈ 191 мкс."
@@ -472,10 +472,10 @@
      "729,2": "E-UART-BITTIME",
      "729.2": "E-UART-BITTIME",
      "729": "E-UART-BITTIME",
-     "1.04": "E-UART-UNITS",
-     "1,04": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "1.042": "E-UART-UNITS",
+     "1.04": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "1,04": "E-UART-UNITS",
      "1,042": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -487,16 +487,16 @@
      "tol": 0.06
     },
     "errors": {
+     "833.3": "E-UART-BITTIME",
      "833": "E-UART-BITTIME",
      "833,3": "E-UART-BITTIME",
-     "833.3": "E-UART-BITTIME",
-     "1.1": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
-     "1,146": "E-UART-UNITS",
-     "1.146": "E-UART-UNITS",
      "1,1": "E-UART-UNITS",
      "1,15": "E-UART-UNITS",
-     "1.15": "E-UART-UNITS"
+     "1,146": "E-UART-UNITS",
+     "1.15": "E-UART-UNITS",
+     "1.146": "E-UART-UNITS",
+     "1.1": "E-UART-UNITS",
+     "1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 104,17 мкс ≈ 1145,8 мкс."
@@ -507,16 +507,16 @@
      "tol": 0.06
     },
     "errors": {
+     "5833": "E-UART-BITTIME",
      "5833,3": "E-UART-BITTIME",
      "5833.3": "E-UART-BITTIME",
-     "5833": "E-UART-BITTIME",
-     "8.333": "E-UART-UNITS",
-     "8,3": "E-UART-UNITS",
-     "8,33": "E-UART-UNITS",
-     "8.3": "E-UART-UNITS",
+     "8.33": "E-UART-UNITS",
      "8,333": "E-UART-UNITS",
+     "8.3": "E-UART-UNITS",
      "8": "E-UART-UNITS",
-     "8.33": "E-UART-UNITS"
+     "8.333": "E-UART-UNITS",
+     "8,33": "E-UART-UNITS",
+     "8,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 833,33 мкс ≈ 8333,3 мкс."
@@ -528,13 +528,13 @@
     },
     "errors": {
      "30": "E-UART-BITTIME",
-     "30,4": "E-UART-BITTIME",
      "30.4": "E-UART-BITTIME",
-     "0.04": "E-UART-UNITS",
-     "0.043": "E-UART-UNITS",
+     "30,4": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,04": "E-UART-UNITS",
      "0,043": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.04": "E-UART-UNITS",
+     "0.043": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 4,34 мкс ≈ 43,4 мкс."
@@ -545,16 +545,16 @@
      "tol": 0.06
     },
     "errors": {
-     "555,6": "E-UART-BITTIME",
      "556": "E-UART-BITTIME",
      "555.6": "E-UART-BITTIME",
-     "1": "E-UART-UNITS",
-     "0,69": "E-UART-UNITS",
+     "555,6": "E-UART-BITTIME",
      "0.69": "E-UART-UNITS",
-     "0,7": "E-UART-UNITS",
-     "0.7": "E-UART-UNITS",
      "0,694": "E-UART-UNITS",
-     "0.694": "E-UART-UNITS"
+     "0.7": "E-UART-UNITS",
+     "0,7": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "0.694": "E-UART-UNITS",
+     "0,69": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 69,44 мкс ≈ 694,4 мкс."
@@ -565,16 +565,16 @@
      "tol": 0.06
     },
     "errors": {
+     "122": "E-UART-BITTIME",
      "121.5": "E-UART-BITTIME",
      "121,5": "E-UART-BITTIME",
-     "122": "E-UART-BITTIME",
-     "0,191": "E-UART-UNITS",
+     "0.19": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,2": "E-UART-UNITS",
      "0.2": "E-UART-UNITS",
      "0.191": "E-UART-UNITS",
-     "0.19": "E-UART-UNITS",
-     "0,19": "E-UART-UNITS",
-     "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,191": "E-UART-UNITS",
+     "0,19": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 17,36 мкс ≈ 191 мкс."
@@ -585,13 +585,13 @@
      "tol": 0.06
     },
     "errors": {
+     "833.3": "E-UART-BITTIME",
      "833": "E-UART-BITTIME",
      "833,3": "E-UART-BITTIME",
-     "833.3": "E-UART-BITTIME",
-     "1.04": "E-UART-UNITS",
-     "1,04": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "1.042": "E-UART-UNITS",
+     "1.04": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "1,04": "E-UART-UNITS",
      "1,042": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -603,14 +603,14 @@
      "tol": 0.06
     },
     "errors": {
-     "8,7": "E-UART-BITTIME",
-     "8.7": "E-UART-BITTIME",
      "9": "E-UART-BITTIME",
-     "0.013": "E-UART-UNITS",
+     "8.7": "E-UART-BITTIME",
+     "8,7": "E-UART-BITTIME",
+     "0,01": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0.01": "E-UART-UNITS",
      "0,013": "E-UART-UNITS",
-     "0,01": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.013": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 1,09 мкс ≈ 13 мкс."
@@ -622,15 +622,15 @@
     },
     "errors": {
      "486,1": "E-UART-BITTIME",
-     "486": "E-UART-BITTIME",
      "486.1": "E-UART-BITTIME",
-     "1": "E-UART-UNITS",
-     "0,69": "E-UART-UNITS",
+     "486": "E-UART-BITTIME",
      "0.69": "E-UART-UNITS",
-     "0,7": "E-UART-UNITS",
-     "0.7": "E-UART-UNITS",
      "0,694": "E-UART-UNITS",
-     "0.694": "E-UART-UNITS"
+     "0.7": "E-UART-UNITS",
+     "0,7": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "0.694": "E-UART-UNITS",
+     "0,69": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 69,44 мкс ≈ 694,4 мкс."
@@ -641,14 +641,14 @@
      "tol": 0.06
     },
     "errors": {
+     "8": "E-UART-BITTIME",
      "7.6": "E-UART-BITTIME",
      "7,6": "E-UART-BITTIME",
-     "8": "E-UART-BITTIME",
-     "0,011": "E-UART-UNITS",
-     "0.01": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
+     "0.011": "E-UART-UNITS",
      "0,01": "E-UART-UNITS",
-     "0.011": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.01": "E-UART-UNITS",
+     "0,011": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 1,09 мкс ≈ 10,9 мкс."
@@ -664,11 +664,11 @@
      "243": "E-UART-BITTIME",
      "0.347": "E-UART-UNITS",
      "0.3": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
-     "0,347": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,35": "E-UART-UNITS",
-     "0.35": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,347": "E-UART-UNITS",
+     "0,3": "E-UART-UNITS",
+     "0.35": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 34,72 мкс ≈ 347,2 мкс."
@@ -679,16 +679,16 @@
      "tol": 0.06
     },
     "errors": {
-     "555,6": "E-UART-BITTIME",
      "556": "E-UART-BITTIME",
      "555.6": "E-UART-BITTIME",
+     "555,6": "E-UART-BITTIME",
+     "0.76": "E-UART-UNITS",
+     "0.8": "E-UART-UNITS",
      "1": "E-UART-UNITS",
      "0.764": "E-UART-UNITS",
-     "0.8": "E-UART-UNITS",
-     "0,764": "E-UART-UNITS",
      "0,76": "E-UART-UNITS",
-     "0,8": "E-UART-UNITS",
-     "0.76": "E-UART-UNITS"
+     "0,764": "E-UART-UNITS",
+     "0,8": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 69,44 мкс ≈ 763,9 мкс."
@@ -699,16 +699,16 @@
      "tol": 0.06
     },
     "errors": {
+     "833.3": "E-UART-BITTIME",
      "833": "E-UART-BITTIME",
      "833,3": "E-UART-BITTIME",
-     "833.3": "E-UART-BITTIME",
-     "1.1": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
-     "1,146": "E-UART-UNITS",
-     "1.146": "E-UART-UNITS",
      "1,1": "E-UART-UNITS",
      "1,15": "E-UART-UNITS",
-     "1.15": "E-UART-UNITS"
+     "1,146": "E-UART-UNITS",
+     "1.15": "E-UART-UNITS",
+     "1.146": "E-UART-UNITS",
+     "1.1": "E-UART-UNITS",
+     "1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 104,17 мкс ≈ 1145,8 мкс."
@@ -720,9 +720,9 @@
     },
     "errors": {
      "28": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,04": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 4 мкс ≈ 40 мкс."
@@ -733,16 +733,16 @@
      "tol": 0.06
     },
     "errors": {
-     "278": "E-UART-BITTIME",
      "277,8": "E-UART-BITTIME",
      "277.8": "E-UART-BITTIME",
-     "0,4": "E-UART-UNITS",
-     "0.38": "E-UART-UNITS",
-     "0.4": "E-UART-UNITS",
-     "0.382": "E-UART-UNITS",
+     "278": "E-UART-BITTIME",
      "0,38": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0,382": "E-UART-UNITS"
+     "0.382": "E-UART-UNITS",
+     "0.4": "E-UART-UNITS",
+     "0,382": "E-UART-UNITS",
+     "0.38": "E-UART-UNITS",
+     "0,4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 34,72 мкс ≈ 381,9 мкс."
@@ -753,14 +753,14 @@
      "tol": 0.06
     },
     "errors": {
+     "8": "E-UART-BITTIME",
      "7.6": "E-UART-BITTIME",
      "7,6": "E-UART-BITTIME",
-     "8": "E-UART-BITTIME",
-     "0,011": "E-UART-UNITS",
-     "0.01": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
+     "0.011": "E-UART-UNITS",
      "0,01": "E-UART-UNITS",
-     "0.011": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.01": "E-UART-UNITS",
+     "0,011": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 1,09 мкс ≈ 10,9 мкс."
@@ -772,15 +772,15 @@
     },
     "errors": {
      "208,3": "E-UART-BITTIME",
-     "208.3": "E-UART-BITTIME",
      "208": "E-UART-BITTIME",
-     "0.286": "E-UART-UNITS",
+     "208.3": "E-UART-BITTIME",
      "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,29": "E-UART-UNITS",
      "0.29": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
      "0,286": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.286": "E-UART-UNITS",
+     "0,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 26,04 мкс ≈ 286,5 мкс."
@@ -791,15 +791,15 @@
      "tol": 0.06
     },
     "errors": {
-     "417": "E-UART-BITTIME",
      "416,7": "E-UART-BITTIME",
      "416.7": "E-UART-BITTIME",
-     "0.625": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
-     "0,62": "E-UART-UNITS",
+     "417": "E-UART-BITTIME",
      "0,6": "E-UART-UNITS",
+     "0,62": "E-UART-UNITS",
      "0,625": "E-UART-UNITS",
      "0.6": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "0.625": "E-UART-UNITS",
      "0.62": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -811,14 +811,14 @@
      "tol": 0.06
     },
     "errors": {
+     "91,1": "E-UART-BITTIME",
      "91.1": "E-UART-BITTIME",
      "91": "E-UART-BITTIME",
-     "91,1": "E-UART-BITTIME",
-     "0.1": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0,13": "E-UART-UNITS",
      "0.13": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 13,02 мкс ≈ 130,2 мкс."
@@ -829,12 +829,12 @@
      "tol": 0.06
     },
     "errors": {
+     "8": "E-UART-BITTIME",
      "7.6": "E-UART-BITTIME",
      "7,6": "E-UART-BITTIME",
-     "8": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,01": "E-UART-UNITS",
-     "0.01": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.01": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 1,09 мкс ≈ 9,8 мкс."
@@ -848,11 +848,11 @@
      "69.4": "E-UART-BITTIME",
      "69,4": "E-UART-BITTIME",
      "69": "E-UART-BITTIME",
-     "0,096": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.096": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,096": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 8,68 мкс ≈ 95,5 мкс."
@@ -863,16 +863,16 @@
      "tol": 0.06
     },
     "errors": {
-     "555,6": "E-UART-BITTIME",
      "556": "E-UART-BITTIME",
      "555.6": "E-UART-BITTIME",
-     "1": "E-UART-UNITS",
+     "555,6": "E-UART-BITTIME",
      "0,833": "E-UART-UNITS",
-     "0.8": "E-UART-UNITS",
-     "0,8": "E-UART-UNITS",
      "0.83": "E-UART-UNITS",
+     "0.8": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
      "0,83": "E-UART-UNITS",
-     "0.833": "E-UART-UNITS"
+     "0.833": "E-UART-UNITS",
+     "0,8": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 69,44 мкс ≈ 833,3 мкс."
@@ -883,16 +883,16 @@
      "tol": 0.06
     },
     "errors": {
-     "6666.7": "E-UART-BITTIME",
-     "6666,7": "E-UART-BITTIME",
      "6667": "E-UART-BITTIME",
-     "8.333": "E-UART-UNITS",
-     "8,3": "E-UART-UNITS",
-     "8,33": "E-UART-UNITS",
-     "8.3": "E-UART-UNITS",
+     "6666,7": "E-UART-BITTIME",
+     "6666.7": "E-UART-BITTIME",
+     "8.33": "E-UART-UNITS",
      "8,333": "E-UART-UNITS",
+     "8.3": "E-UART-UNITS",
      "8": "E-UART-UNITS",
-     "8.33": "E-UART-UNITS"
+     "8.333": "E-UART-UNITS",
+     "8,33": "E-UART-UNITS",
+     "8,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 833,33 мкс ≈ 8333,3 мкс."
@@ -904,11 +904,11 @@
     },
     "errors": {
      "28": "E-UART-BITTIME",
-     "0,044": "E-UART-UNITS",
-     "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
      "0.044": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0,04": "E-UART-UNITS",
+     "0.04": "E-UART-UNITS",
+     "0,044": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 4 мкс ≈ 44 мкс."
@@ -931,14 +931,14 @@
      "tol": 0.06
     },
     "errors": {
+     "182.3": "E-UART-BITTIME",
      "182,3": "E-UART-BITTIME",
      "182": "E-UART-BITTIME",
-     "182.3": "E-UART-BITTIME",
-     "0.26": "E-UART-UNITS",
      "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0.26": "E-UART-UNITS",
      "0,26": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 26,04 мкс ≈ 260,4 мкс."
@@ -949,14 +949,14 @@
      "tol": 0.06
     },
     "errors": {
+     "8": "E-UART-BITTIME",
      "7.6": "E-UART-BITTIME",
      "7,6": "E-UART-BITTIME",
-     "8": "E-UART-BITTIME",
+     "0,01": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,012": "E-UART-UNITS",
      "0.01": "E-UART-UNITS",
-     "0.012": "E-UART-UNITS",
-     "0,01": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.012": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 1,09 мкс ≈ 11,9 мкс."
@@ -967,16 +967,16 @@
      "tol": 0.06
     },
     "errors": {
-     "61": "E-UART-BITTIME",
-     "60.8": "E-UART-BITTIME",
      "60,8": "E-UART-BITTIME",
-     "0,087": "E-UART-UNITS",
-     "0,09": "E-UART-UNITS",
-     "0.09": "E-UART-UNITS",
+     "60.8": "E-UART-BITTIME",
+     "61": "E-UART-BITTIME",
      "0.087": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0.09": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0.1": "E-UART-UNITS",
+     "0,087": "E-UART-UNITS",
+     "0,09": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 8,68 мкс ≈ 86,8 мкс."
@@ -987,16 +987,16 @@
      "tol": 0.06
     },
     "errors": {
-     "364,6": "E-UART-BITTIME",
      "365": "E-UART-BITTIME",
      "364.6": "E-UART-BITTIME",
+     "364,6": "E-UART-BITTIME",
      "0,5": "E-UART-UNITS",
      "0.47": "E-UART-UNITS",
-     "0.5": "E-UART-UNITS",
-     "0,469": "E-UART-UNITS",
-     "0.469": "E-UART-UNITS",
      "0,47": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.5": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,469": "E-UART-UNITS",
+     "0.469": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 52,08 мкс ≈ 468,8 мкс."
@@ -1007,14 +1007,14 @@
      "tol": 0.06
     },
     "errors": {
-     "61": "E-UART-BITTIME",
-     "60.8": "E-UART-BITTIME",
      "60,8": "E-UART-BITTIME",
-     "0,096": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "60.8": "E-UART-BITTIME",
+     "61": "E-UART-BITTIME",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.096": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,096": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 8,68 мкс ≈ 95,5 мкс."
@@ -1025,14 +1025,14 @@
      "tol": 0.06
     },
     "errors": {
-     "15,2": "E-UART-BITTIME",
      "15": "E-UART-BITTIME",
+     "15,2": "E-UART-BITTIME",
      "15.2": "E-UART-BITTIME",
-     "0,022": "E-UART-UNITS",
-     "0,02": "E-UART-UNITS",
      "0.02": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,022": "E-UART-UNITS",
      "0.022": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,02": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 2,17 мкс ≈ 21,7 мкс."
@@ -1043,16 +1043,16 @@
      "tol": 0.06
     },
     "errors": {
-     "555,6": "E-UART-BITTIME",
      "556": "E-UART-BITTIME",
      "555.6": "E-UART-BITTIME",
+     "555,6": "E-UART-BITTIME",
+     "0.76": "E-UART-UNITS",
+     "0.8": "E-UART-UNITS",
      "1": "E-UART-UNITS",
      "0.764": "E-UART-UNITS",
-     "0.8": "E-UART-UNITS",
-     "0,764": "E-UART-UNITS",
      "0,76": "E-UART-UNITS",
-     "0,8": "E-UART-UNITS",
-     "0.76": "E-UART-UNITS"
+     "0,764": "E-UART-UNITS",
+     "0,8": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 69,44 мкс ≈ 763,9 мкс."
@@ -1063,14 +1063,14 @@
      "tol": 0.06
     },
     "errors": {
-     "34.7": "E-UART-BITTIME",
-     "34,7": "E-UART-BITTIME",
      "35": "E-UART-BITTIME",
-     "0.048": "E-UART-UNITS",
-     "0.05": "E-UART-UNITS",
-     "0,048": "E-UART-UNITS",
+     "34,7": "E-UART-BITTIME",
+     "34.7": "E-UART-BITTIME",
      "0,05": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.05": "E-UART-UNITS",
+     "0.048": "E-UART-UNITS",
+     "0,048": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 4,34 мкс ≈ 47,7 мкс."
@@ -1081,14 +1081,14 @@
      "tol": 0.06
     },
     "errors": {
-     "15,2": "E-UART-BITTIME",
      "15": "E-UART-BITTIME",
+     "15,2": "E-UART-BITTIME",
      "15.2": "E-UART-BITTIME",
-     "0,02": "E-UART-UNITS",
-     "0,019": "E-UART-UNITS",
      "0.02": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0.019": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,02": "E-UART-UNITS",
+     "0,019": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 2,17 мкс ≈ 19,5 мкс."
@@ -1102,11 +1102,11 @@
      "69.4": "E-UART-BITTIME",
      "69,4": "E-UART-BITTIME",
      "69": "E-UART-BITTIME",
-     "0.1": "E-UART-UNITS",
      "0,104": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.104": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 8,68 мкс ≈ 104,2 мкс."
@@ -1118,15 +1118,15 @@
     },
     "errors": {
      "138.9": "E-UART-BITTIME",
-     "138,9": "E-UART-BITTIME",
      "139": "E-UART-BITTIME",
-     "0,21": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
+     "138,9": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,208": "E-UART-UNITS",
-     "0.21": "E-UART-UNITS",
-     "0.208": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.208": "E-UART-UNITS",
+     "0.2": "E-UART-UNITS",
+     "0,21": "E-UART-UNITS",
+     "0.21": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 17,36 мкс ≈ 208,3 мкс."
@@ -1137,16 +1137,16 @@
      "tol": 0.06
     },
     "errors": {
+     "122": "E-UART-BITTIME",
      "121.5": "E-UART-BITTIME",
      "121,5": "E-UART-BITTIME",
-     "122": "E-UART-BITTIME",
-     "0,174": "E-UART-UNITS",
-     "0,17": "E-UART-UNITS",
-     "0.174": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
      "0.17": "E-UART-UNITS",
+     "0,17": "E-UART-UNITS",
+     "0,174": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.2": "E-UART-UNITS",
+     "0.174": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 17,36 мкс ≈ 173,6 мкс."
@@ -1158,15 +1158,15 @@
     },
     "errors": {
      "138.9": "E-UART-BITTIME",
-     "138,9": "E-UART-BITTIME",
      "139": "E-UART-BITTIME",
-     "0,191": "E-UART-UNITS",
+     "138,9": "E-UART-BITTIME",
+     "0.19": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,2": "E-UART-UNITS",
      "0.2": "E-UART-UNITS",
      "0.191": "E-UART-UNITS",
-     "0.19": "E-UART-UNITS",
-     "0,19": "E-UART-UNITS",
-     "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,191": "E-UART-UNITS",
+     "0,19": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 17,36 мкс ≈ 191 мкс."
@@ -1182,11 +1182,11 @@
      "243": "E-UART-BITTIME",
      "0.347": "E-UART-UNITS",
      "0.3": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
-     "0,347": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,35": "E-UART-UNITS",
-     "0.35": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,347": "E-UART-UNITS",
+     "0,3": "E-UART-UNITS",
+     "0.35": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 34,72 мкс ≈ 347,2 мкс."
@@ -1197,16 +1197,16 @@
      "tol": 0.06
     },
     "errors": {
-     "1458": "E-UART-BITTIME",
      "1458,3": "E-UART-BITTIME",
+     "1458": "E-UART-BITTIME",
      "1458.3": "E-UART-BITTIME",
-     "2.08": "E-UART-UNITS",
-     "2.1": "E-UART-UNITS",
-     "2,083": "E-UART-UNITS",
-     "2": "E-UART-UNITS",
      "2,08": "E-UART-UNITS",
+     "2,083": "E-UART-UNITS",
+     "2,1": "E-UART-UNITS",
+     "2": "E-UART-UNITS",
      "2.083": "E-UART-UNITS",
-     "2,1": "E-UART-UNITS"
+     "2.08": "E-UART-UNITS",
+     "2.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 208,33 мкс ≈ 2083,3 мкс."
@@ -1217,16 +1217,16 @@
      "tol": 0.06
     },
     "errors": {
-     "1458": "E-UART-BITTIME",
      "1458,3": "E-UART-BITTIME",
+     "1458": "E-UART-BITTIME",
      "1458.3": "E-UART-BITTIME",
+     "2": "E-UART-UNITS",
      "1,9": "E-UART-UNITS",
-     "1,88": "E-UART-UNITS",
-     "1.875": "E-UART-UNITS",
-     "1.9": "E-UART-UNITS",
-     "1.88": "E-UART-UNITS",
      "1,875": "E-UART-UNITS",
-     "2": "E-UART-UNITS"
+     "1.88": "E-UART-UNITS",
+     "1.875": "E-UART-UNITS",
+     "1,88": "E-UART-UNITS",
+     "1.9": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 208,33 мкс ≈ 1 875 мкс."
@@ -1237,14 +1237,14 @@
      "tol": 0.06
     },
     "errors": {
-     "17": "E-UART-BITTIME",
-     "17.4": "E-UART-BITTIME",
      "17,4": "E-UART-BITTIME",
-     "0.026": "E-UART-UNITS",
-     "0,03": "E-UART-UNITS",
-     "0.03": "E-UART-UNITS",
+     "17.4": "E-UART-BITTIME",
+     "17": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,026": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,03": "E-UART-UNITS",
+     "0.026": "E-UART-UNITS",
+     "0.03": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 2,17 мкс ≈ 26 мкс."
@@ -1255,15 +1255,15 @@
      "tol": 0.06
     },
     "errors": {
-     "1666.7": "E-UART-BITTIME",
      "1667": "E-UART-BITTIME",
      "1666,7": "E-UART-BITTIME",
-     "2,3": "E-UART-UNITS",
+     "1666.7": "E-UART-BITTIME",
+     "2.29": "E-UART-UNITS",
      "2": "E-UART-UNITS",
      "2,29": "E-UART-UNITS",
-     "2.3": "E-UART-UNITS",
-     "2.29": "E-UART-UNITS",
      "2.292": "E-UART-UNITS",
+     "2.3": "E-UART-UNITS",
+     "2,3": "E-UART-UNITS",
      "2,292": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1278,10 +1278,10 @@
      "729,2": "E-UART-BITTIME",
      "729.2": "E-UART-BITTIME",
      "729": "E-UART-BITTIME",
-     "1.04": "E-UART-UNITS",
-     "1,04": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "1.042": "E-UART-UNITS",
+     "1.04": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "1,04": "E-UART-UNITS",
      "1,042": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1296,13 +1296,13 @@
      "3333": "E-UART-BITTIME",
      "3333.3": "E-UART-BITTIME",
      "3333,3": "E-UART-BITTIME",
-     "5": "E-UART-UNITS",
-     "4.583": "E-UART-UNITS",
-     "4,6": "E-UART-UNITS",
-     "4.58": "E-UART-UNITS",
+     "4,583": "E-UART-UNITS",
      "4,58": "E-UART-UNITS",
+     "4.58": "E-UART-UNITS",
+     "5": "E-UART-UNITS",
+     "4,6": "E-UART-UNITS",
      "4.6": "E-UART-UNITS",
-     "4,583": "E-UART-UNITS"
+     "4.583": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 416,67 мкс ≈ 4583,3 мкс."
@@ -1316,13 +1316,13 @@
      "729,2": "E-UART-BITTIME",
      "729.2": "E-UART-BITTIME",
      "729": "E-UART-BITTIME",
-     "1": "E-UART-UNITS",
-     "0,94": "E-UART-UNITS",
-     "0.94": "E-UART-UNITS",
-     "0.938": "E-UART-UNITS",
+     "0,9": "E-UART-UNITS",
      "0.9": "E-UART-UNITS",
+     "0.94": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
      "0,938": "E-UART-UNITS",
-     "0,9": "E-UART-UNITS"
+     "0,94": "E-UART-UNITS",
+     "0.938": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 104,17 мкс ≈ 937,5 мкс."
@@ -1334,13 +1334,13 @@
     },
     "errors": {
      "30": "E-UART-BITTIME",
-     "30,4": "E-UART-BITTIME",
      "30.4": "E-UART-BITTIME",
-     "0.048": "E-UART-UNITS",
-     "0.05": "E-UART-UNITS",
-     "0,048": "E-UART-UNITS",
+     "30,4": "E-UART-BITTIME",
      "0,05": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.05": "E-UART-UNITS",
+     "0.048": "E-UART-UNITS",
+     "0,048": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 4,34 мкс ≈ 47,7 мкс."
@@ -1363,14 +1363,14 @@
      "tol": 0.06
     },
     "errors": {
-     "8,7": "E-UART-BITTIME",
-     "8.7": "E-UART-BITTIME",
      "9": "E-UART-BITTIME",
+     "8.7": "E-UART-BITTIME",
+     "8,7": "E-UART-BITTIME",
+     "0,01": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,012": "E-UART-UNITS",
      "0.01": "E-UART-UNITS",
-     "0.012": "E-UART-UNITS",
-     "0,01": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.012": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 1,09 мкс ≈ 11,9 мкс."
@@ -1381,12 +1381,12 @@
      "tol": 0.06
     },
     "errors": {
-     "1666.7": "E-UART-BITTIME",
      "1667": "E-UART-BITTIME",
      "1666,7": "E-UART-BITTIME",
-     "2": "E-UART-UNITS",
+     "1666.7": "E-UART-BITTIME",
      "2.5": "E-UART-UNITS",
-     "2,5": "E-UART-UNITS"
+     "2,5": "E-UART-UNITS",
+     "2": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 208,33 мкс ≈ 2 500 мкс."
@@ -1399,10 +1399,10 @@
     "errors": {
      "28": "E-UART-BITTIME",
      "0,036": "E-UART-UNITS",
-     "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0.036": "E-UART-UNITS"
+     "0,04": "E-UART-UNITS",
+     "0.036": "E-UART-UNITS",
+     "0.04": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 4 мкс ≈ 36 мкс."
@@ -1413,16 +1413,16 @@
      "tol": 0.06
     },
     "errors": {
-     "364,6": "E-UART-BITTIME",
      "365": "E-UART-BITTIME",
      "364.6": "E-UART-BITTIME",
+     "364,6": "E-UART-BITTIME",
      "0,5": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "0.5": "E-UART-UNITS",
-     "0.521": "E-UART-UNITS",
-     "0,521": "E-UART-UNITS",
+     "0.52": "E-UART-UNITS",
      "0,52": "E-UART-UNITS",
-     "0.52": "E-UART-UNITS"
+     "1": "E-UART-UNITS",
+     "0,521": "E-UART-UNITS",
+     "0.521": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 52,08 мкс ≈ 520,8 мкс."
@@ -1433,16 +1433,16 @@
      "tol": 0.06
     },
     "errors": {
-     "278": "E-UART-BITTIME",
      "277,8": "E-UART-BITTIME",
      "277.8": "E-UART-BITTIME",
-     "0,4": "E-UART-UNITS",
-     "0.38": "E-UART-UNITS",
-     "0.4": "E-UART-UNITS",
-     "0.382": "E-UART-UNITS",
+     "278": "E-UART-BITTIME",
      "0,38": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0,382": "E-UART-UNITS"
+     "0.382": "E-UART-UNITS",
+     "0.4": "E-UART-UNITS",
+     "0,382": "E-UART-UNITS",
+     "0.38": "E-UART-UNITS",
+     "0,4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 34,72 мкс ≈ 381,9 мкс."
@@ -1467,16 +1467,16 @@
      "tol": 0.06
     },
     "errors": {
+     "182.3": "E-UART-BITTIME",
      "182,3": "E-UART-BITTIME",
      "182": "E-UART-BITTIME",
-     "182.3": "E-UART-BITTIME",
-     "0.286": "E-UART-UNITS",
      "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,29": "E-UART-UNITS",
      "0.29": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
      "0,286": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.286": "E-UART-UNITS",
+     "0,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 26,04 мкс ≈ 286,5 мкс."
@@ -1490,13 +1490,13 @@
      "3333": "E-UART-BITTIME",
      "3333.3": "E-UART-BITTIME",
      "3333,3": "E-UART-BITTIME",
-     "4,2": "E-UART-UNITS",
-     "4.17": "E-UART-UNITS",
-     "4": "E-UART-UNITS",
      "4.167": "E-UART-UNITS",
+     "4,17": "E-UART-UNITS",
      "4,167": "E-UART-UNITS",
+     "4,2": "E-UART-UNITS",
      "4.2": "E-UART-UNITS",
-     "4,17": "E-UART-UNITS"
+     "4.17": "E-UART-UNITS",
+     "4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 416,67 мкс ≈ 4166,7 мкс."
@@ -1507,14 +1507,14 @@
      "tol": 0.06
     },
     "errors": {
+     "833.3": "E-UART-BITTIME",
      "833": "E-UART-BITTIME",
      "833,3": "E-UART-BITTIME",
-     "833.3": "E-UART-BITTIME",
-     "1": "E-UART-UNITS",
+     "1.2": "E-UART-UNITS",
      "1,25": "E-UART-UNITS",
-     "1.25": "E-UART-UNITS",
      "1,2": "E-UART-UNITS",
-     "1.2": "E-UART-UNITS"
+     "1.25": "E-UART-UNITS",
+     "1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 104,17 мкс ≈ 1 250 мкс."
@@ -1540,13 +1540,13 @@
      "3333": "E-UART-BITTIME",
      "3333.3": "E-UART-BITTIME",
      "3333,3": "E-UART-BITTIME",
-     "5": "E-UART-UNITS",
-     "4.583": "E-UART-UNITS",
-     "4,6": "E-UART-UNITS",
-     "4.58": "E-UART-UNITS",
+     "4,583": "E-UART-UNITS",
      "4,58": "E-UART-UNITS",
+     "4.58": "E-UART-UNITS",
+     "5": "E-UART-UNITS",
+     "4,6": "E-UART-UNITS",
      "4.6": "E-UART-UNITS",
-     "4,583": "E-UART-UNITS"
+     "4.583": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 416,67 мкс ≈ 4583,3 мкс."
@@ -1558,15 +1558,15 @@
     },
     "errors": {
      "138.9": "E-UART-BITTIME",
-     "138,9": "E-UART-BITTIME",
      "139": "E-UART-BITTIME",
-     "0,174": "E-UART-UNITS",
-     "0,17": "E-UART-UNITS",
-     "0.174": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
+     "138,9": "E-UART-BITTIME",
      "0.17": "E-UART-UNITS",
+     "0,17": "E-UART-UNITS",
+     "0,174": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.2": "E-UART-UNITS",
+     "0.174": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 17,36 мкс ≈ 173,6 мкс."
@@ -1577,13 +1577,13 @@
      "tol": 0.06
     },
     "errors": {
-     "2916,7": "E-UART-BITTIME",
      "2917": "E-UART-BITTIME",
+     "2916,7": "E-UART-BITTIME",
      "2916.7": "E-UART-BITTIME",
-     "3,75": "E-UART-UNITS",
-     "4": "E-UART-UNITS",
      "3.8": "E-UART-UNITS",
      "3.75": "E-UART-UNITS",
+     "3,75": "E-UART-UNITS",
+     "4": "E-UART-UNITS",
      "3,8": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1598,13 +1598,13 @@
      "729,2": "E-UART-BITTIME",
      "729.2": "E-UART-BITTIME",
      "729": "E-UART-BITTIME",
-     "1.1": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
-     "1,146": "E-UART-UNITS",
-     "1.146": "E-UART-UNITS",
      "1,1": "E-UART-UNITS",
      "1,15": "E-UART-UNITS",
-     "1.15": "E-UART-UNITS"
+     "1,146": "E-UART-UNITS",
+     "1.15": "E-UART-UNITS",
+     "1.146": "E-UART-UNITS",
+     "1.1": "E-UART-UNITS",
+     "1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 104,17 мкс ≈ 1145,8 мкс."
@@ -1615,16 +1615,16 @@
      "tol": 0.06
     },
     "errors": {
-     "1666.7": "E-UART-BITTIME",
      "1667": "E-UART-BITTIME",
      "1666,7": "E-UART-BITTIME",
-     "2.08": "E-UART-UNITS",
-     "2.1": "E-UART-UNITS",
-     "2,083": "E-UART-UNITS",
-     "2": "E-UART-UNITS",
+     "1666.7": "E-UART-BITTIME",
      "2,08": "E-UART-UNITS",
+     "2,083": "E-UART-UNITS",
+     "2,1": "E-UART-UNITS",
+     "2": "E-UART-UNITS",
      "2.083": "E-UART-UNITS",
-     "2,1": "E-UART-UNITS"
+     "2.08": "E-UART-UNITS",
+     "2.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 208,33 мкс ≈ 2083,3 мкс."
@@ -1635,9 +1635,9 @@
      "tol": 0.06
     },
     "errors": {
-     "6666.7": "E-UART-BITTIME",
-     "6666,7": "E-UART-BITTIME",
      "6667": "E-UART-BITTIME",
+     "6666,7": "E-UART-BITTIME",
+     "6666.7": "E-UART-BITTIME",
      "10": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1649,15 +1649,15 @@
      "tol": 0.06
     },
     "errors": {
-     "364,6": "E-UART-BITTIME",
      "365": "E-UART-BITTIME",
      "364.6": "E-UART-BITTIME",
+     "364,6": "E-UART-BITTIME",
      "0,573": "E-UART-UNITS",
      "0.57": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "0,57": "E-UART-UNITS",
      "0,6": "E-UART-UNITS",
      "0.6": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
      "0.573": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1669,14 +1669,14 @@
      "tol": 0.06
     },
     "errors": {
+     "182.3": "E-UART-BITTIME",
      "182,3": "E-UART-BITTIME",
      "182": "E-UART-BITTIME",
-     "182.3": "E-UART-BITTIME",
-     "0.26": "E-UART-UNITS",
      "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0.26": "E-UART-UNITS",
      "0,26": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 26,04 мкс ≈ 260,4 мкс."
@@ -1687,16 +1687,16 @@
      "tol": 0.06
     },
     "errors": {
+     "104.2": "E-UART-BITTIME",
      "104": "E-UART-BITTIME",
      "104,2": "E-UART-BITTIME",
-     "104.2": "E-UART-BITTIME",
-     "0,16": "E-UART-UNITS",
-     "0.16": "E-UART-UNITS",
-     "0.156": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,156": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.16": "E-UART-UNITS",
+     "0.2": "E-UART-UNITS",
+     "0.156": "E-UART-UNITS",
+     "0,16": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 13,02 мкс ≈ 156,2 мкс."
@@ -1707,15 +1707,15 @@
      "tol": 0.06
     },
     "errors": {
-     "1666.7": "E-UART-BITTIME",
      "1667": "E-UART-BITTIME",
      "1666,7": "E-UART-BITTIME",
-     "2,3": "E-UART-UNITS",
+     "1666.7": "E-UART-BITTIME",
+     "2.29": "E-UART-UNITS",
      "2": "E-UART-UNITS",
      "2,29": "E-UART-UNITS",
-     "2.3": "E-UART-UNITS",
-     "2.29": "E-UART-UNITS",
      "2.292": "E-UART-UNITS",
+     "2.3": "E-UART-UNITS",
+     "2,3": "E-UART-UNITS",
      "2,292": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1727,14 +1727,14 @@
      "tol": 0.06
     },
     "errors": {
-     "15,2": "E-UART-BITTIME",
      "15": "E-UART-BITTIME",
+     "15,2": "E-UART-BITTIME",
      "15.2": "E-UART-BITTIME",
-     "0,022": "E-UART-UNITS",
-     "0,02": "E-UART-UNITS",
      "0.02": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0,022": "E-UART-UNITS",
      "0.022": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,02": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 2,17 мкс ≈ 21,7 мкс."
@@ -1746,13 +1746,13 @@
     },
     "errors": {
      "208,3": "E-UART-BITTIME",
-     "208.3": "E-UART-BITTIME",
      "208": "E-UART-BITTIME",
-     "0.26": "E-UART-UNITS",
+     "208.3": "E-UART-BITTIME",
      "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0.26": "E-UART-UNITS",
      "0,26": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 26,04 мкс ≈ 260,4 мкс."
@@ -1764,15 +1764,15 @@
     },
     "errors": {
      "486,1": "E-UART-BITTIME",
-     "486": "E-UART-BITTIME",
      "486.1": "E-UART-BITTIME",
+     "486": "E-UART-BITTIME",
+     "0.76": "E-UART-UNITS",
+     "0.8": "E-UART-UNITS",
      "1": "E-UART-UNITS",
      "0.764": "E-UART-UNITS",
-     "0.8": "E-UART-UNITS",
-     "0,764": "E-UART-UNITS",
      "0,76": "E-UART-UNITS",
-     "0,8": "E-UART-UNITS",
-     "0.76": "E-UART-UNITS"
+     "0,764": "E-UART-UNITS",
+     "0,8": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 69,44 мкс ≈ 763,9 мкс."
@@ -1786,13 +1786,13 @@
      "243.1": "E-UART-BITTIME",
      "243,1": "E-UART-BITTIME",
      "243": "E-UART-BITTIME",
-     "0,4": "E-UART-UNITS",
-     "0.38": "E-UART-UNITS",
-     "0.4": "E-UART-UNITS",
-     "0.382": "E-UART-UNITS",
      "0,38": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0,382": "E-UART-UNITS"
+     "0.382": "E-UART-UNITS",
+     "0.4": "E-UART-UNITS",
+     "0,382": "E-UART-UNITS",
+     "0.38": "E-UART-UNITS",
+     "0,4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 34,72 мкс ≈ 381,9 мкс."
@@ -1806,11 +1806,11 @@
      "69.4": "E-UART-BITTIME",
      "69,4": "E-UART-BITTIME",
      "69": "E-UART-BITTIME",
-     "0,096": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.096": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,096": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 8,68 мкс ≈ 95,5 мкс."
@@ -1833,16 +1833,16 @@
      "tol": 0.06
     },
     "errors": {
-     "6666.7": "E-UART-BITTIME",
-     "6666,7": "E-UART-BITTIME",
      "6667": "E-UART-BITTIME",
-     "9.2": "E-UART-UNITS",
+     "6666,7": "E-UART-BITTIME",
+     "6666.7": "E-UART-BITTIME",
      "9,2": "E-UART-UNITS",
      "9,167": "E-UART-UNITS",
      "9": "E-UART-UNITS",
      "9,17": "E-UART-UNITS",
      "9.17": "E-UART-UNITS",
-     "9.167": "E-UART-UNITS"
+     "9.167": "E-UART-UNITS",
+     "9.2": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 833,33 мкс ≈ 9166,7 мкс."
@@ -1856,13 +1856,13 @@
      "243.1": "E-UART-BITTIME",
      "243,1": "E-UART-BITTIME",
      "243": "E-UART-BITTIME",
-     "0,31": "E-UART-UNITS",
-     "0.312": "E-UART-UNITS",
-     "0.3": "E-UART-UNITS",
      "0.31": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
+     "0,31": "E-UART-UNITS",
+     "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,312": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,3": "E-UART-UNITS",
+     "0.312": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 34,72 мкс ≈ 312,5 мкс."
@@ -1874,11 +1874,11 @@
     },
     "errors": {
      "32": "E-UART-BITTIME",
-     "0,044": "E-UART-UNITS",
-     "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
      "0.044": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0,04": "E-UART-UNITS",
+     "0.04": "E-UART-UNITS",
+     "0,044": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 4 мкс ≈ 44 мкс."
@@ -1890,14 +1890,14 @@
     },
     "errors": {
      "486,1": "E-UART-BITTIME",
-     "486": "E-UART-BITTIME",
      "486.1": "E-UART-BITTIME",
-     "0.625": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
-     "0,62": "E-UART-UNITS",
+     "486": "E-UART-BITTIME",
      "0,6": "E-UART-UNITS",
+     "0,62": "E-UART-UNITS",
      "0,625": "E-UART-UNITS",
      "0.6": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "0.625": "E-UART-UNITS",
      "0.62": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -1909,14 +1909,14 @@
      "tol": 0.06
     },
     "errors": {
-     "8,7": "E-UART-BITTIME",
-     "8.7": "E-UART-BITTIME",
      "9": "E-UART-BITTIME",
-     "0,011": "E-UART-UNITS",
-     "0.01": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
+     "8.7": "E-UART-BITTIME",
+     "8,7": "E-UART-BITTIME",
+     "0.011": "E-UART-UNITS",
      "0,01": "E-UART-UNITS",
-     "0.011": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.01": "E-UART-UNITS",
+     "0,011": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 1,09 мкс ≈ 10,9 мкс."
@@ -1927,16 +1927,16 @@
      "tol": 0.06
     },
     "errors": {
-     "2916,7": "E-UART-BITTIME",
      "2917": "E-UART-BITTIME",
+     "2916,7": "E-UART-BITTIME",
      "2916.7": "E-UART-BITTIME",
-     "4,2": "E-UART-UNITS",
-     "4.17": "E-UART-UNITS",
-     "4": "E-UART-UNITS",
      "4.167": "E-UART-UNITS",
+     "4,17": "E-UART-UNITS",
      "4,167": "E-UART-UNITS",
+     "4,2": "E-UART-UNITS",
      "4.2": "E-UART-UNITS",
-     "4,17": "E-UART-UNITS"
+     "4.17": "E-UART-UNITS",
+     "4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 416,67 мкс ≈ 4166,7 мкс."
@@ -1948,13 +1948,13 @@
     },
     "errors": {
      "30": "E-UART-BITTIME",
-     "30,4": "E-UART-BITTIME",
      "30.4": "E-UART-BITTIME",
+     "30,4": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,039": "E-UART-UNITS",
-     "0.039": "E-UART-UNITS",
-     "0.04": "E-UART-UNITS",
      "0,04": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.04": "E-UART-UNITS",
+     "0.039": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 4,34 мкс ≈ 39,1 мкс."
@@ -1965,16 +1965,16 @@
      "tol": 0.06
     },
     "errors": {
-     "6666.7": "E-UART-BITTIME",
-     "6666,7": "E-UART-BITTIME",
      "6667": "E-UART-BITTIME",
-     "9.2": "E-UART-UNITS",
+     "6666,7": "E-UART-BITTIME",
+     "6666.7": "E-UART-BITTIME",
      "9,2": "E-UART-UNITS",
      "9,167": "E-UART-UNITS",
      "9": "E-UART-UNITS",
      "9,17": "E-UART-UNITS",
      "9.17": "E-UART-UNITS",
-     "9.167": "E-UART-UNITS"
+     "9.167": "E-UART-UNITS",
+     "9.2": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 833,33 мкс ≈ 9166,7 мкс."
@@ -1985,16 +1985,16 @@
      "tol": 0.06
     },
     "errors": {
+     "104.2": "E-UART-BITTIME",
      "104": "E-UART-BITTIME",
      "104,2": "E-UART-BITTIME",
-     "104.2": "E-UART-BITTIME",
-     "0,143": "E-UART-UNITS",
-     "0.143": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.14": "E-UART-UNITS",
-     "0,14": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,143": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS",
+     "0.143": "E-UART-UNITS",
+     "0,14": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 13,02 мкс ≈ 143,2 мкс."
@@ -2017,15 +2017,15 @@
      "tol": 0.06
     },
     "errors": {
-     "417": "E-UART-BITTIME",
      "416,7": "E-UART-BITTIME",
      "416.7": "E-UART-BITTIME",
+     "417": "E-UART-BITTIME",
      "0,573": "E-UART-UNITS",
      "0.57": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "0,57": "E-UART-UNITS",
      "0,6": "E-UART-UNITS",
      "0.6": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
      "0.573": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -2037,14 +2037,14 @@
      "tol": 0.06
     },
     "errors": {
-     "8,7": "E-UART-BITTIME",
-     "8.7": "E-UART-BITTIME",
      "9": "E-UART-BITTIME",
+     "8.7": "E-UART-BITTIME",
+     "8,7": "E-UART-BITTIME",
+     "0,01": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,012": "E-UART-UNITS",
      "0.01": "E-UART-UNITS",
-     "0.012": "E-UART-UNITS",
-     "0,01": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.012": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 1,09 мкс ≈ 11,9 мкс."
@@ -2056,9 +2056,9 @@
     },
     "errors": {
      "28": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,04": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 4 мкс ≈ 40 мкс."
@@ -2070,15 +2070,15 @@
     },
     "errors": {
      "208,3": "E-UART-BITTIME",
-     "208.3": "E-UART-BITTIME",
      "208": "E-UART-BITTIME",
-     "0,31": "E-UART-UNITS",
-     "0.312": "E-UART-UNITS",
-     "0.3": "E-UART-UNITS",
+     "208.3": "E-UART-BITTIME",
      "0.31": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
+     "0,31": "E-UART-UNITS",
+     "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,312": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,3": "E-UART-UNITS",
+     "0.312": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 26,04 мкс ≈ 312,5 мкс."
@@ -2089,16 +2089,16 @@
      "tol": 0.06
     },
     "errors": {
+     "122": "E-UART-BITTIME",
      "121.5": "E-UART-BITTIME",
      "121,5": "E-UART-BITTIME",
-     "122": "E-UART-BITTIME",
-     "0,16": "E-UART-UNITS",
-     "0.16": "E-UART-UNITS",
-     "0.156": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,156": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.16": "E-UART-UNITS",
+     "0.2": "E-UART-UNITS",
+     "0.156": "E-UART-UNITS",
+     "0,16": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 17,36 мкс ≈ 156,2 мкс."
@@ -2109,16 +2109,16 @@
      "tol": 0.06
     },
     "errors": {
-     "2916,7": "E-UART-BITTIME",
      "2917": "E-UART-BITTIME",
+     "2916,7": "E-UART-BITTIME",
      "2916.7": "E-UART-BITTIME",
-     "5": "E-UART-UNITS",
-     "4.583": "E-UART-UNITS",
-     "4,6": "E-UART-UNITS",
-     "4.58": "E-UART-UNITS",
+     "4,583": "E-UART-UNITS",
      "4,58": "E-UART-UNITS",
+     "4.58": "E-UART-UNITS",
+     "5": "E-UART-UNITS",
+     "4,6": "E-UART-UNITS",
      "4.6": "E-UART-UNITS",
-     "4,583": "E-UART-UNITS"
+     "4.583": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 416,67 мкс ≈ 4583,3 мкс."
@@ -2129,14 +2129,14 @@
      "tol": 0.06
     },
     "errors": {
-     "17": "E-UART-BITTIME",
-     "17.4": "E-UART-BITTIME",
      "17,4": "E-UART-BITTIME",
-     "0,02": "E-UART-UNITS",
-     "0,024": "E-UART-UNITS",
-     "0.024": "E-UART-UNITS",
+     "17.4": "E-UART-BITTIME",
+     "17": "E-UART-BITTIME",
      "0.02": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0,02": "E-UART-UNITS",
+     "0.024": "E-UART-UNITS",
+     "0,024": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 2,17 мкс ≈ 23,9 мкс."
@@ -2148,15 +2148,15 @@
     },
     "errors": {
      "208,3": "E-UART-BITTIME",
-     "208.3": "E-UART-BITTIME",
      "208": "E-UART-BITTIME",
-     "0.286": "E-UART-UNITS",
+     "208.3": "E-UART-BITTIME",
      "0.3": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,29": "E-UART-UNITS",
      "0.29": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
      "0,286": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.286": "E-UART-UNITS",
+     "0,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 26,04 мкс ≈ 286,5 мкс."
@@ -2167,15 +2167,15 @@
      "tol": 0.06
     },
     "errors": {
-     "1458": "E-UART-BITTIME",
      "1458,3": "E-UART-BITTIME",
+     "1458": "E-UART-BITTIME",
      "1458.3": "E-UART-BITTIME",
-     "2,3": "E-UART-UNITS",
+     "2.29": "E-UART-UNITS",
      "2": "E-UART-UNITS",
      "2,29": "E-UART-UNITS",
-     "2.3": "E-UART-UNITS",
-     "2.29": "E-UART-UNITS",
      "2.292": "E-UART-UNITS",
+     "2.3": "E-UART-UNITS",
+     "2,3": "E-UART-UNITS",
      "2,292": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -2187,16 +2187,16 @@
      "tol": 0.06
     },
     "errors": {
-     "34.7": "E-UART-BITTIME",
-     "34,7": "E-UART-BITTIME",
      "35": "E-UART-BITTIME",
-     "0.1": "E-UART-UNITS",
+     "34,7": "E-UART-BITTIME",
+     "34.7": "E-UART-BITTIME",
+     "0.052": "E-UART-UNITS",
+     "0,05": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0,052": "E-UART-UNITS",
      "0.05": "E-UART-UNITS",
-     "0.052": "E-UART-UNITS",
-     "0,05": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 4,34 мкс ≈ 52,1 мкс."
@@ -2207,14 +2207,14 @@
      "tol": 0.06
     },
     "errors": {
-     "17": "E-UART-BITTIME",
-     "17.4": "E-UART-BITTIME",
      "17,4": "E-UART-BITTIME",
-     "0,02": "E-UART-UNITS",
-     "0,024": "E-UART-UNITS",
-     "0.024": "E-UART-UNITS",
+     "17.4": "E-UART-BITTIME",
+     "17": "E-UART-BITTIME",
      "0.02": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0,02": "E-UART-UNITS",
+     "0.024": "E-UART-UNITS",
+     "0,024": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 2,17 мкс ≈ 23,9 мкс."
@@ -2226,11 +2226,11 @@
     },
     "errors": {
      "32": "E-UART-BITTIME",
-     "0,044": "E-UART-UNITS",
-     "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
      "0.044": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0,04": "E-UART-UNITS",
+     "0.04": "E-UART-UNITS",
+     "0,044": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 4 мкс ≈ 44 мкс."
@@ -2241,14 +2241,14 @@
      "tol": 0.06
     },
     "errors": {
-     "34.7": "E-UART-BITTIME",
-     "34,7": "E-UART-BITTIME",
      "35": "E-UART-BITTIME",
-     "0.04": "E-UART-UNITS",
-     "0.043": "E-UART-UNITS",
+     "34,7": "E-UART-BITTIME",
+     "34.7": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,04": "E-UART-UNITS",
      "0,043": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.04": "E-UART-UNITS",
+     "0.043": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 4,34 мкс ≈ 43,4 мкс."
@@ -2259,15 +2259,15 @@
      "tol": 0.06
     },
     "errors": {
-     "417": "E-UART-BITTIME",
      "416,7": "E-UART-BITTIME",
      "416.7": "E-UART-BITTIME",
+     "417": "E-UART-BITTIME",
      "0,573": "E-UART-UNITS",
      "0.57": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "0,57": "E-UART-UNITS",
      "0,6": "E-UART-UNITS",
      "0.6": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
      "0.573": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
@@ -2280,15 +2280,15 @@
     },
     "errors": {
      "486,1": "E-UART-BITTIME",
-     "486": "E-UART-BITTIME",
      "486.1": "E-UART-BITTIME",
-     "1": "E-UART-UNITS",
-     "0,69": "E-UART-UNITS",
+     "486": "E-UART-BITTIME",
      "0.69": "E-UART-UNITS",
-     "0,7": "E-UART-UNITS",
-     "0.7": "E-UART-UNITS",
      "0,694": "E-UART-UNITS",
-     "0.694": "E-UART-UNITS"
+     "0.7": "E-UART-UNITS",
+     "0,7": "E-UART-UNITS",
+     "1": "E-UART-UNITS",
+     "0.694": "E-UART-UNITS",
+     "0,69": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 69,44 мкс ≈ 694,4 мкс."
@@ -2299,14 +2299,14 @@
      "tol": 0.06
     },
     "errors": {
-     "15,2": "E-UART-BITTIME",
      "15": "E-UART-BITTIME",
+     "15,2": "E-UART-BITTIME",
      "15.2": "E-UART-BITTIME",
-     "0,02": "E-UART-UNITS",
-     "0,024": "E-UART-UNITS",
-     "0.024": "E-UART-UNITS",
      "0.02": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0,02": "E-UART-UNITS",
+     "0.024": "E-UART-UNITS",
+     "0,024": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 2,17 мкс ≈ 23,9 мкс."
@@ -2318,13 +2318,13 @@
     },
     "errors": {
      "30": "E-UART-BITTIME",
-     "30,4": "E-UART-BITTIME",
      "30.4": "E-UART-BITTIME",
-     "0.04": "E-UART-UNITS",
-     "0.043": "E-UART-UNITS",
+     "30,4": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,04": "E-UART-UNITS",
      "0,043": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.04": "E-UART-UNITS",
+     "0.043": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 4,34 мкс ≈ 43,4 мкс."
@@ -2335,14 +2335,14 @@
      "tol": 0.06
     },
     "errors": {
+     "104.2": "E-UART-BITTIME",
      "104": "E-UART-BITTIME",
      "104,2": "E-UART-BITTIME",
-     "104.2": "E-UART-BITTIME",
-     "0.1": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0,13": "E-UART-UNITS",
      "0.13": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 13,02 мкс ≈ 130,2 мкс."
@@ -2353,16 +2353,16 @@
      "tol": 0.06
     },
     "errors": {
-     "278": "E-UART-BITTIME",
      "277,8": "E-UART-BITTIME",
      "277.8": "E-UART-BITTIME",
+     "278": "E-UART-BITTIME",
      "0.347": "E-UART-UNITS",
      "0.3": "E-UART-UNITS",
-     "0,3": "E-UART-UNITS",
-     "0,347": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,35": "E-UART-UNITS",
-     "0.35": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,347": "E-UART-UNITS",
+     "0,3": "E-UART-UNITS",
+     "0.35": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 34,72 мкс ≈ 347,2 мкс."
@@ -2373,14 +2373,14 @@
      "tol": 0.06
     },
     "errors": {
-     "34.7": "E-UART-BITTIME",
-     "34,7": "E-UART-BITTIME",
      "35": "E-UART-BITTIME",
-     "0.048": "E-UART-UNITS",
-     "0.05": "E-UART-UNITS",
-     "0,048": "E-UART-UNITS",
+     "34,7": "E-UART-BITTIME",
+     "34.7": "E-UART-BITTIME",
      "0,05": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.05": "E-UART-UNITS",
+     "0.048": "E-UART-UNITS",
+     "0,048": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 1 = 11 бит × 4,34 мкс ≈ 47,7 мкс."
@@ -2403,16 +2403,16 @@
      "tol": 0.06
     },
     "errors": {
+     "182.3": "E-UART-BITTIME",
      "182,3": "E-UART-BITTIME",
      "182": "E-UART-BITTIME",
-     "182.3": "E-UART-BITTIME",
      "0.23": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
-     "0.234": "E-UART-UNITS",
      "0,234": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
+     "0.234": "E-UART-UNITS",
      "0,23": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.2": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 26,04 мкс ≈ 234,4 мкс."
@@ -2423,16 +2423,16 @@
      "tol": 0.06
     },
     "errors": {
-     "61": "E-UART-BITTIME",
-     "60.8": "E-UART-BITTIME",
      "60,8": "E-UART-BITTIME",
-     "0.08": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "60.8": "E-UART-BITTIME",
+     "61": "E-UART-BITTIME",
+     "0,08": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0,078": "E-UART-UNITS",
      "0": "E-UART-UNITS",
+     "0.08": "E-UART-UNITS",
      "0.078": "E-UART-UNITS",
-     "0,08": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 8,68 мкс ≈ 78,1 мкс."
@@ -2443,16 +2443,16 @@
      "tol": 0.06
     },
     "errors": {
-     "61": "E-UART-BITTIME",
-     "60.8": "E-UART-BITTIME",
      "60,8": "E-UART-BITTIME",
-     "0,087": "E-UART-UNITS",
-     "0,09": "E-UART-UNITS",
-     "0.09": "E-UART-UNITS",
+     "60.8": "E-UART-BITTIME",
+     "61": "E-UART-BITTIME",
      "0.087": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0.09": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0.1": "E-UART-UNITS",
+     "0,087": "E-UART-UNITS",
+     "0,09": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 8,68 мкс ≈ 86,8 мкс."
@@ -2463,12 +2463,12 @@
      "tol": 0.06
     },
     "errors": {
+     "5833": "E-UART-BITTIME",
      "5833,3": "E-UART-BITTIME",
      "5833.3": "E-UART-BITTIME",
-     "5833": "E-UART-BITTIME",
+     "7,5": "E-UART-UNITS",
      "7.5": "E-UART-UNITS",
-     "8": "E-UART-UNITS",
-     "7,5": "E-UART-UNITS"
+     "8": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 833,33 мкс ≈ 7 500 мкс."
@@ -2479,16 +2479,16 @@
      "tol": 0.06
     },
     "errors": {
+     "104.2": "E-UART-BITTIME",
      "104": "E-UART-BITTIME",
      "104,2": "E-UART-BITTIME",
-     "104.2": "E-UART-BITTIME",
-     "0,143": "E-UART-UNITS",
-     "0.143": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.14": "E-UART-UNITS",
-     "0,14": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,143": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS",
+     "0.143": "E-UART-UNITS",
+     "0,14": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 2 = 11 бит × 13,02 мкс ≈ 143,2 мкс."
@@ -2502,13 +2502,13 @@
      "69.4": "E-UART-BITTIME",
      "69,4": "E-UART-BITTIME",
      "69": "E-UART-BITTIME",
-     "0,087": "E-UART-UNITS",
-     "0,09": "E-UART-UNITS",
-     "0.09": "E-UART-UNITS",
      "0.087": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0.09": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0.1": "E-UART-UNITS",
+     "0,087": "E-UART-UNITS",
+     "0,09": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 8,68 мкс ≈ 86,8 мкс."
@@ -2519,16 +2519,16 @@
      "tol": 0.06
     },
     "errors": {
-     "2916,7": "E-UART-BITTIME",
      "2917": "E-UART-BITTIME",
+     "2916,7": "E-UART-BITTIME",
      "2916.7": "E-UART-BITTIME",
-     "4,2": "E-UART-UNITS",
-     "4.17": "E-UART-UNITS",
-     "4": "E-UART-UNITS",
      "4.167": "E-UART-UNITS",
+     "4,17": "E-UART-UNITS",
      "4,167": "E-UART-UNITS",
+     "4,2": "E-UART-UNITS",
      "4.2": "E-UART-UNITS",
-     "4,17": "E-UART-UNITS"
+     "4.17": "E-UART-UNITS",
+     "4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 416,67 мкс ≈ 4166,7 мкс."
@@ -2539,16 +2539,16 @@
      "tol": 0.06
     },
     "errors": {
+     "5833": "E-UART-BITTIME",
      "5833,3": "E-UART-BITTIME",
      "5833.3": "E-UART-BITTIME",
-     "5833": "E-UART-BITTIME",
-     "8.333": "E-UART-UNITS",
-     "8,3": "E-UART-UNITS",
-     "8,33": "E-UART-UNITS",
-     "8.3": "E-UART-UNITS",
+     "8.33": "E-UART-UNITS",
      "8,333": "E-UART-UNITS",
+     "8.3": "E-UART-UNITS",
      "8": "E-UART-UNITS",
-     "8.33": "E-UART-UNITS"
+     "8.333": "E-UART-UNITS",
+     "8,33": "E-UART-UNITS",
+     "8,3": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 833,33 мкс ≈ 8333,3 мкс."
@@ -2559,16 +2559,16 @@
      "tol": 0.06
     },
     "errors": {
+     "5833": "E-UART-BITTIME",
      "5833,3": "E-UART-BITTIME",
      "5833.3": "E-UART-BITTIME",
-     "5833": "E-UART-BITTIME",
-     "9.2": "E-UART-UNITS",
      "9,2": "E-UART-UNITS",
      "9,167": "E-UART-UNITS",
      "9": "E-UART-UNITS",
      "9,17": "E-UART-UNITS",
      "9.17": "E-UART-UNITS",
-     "9.167": "E-UART-UNITS"
+     "9.167": "E-UART-UNITS",
+     "9.2": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 833,33 мкс ≈ 9166,7 мкс."
@@ -2580,11 +2580,11 @@
     },
     "errors": {
      "32": "E-UART-BITTIME",
-     "0.048": "E-UART-UNITS",
-     "0.05": "E-UART-UNITS",
-     "0,048": "E-UART-UNITS",
      "0,05": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.05": "E-UART-UNITS",
+     "0.048": "E-UART-UNITS",
+     "0,048": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 4 мкс ≈ 48 мкс."
@@ -2595,16 +2595,16 @@
      "tol": 0.06
     },
     "errors": {
-     "417": "E-UART-BITTIME",
      "416,7": "E-UART-BITTIME",
      "416.7": "E-UART-BITTIME",
+     "417": "E-UART-BITTIME",
      "0,5": "E-UART-UNITS",
-     "1": "E-UART-UNITS",
      "0.5": "E-UART-UNITS",
-     "0.521": "E-UART-UNITS",
-     "0,521": "E-UART-UNITS",
+     "0.52": "E-UART-UNITS",
      "0,52": "E-UART-UNITS",
-     "0.52": "E-UART-UNITS"
+     "1": "E-UART-UNITS",
+     "0,521": "E-UART-UNITS",
+     "0.521": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 52,08 мкс ≈ 520,8 мкс."
@@ -2615,14 +2615,14 @@
      "tol": 0.06
     },
     "errors": {
+     "91,1": "E-UART-BITTIME",
      "91.1": "E-UART-BITTIME",
      "91": "E-UART-BITTIME",
-     "91,1": "E-UART-BITTIME",
-     "0.1": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0,13": "E-UART-UNITS",
      "0.13": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 13,02 мкс ≈ 130,2 мкс."
@@ -2633,16 +2633,16 @@
      "tol": 0.06
     },
     "errors": {
-     "278": "E-UART-BITTIME",
      "277,8": "E-UART-BITTIME",
      "277.8": "E-UART-BITTIME",
-     "0.417": "E-UART-UNITS",
-     "0,4": "E-UART-UNITS",
-     "0.42": "E-UART-UNITS",
-     "0,42": "E-UART-UNITS",
-     "0.4": "E-UART-UNITS",
+     "278": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0,417": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.42": "E-UART-UNITS",
+     "0.4": "E-UART-UNITS",
+     "0,42": "E-UART-UNITS",
+     "0.417": "E-UART-UNITS",
+     "0,4": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 1 + 2 = 12 бит × 34,72 мкс ≈ 416,7 мкс."
@@ -2653,16 +2653,16 @@
      "tol": 0.06
     },
     "errors": {
+     "91,1": "E-UART-BITTIME",
      "91.1": "E-UART-BITTIME",
      "91": "E-UART-BITTIME",
-     "91,1": "E-UART-BITTIME",
-     "0,12": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
-     "0": "E-UART-UNITS",
-     "0.12": "E-UART-UNITS",
      "0.117": "E-UART-UNITS",
      "0,117": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,1": "E-UART-UNITS",
+     "0,12": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
+     "0.12": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 1 = 9 бит × 13,02 мкс ≈ 117,2 мкс."
@@ -2673,16 +2673,16 @@
      "tol": 0.06
     },
     "errors": {
+     "91,1": "E-UART-BITTIME",
      "91.1": "E-UART-BITTIME",
      "91": "E-UART-BITTIME",
-     "91,1": "E-UART-BITTIME",
-     "0,143": "E-UART-UNITS",
-     "0.143": "E-UART-UNITS",
-     "0.1": "E-UART-UNITS",
+     "0,1": "E-UART-UNITS",
      "0": "E-UART-UNITS",
      "0.14": "E-UART-UNITS",
-     "0,14": "E-UART-UNITS",
-     "0,1": "E-UART-UNITS"
+     "0,143": "E-UART-UNITS",
+     "0.1": "E-UART-UNITS",
+     "0.143": "E-UART-UNITS",
+     "0,14": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 2 = 11 бит × 13,02 мкс ≈ 143,2 мкс."
@@ -2693,16 +2693,16 @@
      "tol": 0.06
     },
     "errors": {
+     "122": "E-UART-BITTIME",
      "121.5": "E-UART-BITTIME",
      "121,5": "E-UART-BITTIME",
-     "122": "E-UART-BITTIME",
-     "0,174": "E-UART-UNITS",
-     "0,17": "E-UART-UNITS",
-     "0.174": "E-UART-UNITS",
-     "0.2": "E-UART-UNITS",
      "0.17": "E-UART-UNITS",
+     "0,17": "E-UART-UNITS",
+     "0,174": "E-UART-UNITS",
+     "0": "E-UART-UNITS",
      "0,2": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0.2": "E-UART-UNITS",
+     "0.174": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 0 + 2 = 10 бит × 17,36 мкс ≈ 173,6 мкс."
@@ -2713,16 +2713,16 @@
      "tol": 0.06
     },
     "errors": {
-     "1458": "E-UART-BITTIME",
      "1458,3": "E-UART-BITTIME",
+     "1458": "E-UART-BITTIME",
      "1458.3": "E-UART-BITTIME",
-     "2.08": "E-UART-UNITS",
-     "2.1": "E-UART-UNITS",
-     "2,083": "E-UART-UNITS",
-     "2": "E-UART-UNITS",
      "2,08": "E-UART-UNITS",
+     "2,083": "E-UART-UNITS",
+     "2,1": "E-UART-UNITS",
+     "2": "E-UART-UNITS",
      "2.083": "E-UART-UNITS",
-     "2,1": "E-UART-UNITS"
+     "2.08": "E-UART-UNITS",
+     "2.1": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 7 + 1 + 1 = 10 бит × 208,33 мкс ≈ 2083,3 мкс."
@@ -2734,9 +2734,9 @@
     },
     "errors": {
      "32": "E-UART-BITTIME",
+     "0": "E-UART-UNITS",
      "0.04": "E-UART-UNITS",
-     "0,04": "E-UART-UNITS",
-     "0": "E-UART-UNITS"
+     "0,04": "E-UART-UNITS"
     },
     "defaultError": "E-UART-BITTIME",
     "okText": "Верно. 1 + 8 + 0 + 1 = 10 бит × 4 мкс ≈ 40 мкс."
@@ -7871,7 +7871,7 @@
      "o4": "E-IO-VIDEO"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a010": {
     "correct": [
@@ -7907,7 +7907,7 @@
      "o4": "E-BOOT-EPS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a013": {
     "correct": [
@@ -7955,7 +7955,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a017": {
     "correct": [
@@ -7991,7 +7991,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a020": {
     "correct": [
@@ -8075,7 +8075,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a027": {
     "correct": [
@@ -8099,7 +8099,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a029": {
     "correct": [
@@ -8123,7 +8123,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a031": {
     "correct": [
@@ -8303,7 +8303,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a046": {
     "correct": [
@@ -8315,7 +8315,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a047": {
     "correct": [
@@ -8411,7 +8411,7 @@
      "o4": "E-IO-VIDEO"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a055": {
     "correct": [
@@ -8423,7 +8423,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a056": {
     "correct": [
@@ -8519,7 +8519,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a064": {
     "correct": [
@@ -8591,7 +8591,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a070": {
     "correct": [
@@ -8651,7 +8651,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a075": {
     "correct": [
@@ -8687,7 +8687,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a078": {
     "correct": [
@@ -8711,7 +8711,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a080": {
     "correct": [
@@ -8771,7 +8771,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a085": {
     "correct": [
@@ -8807,7 +8807,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a088": {
     "correct": [
@@ -8843,7 +8843,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a091": {
     "correct": [
@@ -8951,7 +8951,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a100": {
     "correct": [
@@ -9095,7 +9095,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a112": {
     "correct": [
@@ -9143,7 +9143,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a116": {
     "correct": [
@@ -9263,7 +9263,7 @@
      "o4": "E-IO-VIDEO"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a126": {
     "correct": [
@@ -9275,7 +9275,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a127": {
     "correct": [
@@ -9287,7 +9287,7 @@
      "o4": "E-CONN-PINS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a128": {
     "correct": [
@@ -9359,7 +9359,7 @@
      "o4": "E-BOOT-FP"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a134": {
     "correct": [
@@ -9371,7 +9371,7 @@
      "o4": "E-BOOT-EPS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a135": {
     "correct": [
@@ -9383,7 +9383,7 @@
      "o4": "E-BOOT-EPS"
     },
     "defaultError": "E-CHOICE-WRONG",
-    "okText": "Верно. Это совпадает с лекцией 1.1, п. 14."
+    "okText": "Верно. Это совпадает с лекцией 1.3, п. 23."
    },
    "a136": {
     "correct": [

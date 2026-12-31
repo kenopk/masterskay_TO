@@ -6,14 +6,21 @@ import type { AnswerResult, AttemptView, PayloadWire, Response, WireDevice } fro
 import { announce, btn, h, icon, s } from "../ui/dom.ts";
 import type { Engine, EngineHost } from "./engines.ts";
 import { countHead, outcome } from "./engine12-common.ts";
+import { charsIn, wrapLabel } from "../core/labelfit.ts";
 
 const COLW = [240, 160, 240];
 const GAPX = 150;
 const HEAD = 48, ROW = 34, PADB = 10, GAPY = 26;
+/** правка 31.12: подписи не шире колонки — моноширинный 13 px (≈ 0,6 кегля), отступ от вывода 12, от края рамки 8;
+ *  длинная — в две строки (перенос по словам), что не влезло — «…», полная подпись в title и aria-label */
+const PIN_FONT = 13, PIN_GAP = 12, PIN_PAD = 8, LINE2 = 14;
+const SUB_FONT = 12, NAME_FONT = 16;
+/** средняя колонка: просвет между левой и правой подписью одного ряда */
+const MID_GAP = 24;
 const RES_H = 64;
 const WIRE_COLORS = ["#2a6fdb", "#2e9e44", "#e07b00", "#7b3fb5", "#0f8b8d", "#9c4a1a", "#c2185b"];
 
-type PinPos = { x: number; y: number; dir: number; dev: WireDevice; name: string };
+type PinPos = { x: number; y: number; dir: number; dev: WireDevice; name: string; avail: number };
 type Wire = [string, string];
 
 export class WireEngine implements Engine {
@@ -72,25 +79,26 @@ export class WireEngine implements Engine {
     if (this.compact) return this.layoutCompact();
     const cols: WireDevice[][] = [[], [], []];
     for (const d of this.p.devices) cols[d.col ?? (d.kind === "res" ? 1 : d.kind === "mcu" || d.kind === "conn" ? 0 : 2)]!.push(d);
-    const heights = cols.map((c) => c.reduce((a, d) => a + this.devH(d) + GAPY, -GAPY));
+    const colw = [COLW[0]!, this.midWidth(cols[1]!), COLW[2]!];
+    const heights = cols.map((c, ci) => c.reduce((a, d) => a + this.devH(d, colw[ci]!) + GAPY, -GAPY));
     this.H = Math.max(200, ...heights);
-    const xs = [0, COLW[0]! + GAPX, COLW[0]! + GAPX + COLW[1]! + GAPX];
-    this.W = xs[2]! + COLW[2]!;
+    const xs = [0, colw[0]! + GAPX, colw[0]! + GAPX + colw[1]! + GAPX];
+    this.W = xs[2]! + colw[2]!;
     cols.forEach((c, ci) => {
       let y = ci === 1 ? 0 : (this.H - Math.max(0, heights[ci]!)) / 2;   // резисторы — сверху: меньше перекрывают провода
       for (const d of c) {
-        const hgt = this.devH(d), w = COLW[ci]!, x = xs[ci]!;
+        const w = colw[ci]!, hgt = this.devH(d, w), x = xs[ci]!;
         this.boxes.push({ dev: d, x, y, w, h: hgt });
         if (d.kind === "res") {
-          d.pins.forEach((q, i) => this.pos.set(`${d.id}.${q.id}`, { x: i === 0 ? x : x + w, y: y + hgt / 2 + 6, dir: i === 0 ? -1 : 1, dev: d, name: q.name }));
+          d.pins.forEach((q, i) => this.pos.set(`${d.id}.${q.id}`, { x: i === 0 ? x : x + w, y: y + hgt / 2 + 6, dir: i === 0 ? -1 : 1, dev: d, name: q.name, avail: 0 }));
         } else if (ci === 1) {
           const half = Math.ceil(d.pins.length / 2);
           d.pins.forEach((q, i) => {
             const left = i < half, k = left ? i : i - half;
-            this.pos.set(`${d.id}.${q.id}`, { x: left ? x : x + w, y: y + HEAD + k * ROW + ROW / 2, dir: left ? -1 : 1, dev: d, name: q.name });
+            this.pos.set(`${d.id}.${q.id}`, { x: left ? x : x + w, y: y + this.head(d, w) + k * ROW + ROW / 2, dir: left ? -1 : 1, dev: d, name: q.name, avail: w / 2 - PIN_GAP - MID_GAP / 2 });
           });
         } else {
-          d.pins.forEach((q, i) => this.pos.set(`${d.id}.${q.id}`, { x: ci === 0 ? x + w : x, y: y + HEAD + i * ROW + ROW / 2, dir: ci === 0 ? 1 : -1, dev: d, name: q.name }));
+          d.pins.forEach((q, i) => this.pos.set(`${d.id}.${q.id}`, { x: ci === 0 ? x + w : x, y: y + this.head(d, w) + i * ROW + ROW / 2, dir: ci === 0 ? 1 : -1, dev: d, name: q.name, avail: w - PIN_GAP - PIN_PAD }));
         }
         y += hgt + GAPY;
       }
@@ -102,19 +110,37 @@ export class WireEngine implements Engine {
     const w = 230;
     let y = 0;
     for (const d of devs) {
-      const hgt = HEAD + d.pins.length * ROW + PADB;
+      const top = this.head(d, w), hgt = top + d.pins.length * ROW + PADB;
       this.boxes.push({ dev: d, x: 0, y, w, h: hgt });
-      d.pins.forEach((q, i) => this.pos.set(`${d.id}.${q.id}`, { x: w, y: y + HEAD + i * ROW + ROW / 2, dir: 1, dev: d, name: d.kind === "res" ? `вывод ${q.name}` : q.name }));
+      d.pins.forEach((q, i) => this.pos.set(`${d.id}.${q.id}`, { x: w, y: y + top + i * ROW + ROW / 2, dir: 1, dev: d, name: d.kind === "res" ? `вывод ${q.name}` : q.name, avail: w - PIN_GAP - PIN_PAD }));
       y += hgt + 14;
     }
     this.H = y - 14;
     this.W = w + 170;
   }
-  private devH(d: WireDevice): number {
+  /** правка 31.12: средняя колонка (выводы с двух сторон, подписи делят ширину пополам) расширяется: все подписи в одну строку,
+   *  если колонка выходит не шире 360, иначе — пока каждая не уляжется в две строки без «…» (не уже 160) —
+   *  «гнездо SATA-питания (15-pin)» больше не налезает на соседнюю подпись */
+  private midWidth(mid: WireDevice[]): number {
+    const names = mid.filter((d) => d.kind !== "res").flatMap((d) => d.pins.map((q) => q.name.replace(/\s+/g, " ").trim()));
+    const base = COLW[1]!, max = 360;
+    if (!names.length) return base;
+    const width = (n: number) => Math.ceil(2 * ((n + 0.5) * PIN_FONT * 0.6 + PIN_GAP + MID_GAP / 2));
+    const one = Math.max(...names.map((t) => t.length));
+    if (width(one) <= max) return Math.max(base, width(one));
+    let n = charsIn(base / 2 - PIN_GAP - MID_GAP / 2, PIN_FONT);
+    while (width(n + 1) <= max && names.some((t) => wrapLabel(t, n).cut)) n++;
+    return Math.max(base, width(n));
+  }
+  private devH(d: WireDevice, w: number): number {
     if (d.kind === "res") return RES_H;
     const rows = (d.col ?? 0) === 1 ? Math.ceil(d.pins.length / 2) : d.pins.length;
-    return HEAD + rows * ROW + PADB;
+    return this.head(d, w) + rows * ROW + PADB;
   }
+  /** строки подзаголовка устройства (до двух) — по ширине рамки */
+  private subLines(d: WireDevice, w: number): string[] { return d.sub ? wrapLabel(d.sub, charsIn(w - 12, SUB_FONT, 0.58)).lines : []; }
+  /** шапка рамки: имя + подзаголовок; двухстрочный подзаголовок опускает выводы на строку */
+  private head(d: WireDevice, w: number): number { return HEAD + Math.max(0, this.subLines(d, w).length - 1) * LINE2; }
 
   // ---------- рисование ----------
   private color(w: Wire, i: number): string {
@@ -139,10 +165,14 @@ export class WireEngine implements Engine {
           s("rect", { class: "w12-resbody", x: b.x + b.w * 0.28, y: cy - 11, width: b.w * 0.44, height: 22 }),
           s("text", { class: "w12-resname", x: b.x + b.w / 2, y: cy - 18, "text-anchor": "middle" }, `${d.name} · ${d.value ?? ""}`)));
       } else {
+        const full = d.kind === "res" ? `${d.name} · ${d.value ?? ""}` : d.name;
+        const name = wrapLabel(full, charsIn(b.w - 16, NAME_FONT, 0.62), 1);
+        const sub = d.sub ? wrapLabel(d.sub, charsIn(b.w - 12, SUB_FONT, 0.58)) : null;
         g.push(s("g", { class: `w12-dev w12-${d.kind}` },
           s("rect", { class: "w12-body", x: b.x, y: b.y, width: b.w, height: b.h, rx: 6 }),
-          s("text", { class: "w12-name", x: b.x + b.w / 2, y: b.y + 22, "text-anchor": "middle" }, d.kind === "res" ? `${d.name} · ${d.value ?? ""}` : d.name),
-          d.sub ? s("text", { class: "w12-sub", x: b.x + b.w / 2, y: b.y + 39, "text-anchor": "middle" }, d.sub) : null));
+          s("text", { class: "w12-name", x: b.x + b.w / 2, y: b.y + 22, "text-anchor": "middle" }, name.cut ? s("title", {}, full) : null, name.lines[0]),
+          sub ? s("text", { class: "w12-sub", x: b.x + b.w / 2, y: b.y + 39, "text-anchor": "middle" }, sub.cut ? s("title", {}, d.sub) : null,
+            ...sub.lines.map((l, i) => s("tspan", { x: b.x + b.w / 2, dy: i ? LINE2 : 0 }, l))) : null));
       }
     }
     // провода — под выводами, чтобы выводы оставались кликабельными
@@ -165,11 +195,12 @@ export class WireEngine implements Engine {
     for (const [a, b] of this.wires) { deg.set(a, (deg.get(a) ?? 0) + 1); deg.set(b, (deg.get(b) ?? 0) + 1); }
     for (const [id, q] of this.pos) {
       const inside = q.dev.kind !== "res" || this.compact;
-      const label = inside ? s("text", { class: "w12-pin-t", x: q.x - q.dir * 12, y: q.y + 5, "text-anchor": q.dir > 0 ? "end" : "start" }, q.name) : null;
+      const label = inside ? this.pinLabel(q) : null;
       const n = deg.get(id) ?? 0;
       const pg = s("g", { class: `w12-pin${this.sel === id ? " sel" : ""}${n ? " on" : ""}`, "data-pin": id, tabindex: "0", role: "button",
         "aria-pressed": String(this.sel === id), "aria-label": `${q.dev.name}, вывод ${q.name}${n ? `, проводов: ${n}` : ""}${this.sel === id ? ", выбран" : ""}` },
-        inside ? s("rect", { class: "w12-hitc", x: q.dir > 0 ? q.x - 130 : q.x - 17, y: q.y - ROW / 2 + 1, width: 147, height: ROW - 2 }) : null,   // подпись тоже нажимается
+        inside ? s("rect", { class: "w12-hitc", x: q.dir > 0 ? q.x - q.avail - PIN_GAP : q.x - 17, y: q.y - ROW / 2 + 1, width: q.avail + PIN_GAP + 17, height: ROW - 2 }) : null,   // подпись тоже нажимается
+        s("title", {}, `${q.dev.name}: ${q.name}`),
         s("circle", { class: "w12-hitc", cx: q.x, cy: q.y, r: 17 }),
         s("circle", { class: "w12-dot", cx: q.x, cy: q.y, r: 8 }), label);
       pg.addEventListener("pointerdown", (e) => this.onDown(e as PointerEvent, id));
@@ -178,6 +209,14 @@ export class WireEngine implements Engine {
     }
     this.svg.replaceChildren(...g);
     this.renderSide();
+  }
+  /** подпись вывода в колонке: одна строка или две (перенос по словам), «…» — если и в две не влезла */
+  private pinLabel(q: PinPos): SVGElement {
+    const fit = wrapLabel(q.name, charsIn(q.avail, PIN_FONT));
+    const x = q.x - q.dir * PIN_GAP;
+    const two = fit.lines.length > 1;
+    return s("text", { class: `w12-pin-t${two ? " two" : ""}`, x, y: two ? q.y - 2 : q.y + 5, "text-anchor": q.dir > 0 ? "end" : "start", "data-full": fit.cut ? q.name : null },
+      ...fit.lines.map((l, i) => s("tspan", { x, dy: i ? LINE2 : 0 }, l)));
   }
   private wireName(w: Wire): string {
     const n = (id: string) => { const q = this.pos.get(id); return q ? `${q.dev.name}:${q.name}` : id; };

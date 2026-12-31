@@ -11,6 +11,7 @@ import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, ExamAccepted } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
+import { instanceOf, trackedKv } from "./instance.ts";
 import { samePayload } from "../../web/src/core/shuffle.ts";
 
 let bank: DemoBank;
@@ -21,14 +22,14 @@ before(() => {
   rmSync(out, { recursive: true, force: true });   // раунд C: не оставлять папки в /tmp
 });
 
-const fresh = (seed = false) => new MockApi({ bank, kv: new MemoryKV(), seed });
+const fresh = (seed = false) => new MockApi({ bank, kv: trackedKv(), seed });   // правка 31.12: экземпляр попытки — из хранилища (instance.ts)
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;
 
 function respond(a: AttemptView, ok: boolean) {
   const key = bank.answers[a.task.key]!;
   const t = bank.tasks[a.task.key]!;
-  // экземпляр — по payload (у демо он совпадает с instances[i].payload)
-  const i = t.instances.findIndex((x) => samePayload(x.payload, a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title && (x.sub ?? t.sub) === a.task.sub);
+  // экземпляр — из хранилища демо, иначе по виду (у двух экземпляров вид может совпадать — правка 31.12, tests/web/instance.ts)
+  const i = instanceOf(t, a);
   const inst = t.instances[i]!;
   const pz = Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
   return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : [], pz);

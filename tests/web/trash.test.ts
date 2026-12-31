@@ -11,6 +11,7 @@ import type { DemoBank } from "../../web/src/api/bank.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AttemptView, RunState } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
+import { instanceOf, trackedKv } from "./instance.ts";
 import { samePayload } from "../../web/src/core/shuffle.ts";
 
 let bank: DemoBank;
@@ -20,12 +21,11 @@ before(() => {
   bank = JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8"));
   rmSync(out, { recursive: true, force: true });
 });
-const fresh = (seed = false) => new MockApi({ bank, kv: new MemoryKV(), seed });
+const fresh = (seed = false) => new MockApi({ bank, kv: trackedKv(), seed });   // правка 31.12: экземпляр попытки — из хранилища (instance.ts)
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;
 const reg = (api: MockApi, login: string, group = "52-55") => api.register({ group, last: login.replace(/[^A-Za-z]/g, "") || "Тестов", first: "Тест", middle: null, login, password: "Гайка-Шпиль-7" });
 function inst(a: AttemptView): number {
-  const t = bank.tasks[a.task.key]!;
-  return t.instances.findIndex((x) => samePayload(x.payload, a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title);
+  return instanceOf(bank.tasks[a.task.key]!, a, false);
 }
 function respond(a: AttemptView, ok: boolean) {
   const i = inst(a);

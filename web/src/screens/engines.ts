@@ -4,6 +4,7 @@ import type { AnswerResult, AttemptView, Fact, PayloadChoice, PayloadDiag, Paylo
 import { announce, btn, css, h, icon, s } from "../ui/dom.ts";
 import { PhotoStage, centroid, placeOf } from "../ui/photo.ts";
 import { Brush, brushText } from "../core/brush.ts";
+import { pinMarker } from "../core/labelfit.ts";
 import type { Mark } from "../ui/photo.ts";
 import { OrderEngine, PhotoChoiceEngine, SeriesEngine, UartBuildEngine, readCells, uartSvg } from "./engines-lab.ts";
 import { DataLineEngine } from "./engine-dataline.ts";
@@ -169,7 +170,7 @@ class LabelEngine implements Engine {
   private labelsBox = h("div", { class: "lbl-names", role: "group", "aria-label": "Названия — в списке есть лишние" });
   private verdict: "correct" | "wrong" | null = null;
   private host: EngineHost;
-  /** правка 31.12: «кисть» (core/brush.ts) — только у «подпиши» на номерах (pins) */
+  /** правка 31.12: «кисть» (core/brush.ts) — только у «подпиши» с булавками (pins) */
   private brush = new Brush();
   constructor(host: EngineHost) {
     this.host = host;
@@ -180,7 +181,7 @@ class LabelEngine implements Engine {
         onTap: (x, y) => { const z = this.p.pins ? this.pinAt(x, y, 28) : this.stage!.polyAt(x, y)?.id; if (z) this.tapZone(z); }, onZoom: (z) => host.log("zoom", { zoom: +z.toFixed(2) }) });
       host.work.append(this.stage.el);
       if (this.p.pins) {
-        // «подпиши»: подпись перетаскивается мышью на номер (HTML Drag and Drop); на телефоне — тап по номеру, потом по подписи
+        // «подпиши»: подпись перетаскивается мышью на букву-метку (HTML Drag and Drop); на телефоне — тап по метке, потом по подписи
         const vp = this.stage.viewport;
         vp.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("text/plain")) { e.preventDefault(); vp.classList.add("drop-on"); } });
         vp.addEventListener("dragleave", () => vp.classList.remove("drop-on"));
@@ -190,7 +191,7 @@ class LabelEngine implements Engine {
           const f = this.stage!.fracAt(e.clientX, e.clientY);
           const z = this.pinAt(f.x, f.y, 48);
           if (lid && z && this.p.labels.some((l) => l.id === lid)) { this.sel = z; this.put(lid); }
-          else announce("Отпусти подпись на номер узла");
+          else announce("Отпусти подпись на букву-метку на фото");
         });
       }
       // клавиатура: стрелки влево/вправо — соседняя зона (кодов зон студент не видит); с кистью — Enter/Пробел ставит её на зону
@@ -209,12 +210,14 @@ class LabelEngine implements Engine {
     const side = h("div", { class: "lbl-side" }, h("div", { class: "lbl-head" }, this.count, h("span", { class: "bar", "aria-hidden": "true" }, this.fill)), this.selLine, this.labelsBox,
       btn("Снять подпись с зоны", { kind: "link", onclick: () => { if (this.sel && this.assign[this.sel]) { delete this.assign[this.sel]; this.host.log("assign", { data: { zone: this.sel, label: null } }); this.render(); this.host.changed(); } } }));
     host.controls.append(side);
-    // правка 31.12: у «подпиши» на номерах сначала номер не выбран — нажатая подпись станет кистью; Esc снимает кисть, потом выбор
+    // правка 31.12: у «подпиши» с булавками сначала метка не выбрана — нажатая подпись станет кистью; Esc снимает кисть, потом выбор
     this.sel = this.p.pins ? null : this.p.zones[0]?.id ?? null;
     if (this.p.pins) for (const el of [side, this.stage?.el].filter(Boolean) as HTMLElement[]) el.addEventListener("keydown", (e) => this.onEsc(e as KeyboardEvent));
     this.render();
   }
   private no(id: string) { return this.p.zones.findIndex((z) => z.id === id) + 1; }
+  /** правка 31.12: у «подпиши» метка булавки — буква (A, B, C…), а не номер: порядок зон перемешан, «7» читалось как контакт 7 */
+  private mk(id: string) { return pinMarker(this.no(id) - 1); }
   /** Ближайшая булавка (центр зоны) не дальше r экранных пикселей. */
   private pinAt(x: number, y: number, r: number): string | null {
     const f = this.stage!.fracPerPx(r);
@@ -229,13 +232,13 @@ class LabelEngine implements Engine {
   private text(lid: string) { return this.p.labels.find((l) => l.id === lid)?.text ?? ""; }
   private select(id: string) {
     this.sel = id; this.host.log("select", { data: { zone: id } });
-    announce(`Зона ${this.no(id)} из ${this.p.zones.length}${this.assign[id] ? `: ${this.text(this.assign[id]!)}` : ", не подписана"}`);
+    announce(`${this.p.pins ? `Метка ${this.mk(id)} (${this.no(id)} из ${this.p.zones.length})` : `Зона ${this.no(id)} из ${this.p.zones.length}`}${this.assign[id] ? `: ${this.text(this.assign[id]!)}` : ", не подписана"}`);
     this.render();
   }
-  /** тап по номеру/зоне на фото: с кистью — поставить (по той же подписи — снять); по выбранному номеру — снять выбор */
+  /** тап по метке/зоне на фото: с кистью — поставить (по той же подписи — снять); по выбранной метке — снять выбор */
   private tapZone(id: string) {
     if (this.p.pins && this.brush.id !== null) { this.sel = id; this.paint(id); return; }
-    if (this.p.pins && this.sel === id) { this.sel = null; announce(`Номер ${this.no(id)}: выбор снят`); this.render(); return; }
+    if (this.p.pins && this.sel === id) { this.sel = null; announce(`Метка ${this.mk(id)}: выбор снят`); this.render(); return; }
     this.select(id);
   }
   private paint(id: string) {
@@ -244,16 +247,16 @@ class LabelEngine implements Engine {
     if (b.label) this.assign[id] = b.label; else delete this.assign[id];
     this.verdict = null;
     this.host.log("assign", { data: { zone: id, label: b.label } });
-    announce(b.label ? `Номер ${this.no(id)} — ${this.text(b.label)}` : `С номера ${this.no(id)} подпись снята`);
+    announce(b.label ? `Метка ${this.mk(id)} — ${this.text(b.label)}` : `С метки ${this.mk(id)} подпись снята`);
     this.render();
     this.host.changed();
   }
-  /** нажата подпись: подписать выбранный номер (как раньше) или взять/снять кисть (у «подпиши» на номерах) */
+  /** нажата подпись: подписать выбранную метку (как раньше) или взять/снять кисть (у «подпиши» с булавками) */
   private chipPress(lid: string) {
     if (!this.p.pins) { this.put(lid); return; }
     const a = this.brush.chip(lid, this.sel !== null);
     if (a === "put") { this.put(lid); return; }
-    if (a === "brush_on") { this.sel = null; announce(brushText.on(this.text(lid), "номера на фото")); }
+    if (a === "brush_on") { this.sel = null; announce(brushText.on(this.text(lid), "буквы-метки на фото")); }
     else announce(brushText.off);
     this.host.log("select", { data: { brush: this.brush.id } });
     this.render();
@@ -261,7 +264,7 @@ class LabelEngine implements Engine {
   private onEsc(e: KeyboardEvent) {
     if (e.key !== "Escape") return;
     if (this.brush.escape()) announce(brushText.off);
-    else if (this.sel !== null) { this.sel = null; announce("Номер не выбран"); }
+    else if (this.sel !== null) { this.sel = null; announce("Метка не выбрана"); }
     else return;
     e.preventDefault(); e.stopPropagation();
     this.host.log("select", { data: { brush: null } });
@@ -272,7 +275,7 @@ class LabelEngine implements Engine {
     this.assign[this.sel] = lid;
     this.verdict = null;
     this.host.log("assign", { data: { zone: this.sel, label: lid } });
-    announce(`Зона ${this.no(this.sel)} — ${this.text(lid)}`);
+    announce(`${this.p.pins ? `Метка ${this.mk(this.sel)}` : `Зона ${this.no(this.sel)}`} — ${this.text(lid)}`);
     const next = this.p.zones.find((z) => !this.assign[z.id]);
     if (next) this.sel = next.id;
     this.render();
@@ -282,9 +285,9 @@ class LabelEngine implements Engine {
     const done = this.p.zones.filter((z) => this.assign[z.id]).length, n = this.p.zones.length;
     this.count.textContent = `Подписано ${done} из ${n}`;
     css(this.fill, { width: `${n ? (100 * done) / n : 0}%` });
-    this.selLine.textContent = this.brush.id !== null ? `${brushText.status(this.text(this.brush.id))} — нажимай номера на фото (Esc — снять кисть)`
-      : this.sel ? `Выбрана зона ${this.no(this.sel)}${this.assign[this.sel] ? `: ${this.text(this.assign[this.sel]!)}` : " — выбери название"}`
-      : this.p.pins ? "Нажми номер на фото или название (название без номера — кисть)" : "Кликни зону на фото";
+    this.selLine.textContent = this.brush.id !== null ? `${brushText.status(this.text(this.brush.id))} — нажимай буквы-метки на фото (Esc — снять кисть)`
+      : this.sel ? `${this.p.pins ? `Выбрана метка ${this.mk(this.sel)}` : `Выбрана зона ${this.no(this.sel)}`}${this.assign[this.sel] ? `: ${this.text(this.assign[this.sel]!)}` : " — выбери название"}`
+      : this.p.pins ? "Нажми букву-метку на фото или название (название без выбранной метки — кисть). Буквы — не номера контактов." : "Кликни зону на фото";
     const used = (lid: string) => Object.values(this.assign).filter((x) => x === lid).length;
     this.stage?.el.classList.toggle("lbl-brushing", this.brush.id !== null);
     const act = typeof document !== "undefined" ? (document.activeElement as Element | null | undefined) : null;
@@ -297,11 +300,11 @@ class LabelEngine implements Engine {
     if (fName != null) (this.labelsBox.querySelector(`[data-id="${fName}"]`) as HTMLElement | null)?.focus({ preventScroll: true });
     if (this.stage) {
       this.stage.polys = this.p.zones.map((z, i) => ({ id: z.id, poly: z.poly, state: this.sel === z.id ? "selected" as const : this.verdict === "correct" ? "correct" as const : "idle" as const,
-        label: this.assign[z.id] ? short(this.text(this.assign[z.id]!), this.p.pins ? 26 : 18) : this.p.pins ? undefined : "?", pin: this.p.pins ? i + 1 : undefined }));
+        label: this.assign[z.id] ? short(this.text(this.assign[z.id]!), this.p.pins ? 26 : 18) : this.p.pins ? undefined : "?", pin: this.p.pins ? pinMarker(i) : undefined }));
       this.stage.draw();
     }
   }
-  instruction(): string { return this.p.pins ? "Перетащи название на номер узла (или нажми номер, потом название). Нажми название без выбранного номера — это кисть: ставь его на все нужные номера. Есть лишние." : "Кликни зону на фото и выбери название. В списке есть лишние."; }
+  instruction(): string { return this.p.pins ? "Перетащи название на букву-метку на фото (или нажми метку, потом название). Нажми название без выбранной метки — это кисть: ставь его на все нужные метки. Буквы A, B, C… — только метки, не номера контактов. Есть лишние." : "Кликни зону на фото и выбери название. В списке есть лишние."; }
   response(): Response | null { return Object.keys(this.assign).length ? { assign: { ...this.assign } } : null; }
   reset() { this.assign = {}; this.verdict = null; this.brush.escape(); this.sel = this.p.pins ? null : this.p.zones[0]?.id ?? null; this.render(); this.host.changed(); }
   restore(resp: Response) {

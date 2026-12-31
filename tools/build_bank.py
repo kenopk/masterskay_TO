@@ -1060,7 +1060,7 @@ class Build:
                                "height": ph["height"], "caption": ph["caption"], "credit": ph["credit"]}
                          for pid, ph in self.photos.items() if pid in self.used_photos}
         zones = {pid: [{k: z[k] for k in ("id", "name", "poly", "background") if k in z}
-                       for z in self.photos[pid].get("zones", [])] for pid in self.used_photos}
+                       for z in self.photos[pid].get("zones", [])] for pid in sorted(self.used_photos)}   # порядок не зависит от PYTHONHASHSEED
         return {
             "public": {"bankVersion": bank.get("bankVersion", "?"),
                        "builtAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

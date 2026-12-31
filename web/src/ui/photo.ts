@@ -12,8 +12,8 @@ import { creditLine } from "./poster.ts";
 
 /** verdict info — нейтральная отметка (стенд: «Здесь ошибки нет»); tag — свой ярлык вместо «N · верно»; noNum — без номера */
 export type Mark = { x: number; y: number; verdict?: "hit" | "miss" | "info"; zoneName?: string; tag?: string; noNum?: boolean };
-/** pin — «подпиши»: булавка с номером в центре зоны вместо обводки */
-export type Poly = { id: string; poly: [number, number][]; state: "idle" | "selected" | "assigned" | "target" | "wrong" | "correct"; label?: string; dashed?: boolean; pin?: number };
+/** pin — «подпиши»: булавка с меткой (буква A, B, C… — core/labelfit.ts pinMarker, не номер контакта) в центре зоны вместо обводки */
+export type Poly = { id: string; poly: [number, number][]; state: "idle" | "selected" | "assigned" | "target" | "wrong" | "correct"; label?: string; dashed?: boolean; pin?: string };
 export type Pt = { id: string; x: number; y: number; label: string; state: "idle" | "done" | "bad" };
 export type StageOpts = {
   photo: PhotoView; caption?: string; title?: string;
@@ -279,12 +279,12 @@ export class PhotoStage {
     }
     for (const p of this.polys) {
       const cls = { idle: "c-zone", selected: "c-selected", assigned: "c-zone", target: "c-correct", wrong: "c-wrong", correct: "c-correct" }[p.state];
-      if (p.pin != null) {   // «подпиши»: булавка с номером, подпись справа
+      if (p.pin != null) {   // «подпиши»: булавка с буквой-меткой, подпись справа
         const c = centroid(p.poly);
         const cx = c[0] * W, cy = c[1] * H, r = 13 * k;
         g.push(s("circle", { class: `ov-pin ${cls}`, cx, cy, r }));
         g.push(...this.sandwich((cc, w) => s("circle", { class: cc, cx, cy, r, fill: "none", "stroke-width": w }), cls, k));
-        g.push(s("text", { class: "ov-num", x: cx, y: cy + 5 * k, "font-size": 14 * k, "text-anchor": "middle" }, String(p.pin)));
+        g.push(s("text", { class: "ov-num ov-letter", x: cx, y: cy + 5 * k, "font-size": (p.pin.length > 1 ? 11 : 14) * k, "text-anchor": "middle" }, p.pin));
         if (p.label) g.push(this.tag(cx + r + 6 * k, cy, p.label, k, cls, "right"));
         continue;
       }

@@ -13,6 +13,7 @@ import { legacyBank } from "./legacy.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, ChapterDetail, Response, TaskBundle, WorkOrderCard } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
+import { instanceOf, trackedKv } from "./instance.ts";
 import { choosePhoto } from "../../web/src/core/photos.ts";
 import { addDays, fmtMsk, fmtMskAt, mskTomorrowAt, parseMsk } from "../../web/src/core/msk.ts";
 import { samePayload } from "../../web/src/core/shuffle.ts";
@@ -31,7 +32,7 @@ const bundle = (x: unknown) => { assert.ok(x && typeof x === "object" && "attemp
 function respond(a: AttemptView, ok: boolean) {
   const key = bank.answers[a.task.key]!;
   const t = bank.tasks[a.task.key]!;
-  const i = t.instances.findIndex((x) => samePayload(x.payload, a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title && (x.sub ?? t.sub) === a.task.sub);
+  const i = instanceOf(t, a);   // правка 31.12: из хранилища демо (tests/web/instance.ts)
   const inst = t.instances[i]!;
   const pz = Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
   return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : [], pz);
@@ -109,7 +110,7 @@ test("§14.1–14.2 «Пройти заново»: ни одного повто�
     wos.forEach((w, i) => { w.tasks = savedTasks[i]!; });
   });
   let now = new Date("2026-12-23T09:00:00Z");
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
+  const api = new MockApi({ bank, kv: trackedKv(), seed: true, now: () => now });
   await api.register({ group: "52-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   const seenAll: string[] = [];
   // наряд 1.3: пять заданий на фото (общие базы mb/socket) — 4 прохождения без единого повтора
@@ -172,7 +173,7 @@ test("§14.1–14.2 «Пройти заново»: ни одного повто�
 
 test("§14.3 расписание: откроется/закрыт, 403 closed, прогресс сохраняется, «для всех групп» и групповое", async () => {
   let now = new Date("2026-12-23T09:00:00Z");
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
+  const api = new MockApi({ bank, kv: trackedKv(), seed: true, now: () => now });
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   const g = (await api.tGroups()).groups.find((x) => x.name === "52-55")!;
   const opensAt = parseMsk("25.12.2026 09:00")!;
@@ -223,7 +224,7 @@ test("§14.3 расписание: откроется/закрыт, 403 closed, 
 
 test("§14.3 аттестация: закрыта — не войти; закрыли во время сдачи — сдаётся сама с имеющимися ответами", async () => {
   let now = new Date("2026-12-23T09:00:00Z");
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
+  const api = new MockApi({ bank, kv: trackedKv(), seed: true, now: () => now });
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   const g = (await api.tGroups()).groups.find((x) => x.name === "52-55")!;
   await api.tSetSchedule(g.id, "ch1", [{ kind: "exam", target: "ch1", state: "closed" }]);
@@ -259,7 +260,7 @@ test("§14.3 аттестация: закрыта — не войти; закр�
 
 test("§14.3 демо-сид: у 53-55 наряды 1.5–1.8 откроются по одному в 2 дня с завтрашнего дня 9:00 МСК", async () => {
   const now = new Date("2026-12-23T12:00:00Z");
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
+  const api = new MockApi({ bank, kv: trackedKv(), seed: true, now: () => now });
   await api.login(DEMO_STUDENT.login, DEMO_STUDENT.password);
   const ch = (await api.chapter("ch1")).chapter;
   const exp = ["2026-12-24T06:00:00Z", "2026-12-26T06:00:00Z", "2026-12-28T06:00:00Z", "2026-12-30T06:00:00Z"];

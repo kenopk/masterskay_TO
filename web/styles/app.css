@@ -1572,7 +1572,7 @@
 }
 @layer screens {
   /* §16 распиновка: разъём из данных (SVG), вид со стороны контактов */
-  .pin-work { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: auto; }
+  .pin-work { flex: 1; min-height: 0; display: flex; align-items: center; align-items: safe center; justify-content: center; overflow: auto; }   /* правка 31.12: safe — высокая схема (провода ATX 24-pin) не обрезается сверху, а прокручивается */
   .pin-figure { margin: 0; width: 100%; display: grid; gap: 8px; justify-items: center; }
   .pin-name { margin: 0; color: #F2F2F4; font-weight: 700; }
   .pin-box { width: 100%; background: #F6F6F8; border: 1px solid var(--border-default); padding: 14px; overflow-x: auto; }

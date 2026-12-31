@@ -13,20 +13,24 @@ import { legacyBank } from "./legacy.ts";
 import { ApiError } from "../../web/src/api/types.ts";
 import type { AnswerResult, AttemptView, Response, SolvedSlot, TaskBundle } from "../../web/src/api/types.ts";
 import { solve } from "../../web/src/core/solve.ts";
+import { instanceOf, trackedKv } from "./instance.ts";
 
 let bank: DemoBank;
 before(() => {
   const out = mkdtempSync(join(tmpdir(), "ksik-bank-"));
-  execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe" });
+  execFileSync("python3", ["-I", "tools/build_bank.py", "--out", out], { cwd: new URL("../..", import.meta.url).pathname, stdio: "pipe", env: { ...process.env, PYTHONHASHSEED: "0" } });
   bank = legacyBank(JSON.parse(readFileSync(join(out, "bank.demo.json"), "utf8")));   // правка 30.12: механика §13 — на живом банке, разложенном в прежние работы (tests/web/legacy.ts)
   rmSync(out, { recursive: true, force: true });   // раунд C: не оставлять папки в /tmp
 });
 
 const isErr = (code: string) => (e: unknown) => e instanceof ApiError && e.code === code;
+// правка 31.12: хранилище текущего MockApi — экземпляр попытки берётся из него (tests/web/instance.ts), а не по совпадению текста:
+// у двух экземпляров одного задания видимое может совпадать (выбор фото случаен) → «верный» ответ проверялся чужим ключом.
+const freshKv = trackedKv;
 function respond(a: AttemptView, ok: boolean) {
   const key = bank.answers[a.task.key]!;
   const t = bank.tasks[a.task.key]!;
-  const i = t.instances.findIndex((x) => samePayload(x.payload, a.payload) && (x.photo ?? null) === (a.photo?.id ?? null) && (x.title ?? t.title) === a.task.title && (x.sub ?? t.sub) === a.task.sub);
+  const i = instanceOf(t, a);
   const inst = t.instances[i]!;
   const pz = Object.fromEntries((inst.photos ?? []).map((p) => [p, bank.zones[p] ?? []]));
   return solve(a.task.engine, a.payload as Record<string, any>, key[i]!, ok, inst.photo ? bank.zones[inst.photo] ?? [] : [], pz);
@@ -34,7 +38,7 @@ function respond(a: AttemptView, ok: boolean) {
 const bundle = (x: unknown) => { assert.ok(x && typeof x === "object" && "attempt" in x, "ожидалось задание"); return x as TaskBundle; };
 
 test("§13.1 наряд: Назад/Вперёд, черновик до проверки, ошибка → тот же номер, решённое закрыто", async () => {
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
+  const api = new MockApi({ bank, kv: freshKv(), seed: false });
   await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
   const { run } = await api.startWorkOrder("wo-1.3");
   assert.ok(run.slots!.every((x) => x.status === "todo"));
@@ -77,7 +81,7 @@ test("§13.1 наряд: Назад/Вперёд, черновик до пров
 });
 
 test("§13.1 аттестация: свободная навигация, ответы — черновики, проверка только при сдаче, после сдачи не изменить", async () => {
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
+  const api = new MockApi({ bank, kv: freshKv(), seed: false });
   await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
   await openExam(api, "52-55");
   const { exam } = await api.attestationJoin("ch1");
@@ -114,7 +118,7 @@ test("§13.1 аттестация: свободная навигация, отв
 
 test("§13.2 лимиты: демо-пример 53-55, по умолчанию и групповое, старт, остаток, после срока, время в кабинете и профиле", async () => {
   let now = new Date("2026-12-23T09:00:00Z");
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
+  const api = new MockApi({ bank, kv: freshKv(), seed: true, now: () => now });
   await api.login(DEMO_TEACHER.login, DEMO_TEACHER.password);
   const { groups } = await api.tGroups();
   const g = groups.find((x) => x.name === "53-55")!;
@@ -160,7 +164,7 @@ test("§13.2 лимиты: демо-пример 53-55, по умолчанию 
 
 test("§13.2 аттестация: по истечении времени сдаётся автоматически с теми ответами, что есть", async () => {
   let now = new Date("2026-12-23T09:00:00Z");
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: true, now: () => now });
+  const api = new MockApi({ bank, kv: freshKv(), seed: true, now: () => now });
   await api.register({ group: "53-55", last: "Новый", first: "Студент", middle: null, login: "novy", password: "Гайка-Шпиль-7" });
   const { exam } = await api.attestationJoin("ch1");   // §26: у 53-55 в демо аттестация открыта
   assert.equal(exam.timer!.limitMin, 20);
@@ -203,7 +207,7 @@ async function closeWo(api: MockApi, woId: string) {
 }
 
 test("«Дальше» после наряда: первый незакрытый по порядку (1.3 закрыт, 1.2 нет → 1.2), затем аттестация", async () => {
-  const api = new MockApi({ bank, kv: new MemoryKV(), seed: false });
+  const api = new MockApi({ bank, kv: freshKv(), seed: false });
   await api.register({ group: "52-55", last: "Иванов", first: "Иван", middle: null, login: "ivanov", password: "Гайка-Шпиль-7" });
   const ws = (ch: ChapterDetail) => ch.sections.flatMap((s) => s.workOrders).filter((w) => w.taskCount > 0);
   // наряды Лаб (order-v3 МЕТОДИСТА) стоят первыми — закрываем их, дальше порядок 1.1 → 1.2 → 1.3

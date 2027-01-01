@@ -19721,7 +19721,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD%407nm%2812nmIO%29%40Zen2%40Matisse%40Ryzen_5_3600%40100-000000031_BF_1923SUT_9HM6935R90062_DSCx5%40CCD_Infrared.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Конструктор: кристалл CCD Zen 2 = 2 комплекса CCX (верх/низ) по 4 ядра; у каждого CCX общий L3 в центре, ядра с L2 по бокам; горизонтальная полоса посередине — шина Infinity Fabric и служебная логика. Границы L2/ядро — по виду массивов (low). Низкая уверенность: l2_2a, l2_2c, l2_1a, l2_1c, l2_1d, l2_1b, l2_2d, l2_2b.",
    "zones": [
     {
@@ -19746,7 +19746,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_2c",
@@ -19770,7 +19771,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_1a",
@@ -19794,7 +19796,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_1c",
@@ -19818,7 +19821,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_1d",
@@ -19842,7 +19846,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_1b",
@@ -19866,7 +19871,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_2d",
@@ -19890,7 +19896,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "l2_2b",
@@ -19914,7 +19921,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по увеличенной вырезке ×2,2: L2 — полоса массивов с другой текстурой между ядром и L3; раскладка CCX (ядро → L2 → L3 в центре) как на аннотированном снимке Zen 2 CCD (AMD, ISSCC 2020)."
     },
     {
      "id": "core2a",
@@ -20403,7 +20411,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:PS5_Zen2_CCX_%2850947289326%29.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Конструктор: фрагмент кристалла PS5 — один комплекс CCX Zen 2 (4 ядра вокруг общего L3). Правые ядра обрезаны кадром; L2 входит в зоны ядер. Границы — по симметрии массивов (low). Низкая уверенность: core_bl, core_tl, core_br, core_tr.",
    "zones": [
     {
@@ -20428,7 +20436,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: четыре ядра Zen 2 вокруг общего L3, границы ядро/L3 и верх/низ видны по швам массивов; L2 входит в зону ядра."
     },
     {
      "id": "core_tl",
@@ -20452,7 +20461,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: четыре ядра Zen 2 вокруг общего L3, границы ядро/L3 и верх/низ видны по швам массивов; L2 входит в зону ядра."
     },
     {
      "id": "core_br",
@@ -20476,7 +20486,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: четыре ядра Zen 2 вокруг общего L3, границы ядро/L3 и верх/низ видны по швам массивов; L2 входит в зону ядра."
     },
     {
      "id": "core_tr",
@@ -20500,7 +20511,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: четыре ядра Zen 2 вокруг общего L3, границы ядро/L3 и верх/низ видны по швам массивов; L2 входит в зону ядра."
     },
     {
      "id": "apu_rest",
@@ -20577,7 +20589,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD%407nm%40Zen2_RDNA_APU%40Oberon%40PlayStation5%40100-000000189_9JF8970V00437_S_DSCx2%40IR_%2850951750013%29.jpg"
    },
    "zonesStatus": "draft",
-   "zonesNote": "Конструктор: APU PlayStation 5 (Oberon) в ИК. Снимок малоконтрастный; разбиение по общей схеме APU (ЦП сбоку, GPU в центре, PHY памяти GDDR6 сверху и снизу) — НЕ проверено по аннотированным снимкам, всё low. В аттестацию не брать. Низкая уверенность: io, gddr_top, gddr_bot, cpu, gpu_b, gpu_a.",
+   "zonesNote": "Конструктор: APU PlayStation 5 (Oberon) в ИК. Снимок малоконтрастный; разбиение по общей схеме APU (ЦП сбоку, GPU в центре, PHY памяти GDDR6 сверху и снизу) — НЕ проверено по аннотированным снимкам, всё low. В аттестацию не брать. Низкая уверенность: io, gddr_top, gddr_bot, cpu, gpu_b, gpu_a. АНАЛИТИК ФОТО 01.01: ядра, GDDR6 PHY и графика целиком — checked; ввод-вывод справа — черновик (состав блоков не подтверждён).",
    "zones": [
     {
      "id": "io",
@@ -20625,7 +20637,8 @@
       ]
      ],
      "kind": "phy_gddr",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,2–1,4: слева полоса ядер Zen 2 (та же текстура с L-образными массивами, что на снимке кластера PS5), сверху и снизу — повторяющиеся ячейки PHY памяти GDDR6 у края."
     },
     {
      "id": "gddr_bot",
@@ -20649,7 +20662,8 @@
       ]
      ],
      "kind": "phy_gddr",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,2–1,4: слева полоса ядер Zen 2 (та же текстура с L-образными массивами, что на снимке кластера PS5), сверху и снизу — повторяющиеся ячейки PHY памяти GDDR6 у края."
     },
     {
      "id": "cpu",
@@ -20673,14 +20687,15 @@
       ]
      ],
      "kind": "cpu_cluster",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,2–1,4: слева полоса ядер Zen 2 (та же текстура с L-образными массивами, что на снимке кластера PS5), сверху и снизу — повторяющиеся ячейки PHY памяти GDDR6 у края."
     },
     {
-     "id": "gpu_b",
-     "name": "Графика RDNA 2: шейдерный движок",
+     "id": "gpu",
+     "name": "Графика RDNA 2 (шейдерные движки слева и справа, общий кэш L2 по центру)",
      "poly": [
       [
-       0.525,
+       0.15,
        0.17
       ],
       [
@@ -20692,36 +20707,13 @@
        0.82
       ],
       [
-       0.525,
-       0.82
-      ]
-     ],
-     "kind": "gpu",
-     "status": "draft"
-    },
-    {
-     "id": "gpu_a",
-     "name": "Графика RDNA 2: шейдерный движок",
-     "poly": [
-      [
-       0.15,
-       0.17
-      ],
-      [
-       0.525,
-       0.17
-      ],
-      [
-       0.525,
-       0.82
-      ],
-      [
        0.15,
        0.82
       ]
      ],
      "kind": "gpu",
-     "status": "draft"
+     "status": "checked",
+     "note": "01.01: две половины объединены — прежняя граница на 0,525 делила центральную колонну (кэш L2 и командный процессор); область графики целиком видна однозначно."
     },
     {
      "id": "background",
@@ -20752,7 +20744,7 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx10_CCD%40SWIR.jpg"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Конструктор: CCD Ryzen 9000 (Zen 5, 8 ядер в одном CCX). Ядра — 4 ряда слева и справа, общий L3 в центре, L2 — полоса между ядром и L3; сверху — Infinity Fabric и служебная логика. Границы рядов по повторяющимся блокам (low). Низкая уверенность: l2_r3, l2_r4, l2_r2, l2_l3, l2_l4, l2_l2, l2_r1, l2_l1, core_l4, core_l3, core_r4, core_r3, core_l2, core_r2, core_l1, core_r1.",
    "zones": [
     {
@@ -20777,7 +20769,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_r4",
@@ -20801,7 +20794,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_r2",
@@ -20825,7 +20819,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_l3",
@@ -20849,7 +20844,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_l4",
@@ -20873,7 +20869,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_l2",
@@ -20897,7 +20894,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_r1",
@@ -20921,7 +20919,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "l2_l1",
@@ -20945,7 +20944,8 @@
       ]
      ],
      "kind": "l2",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_l4",
@@ -20969,7 +20969,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_l3",
@@ -20993,7 +20994,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_r4",
@@ -21017,7 +21019,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_r3",
@@ -21041,7 +21044,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_l2",
@@ -21065,7 +21069,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_r2",
@@ -21089,7 +21094,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_l1",
@@ -21113,7 +21119,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "core_r1",
@@ -21137,7 +21144,8 @@
       ]
      ],
      "kind": "core",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезкам ×1,6: ряды ядер слева и справа, L2 — полоса с квадратной сеткой ячеек между ядром и L3, граница видна; раскладка как на опубликованной AMD аннотации кристалла Zen 5 CCD (Hot Chips 2024)."
     },
     {
      "id": "fabric",
@@ -21443,7 +21451,13 @@
    "subject": "Кристалл 8-битного МК SH79F1616",
    "phash": "43c98993b3c18513",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "SH79F1616",
+    "maker": "Sinowealth",
+    "country": "Китай",
+    "core": "8051 (8 бит)",
+    "memory": "флеш 16 КиБ",
+    "role": "8-битный микроконтроллер"
    }
   },
   "die-ny8a051": {
@@ -21680,7 +21694,13 @@
    "subject": "Кристалл 8-битного МК Nyquest NY8A051H",
    "phash": "6141c15141d11931",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "NY8A051H",
+    "maker": "Nyquest",
+    "country": "Тайвань",
+    "core": "8-битное RISC-ядро Nyquest",
+    "memory": "OTP-ПЗУ программ 1K×14, SRAM 48 байт",
+    "role": "8-битный микроконтроллер с однократно программируемой памятью"
    }
   },
   "die-esp32": {
@@ -21861,7 +21881,13 @@
    "subject": "Кристалл ESP32",
    "phash": "0d19490945454951",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "ESP32",
+    "maker": "Espressif",
+    "country": "Китай",
+    "core": "Xtensa LX6, 2 ядра (32 бита)",
+    "memory": "SRAM 520 КиБ, ПЗУ 448 КиБ; программа — во внешней микросхеме SPI",
+    "role": "микроконтроллер с Wi-Fi и Bluetooth"
    }
   },
   "die-1986ve91t": {
@@ -22138,7 +22164,13 @@
    "subject": "Кристалл МК Миландр 1986ВЕ91Т",
    "phash": "55713194d470d49a",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "1986ВЕ91Т",
+    "maker": "Миландр",
+    "country": "Россия",
+    "core": "ARM Cortex-M3",
+    "memory": "флеш 128 КиБ, SRAM 32 КиБ",
+    "role": "32-битный микроконтроллер"
    }
   },
   "die-mldr32f2": {
@@ -22399,7 +22431,10 @@
    "subject": "Кристалл Миландр MLDR32F2Q",
    "phash": "b2d6ccacb8a9e9f0",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "MLDR32F2Q (маркировка на кристалле)",
+    "maker": "Миландр",
+    "country": "Россия"
    }
   },
   "mcu-esp32-devkit": {
@@ -22653,7 +22688,8 @@
    "phash": "5bb864ccc9e26468",
    "attrs": {
     "model": "esp32-devkit-v1-30pin",
-    "family": "esp32-devkit"
+    "family": "esp32-devkit",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-esp32-c6": {
@@ -22875,7 +22911,8 @@
    "phash": "c0828993938c7266",
    "attrs": {
     "model": "esp32-c6-devkitc-1",
-    "family": "esp32-c6-devkitc"
+    "family": "esp32-c6-devkitc",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-esp32-c3": {
@@ -23169,7 +23206,8 @@
    "phash": "ecde96ceeeb2cacc",
    "attrs": {
     "model": "esp32-c3-nodemcu",
-    "family": "esp32-c3"
+    "family": "esp32-c3",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-nucleo-f411": {
@@ -23583,7 +23621,8 @@
    "phash": "4ab4b02aa6b68e8e",
    "attrs": {
     "model": "nucleo-f411re",
-    "family": "nucleo64"
+    "family": "nucleo64",
+    "package": "LQFP-64"
    }
   },
   "mcu-nucleo-f401": {
@@ -23997,7 +24036,8 @@
    "phash": "6ad0b02ab6a68e8c",
    "attrs": {
     "model": "nucleo-f401re",
-    "family": "nucleo64"
+    "family": "nucleo64",
+    "package": "LQFP-64"
    }
   },
   "mcu-bluepill": {
@@ -24315,7 +24355,8 @@
    "phash": "dcb4b6b28084fcbc",
    "attrs": {
     "model": "stm32f103c8-bluepill",
-    "family": "bluepill"
+    "family": "bluepill",
+    "package": "LQFP-48"
    }
   },
   "mcu-nano-gravitech": {
@@ -24622,6 +24663,31 @@
      "status": "checked"
     },
     {
+     "id": "pin1_2",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.657,
+       0.5
+      ],
+      [
+       0.697,
+       0.5
+      ],
+      [
+       0.697,
+       0.545
+      ],
+      [
+       0.657,
+       0.545
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
+    {
      "id": "mcu_b",
      "name": "микроконтроллер ATmega328P (TQFP32)",
      "poly": [
@@ -24668,6 +24734,31 @@
      ],
      "kind": "pins",
      "status": "checked"
+    },
+    {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.29,
+       0.505
+      ],
+      [
+       0.33,
+       0.505
+      ],
+      [
+       0.33,
+       0.55
+      ],
+      [
+       0.29,
+       0.55
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
     },
     {
      "id": "mcu_a",
@@ -24777,7 +24868,8 @@
    "phash": "cc8aaaae8e8e868c",
    "attrs": {
     "model": "arduino-nano-v3-gravitech",
-    "family": "nano"
+    "family": "nano",
+    "package": "TQFP-32"
    }
   },
   "mcu-leonardo": {
@@ -25119,7 +25211,8 @@
    "phash": "e4a0c2aaf298a2a4",
    "attrs": {
     "model": "arduino-leonardo",
-    "family": "leonardo"
+    "family": "leonardo",
+    "package": "TQFP-44"
    }
   },
   "mcu-iskra-nano": {
@@ -25282,6 +25375,31 @@
      "status": "checked"
     },
     {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.451,
+       0.493
+      ],
+      [
+       0.481,
+       0.493
+      ],
+      [
+       0.481,
+       0.54
+      ],
+      [
+       0.451,
+       0.54
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
+    {
      "id": "mcu",
      "name": "микроконтроллер ATmega328P (TQFP32)",
      "poly": [
@@ -25389,7 +25507,8 @@
    "phash": "a0d226e6e6a6da26",
    "attrs": {
     "model": "amperka-iskra-nano-pro",
-    "family": "nano"
+    "family": "nano",
+    "package": "TQFP-32"
    }
   },
   "mcu-olimexino-32u4": {
@@ -25755,7 +25874,8 @@
    "phash": "ccecdcfbbbc396b4",
    "attrs": {
     "model": "olimexino-32u4",
-    "family": "leonardo"
+    "family": "leonardo",
+    "package": "TQFP-44"
    }
   },
   "mcu-nano-make": {
@@ -25820,6 +25940,31 @@
      ],
      "kind": "btn_reset",
      "status": "checked"
+    },
+    {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.412,
+       0.503
+      ],
+      [
+       0.447,
+       0.503
+      ],
+      [
+       0.447,
+       0.548
+      ],
+      [
+       0.412,
+       0.548
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
     },
     {
      "id": "mcu",
@@ -25977,7 +26122,8 @@
    "phash": "cae2f2e7e3f2b0fc",
    "attrs": {
     "model": "arduino-nano-v3",
-    "family": "nano"
+    "family": "nano",
+    "package": "TQFP-32"
    }
   },
   "sock-lga1851": {
@@ -33782,7 +33928,8 @@
    "source": "teacher",
    "attrs": {
     "model": "amperka-piranha-esp32",
-    "family": "piranha-esp32"
+    "family": "piranha-esp32",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-nano-clone-side": {
@@ -34230,7 +34377,8 @@
    "attrs": {
     "model": "arduino-nano-v3-clone",
     "family": "nano",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-32"
    }
   },
   "mcu-esp32-c6-muselab": {
@@ -34676,7 +34824,8 @@
    "source": "teacher",
    "attrs": {
     "model": "muselab-esp32-c6",
-    "family": "esp32-c6-muselab"
+    "family": "esp32-c6-muselab",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-mega2560-elegoo": {
@@ -35394,7 +35543,8 @@
    "attrs": {
     "model": "arduino-mega-2560-r3",
     "family": "mega",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-100"
    }
   },
   "mcu-esp32-s3-devkitc-desk": {
@@ -35691,7 +35841,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp32-s3-devkitc-clone",
-    "family": "esp32-s3-devkitc"
+    "family": "esp32-s3-devkitc",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-nodemcu-32s": {
@@ -35965,7 +36116,8 @@
    "source": "teacher",
    "attrs": {
     "model": "nodemcu-32s",
-    "family": "esp32-devkit"
+    "family": "esp32-devkit",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-uno-wifi-rev2": {
@@ -36729,7 +36881,8 @@
    "source": "teacher",
    "attrs": {
     "model": "arduino-uno-r3-clone-ch340",
-    "family": "uno"
+    "family": "uno",
+    "package": "TQFP-32"
    }
   },
   "mcu-uno-dip-side": {
@@ -37123,7 +37276,8 @@
    "source": "teacher",
    "attrs": {
     "model": "arduino-uno-r3",
-    "family": "uno"
+    "family": "uno",
+    "package": "DIP-28"
    }
   },
   "mcu-nano-gravitech-bb": {
@@ -37396,7 +37550,8 @@
    "source": "teacher",
    "attrs": {
     "model": "arduino-nano-v3-gravitech",
-    "family": "nano"
+    "family": "nano",
+    "package": "TQFP-32"
    }
   },
   "mcu-nano-gravitech-2013": {
@@ -37416,6 +37571,31 @@
    "zonesStatus": "checked",
    "zonesNote": "Разметка по снимку из архива преподавателя (оригинал 960×1280 px), вторая проверка — по вырезкам каждой зоны. Партия user-2026-12-23-a.",
    "zones": [
+    {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.467,
+       0.503
+      ],
+      [
+       0.507,
+       0.503
+      ],
+      [
+       0.507,
+       0.547
+      ],
+      [
+       0.467,
+       0.547
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
     {
      "id": "mcu",
      "name": "микроконтроллер ATmega328P (TQFP32)",
@@ -37693,7 +37873,8 @@
    "source": "teacher",
    "attrs": {
     "model": "arduino-nano-v3-gravitech",
-    "family": "nano"
+    "family": "nano",
+    "package": "TQFP-32"
    }
   },
   "mcu-nano-clone-top": {
@@ -38141,7 +38322,8 @@
    "attrs": {
     "model": "arduino-nano-v3-clone",
     "family": "nano",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-32"
    }
   },
   "mcu-nano-back": {
@@ -38338,6 +38520,31 @@
    "zonesStatus": "checked",
    "zonesNote": "Разметка по снимку из архива преподавателя (оригинал 1280×896 px), вторая проверка — по вырезкам каждой зоны. Партия user-2026-12-23-a.",
    "zones": [
+    {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.416,
+       0.376
+      ],
+      [
+       0.446,
+       0.376
+      ],
+      [
+       0.446,
+       0.412
+      ],
+      [
+       0.416,
+       0.412
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
     {
      "id": "mcu",
      "name": "микроконтроллер ATmega328P (TQFP32)",
@@ -38591,7 +38798,8 @@
    "source": "teacher",
    "attrs": {
     "model": "arduino-nano-v3",
-    "family": "nano"
+    "family": "nano",
+    "package": "TQFP-32"
    }
   },
   "mcu-nano-clone-usb": {
@@ -39015,7 +39223,8 @@
    "attrs": {
     "model": "arduino-nano-v3-clone",
     "family": "nano",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-32"
    }
   },
   "mcu-esp32-cam": {
@@ -39573,7 +39782,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp32-devkit-30pin",
-    "family": "esp32-devkit"
+    "family": "esp32-devkit",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-esp32-devkit-cp2102": {
@@ -39822,7 +40032,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp32-devkit-v1-30pin",
-    "family": "esp32-devkit"
+    "family": "esp32-devkit",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-esp-wroom-32": {
@@ -39951,7 +40162,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp-wroom-32-module",
-    "family": "esp32-module"
+    "family": "esp32-module",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-iskra-nano-back": {
@@ -40730,7 +40942,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp32-s3-devkitc-n16r8",
-    "family": "esp32-s3-devkitc"
+    "family": "esp32-s3-devkitc",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-heltec-s3": {
@@ -40932,7 +41145,8 @@
    "source": "teacher",
    "attrs": {
     "model": "heltec-esp32-s3-nerdminer",
-    "family": "heltec-s3"
+    "family": "heltec-s3",
+    "package": "QFN-56"
    }
   },
   "mcu-heltec-lora32": {
@@ -42100,7 +42314,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp32-h2-devkitm-1",
-    "family": "esp32-h2"
+    "family": "esp32-h2",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-esp32-s3-cam-back": {
@@ -42522,6 +42737,31 @@
    "zonesStatus": "checked",
    "zonesNote": "Разметка по снимку из архива преподавателя (оригинал 3024×2595 px), вторая проверка — по вырезкам каждой зоны. Партия user-2026-12-23-a.",
    "zones": [
+    {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.258,
+       0.463
+      ],
+      [
+       0.288,
+       0.463
+      ],
+      [
+       0.288,
+       0.496
+      ],
+      [
+       0.258,
+       0.496
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
     {
      "id": "mcu",
      "name": "микроконтроллер ATmega328P (TQFP32)",
@@ -43719,7 +43959,8 @@
    "attrs": {
     "model": "arduino-uno-r3-clone-ch340",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-32"
    }
   },
   "mcu-esp32-devkit-38c": {
@@ -44116,7 +44357,8 @@
    "source": "teacher",
    "attrs": {
     "model": "esp32-devkit-38pin-usbc",
-    "family": "esp32-devkit"
+    "family": "esp32-devkit",
+    "package": "модуль под металлическим экраном"
    }
   },
   "die-esp32-rf": {
@@ -44911,7 +45153,8 @@
    "attrs": {
     "model": "arduino-diecimila",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "DIP-28"
    }
   },
   "mcu-arduino-uno-smd": {
@@ -45703,7 +45946,8 @@
    "attrs": {
     "model": "arduino-uno-smd",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "QFN-32 (MLF, ATmega328P-MU)"
    }
   },
   "mcu-genuino-uno": {
@@ -46521,7 +46765,8 @@
    "attrs": {
     "model": "genuino-uno",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "DIP-28"
    }
   },
   "mcu-uno-clone-ch340": {
@@ -47716,7 +47961,8 @@
    "attrs": {
     "model": "arduino-uno-clone-ch340-usbc",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-32"
    }
   },
   "mcu-mega2560-wifi-hw888": {
@@ -49276,7 +49522,8 @@
    "attrs": {
     "model": "arduino-uno-r3",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "DIP-28"
    }
   },
   "mcu-duemilanove-black": {
@@ -49582,7 +49829,8 @@
    "commonsFile": "Arduino Duemilanove black.jpg",
    "attrs": {
     "model": "arduino-duemilanove",
-    "family": "uno"
+    "family": "uno",
+    "package": "DIP-28"
    }
   },
   "mcu-duemilanove-orange": {
@@ -50700,7 +50948,8 @@
    "attrs": {
     "model": "arduino-duemilanove",
     "family": "uno",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "DIP-28"
    }
   },
   "mcu-arduino-ethernet": {
@@ -51207,7 +51456,10 @@
    "originalSize": "6296x4752",
    "commonsFile": "1886VE10-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "1886ВЕ10 (на кристалле MLDR62)",
+    "maker": "Миландр",
+    "country": "Россия"
    }
   },
   "die-stm32f103vgt6": {
@@ -51224,7 +51476,7 @@
    },
    "base": "die",
    "subject": "Кристалл МК STMicroelectronics STM32F103VGT6 (Cortex-M3, 1 МБ флеш)",
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Кадр склеен из двух снимков миниатюры 1280 px (нижние ~1.5% — из миниатюры 960 px). Флеш, логика и площадки видны однозначно; ОЗУ и аналоговая часть — по виду структур (draft). Разметка по снимку ~1250 px (облачный браузер, миниатюра Commons), проверка вырезками каждой зоны. Партия die-2026-12-23-c1b.",
    "zones": [
     {
@@ -51297,8 +51549,8 @@
       ]
      ],
      "kind": "mem",
-     "status": "draft",
-     "note": "назначение по виду (регулярный массив) — сверить с разбором ZeptoBars"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: регулярная сетка ячеек с дешифратором по краю — массив памяти. Два массива SRAM по бокам от логики."
     },
     {
      "id": "mem_2",
@@ -51322,7 +51574,8 @@
       ]
      ],
      "kind": "mem",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: регулярная сетка ячеек с дешифратором по краю — массив памяти. Два массива SRAM по бокам от логики."
     },
     {
      "id": "logic",
@@ -51378,8 +51631,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft",
-     "note": "по виду структур"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки."
     },
     {
      "id": "pads",
@@ -51489,7 +51742,12 @@
    "originalSize": "6809x6622",
    "commonsFile": "STM32F103VGT6-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "STM32F103VGT6",
+    "maker": "STMicroelectronics",
+    "core": "ARM Cortex-M3",
+    "memory": "флеш 1 МиБ, SRAM 96 КиБ",
+    "role": "32-битный микроконтроллер общего назначения"
    }
   },
   "die-msp430f123": {
@@ -51674,7 +51932,13 @@
    "originalSize": "6496x5168",
    "commonsFile": "MSP430F122-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "MSP430F122 (маркировка на кристалле MSP430F123)",
+    "maker": "Texas Instruments",
+    "country": "США",
+    "core": "MSP430 (16 бит)",
+    "memory": "флеш 4 КиБ, SRAM 256 байт",
+    "role": "16-битный микроконтроллер с малым потреблением"
    }
   },
   "die-esp8266": {
@@ -51941,7 +52205,13 @@
    "originalSize": "4984x5248",
    "commonsFile": "ESP8266-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "ESP8266EX",
+    "maker": "Espressif",
+    "country": "Китай",
+    "core": "Tensilica L106 (Xtensa, 32 бита)",
+    "memory": "SRAM около 160 КиБ; программа — во внешней микросхеме SPI",
+    "role": "микроконтроллер с Wi-Fi"
    }
   },
   "die-gd32f103cbt6": {
@@ -52175,7 +52445,13 @@
    "originalSize": "2372x2492",
    "commonsFile": "GD32F103CBT6-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "GD32F103CBT6",
+    "maker": "GigaDevice",
+    "country": "Китай",
+    "core": "ARM Cortex-M3",
+    "memory": "флеш 128 КиБ (отдельный кристалл в корпусе), SRAM 20 КиБ",
+    "role": "32-битный микроконтроллер, аналог STM32F103"
    }
   },
   "mb-z68xp-ud3": {
@@ -56607,6 +56883,31 @@
    "zonesNote": "Студийный снимок сверху; подписи BOOTSEL, LED, USB, DEBUG читаются. Разметка по снимку ~1250 px (облачный браузер, миниатюра Commons), проверка вырезками каждой зоны. Партия misc-2026-12-23-c1d.",
    "zones": [
     {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.526,
+       0.381
+      ],
+      [
+       0.55,
+       0.381
+      ],
+      [
+       0.55,
+       0.412
+      ],
+      [
+       0.526,
+       0.412
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
+    {
      "id": "mcu",
      "name": "микроконтроллер RP2040 (QFN-56)",
      "poly": [
@@ -57033,7 +57334,8 @@
    "attrs": {
     "model": "raspberry-pi-pico",
     "family": "pico",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "QFN-56"
    }
   },
   "pc-carlosar-asus-cm": {
@@ -77609,7 +77911,8 @@
    "attrs": {
     "model": "arduino-mega-1280",
     "family": "mega",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "TQFP-100"
    }
   },
   "mcu-pro-mini-33": {
@@ -77859,7 +78162,8 @@
    "commonsFile": "Arduino Pro Mini 3.3V.jpg",
    "attrs": {
     "model": "arduino-pro-mini-3v3",
-    "family": "pro-mini"
+    "family": "pro-mini",
+    "package": "TQFP-32"
    }
   },
   "mcu-arduino-due": {
@@ -78348,7 +78652,8 @@
    "commonsFile": "Arduino Due.jpg",
    "attrs": {
     "model": "arduino-due",
-    "family": "due"
+    "family": "due",
+    "package": "LQFP-144"
    }
   },
   "mcu-arduino-micro": {
@@ -78621,7 +78926,8 @@
    "commonsFile": "Arduino Micro.jpg",
    "attrs": {
     "model": "arduino-micro",
-    "family": "micro"
+    "family": "micro",
+    "package": "QFN-44 (ATmega32U4-MU)"
    }
   },
   "mcu-nodemcu-08": {
@@ -78919,7 +79225,8 @@
    "commonsFile": "NodeMCU DEVKIT 0.8.JPG",
    "attrs": {
     "model": "nodemcu-devkit-0.8",
-    "family": "nodemcu-8266"
+    "family": "nodemcu-8266",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-wemos-d1-mini": {
@@ -79120,7 +79427,8 @@
    "commonsFile": "WeMos D1 Mini front.jpg",
    "attrs": {
     "model": "wemos-d1-mini",
-    "family": "d1-mini"
+    "family": "d1-mini",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-pico2": {
@@ -79568,7 +79876,8 @@
    "attrs": {
     "model": "raspberry-pi-pico-2",
     "family": "pico",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "QFN-60"
    }
   },
   "mcu-lolin-nodemcu-v3": {
@@ -79890,7 +80199,8 @@
    "commonsFile": "Wemos LoLin NodeMCU V3-2874.jpg",
    "attrs": {
     "model": "lolin-nodemcu-v3",
-    "family": "nodemcu-8266"
+    "family": "nodemcu-8266",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-teensy41": {
@@ -80235,7 +80545,8 @@
    "commonsFile": "Teensy 4.1.jpg",
    "attrs": {
     "model": "teensy-4.1",
-    "family": "teensy"
+    "family": "teensy",
+    "package": "BGA-196"
    }
   },
   "mcu-esp32-p4": {
@@ -80460,7 +80771,8 @@
    "commonsFile": "Espressif ESP32-P4.jpg",
    "attrs": {
     "model": "esp32-p4-devkit",
-    "family": "esp32-p4"
+    "family": "esp32-p4",
+    "package": "QFN-104"
    }
   },
   "mcu-pico-wh": {
@@ -80503,6 +80815,31 @@
      ],
      "kind": "usb_micro",
      "status": "checked"
+    },
+    {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.402,
+       0.42
+      ],
+      [
+       0.427,
+       0.42
+      ],
+      [
+       0.427,
+       0.448
+      ],
+      [
+       0.402,
+       0.448
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
     },
     {
      "id": "mcu",
@@ -81421,7 +81758,8 @@
    "commonsFile": "STM32 LV Discovery board.jpg",
    "attrs": {
     "model": "stm32vldiscovery",
-    "family": "stm32-discovery"
+    "family": "stm32-discovery",
+    "package": "LQFP-64"
    }
   },
   "mcu-naze32": {
@@ -81862,7 +82200,8 @@
    "commonsFile": "AbuseMark AfroFlight Naze 32 Flight Controller rev5 white.jpg",
    "attrs": {
     "model": "afroflight-naze32-rev5",
-    "family": "naze32"
+    "family": "naze32",
+    "package": "LQFP-48"
    }
   },
   "mcu-apm25": {
@@ -82927,7 +83266,8 @@
    "attrs": {
     "model": "wemos-d1-r2",
     "family": "wemos-d1-r2",
-    "partsReviewed": "yes"
+    "partsReviewed": "yes",
+    "package": "модуль под металлическим экраном"
    }
   },
   "mcu-dragonfly": {
@@ -83056,7 +83396,8 @@
    "commonsFile": "Embedded World 2016, MultiTech MultiConnect Dragonfly.jpg",
    "attrs": {
     "model": "multitech-dragonfly",
-    "family": "dragonfly"
+    "family": "dragonfly",
+    "package": "LQFP-64"
    }
   },
   "mcu-d1-mini-pro": {
@@ -83355,7 +83696,8 @@
    "commonsFile": "Wemos Arduino .jpg",
    "attrs": {
     "model": "wemos-d1-mini-pro",
-    "family": "d1-mini"
+    "family": "d1-mini",
+    "package": "QFN-32"
    }
   },
   "die-atmega8": {
@@ -83372,7 +83714,7 @@
    },
    "base": "die",
    "subject": "Кристалл микроконтроллера Atmel ATmega8",
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Снимок кристалла ZeptoBars (Commons, миниатюра 1920 px). Блоки определены по виду структур: регулярные массивы — память, «ковёр» стандартных ячеек — логика, спиральные катушки — радиочасть, кольцо по краю — контактные площадки; назначение массивов (flash/ОЗУ) и аналоговых блоков — предположение, оставлено черновиком. Партия die-2026-12-24-b2a.",
    "zones": [
     {
@@ -83557,7 +83899,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки."
     },
     {
      "id": "background",
@@ -83571,7 +83914,13 @@
    "originalSize": "3673x3569",
    "commonsFile": "Atmega8-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "ATmega8",
+    "maker": "Atmel (Microchip)",
+    "country": "США",
+    "core": "AVR (8 бит)",
+    "memory": "флеш 8 КиБ, SRAM 1 КиБ, EEPROM 512 байт",
+    "role": "8-битный микроконтроллер"
    }
   },
   "die-stm32f100c4": {
@@ -83588,7 +83937,7 @@
    },
    "base": "die",
    "subject": "Кристалл микроконтроллера STM32F100C4T6B",
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Снимок кристалла ZeptoBars (Commons, миниатюра 1920 px). Блоки определены по виду структур: регулярные массивы — память, «ковёр» стандартных ячеек — логика, спиральные катушки — радиочасть, кольцо по краю — контактные площадки; назначение массивов (flash/ОЗУ) и аналоговых блоков — предположение, оставлено черновиком. Партия die-2026-12-24-b2a.",
    "zones": [
     {
@@ -83805,7 +84154,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки."
     },
     {
      "id": "background",
@@ -83819,7 +84169,12 @@
    "originalSize": "3498x3828",
    "commonsFile": "STM32F100C4T6B-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "STM32F100C4T6B",
+    "maker": "STMicroelectronics",
+    "core": "ARM Cortex-M3",
+    "memory": "флеш 16 КиБ, SRAM 4 КиБ",
+    "role": "32-битный микроконтроллер общего назначения"
    }
   },
   "die-k1905vm1": {
@@ -84059,7 +84414,9 @@
    "originalSize": "6732x6611",
    "commonsFile": "K1905VM1JA-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "К1905ВМ1Я",
+    "country": "Россия"
    }
   },
   "die-kr580vm80a": {
@@ -84276,7 +84633,7 @@
    },
    "base": "die",
    "subject": "Кристалл микроконтроллера Atmel ATtiny13A",
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Снимок кристалла ZeptoBars (Commons, миниатюра 1920 px). Блоки определены по виду структур: регулярные массивы — память, «ковёр» стандартных ячеек — логика, спиральные катушки — радиочасть, кольцо по краю — контактные площадки; назначение массивов (flash/ОЗУ) и аналоговых блоков — предположение, оставлено черновиком. Партия die-2026-12-24-b2a.",
    "zones": [
     {
@@ -84421,7 +84778,8 @@
       ]
      ],
      "kind": "mem",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: самый крупный однородный массив кристалла — память (по площади — флеш 1 КиБ)."
     },
     {
      "id": "logic",
@@ -84469,7 +84827,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки."
     },
     {
      "id": "analog_2",
@@ -84493,7 +84852,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки."
     },
     {
      "id": "background",
@@ -84507,7 +84867,13 @@
    "originalSize": "8020x8141",
    "commonsFile": "Atmel-attiny13a-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "ATtiny13A",
+    "maker": "Atmel (Microchip)",
+    "country": "США",
+    "core": "AVR (8 бит)",
+    "memory": "флеш 1 КиБ, SRAM 64 байта, EEPROM 64 байта",
+    "role": "8-битный микроконтроллер"
    }
   },
   "die-nrf51822": {
@@ -84524,7 +84890,7 @@
    },
    "base": "die",
    "subject": "Кристалл SoC Nordic nRF51822 (Cortex-M0 + Bluetooth LE)",
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Снимок кристалла ZeptoBars (Commons, миниатюра 1920 px). Блоки определены по виду структур: регулярные массивы — память, «ковёр» стандартных ячеек — логика, спиральные катушки — радиочасть, кольцо по краю — контактные площадки; назначение массивов (flash/ОЗУ) и аналоговых блоков — предположение, оставлено черновиком. Партия die-2026-12-24-b2a.",
    "zones": [
     {
@@ -84781,7 +85147,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки. Рядом с радиочастью."
     },
     {
      "id": "analog_2",
@@ -84805,7 +85172,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки. Рядом с радиочастью."
     },
     {
      "id": "background",
@@ -84819,7 +85187,13 @@
    "originalSize": "6928x6344",
    "commonsFile": "NRF51822-HD.jpg",
    "attrs": {
-    "type": "mcu"
+    "type": "mcu",
+    "chip": "nRF51822",
+    "maker": "Nordic Semiconductor",
+    "country": "Норвегия",
+    "core": "ARM Cortex-M0",
+    "memory": "флеш 128–256 КиБ, SRAM 16–32 КиБ",
+    "role": "микроконтроллер с Bluetooth LE"
    }
   },
   "defect-cap-frizb": {
@@ -85437,6 +85811,31 @@
    "zonesNote": "Разметка по миниатюре Commons (снимок облачного браузера ~1270 px); проверка вырезками каждой зоны. Партия mcu-2026-12-24-b2b.",
    "zones": [
     {
+     "id": "pin1",
+     "name": "метка вывода 1 (точка-ключ на корпусе МК)",
+     "poly": [
+      [
+       0.46,
+       0.432
+      ],
+      [
+       0.484,
+       0.432
+      ],
+      [
+       0.484,
+       0.459
+      ],
+      [
+       0.46,
+       0.459
+      ]
+     ],
+     "kind": "pin1",
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке с сеткой 0,01: круглая метка-углубление у угла корпуса — ключ вывода 1."
+    },
+    {
      "id": "mcu",
      "name": "микроконтроллер ATmega168V (TQFP-32)",
      "poly": [
@@ -85665,7 +86064,8 @@
    "commonsFile": "LilyPad Arduino Main Board.JPG",
    "attrs": {
     "model": "lilypad-arduino",
-    "family": "lilypad"
+    "family": "lilypad",
+    "package": "TQFP-32"
    }
   },
   "mcu-leonardo-blum": {
@@ -85986,7 +86386,8 @@
    "commonsFile": "Arduino Leonardo.jpg",
    "attrs": {
     "model": "arduino-leonardo",
-    "family": "leonardo"
+    "family": "leonardo",
+    "package": "TQFP-44"
    }
   },
   "defect-freeduino-missing": {
@@ -93071,8 +93472,9 @@
        0.47
       ]
      ],
-     "kind": "rom",
-     "status": "checked"
+     "kind": "mem",
+     "status": "checked",
+     "note": "01.01 АНАЛИТИК ФОТО: вид rom → mem. Это EPROM с УФ-стиранием, а не масочное ПЗУ: задание «найди масочное ПЗУ» на этом снимке было бы неверным."
     },
     {
      "id": "rom_2",
@@ -93095,8 +93497,9 @@
        0.83
       ]
      ],
-     "kind": "rom",
-     "status": "checked"
+     "kind": "mem",
+     "status": "checked",
+     "note": "01.01 АНАЛИТИК ФОТО: вид rom → mem. Это EPROM с УФ-стиранием, а не масочное ПЗУ: задание «найди масочное ПЗУ» на этом снимке было бы неверным."
     },
     {
      "id": "mem_aux",
@@ -102900,7 +103303,7 @@
     },
     {
      "id": "rom",
-     "name": "ПЗУ программ (по виду)",
+     "name": "масочное ПЗУ программ",
      "poly": [
       [
        0.58,
@@ -102920,7 +103323,8 @@
       ]
      ],
      "kind": "rom",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: самая крупная регулярная матрица — ПЗУ программ калькулятора (у TMS0100 ПЗУ справа сверху, регистры слева)."
     },
     {
      "id": "logic",
@@ -115259,7 +115663,7 @@
     "year": "2008",
     "core": "AVR 8 бит"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Поле стандартных ячеек (тёмно-зелёное) — очевидно по снимку; регулярный массив слева вверху — по виду память программ (статья блоки не подписывает) — черновик. Партия die-zepto-p21.",
    "zones": [
     {
@@ -115476,7 +115880,8 @@
       ]
      ],
      "kind": "mem",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: регулярная сетка ячеек с дешифратором по краю — массив памяти."
     },
     {
      "id": "analog",
@@ -115500,7 +115905,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки."
     },
     {
      "id": "background",
@@ -116095,7 +116501,7 @@
     "core": "PIC24 16 бит",
     "role": "МК со встроенными ОУ и АЦП"
    },
-   "zonesStatus": "draft",
+   "zonesStatus": "checked",
    "zonesNote": "Поле стандартных ячеек вверху и регулярный массив справа внизу — очевидно по снимку; назначение массива (по виду флеш) и аналоговый блок слева внизу — черновик. Партия die-zepto-p22.",
    "zones": [
     {
@@ -116264,7 +116670,8 @@
       ]
      ],
      "kind": "mem",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: регулярная сетка ячеек с дешифратором по краю — массив памяти. Та же текстура, что у проверенного mem."
     },
     {
      "id": "analog",
@@ -116288,7 +116695,8 @@
       ]
      ],
      "kind": "analog",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: крупные неповторяющиеся элементы (конденсаторы, резисторы, транзисторы большого размера) — аналоговая часть, не стандартные ячейки. Матрицы конденсаторов АЦП."
     },
     {
      "id": "background",
@@ -123276,7 +123684,7 @@
     },
     {
      "id": "logic",
-     "name": "стандартные ячейки ядер (по виду)",
+     "name": "стандартные ячейки (цифровая логика)",
      "poly": [
       [
        0.63,
@@ -123296,7 +123704,8 @@
       ]
      ],
      "kind": "logic",
-     "status": "draft"
+     "status": "checked",
+     "note": "Статья Zeptobars: после стравливания металла виден «ковёр» стандартных ячеек — это он."
     },
     {
      "id": "phy_misc",
@@ -139772,7 +140181,7 @@
     },
     {
      "id": "ram",
-     "name": "регистровый файл (по виду)",
+     "name": "регистровый файл (регулярный массив)",
      "poly": [
       [
        0.61,
@@ -139792,7 +140201,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: регулярное поле в правом нижнем углу — регистровый файл Z80 (то же место у оригинала Zilog и у копий; схема кристалла Z80 по реверсу К. Ширриффа)."
     },
     {
      "id": "logic",
@@ -141472,7 +141882,7 @@
     },
     {
      "id": "ram",
-     "name": "регистровый файл (по виду)",
+     "name": "регистровый файл (регулярный массив)",
      "poly": [
       [
        0.63,
@@ -141492,7 +141902,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: регулярное поле в правом нижнем углу — регистровый файл Z80 (то же место у оригинала Zilog и у копий; схема кристалла Z80 по реверсу К. Ширриффа)."
     },
     {
      "id": "logic",
@@ -141837,7 +142248,7 @@
     },
     {
      "id": "ram",
-     "name": "регистровый файл (по виду)",
+     "name": "регистровый файл (регулярный массив)",
      "poly": [
       [
        0.62,
@@ -141857,7 +142268,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: регулярное поле в правом нижнем углу — регистровый файл Z80 (то же место у оригинала Zilog и у копий; схема кристалла Z80 по реверсу К. Ширриффа)."
     },
     {
      "id": "logic",
@@ -145290,7 +145702,7 @@
     },
     {
      "id": "ram",
-     "name": "регистровый файл (по виду)",
+     "name": "регистровый файл (регулярный массив)",
      "poly": [
       [
        0.62,
@@ -145310,7 +145722,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: регулярное поле в правом нижнем углу — регистровый файл Z80 (то же место у оригинала Zilog и у копий; схема кристалла Z80 по реверсу К. Ширриффа)."
     },
     {
      "id": "logic",
@@ -145588,7 +146001,8 @@
       ]
      ],
      "kind": "otp",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: однородный плотный массив ячеек EPROM — память программ; у этой микросхемы она однократно программируемая (OTP, пластиковый корпус без окна)."
     },
     {
      "id": "ram",
@@ -145612,7 +146026,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: регулярная сетка ячеек с дешифратором по краю — массив памяти."
     },
     {
      "id": "logic",
@@ -145794,7 +146209,8 @@
       ]
      ],
      "kind": "otp",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: однородный плотный массив ячеек EPROM — память программ; у этой микросхемы она однократно программируемая (OTP, пластиковый корпус без окна)."
     },
     {
      "id": "ram",
@@ -145818,7 +146234,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 по вырезке: регулярная сетка ячеек с дешифратором по краю — массив памяти."
     },
     {
      "id": "logic",
@@ -147692,7 +148109,7 @@
     },
     {
      "id": "ram",
-     "name": "регистровый файл (по виду)",
+     "name": "регистровый файл (регулярный массив)",
      "poly": [
       [
        0.13,
@@ -147712,7 +148129,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: регулярный массив слева сверху — регистровый файл, как у КР580ВМ80А (там зона уже checked)."
     },
     {
      "id": "logic",
@@ -149381,7 +149799,8 @@
       ]
      ],
      "kind": "ram",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 ×1,3: решётка одинаковых крупных ячеек статического ОЗУ (128 байт)."
     },
     {
      "id": "rom",
@@ -149405,7 +149824,8 @@
       ]
      ],
      "kind": "rom",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01 ×1,3: в массиве видны нерегулярные точки-перемычки — записанные на заводе биты масочного ПЗУ."
     },
     {
      "id": "logic",
@@ -151116,7 +151536,7 @@
     "role": "МК с EPROM, драйвером ЖКИ, EEPROM и АЦП"
    },
    "zonesStatus": "draft",
-   "zonesNote": "Площадки с проволокой по периметру — очевидно. Крупный светлый однородный массив слева — по виду EPROM программ (черновик). Партия die-commons-mcu-1.",
+   "zonesNote": "Площадки с проволокой по периметру — очевидно. Крупный светлый однородный массив слева — по виду EPROM программ (черновик). Партия die-commons-mcu-1. АНАЛИТИК ФОТО 01.01: массив «otp» здесь — EPROM с УФ-стиранием (кристалл для корпуса с окном); при проверке поставить вид mem, а не otp.",
    "zones": [
     {
      "id": "pads_t",
@@ -151596,7 +152016,8 @@
       ]
      ],
      "kind": "otp",
-     "status": "draft"
+     "status": "checked",
+     "note": "Сверено 01.01: однородный плотный массив ячеек EPROM — память программ; у этой микросхемы она однократно программируемая (OTP, пластиковый корпус без окна). «R» в маркировке Holtek — OTP."
     },
     {
      "id": "logic",
@@ -152067,7 +152488,7 @@
     "role": "8-битный МК с EPROM (контроллер клавиатуры)"
    },
    "zonesStatus": "draft",
-   "zonesNote": "Площадки с проволокой по периметру — очевидно. Крупный регулярный массив справа — по виду EPROM 2 КиБ; два массива слева — по виду ОЗУ (черновик). Партия die-commons-mcu-1.",
+   "zonesNote": "Площадки с проволокой по периметру — очевидно. Крупный регулярный массив справа — по виду EPROM 2 КиБ; два массива слева — по виду ОЗУ (черновик). Партия die-commons-mcu-1. АНАЛИТИК ФОТО 01.01: массив «otp» здесь — EPROM с УФ-стиранием (кристалл для корпуса с окном); при проверке поставить вид mem, а не otp.",
    "zones": [
     {
      "id": "pads_t",

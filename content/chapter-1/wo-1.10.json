@@ -148,7 +148,10 @@
       "title": "Найди кварцевый резонатор микроконтроллера.",
       "accept": [
        "crystal"
-      ]
+      ],
+      "errors": {
+       "crystal_other": "E-R10-XTAL-OTHER"
+      }
      },
      {
       "id": "icsp",
@@ -200,7 +203,8 @@
       "id": "antenna",
       "title": "Найди антенну Wi-Fi / Bluetooth.",
       "accept": [
-       "antenna"
+       "antenna",
+       "ant_chip"
       ]
      },
      {
@@ -287,7 +291,9 @@
      "led_power": "светодиод питания",
      "stlink_mcu": "программатор ST-LINK",
      "flash": "Flash-память",
-     "sd_slot": "слот microSD"
+     "sd_slot": "слот microSD",
+     "crystal_other": "кварцевый резонатор",
+     "ant_chip": "антенна"
     }
    },
    "lecture": {
@@ -7822,7 +7828,8 @@
       "title": "Найди кварцевый резонатор.",
       "anyOf": [
        "crystal",
-       "crystal_stlink"
+       "crystal_stlink",
+       "crystal_other"
       ],
       "sub": "Металлический овал с частотой на корпусе."
      },
@@ -7903,7 +7910,10 @@
       "title": "Найди кварцевый резонатор микроконтроллера.",
       "accept": [
        "crystal"
-      ]
+      ],
+      "errors": {
+       "crystal_other": "E-R10-XTAL-OTHER"
+      }
      },
      {
       "id": "icsp",
@@ -7940,7 +7950,8 @@
       "id": "antenna",
       "title": "Найди антенну Wi-Fi / Bluetooth.",
       "accept": [
-       "antenna"
+       "antenna",
+       "ant_chip"
       ]
      },
      {
@@ -7987,6 +7998,1928 @@
     ]
    },
    "no": 9
+  },
+  {
+   "id": "p10-f-cape",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: электролитический конденсатор.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-ELCAP",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате электролитический конденсатор.",
+      "anyOf": [
+       "cap_electrolytic"
+      ],
+      "errors": {
+       "cap_ceramic": "E-R10-CAPTYPE",
+       "cap_tantalum": "E-R10-CAPTYPE"
+      },
+      "okText": "Верно. Электролит — алюминиевый «бочонок», полоса у минуса.",
+      "defaultError": "E-R10-ELCAP"
+     }
+    ]
+   },
+   "no": 10
+  },
+  {
+   "id": "p10-f-tr",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: транзистор.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-TR",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате транзистор.",
+      "anyOf": [
+       "transistor"
+      ],
+      "errors": {
+       "ldo": "E-R10-TR-LDO",
+       "ldo_33": "E-R10-TR-LDO",
+       "ldo_5": "E-R10-TR-LDO"
+      },
+      "okText": "Верно. Транзистор SOT-23: три вывода, короткий код на корпусе.",
+      "defaultError": "E-R10-TR"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате электронный ключ в маленьком корпусе с тремя выводами (такие ключи сами перезапускают ESP32 при прошивке).",
+      "anyOf": [
+       "transistor"
+      ],
+      "errors": {
+       "ldo": "E-R10-TR-LDO",
+       "ldo_33": "E-R10-TR-LDO",
+       "ldo_5": "E-R10-TR-LDO"
+      },
+      "okText": "Верно. Транзистор SOT-23: три вывода, короткий код на корпусе.",
+      "defaultError": "E-R10-TR"
+     }
+    ]
+   },
+   "no": 11
+  },
+  {
+   "id": "p10-f-diode",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: диод (не светодиод).",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-DIODE",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате диод (не светодиод).",
+      "anyOf": [
+       "diode"
+      ],
+      "errors": {
+       "cap_tantalum": "E-R10-DIODE-TANT",
+       "leds": "E-R10-DIODE",
+       "led_user": "E-R10-DIODE",
+       "led_power": "E-R10-DIODE",
+       "led_misc": "E-R10-DIODE",
+       "rgb_led": "E-R10-DIODE"
+      },
+      "okText": "Верно. Полоса на корпусе диода — катод.",
+      "defaultError": "E-R10-DIODE"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате деталь, которая пропускает ток только в одну сторону и защищает плату от обратной полярности (не светодиод).",
+      "anyOf": [
+       "diode"
+      ],
+      "errors": {
+       "cap_tantalum": "E-R10-DIODE-TANT",
+       "leds": "E-R10-DIODE",
+       "led_user": "E-R10-DIODE",
+       "led_power": "E-R10-DIODE",
+       "led_misc": "E-R10-DIODE",
+       "rgb_led": "E-R10-DIODE"
+      },
+      "okText": "Верно. Полоса на корпусе диода — катод.",
+      "defaultError": "E-R10-DIODE"
+     }
+    ]
+   },
+   "no": 12
+  },
+  {
+   "id": "p10-what-part",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что это за деталь? Она подсвечена на фото.",
+   "sub": "Подсвеченная деталь обведена на фото. Выбери один ответ.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 3,
+    "defaultError": "E-R10-WHAT",
+    "title": "Что это за деталь? Она подсвечена на фото.",
+    "labels": {
+     "resistor": "резистор",
+     "resistor_tht": "резистор",
+     "resistor_led": "резистор",
+     "res_array": "резисторная сборка",
+     "cap_ceramic": "керамический конденсатор",
+     "cap_electrolytic": "электролитический конденсатор",
+     "cap_tantalum": "танталовый конденсатор",
+     "transistor": "транзистор",
+     "diode": "диод",
+     "inductor": "катушка индуктивности (дроссель)",
+     "fuse": "предохранитель",
+     "crystal": "кварцевый резонатор",
+     "crystal_other": "кварцевый резонатор",
+     "crystal_stlink": "кварцевый резонатор",
+     "resonator": "керамический резонатор",
+     "leds": "светодиод",
+     "led_user": "светодиод",
+     "led_power": "светодиод",
+     "led_misc": "светодиод",
+     "rgb_led": "светодиод",
+     "btn_reset": "кнопка",
+     "btn_boot": "кнопка",
+     "btn_user": "кнопка",
+     "btn_other": "кнопка"
+    }
+   },
+   "no": 13
+  },
+  {
+   "id": "p10-f-ind",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: катушку индуктивности (дроссель).",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-IND",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате катушку индуктивности (дроссель).",
+      "anyOf": [
+       "inductor"
+      ],
+      "errors": {},
+      "okText": "Верно. Дроссель накапливает энергию в импульсном преобразователе.",
+      "defaultError": "E-R10-IND"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате деталь импульсного преобразователя, которая накапливает энергию в магнитном поле.",
+      "anyOf": [
+       "inductor"
+      ],
+      "errors": {},
+      "okText": "Верно. Дроссель накапливает энергию в импульсном преобразователе.",
+      "defaultError": "E-R10-IND"
+     }
+    ]
+   },
+   "no": 14
+  },
+  {
+   "id": "p10-f-xtal",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: резонатор (кварцевый или керамический).",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-XTAL",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате резонатор (кварцевый или керамический).",
+      "anyOf": [
+       "crystal",
+       "crystal_other",
+       "crystal_stlink",
+       "resonator"
+      ],
+      "errors": {
+       "ldo": "E-R10-XTAL",
+       "ldo_33": "E-R10-XTAL",
+       "ldo_5": "E-R10-XTAL",
+       "uart": "E-R10-XTAL",
+       "cap_electrolytic": "E-R10-XTAL"
+      },
+      "okText": "Верно. Резонатор задаёт тактовую частоту: кварц точнее, керамический дешевле.",
+      "defaultError": "E-R10-XTAL"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате деталь, которая задаёт точную тактовую частоту.",
+      "anyOf": [
+       "crystal",
+       "crystal_other",
+       "crystal_stlink",
+       "resonator"
+      ],
+      "errors": {
+       "ldo": "E-R10-XTAL",
+       "ldo_33": "E-R10-XTAL",
+       "ldo_5": "E-R10-XTAL",
+       "uart": "E-R10-XTAL",
+       "cap_electrolytic": "E-R10-XTAL"
+      },
+      "okText": "Верно. Резонатор задаёт тактовую частоту: кварц точнее, керамический дешевле.",
+      "defaultError": "E-R10-XTAL"
+     }
+    ]
+   },
+   "no": 15
+  },
+  {
+   "id": "p10-what-chip",
+   "type": "T21",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Что это за микросхема или разъём? Подсвечено на фото.",
+   "sub": "Подсвеченная деталь обведена на фото. Выбери один ответ.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "whatis": true,
+    "minStatus": "checked",
+    "k": 4,
+    "perPhoto": 3,
+    "defaultError": "E-R10-WHAT",
+    "title": "Что это за микросхема или разъём? Подсвечено на фото.",
+    "labels": {
+     "mcu": "микроконтроллер",
+     "uart": "преобразователь USB–UART",
+     "ldo": "стабилизатор напряжения",
+     "ldo_33": "стабилизатор напряжения",
+     "ldo_5": "стабилизатор напряжения",
+     "flash": "микросхема flash-памяти",
+     "ic_misc": "другая микросхема (логика, ОУ, драйвер)",
+     "eth_phy": "микросхема Ethernet (PHY)",
+     "transistor": "транзистор",
+     "sd_slot": "слот карты памяти microSD",
+     "jst": "разъём JST",
+     "ant_conn": "антенный разъём U.FL",
+     "ant_chip": "керамическая чип-антенна"
+    }
+   },
+   "no": 16
+  },
+  {
+   "id": "p10-f-ldo",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: стабилизатор напряжения.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-LDO",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате стабилизатор напряжения.",
+      "anyOf": [
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ],
+      "errors": {
+       "transistor": "E-R10-TR-LDO",
+       "uart": "E-R10-LDO",
+       "diode": "E-R10-LDO"
+      },
+      "okText": "Верно. Стабилизатор стоит между входом питания и МК.",
+      "defaultError": "E-R10-LDO"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате деталь, которая делает из 5 В стабильные 3,3 В (или из 7–12 В — 5 В).",
+      "anyOf": [
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ],
+      "errors": {
+       "transistor": "E-R10-TR-LDO",
+       "uart": "E-R10-LDO",
+       "diode": "E-R10-LDO"
+      },
+      "okText": "Верно. Стабилизатор стоит между входом питания и МК.",
+      "defaultError": "E-R10-LDO"
+     }
+    ]
+   },
+   "no": 17
+  },
+  {
+   "id": "p10-f-uart",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: преобразователь USB–UART.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-UART",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате преобразователь USB–UART.",
+      "anyOf": [
+       "uart"
+      ],
+      "errors": {
+       "mcu": "E-R10-UART",
+       "flash": "E-R10-UART",
+       "ldo": "E-R10-UART",
+       "ldo_33": "E-R10-UART",
+       "ldo_5": "E-R10-UART"
+      },
+      "okText": "Верно. Мост USB–UART стоит рядом с разъёмом USB.",
+      "defaultError": "E-R10-UART"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате микросхему, через которую компьютер видит плату как COM-порт.",
+      "anyOf": [
+       "uart"
+      ],
+      "errors": {
+       "mcu": "E-R10-UART",
+       "flash": "E-R10-UART",
+       "ldo": "E-R10-UART",
+       "ldo_33": "E-R10-UART",
+       "ldo_5": "E-R10-UART"
+      },
+      "okText": "Верно. Мост USB–UART стоит рядом с разъёмом USB.",
+      "defaultError": "E-R10-UART"
+     }
+    ]
+   },
+   "no": 18
+  },
+  {
+   "id": "p10-f-sd",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: слот карты памяти microSD.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-SD",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате слот карты памяти microSD.",
+      "anyOf": [
+       "sd_slot"
+      ],
+      "errors": {},
+      "okText": "Верно. В слот вдвигают карту microSD, МК работает с ней по SPI или SDIO.",
+      "defaultError": "E-R10-SD"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате место, куда вставляют карту памяти.",
+      "anyOf": [
+       "sd_slot"
+      ],
+      "errors": {},
+      "okText": "Верно. В слот вдвигают карту microSD, МК работает с ней по SPI или SDIO.",
+      "defaultError": "E-R10-SD"
+     }
+    ]
+   },
+   "no": 19
+  },
+  {
+   "id": "p10-n-count",
+   "type": "T11",
+   "engine": "input",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Посчитай детали на плате микроконтроллера.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "defaultError": "E-R10-COUNT",
+    "asks": [
+     {
+      "id": "xtal",
+      "title": "{subject}. Сколько на плате видно резонаторов (кварцевых и керамических)?",
+      "anyOf": [
+       "crystal",
+       "crystal_other",
+       "crystal_stlink",
+       "resonator"
+      ],
+      "sub": "Считай только видимые: кварц под экраном модуля не виден.",
+      "okText": "Верно.",
+      "defaultError": "E-R10-COUNT",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ]
+     },
+     {
+      "id": "tr",
+      "title": "{subject}. Сколько на плате видно транзисторов?",
+      "anyOf": [
+       "transistor"
+      ],
+      "sub": "Транзисторы — маленькие корпуса с тремя выводами, рядом буква Q.",
+      "okText": "Верно.",
+      "defaultError": "E-R10-COUNT",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ]
+     },
+     {
+      "id": "cape",
+      "title": "{subject}. Сколько на плате видно электролитических конденсаторов?",
+      "anyOf": [
+       "cap_electrolytic"
+      ],
+      "sub": "Электролит — алюминиевый «бочонок».",
+      "okText": "Верно.",
+      "defaultError": "E-R10-COUNT",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ]
+     },
+     {
+      "id": "btn",
+      "title": "{subject}. Сколько на плате видно кнопок?",
+      "anyOf": [
+       "btn_reset",
+       "btn_boot",
+       "btn_user",
+       "btn_other"
+      ],
+      "sub": "Считай все кнопки: RESET, BOOT, USER и другие.",
+      "okText": "Верно.",
+      "defaultError": "E-R10-COUNT",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ]
+     }
+    ]
+   },
+   "no": 20
+  },
+  {
+   "id": "p10-f-flash",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: микросхему flash-памяти.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-FLASH",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате микросхему flash-памяти.",
+      "anyOf": [
+       "flash"
+      ],
+      "errors": {
+       "uart": "E-R10-FLASH",
+       "mcu": "E-R10-FLASH",
+       "ic_misc": "E-R10-FLASH"
+      },
+      "okText": "Верно. Внешняя flash хранит программу или журнал данных.",
+      "defaultError": "E-R10-FLASH"
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате микросхему, в которой хранится программа или журнал данных вне микроконтроллера.",
+      "anyOf": [
+       "flash"
+      ],
+      "errors": {
+       "uart": "E-R10-FLASH",
+       "mcu": "E-R10-FLASH",
+       "ic_misc": "E-R10-FLASH"
+      },
+      "okText": "Верно. Внешняя flash хранит программу или журнал данных.",
+      "defaultError": "E-R10-FLASH"
+     }
+    ]
+   },
+   "no": 21
+  },
+  {
+   "id": "p10-f-reset",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: кнопку RESET (сброс).",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-BTN",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате кнопку RESET (сброс).",
+      "anyOf": [
+       "btn_reset"
+      ],
+      "errors": {
+       "btn_boot": "E-R10-BTN",
+       "btn_user": "E-R10-BTN"
+      },
+      "okText": "Верно. RESET (RST, EN) перезапускает программу с начала.",
+      "defaultError": "E-R10-BTN",
+      "notZones": [
+       "btn_other"
+      ]
+     },
+     {
+      "id": "role",
+      "title": "{subject}. Найди на плате кнопку, которая перезапускает программу с начала.",
+      "anyOf": [
+       "btn_reset"
+      ],
+      "errors": {
+       "btn_boot": "E-R10-BTN",
+       "btn_user": "E-R10-BTN"
+      },
+      "okText": "Верно. RESET (RST, EN) перезапускает программу с начала.",
+      "defaultError": "E-R10-BTN",
+      "notZones": [
+       "btn_other"
+      ]
+     }
+    ]
+   },
+   "no": 22
+  },
+  {
+   "id": "p10-q-look",
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Узнай деталь по описанию.",
+   "sub": "Выбери один ответ.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "instances": [
+    {
+     "id": "c01",
+     "title": "Маленький прямоугольник: верх чёрный, торцы светлые, на нём надпись 103. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "керамический конденсатор 10 нФ"
+       },
+       {
+        "id": "o2",
+        "text": "диод"
+       },
+       {
+        "id": "o3",
+        "text": "предохранитель на 10 А"
+       },
+       {
+        "id": "o4",
+        "text": "резистор 10 кОм"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c02",
+     "title": "Бежевая деталь размером с рисовое зерно, без надписи, стоит вплотную к выводу питания МК. Что это скорее всего?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "керамический конденсатор (развязка питания)"
+       },
+       {
+        "id": "o2",
+        "text": "резистор 100 Ом"
+       },
+       {
+        "id": "o3",
+        "text": "кварцевый резонатор"
+       },
+       {
+        "id": "o4",
+        "text": "катушка индуктивности"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c03",
+     "title": "Металлический овальный корпус с надписью 16.000. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "электролитический конденсатор на 16 мкФ"
+       },
+       {
+        "id": "o2",
+        "text": "кварцевый резонатор на 16 МГц"
+       },
+       {
+        "id": "o3",
+        "text": "стабилизатор на 16 В"
+       },
+       {
+        "id": "o4",
+        "text": "предохранитель"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c04",
+     "title": "Корпус с тремя узкими выводами и одним широким, надпись AMS1117-3.3. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "транзистор"
+       },
+       {
+        "id": "o2",
+        "text": "мост USB–UART"
+       },
+       {
+        "id": "o3",
+        "text": "стабилизатор напряжения 3,3 В"
+       },
+       {
+        "id": "o4",
+        "text": "диод"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c05",
+     "title": "Крошечный корпус с тремя выводами и кодом J3Y, рядом на плате Q2. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "стабилизатор напряжения"
+       },
+       {
+        "id": "o2",
+        "text": "кварцевый резонатор"
+       },
+       {
+        "id": "o3",
+        "text": "светодиод"
+       },
+       {
+        "id": "o4",
+        "text": "транзистор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c06",
+     "title": "Серый квадратный корпус с кодом 4R7 стоит у импульсного преобразователя, рядом буква L. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "катушка индуктивности 4,7 мкГн"
+       },
+       {
+        "id": "o2",
+        "text": "резистор 4,7 Ом"
+       },
+       {
+        "id": "o3",
+        "text": "конденсатор 4,7 мкФ"
+       },
+       {
+        "id": "o4",
+        "text": "предохранитель"
+       }
+      ]
+     }
+    }
+   ],
+   "no": 23
+  },
+  {
+   "id": "p10-f-ic",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: микросхему, которая не является микроконтроллером.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-IC",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате микросхему, которая не является микроконтроллером.",
+      "anyOf": [
+       "uart",
+       "flash",
+       "ic_misc",
+       "eth_phy",
+       "psram",
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ],
+      "errors": {
+       "mcu": "E-R10-IC-MCU",
+       "stlink_mcu": "E-R10-IC-MCU",
+       "module": "E-R10-IC-MCU"
+      },
+      "okText": "Верно. Кроме МК на плате есть мост, стабилизатор, память и другие микросхемы.",
+      "defaultError": "E-R10-IC",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ]
+     }
+    ]
+   },
+   "no": 24
+  },
+  {
+   "id": "p10-f-antconn",
+   "type": "T01",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Найди на плате микроконтроллера: антенный разъём U.FL.",
+   "sub": "Приблизь фото: детали мелкие. Отметь одним кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "single",
+    "defaultError": "E-R10-ANTCONN",
+    "asks": [
+     {
+      "id": "name",
+      "title": "{subject}. Найди на плате антенный разъём U.FL.",
+      "anyOf": [
+       "ant_conn"
+      ],
+      "errors": {
+       "antenna": "E-R10-ANTCONN"
+      },
+      "okText": "Верно. К U.FL защёлкивают кабель внешней антенны.",
+      "defaultError": "E-R10-ANTCONN"
+     }
+    ]
+   },
+   "no": 25
+  },
+  {
+   "id": "p10-a-led",
+   "type": "T02",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Отметь на плате микроконтроллера все светодиоды.",
+   "sub": "Приблизь фото. Отметь каждую такую деталь отдельным кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "all",
+    "defaultError": "E-R10-ALL",
+    "asks": [
+     {
+      "id": "all",
+      "title": "{subject}. Отметь на плате все светодиоды.",
+      "anyOf": [
+       "leds",
+       "led_user",
+       "led_power",
+       "led_misc",
+       "rgb_led"
+      ],
+      "minCount": 2,
+      "maxCount": 8,
+      "errors": {
+       "resistor": "E-R10-LED",
+       "cap_ceramic": "E-R10-LED"
+      },
+      "okText": "Верно. Отмечены все светодиоды.",
+      "defaultError": "E-R10-ALL",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ]
+     }
+    ]
+   },
+   "no": 26
+  },
+  {
+   "id": "p10-q-pol",
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Полярность деталей: что обозначает полоса на корпусе?",
+   "sub": "Выбери один ответ.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "instances": [
+    {
+     "id": "c01",
+     "title": "Что обозначает полоса на корпусе SMD-диода?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "анод"
+       },
+       {
+        "id": "o2",
+        "text": "плюс питания"
+       },
+       {
+        "id": "o3",
+        "text": "катод"
+       },
+       {
+        "id": "o4",
+        "text": "номинал"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c02",
+     "title": "Что обозначает полоса на корпусе танталового конденсатора?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "минус"
+       },
+       {
+        "id": "o2",
+        "text": "катод диода"
+       },
+       {
+        "id": "o3",
+        "text": "напряжение"
+       },
+       {
+        "id": "o4",
+        "text": "плюс"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c03",
+     "title": "Что обозначает закрашенная полоса на боку алюминиевого электролитического конденсатора?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "минус"
+       },
+       {
+        "id": "o2",
+        "text": "плюс"
+       },
+       {
+        "id": "o3",
+        "text": "ёмкость"
+       },
+       {
+        "id": "o4",
+        "text": "катод встроенного диода"
+       }
+      ]
+     }
+    }
+   ],
+   "no": 27
+  },
+  {
+   "id": "p10-a-ic",
+   "type": "T02",
+   "engine": "find",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Отметь на плате микроконтроллера все микросхемы, кроме микроконтроллера.",
+   "sub": "Приблизь фото. Отметь каждую такую деталь отдельным кликом, потом нажми «Проверить».",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "pool": {
+    "base": "mcu",
+    "minStatus": "checked",
+    "mode": "all",
+    "defaultError": "E-R10-ALL",
+    "asks": [
+     {
+      "id": "all",
+      "title": "{subject}. Отметь на плате все микросхемы, кроме микроконтроллера.",
+      "anyOf": [
+       "uart",
+       "flash",
+       "ic_misc",
+       "eth_phy",
+       "psram",
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ],
+      "minCount": 2,
+      "maxCount": 8,
+      "errors": {
+       "mcu": "E-R10-IC-MCU"
+      },
+      "okText": "Верно. Отмечены все микросхемы, кроме микроконтроллера.",
+      "defaultError": "E-R10-ALL",
+      "photos": [
+       "mcu-arduino-diecimila",
+       "mcu-arduino-mega-mellis",
+       "mcu-arduino-uno-r3-blue",
+       "mcu-arduino-uno-smd",
+       "mcu-duemilanove-orange",
+       "mcu-esp32-cam",
+       "mcu-esp32-s3-cam-back",
+       "mcu-genuino-uno",
+       "mcu-mega-wifi-robotdyn",
+       "mcu-mega2560-elegoo",
+       "mcu-mega2560-wifi-hw888",
+       "mcu-nano-clone-side",
+       "mcu-nano-clone-top",
+       "mcu-nano-clone-usb",
+       "mcu-pico-wh",
+       "mcu-pico2",
+       "mcu-rpi-pico",
+       "mcu-uno-ch340-hand",
+       "mcu-uno-clone-ch340",
+       "mcu-wemos-d1-r2"
+      ],
+      "notZones": [
+       "stlink_mcu",
+       "module"
+      ]
+     }
+    ]
+   },
+   "no": 28
+  },
+  {
+   "id": "p10-s-pass",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Мелкие детали»: найди по очереди детали на четырёх разных платах.",
+   "sub": "Вопросы идут вперемешку по разным платам. Кликни по детали, потом «Дальше». Проверка — в конце серии.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "series": {
+    "base": "mcu",
+    "photos": 4,
+    "steps": 12,
+    "instances": 100,
+    "minStatus": "checked",
+    "minAsks": 2,
+    "defaultError": "E-R10-SER",
+    "asks": [
+     {
+      "id": "cape",
+      "title": "Найди электролитический конденсатор.",
+      "accept": [
+       "cap_electrolytic"
+      ],
+      "errors": {
+       "cap_ceramic": "E-R10-CAPTYPE"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "tr",
+      "title": "Найди транзистор.",
+      "accept": [
+       "transistor"
+      ],
+      "errors": {
+       "ldo": "E-R10-TR-LDO",
+       "ldo_33": "E-R10-TR-LDO",
+       "ldo_5": "E-R10-TR-LDO"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "diode",
+      "title": "Найди диод (не светодиод).",
+      "accept": [
+       "diode"
+      ],
+      "errors": {
+       "cap_tantalum": "E-R10-DIODE-TANT"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "ind",
+      "title": "Найди катушку индуктивности.",
+      "accept": [
+       "inductor"
+      ],
+      "errors": {},
+      "defaultError": "E-R10-SER"
+     }
+    ]
+   },
+   "no": 29
+  },
+  {
+   "id": "p10-q-des",
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Буква и номер на плате рядом с деталью: что это за деталь?",
+   "sub": "Выбери один ответ.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "instances": [
+    {
+     "id": "c01",
+     "title": "Рядом с деталью на плате написано Y1. Что это за деталь?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "транзистор"
+       },
+       {
+        "id": "o2",
+        "text": "диод"
+       },
+       {
+        "id": "o3",
+        "text": "кварцевый резонатор"
+       },
+       {
+        "id": "o4",
+        "text": "разъём"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c02",
+     "title": "Рядом с деталью написано Q2. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "кварц"
+       },
+       {
+        "id": "o2",
+        "text": "конденсатор"
+       },
+       {
+        "id": "o3",
+        "text": "кнопка"
+       },
+       {
+        "id": "o4",
+        "text": "транзистор"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c03",
+     "title": "Рядом с деталью написано L1. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "катушка индуктивности"
+       },
+       {
+        "id": "o2",
+        "text": "светодиод"
+       },
+       {
+        "id": "o3",
+        "text": "резистор"
+       },
+       {
+        "id": "o4",
+        "text": "предохранитель"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c04",
+     "title": "Рядом с деталью написано F1. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "фильтр-конденсатор"
+       },
+       {
+        "id": "o2",
+        "text": "предохранитель"
+       },
+       {
+        "id": "o3",
+        "text": "flash-память"
+       },
+       {
+        "id": "o4",
+        "text": "кварц"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c05",
+     "title": "Рядом с деталью написано U3. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "разъём USB"
+       },
+       {
+        "id": "o2",
+        "text": "резистор"
+       },
+       {
+        "id": "o3",
+        "text": "микросхема"
+       },
+       {
+        "id": "o4",
+        "text": "кнопка"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c06",
+     "title": "Рядом с деталью написано RN1. Что это?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "реле"
+       },
+       {
+        "id": "o2",
+        "text": "разъём"
+       },
+       {
+        "id": "o3",
+        "text": "катушка"
+       },
+       {
+        "id": "o4",
+        "text": "резисторная сборка"
+       }
+      ]
+     }
+    }
+   ],
+   "no": 30
+  },
+  {
+   "id": "p10-s-chip",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Микросхемы, кварц и кнопки»: найди по очереди на четырёх разных платах.",
+   "sub": "Вопросы идут вперемешку по разным платам. Кликни по детали, потом «Дальше». Проверка — в конце серии.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "series": {
+    "base": "mcu",
+    "photos": 4,
+    "steps": 12,
+    "instances": 100,
+    "minStatus": "checked",
+    "minAsks": 2,
+    "defaultError": "E-R10-SER",
+    "asks": [
+     {
+      "id": "uart",
+      "title": "Найди преобразователь USB–UART.",
+      "accept": [
+       "uart"
+      ],
+      "errors": {
+       "mcu": "E-R10-UART"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "flash",
+      "title": "Найди микросхему flash-памяти.",
+      "accept": [
+       "flash"
+      ],
+      "errors": {
+       "uart": "E-R10-FLASH"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "ldo",
+      "title": "Найди стабилизатор напряжения.",
+      "accept": [
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ],
+      "errors": {
+       "transistor": "E-R10-TR-LDO"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "xtal",
+      "title": "Найди резонатор (кварцевый или керамический).",
+      "accept": [
+       "crystal",
+       "crystal_other",
+       "crystal_stlink",
+       "resonator"
+      ],
+      "errors": {},
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "reset",
+      "title": "Найди кнопку RESET (RST, EN).",
+      "accept": [
+       "btn_reset"
+      ],
+      "errors": {
+       "btn_boot": "E-R10-BTN",
+       "btn_user": "E-R10-BTN"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "tr",
+      "title": "Найди транзистор.",
+      "accept": [
+       "transistor"
+      ],
+      "errors": {
+       "ldo": "E-R10-TR-LDO",
+       "ldo_33": "E-R10-TR-LDO",
+       "ldo_5": "E-R10-TR-LDO"
+      },
+      "defaultError": "E-R10-SER"
+     }
+    ]
+   },
+   "no": 31
+  },
+  {
+   "id": "p10-s-power",
+   "type": "T20",
+   "engine": "series",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Серия «Путь питания и такт»: найди по очереди на четырёх разных платах.",
+   "sub": "Вопросы идут вперемешку по разным платам. Кликни по детали, потом «Дальше». Проверка — в конце серии.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "series": {
+    "base": "mcu",
+    "photos": 4,
+    "steps": 12,
+    "instances": 100,
+    "minStatus": "checked",
+    "minAsks": 2,
+    "defaultError": "E-R10-SER",
+    "asks": [
+     {
+      "id": "usb",
+      "title": "Найди разъём USB, через который приходит питание.",
+      "accept": [
+       "usb",
+       "usbc",
+       "usb_micro",
+       "usb_mini",
+       "usb_b"
+      ],
+      "errors": {},
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "diode",
+      "title": "Найди диод защиты от обратной полярности.",
+      "accept": [
+       "diode"
+      ],
+      "errors": {},
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "ldo",
+      "title": "Найди стабилизатор напряжения.",
+      "accept": [
+       "ldo",
+       "ldo_33",
+       "ldo_5"
+      ],
+      "errors": {
+       "transistor": "E-R10-TR-LDO"
+      },
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "xtal",
+      "title": "Найди резонатор, который задаёт тактовую частоту.",
+      "accept": [
+       "crystal",
+       "crystal_other",
+       "crystal_stlink",
+       "resonator"
+      ],
+      "errors": {},
+      "defaultError": "E-R10-SER"
+     },
+     {
+      "id": "mcu",
+      "title": "Найди микроконтроллер (или модуль).",
+      "accept": [
+       "mcu",
+       "module"
+      ],
+      "errors": {
+       "uart": "E-R10-UART"
+      },
+      "defaultError": "E-R10-SER"
+     }
+    ]
+   },
+   "no": 32
+  },
+  {
+   "id": "p10-q-role",
+   "type": "Q",
+   "engine": "choice",
+   "level": "Б",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Зачем эта деталь на плате микроконтроллера?",
+   "sub": "Выбери один ответ.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "instances": [
+    {
+     "id": "c01",
+     "title": "Зачем у каждого вывода питания МК ставят конденсатор 100 нФ?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "задаёт тактовую частоту"
+       },
+       {
+        "id": "o2",
+        "text": "ограничивает ток светодиода"
+       },
+       {
+        "id": "o3",
+        "text": "защищает от обратной полярности"
+       },
+       {
+        "id": "o4",
+        "text": "гасит короткие провалы питания, когда МК переключается"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c02",
+     "title": "Зачем на плате ESP32 DevKit два транзистора рядом с мостом USB–UART?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "по сигналам DTR и RTS сами нажимают EN и BOOT при прошивке"
+       },
+       {
+        "id": "o2",
+        "text": "усиливают сигнал Wi-Fi"
+       },
+       {
+        "id": "o3",
+        "text": "понижают 5 В до 3,3 В"
+       },
+       {
+        "id": "o4",
+        "text": "мигают светодиодом TX"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c03",
+     "title": "Что делает предохранитель на 500 мА у разъёма USB на Arduino Uno?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "повышает напряжение до 5 В"
+       },
+       {
+        "id": "o2",
+        "text": "защищает USB-порт компьютера при коротком замыкании на плате"
+       },
+       {
+        "id": "o3",
+        "text": "фильтрует данные USB"
+       },
+       {
+        "id": "o4",
+        "text": "хранит прошивку"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c04",
+     "title": "Зачем диод между гнездом внешнего питания и стабилизатором?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "делает из 12 В ровно 5 В"
+       },
+       {
+        "id": "o2",
+        "text": "задаёт частоту МК"
+       },
+       {
+        "id": "o3",
+        "text": "не даёт плате сгореть, если перепутать плюс и минус"
+       },
+       {
+        "id": "o4",
+        "text": "показывает, что питание есть"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c05",
+     "title": "Почему кварц ставят вплотную к выводам генератора МК?",
+     "payload": {
+      "multiple": false,
+      "options": [
+       {
+        "id": "o1",
+        "text": "чтобы кварц грел МК"
+       },
+       {
+        "id": "o2",
+        "text": "так короче провод к USB"
+       },
+       {
+        "id": "o3",
+        "text": "иначе не поместится надпись с частотой"
+       },
+       {
+        "id": "o4",
+        "text": "длинные дорожки добавляют ёмкость и ловят помехи — частота уходит или генератор не запускается"
+       }
+      ]
+     }
+    }
+   ],
+   "no": 33
+  },
+  {
+   "id": "p10-n-code",
+   "type": "T17",
+   "engine": "input",
+   "level": "О",
+   "pk": [
+    "ПК 3.1"
+   ],
+   "title": "Расшифруй код номинала на корпусе.",
+   "sub": "Введи число; дробь — через запятую.",
+   "lecture": {
+    "label": "Лекция 1.2, п. 66 «Элементная база платы микроконтроллера: как узнать деталь на фото»",
+    "url": null
+   },
+   "draft": "текст на проверку заказчика (раунд 10, мелкие элементы платы МК)",
+   "instances": [
+    {
+     "id": "n01",
+     "title": "На SMD-резисторе код 472. Сколько это килоом?",
+     "payload": {
+      "kind": "number",
+      "unit": "кОм"
+     }
+    },
+    {
+     "id": "n02",
+     "title": "На SMD-резисторе код 103. Сколько это килоом?",
+     "payload": {
+      "kind": "number",
+      "unit": "кОм"
+     }
+    },
+    {
+     "id": "n03",
+     "title": "На SMD-резисторе код 4R7. Сколько это ом?",
+     "payload": {
+      "kind": "number",
+      "unit": "Ом"
+     }
+    },
+    {
+     "id": "n04",
+     "title": "На SMD-резисторе код 220. Сколько это ом?",
+     "payload": {
+      "kind": "number",
+      "unit": "Ом"
+     }
+    },
+    {
+     "id": "n05",
+     "title": "На резисторе код EIA-96 «01C»: 01 по таблице = 100, C = умножить на 100. Сколько это килоом?",
+     "payload": {
+      "kind": "number",
+      "unit": "кОм"
+     }
+    },
+    {
+     "id": "n06",
+     "title": "На танталовом конденсаторе код 106 (в пикофарадах). Сколько это микрофарад?",
+     "payload": {
+      "kind": "number",
+      "unit": "мкФ"
+     }
+    }
+   ],
+   "no": 34
   },
   {
    "id": "q-clk",
@@ -10004,7 +11937,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 10
+   "no": 35
   },
   {
    "id": "l2conn",
@@ -10092,8 +12025,9 @@
      {
       "id": "antenna",
       "title": "Найди антенну Wi-Fi / Bluetooth.",
-      "needZones": [
-       "antenna"
+      "anyOf": [
+       "antenna",
+       "ant_chip"
       ]
      },
      {
@@ -10123,7 +12057,7 @@
     "label": "Лекция 1.2, п. 20 «Обвязка микроконтроллера»",
     "url": null
    },
-   "no": 11
+   "no": 36
   },
   {
    "id": "q-dbg",
@@ -12641,7 +14575,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 12
+   "no": 37
   },
   {
    "id": "tagmcu",
@@ -12709,7 +14643,24 @@
      "jp_stlink",
      "crystal_stlink",
      "boot_jp",
-     "btn_user"
+     "btn_user",
+     "ant_chip",
+     "ant_conn",
+     "cap_ceramic",
+     "cap_electrolytic",
+     "cap_tantalum",
+     "crystal_other",
+     "diode",
+     "fuse",
+     "ic_misc",
+     "inductor",
+     "jst",
+     "res_array",
+     "resistor",
+     "resistor_led",
+     "resistor_tht",
+     "resonator",
+     "transistor"
     ],
     "extra": [
      [
@@ -12734,7 +14685,7 @@
      ]
     ]
    },
-   "no": 13
+   "no": 38
   },
   {
    "id": "lab2io",
@@ -12875,7 +14826,7 @@
      }
     ]
    },
-   "no": 14
+   "no": 39
   },
   {
    "id": "l2btn",
@@ -12975,7 +14926,7 @@
     "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
     "url": null
    },
-   "no": 15
+   "no": 40
   },
   {
    "id": "q-boot",
@@ -15493,7 +17444,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 16
+   "no": 41
   },
   {
    "id": "l2all",
@@ -15553,7 +17504,7 @@
     "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
     "url": null
    },
-   "no": 17
+   "no": 42
   },
   {
    "id": "q-led",
@@ -19071,7 +21022,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 18
+   "no": 43
   },
   {
    "id": "l2count",
@@ -19149,7 +21100,7 @@
     "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
     "url": null
    },
-   "no": 19
+   "no": 44
   },
   {
    "id": "l2compare",
@@ -19186,7 +21137,9 @@
        "mcu"
       ],
       "notZones": [
-       "module"
+       "module",
+       "ant_chip",
+       "ant_conn"
       ],
       "title": "На какой плате есть антенна Wi-Fi / Bluetooth?",
       "okText": "Верно. Другая плата без радиомодуля."
@@ -19230,7 +21183,7 @@
     "label": "Лекция 1.1, п. 9 «Микроконтроллеры и встраиваемые системы»",
     "url": null
    },
-   "no": 20
+   "no": 45
   },
   {
    "id": "linebits",
@@ -19251,7 +21204,7 @@
     "count": 100,
     "seed": "linebits"
    },
-   "no": 21
+   "no": 46
   },
   {
    "id": "linebits2",
@@ -19272,7 +21225,7 @@
     "count": 100,
     "seed": "linebits2"
    },
-   "no": 22
+   "no": 47
   },
   {
    "id": "spibits",
@@ -19311,7 +21264,7 @@
      ]
     ]
    },
-   "no": 23
+   "no": 48
   },
   {
    "id": "mx-lines",
@@ -21530,7 +23483,7 @@
      }
     }
    ],
-   "no": 24
+   "no": 49
   },
   {
    "id": "dl-uartbin",
@@ -21614,7 +23567,7 @@
     "title": "Построй кадр UART 8N1 для байта **{bin}** (записан старшим битом слева).",
     "sub": "Кликни по клетке — линия поднимется в «1». По линии первым идёт **младший** бит: переверни запись. Не забудь старт «0» и стоп «1»."
    },
-   "no": 25
+   "no": 50
   },
   {
    "id": "ox-uart",
@@ -22403,7 +24356,7 @@
      }
     }
    ],
-   "no": 26
+   "no": 51
   },
   {
    "id": "mx-frame",
@@ -22578,7 +24531,7 @@
      }
     }
    ],
-   "no": 27
+   "no": 52
   },
   {
    "id": "dl-uartchar",
@@ -22601,7 +24554,7 @@
     "title": "Построй кадр UART 8N1 для символа «**{char}**».",
     "sub": "Код символа — по таблице ASCII (цифры 0x30…0x39, заглавные 0x41…0x5A, строчные 0x61…0x7A). Биты — младшим вперёд."
    },
-   "no": 28
+   "no": 53
   },
   {
    "id": "ox-uartcalc",
@@ -22762,7 +24715,7 @@
      }
     }
    ],
-   "no": 29
+   "no": 54
   },
   {
    "id": "wire-uart-1",
@@ -22853,7 +24806,7 @@
      }
     }
    ],
-   "no": 30
+   "no": 55
   },
   {
    "id": "wire-uart-2",
@@ -22976,7 +24929,7 @@
      }
     }
    ],
-   "no": 31
+   "no": 56
   },
   {
    "id": "wire-uart-3",
@@ -23107,7 +25060,7 @@
      }
     }
    ],
-   "no": 32
+   "no": 57
   },
   {
    "id": "wire-uart-4",
@@ -23246,7 +25199,7 @@
      }
     }
    ],
-   "no": 33
+   "no": 58
   },
   {
    "id": "wire-uart-5",
@@ -23393,7 +25346,7 @@
      }
     }
    ],
-   "no": 34
+   "no": 59
   },
   {
    "id": "mx-de9",
@@ -23645,7 +25598,7 @@
      }
     }
    ],
-   "no": 35
+   "no": 60
   },
   {
    "id": "sc-line",
@@ -24073,7 +26026,7 @@
      ]
     }
    ],
-   "no": 36
+   "no": 61
   },
   {
    "id": "mx-iface",
@@ -25972,7 +27925,7 @@
      }
     }
    ],
-   "no": 37
+   "no": 62
   },
   {
    "id": "wire-spi-1",
@@ -26087,7 +28040,7 @@
      }
     }
    ],
-   "no": 38
+   "no": 63
   },
   {
    "id": "wire-spi-2",
@@ -26210,7 +28163,7 @@
      }
     }
    ],
-   "no": 39
+   "no": 64
   },
   {
    "id": "wire-spi-3",
@@ -26341,7 +28294,7 @@
      }
     }
    ],
-   "no": 40
+   "no": 65
   },
   {
    "id": "wire-spi-4",
@@ -26480,7 +28433,7 @@
      }
     }
    ],
-   "no": 41
+   "no": 66
   },
   {
    "id": "wire-spi-5",
@@ -26627,7 +28580,7 @@
      }
     }
    ],
-   "no": 42
+   "no": 67
   },
   {
    "id": "mx-i2c",
@@ -26879,7 +28832,7 @@
      }
     }
    ],
-   "no": 43
+   "no": 68
   },
   {
    "id": "ox-i2c",
@@ -27884,7 +29837,7 @@
      }
     }
    ],
-   "no": 44
+   "no": 69
   },
   {
    "id": "wire-i2c-1",
@@ -27999,7 +29952,7 @@
      }
     }
    ],
-   "no": 45
+   "no": 70
   },
   {
    "id": "wire-i2c-2",
@@ -28109,7 +30062,7 @@
      }
     }
    ],
-   "no": 46
+   "no": 71
   },
   {
    "id": "wire-i2c-3",
@@ -28240,7 +30193,7 @@
      }
     }
    ],
-   "no": 47
+   "no": 72
   },
   {
    "id": "wire-i2c-4",
@@ -28379,7 +30332,7 @@
      }
     }
    ],
-   "no": 48
+   "no": 73
   },
   {
    "id": "wire-i2c-5",
@@ -28526,7 +30479,7 @@
      }
     }
    ],
-   "no": 49
+   "no": 74
   },
   {
    "id": "lg-addr",
@@ -28737,7 +30690,7 @@
      "labels": true
     }
    ],
-   "no": 50
+   "no": 75
   },
   {
    "id": "lg-rw",
@@ -28948,7 +30901,7 @@
      "labels": true
     }
    ],
-   "no": 51
+   "no": 76
   },
   {
    "id": "lg-ack",
@@ -29159,7 +31112,7 @@
      "labels": true
     }
    ],
-   "no": 52
+   "no": 77
   },
   {
    "id": "lg-full",
@@ -29442,7 +31395,7 @@
      "labels": false
     }
    ],
-   "no": 53
+   "no": 78
   },
   {
    "id": "sl-i2c",
@@ -29747,7 +31700,7 @@
      }
     }
    ],
-   "no": 54
+   "no": 79
   },
   {
    "id": "ox-pullup",
@@ -29908,7 +31861,7 @@
      }
     }
    ],
-   "no": 55
+   "no": 80
   },
   {
    "id": "mx-formula",
@@ -31807,7 +33760,7 @@
      }
     }
    ],
-   "no": 56
+   "no": 81
   },
   {
    "id": "wire-onewire-1",
@@ -31850,7 +33803,7 @@
      }
     }
    ],
-   "no": 57
+   "no": 82
   },
   {
    "id": "wire-onewire-2",
@@ -31895,7 +33848,7 @@
      }
     }
    ],
-   "no": 58
+   "no": 83
   },
   {
    "id": "wire-onewire-3",
@@ -31942,7 +33895,7 @@
      }
     }
    ],
-   "no": 59
+   "no": 84
   },
   {
    "id": "wire-onewire-4",
@@ -31991,7 +33944,7 @@
      }
     }
    ],
-   "no": 60
+   "no": 85
   },
   {
    "id": "wire-onewire-5",
@@ -32042,7 +33995,7 @@
      }
     }
    ],
-   "no": 61
+   "no": 86
   },
   {
    "id": "mx-sens",
@@ -32294,7 +34247,7 @@
      }
     }
    ],
-   "no": 62
+   "no": 87
   },
   {
    "id": "mx-senspwr",
@@ -33016,7 +34969,7 @@
      }
     }
    ],
-   "no": 63
+   "no": 88
   },
   {
    "id": "mx-usb",
@@ -33738,7 +35691,7 @@
      }
     }
    ],
-   "no": 64
+   "no": 89
   },
   {
    "id": "mx-usbconn",
@@ -33990,7 +35943,7 @@
      }
     }
    ],
-   "no": 65
+   "no": 90
   },
   {
    "id": "ox-usb",
@@ -34151,7 +36104,7 @@
      }
     }
    ],
-   "no": 66
+   "no": 91
   },
   {
    "id": "mx-usbpwr",
@@ -34873,7 +36826,7 @@
      }
     }
    ],
-   "no": 67
+   "no": 92
   },
   {
    "id": "mx-cc",
@@ -34937,7 +36890,7 @@
      }
     }
    ],
-   "no": 68
+   "no": 93
   },
   {
    "id": "ox-typec",
@@ -35098,7 +37051,7 @@
      }
     }
    ],
-   "no": 69
+   "no": 94
   },
   {
    "id": "wire-usbc-esp32s3",
@@ -35258,7 +37211,7 @@
      ]
     }
    ],
-   "no": 70
+   "no": 95
   },
   {
    "id": "wire-usbc-stm32f103",
@@ -35418,7 +37371,7 @@
      ]
     }
    ],
-   "no": 71
+   "no": 96
   },
   {
    "id": "mx-485",
@@ -35482,7 +37435,7 @@
      }
     }
    ],
-   "no": 72
+   "no": 97
   },
   {
    "id": "ox-485",
@@ -35524,7 +37477,7 @@
      }
     }
    ],
-   "no": 73
+   "no": 98
   },
   {
    "id": "mx-can",
@@ -35776,7 +37729,7 @@
      }
     }
    ],
-   "no": 74
+   "no": 99
   },
   {
    "id": "mx-canbit",
@@ -37438,7 +39391,7 @@
      }
     }
    ],
-   "no": 75
+   "no": 100
   },
   {
    "id": "sc-bus",
@@ -37867,7 +39820,7 @@
      ]
     }
    ],
-   "no": 76
+   "no": 101
   },
   {
    "id": "pl-bus",
@@ -38080,7 +40033,7 @@
      ]
     }
    ],
-   "no": 77
+   "no": 102
   },
   {
    "id": "mx-type",
@@ -39979,7 +41932,7 @@
      }
     }
    ],
-   "no": 78
+   "no": 103
   },
   {
    "id": "mx-use",
@@ -41878,7 +43831,7 @@
      }
     }
    ],
-   "no": 79
+   "no": 104
   },
   {
    "id": "mx-clk",
@@ -42130,7 +44083,7 @@
      }
     }
    ],
-   "no": 80
+   "no": 105
   },
   {
    "id": "ox-xtal",
@@ -42291,7 +44244,7 @@
      }
     }
    ],
-   "no": 81
+   "no": 106
   },
   {
    "id": "sl-xtal",
@@ -42625,7 +44578,7 @@
      }
     }
    ],
-   "no": 82
+   "no": 107
   },
   {
    "id": "mx-strap",
@@ -42877,7 +44830,7 @@
      }
     }
    ],
-   "no": 83
+   "no": 108
   },
   {
    "id": "mx-esppins",
@@ -42941,7 +44894,7 @@
      }
     }
    ],
-   "no": 84
+   "no": 109
   },
   {
    "id": "pp-esp32",
@@ -43180,7 +45133,7 @@
      }
     }
    ],
-   "no": 85
+   "no": 110
   },
   {
    "id": "mx-pinname",
@@ -43432,7 +45385,7 @@
      }
     }
    ],
-   "no": 86
+   "no": 111
   },
   {
    "id": "mx-shift",
@@ -43684,7 +45637,7 @@
      }
     }
    ],
-   "no": 87
+   "no": 112
   },
   {
    "id": "pl-shift",
@@ -44014,7 +45967,7 @@
      ]
     }
    ],
-   "no": 88
+   "no": 113
   },
   {
    "id": "ox-adc",
@@ -44175,7 +46128,7 @@
      }
     }
    ],
-   "no": 89
+   "no": 114
   },
   {
    "id": "sl-adc",
@@ -44578,7 +46531,7 @@
      }
     }
    ],
-   "no": 90
+   "no": 115
   },
   {
    "id": "sl-adcsat",
@@ -44737,7 +46690,7 @@
      }
     }
    ],
-   "no": 91
+   "no": 116
   },
   {
    "id": "mx-fault",
@@ -46636,7 +48589,7 @@
      }
     }
    ],
-   "no": 92
+   "no": 117
   },
   {
    "id": "mx-tool",
@@ -46811,7 +48764,7 @@
      }
     }
    ],
-   "no": 93
+   "no": 118
   },
   {
    "id": "ox-fault",
@@ -46972,7 +48925,7 @@
      }
     }
    ],
-   "no": 94
+   "no": 119
   },
   {
    "id": "ox-ds",
@@ -47529,7 +49482,7 @@
      }
     }
    ],
-   "no": 95
+   "no": 120
   },
   {
    "id": "ds-find",
@@ -47635,7 +49588,7 @@
      }
     ]
    },
-   "no": 96
+   "no": 121
   },
   {
    "id": "mx-res",
@@ -49297,11 +51250,11 @@
      }
     }
    ],
-   "no": 97
+   "no": 122
   },
   {
    "id": "w2-t1",
-   "no": 98,
+   "no": 123,
    "type": "T08",
    "engine": "diag",
    "level": "Р",
@@ -50060,7 +52013,7 @@
   },
   {
    "id": "w2-t2",
-   "no": 99,
+   "no": 124,
    "type": "T06",
    "engine": "uart",
    "level": "О",
@@ -50080,7 +52033,7 @@
   },
   {
    "id": "w2-t3",
-   "no": 100,
+   "no": 125,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -51129,7 +53082,7 @@
   },
   {
    "id": "w2-t4",
-   "no": 101,
+   "no": 126,
    "type": "T05",
    "engine": "match",
    "level": "О",
@@ -57377,7 +59330,7 @@
   },
   {
    "id": "w2-t5",
-   "no": 102,
+   "no": 127,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -60144,7 +62097,7 @@
   },
   {
    "id": "w2-t6",
-   "no": 103,
+   "no": 128,
    "type": "Q",
    "engine": "input",
    "level": "О",
@@ -61043,7 +62996,7 @@
   },
   {
    "id": "w2-t7",
-   "no": 104,
+   "no": 129,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -63710,7 +65663,7 @@
   },
   {
    "id": "w2-t8",
-   "no": 105,
+   "no": 130,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -66378,7 +68331,7 @@
   },
   {
    "id": "w2-t11",
-   "no": 106,
+   "no": 131,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -67221,7 +69174,7 @@
   },
   {
    "id": "w2-t12",
-   "no": 107,
+   "no": 132,
    "type": "Q",
    "engine": "choice",
    "level": "Р",
@@ -71242,7 +73195,7 @@
   },
   {
    "id": "w2-t13",
-   "no": 108,
+   "no": 133,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -72541,7 +74494,7 @@
   },
   {
    "id": "w2-t14",
-   "no": 109,
+   "no": 134,
    "type": "T08",
    "engine": "diag",
    "level": "О",
@@ -85832,7 +87785,7 @@
   },
   {
    "id": "w2-t15",
-   "no": 110,
+   "no": 135,
    "type": "T04",
    "engine": "match",
    "level": "Б",
@@ -93606,7 +95559,7 @@
   },
   {
    "id": "w2-t16",
-   "no": 111,
+   "no": 136,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -99864,7 +101817,7 @@
   },
   {
    "id": "w2-t17",
-   "no": 112,
+   "no": 137,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -105459,7 +107412,7 @@
   },
   {
    "id": "w2-t18",
-   "no": 113,
+   "no": 138,
    "type": "Q",
    "engine": "input",
    "level": "Б",
@@ -108997,7 +110950,7 @@
   },
   {
    "id": "w2-t19",
-   "no": 114,
+   "no": 139,
    "type": "Q",
    "engine": "input",
    "level": "Б",
@@ -110455,7 +112408,7 @@
   },
   {
    "id": "w2-t20",
-   "no": 115,
+   "no": 140,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -116713,7 +118666,7 @@
   },
   {
    "id": "w2-t21",
-   "no": 116,
+   "no": 141,
    "type": "Q",
    "engine": "input",
    "level": "О",
@@ -120264,7 +122217,7 @@
     "ask": "bin",
     "chars": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
    },
-   "no": 117
+   "no": 142
   },
   {
    "id": "w2-uartbuild",
@@ -120282,7 +122235,7 @@
     "title": "Построй кадр UART 8N1 для байта **{hex}** (**_HEX_** — шестнадцатеричная система счисления).",
     "sub": "Кликни по клетке — она переключится между 0 и 1. Не забудь старт-бит и стоп-бит."
    },
-   "no": 118
+   "no": 143
   },
   {
    "id": "w2-uarthex2",
@@ -120303,7 +122256,7 @@
     "ask": "hex",
     "chars": "0123456789!\"#$%&'()*+,-./:;<=>?@[]^_{|}~"
    },
-   "no": 119
+   "no": 144
   },
   {
    "id": "w2-uartbuildbin",
@@ -120325,7 +122278,7 @@
     "title": "Байт записан в **двоичном** виде: **{bin}** (старший бит слева). Построй его кадр UART 8N1.",
     "sub": "По линии биты идут младшим вперёд: в клетку 1 ставь крайнюю правую цифру записи. Не забудь старт-бит и стоп-бит."
    },
-   "no": 120
+   "no": 145
   },
   {
    "id": "w2-uartbuildchar",
@@ -120347,11 +122300,11 @@
     "title": "Построй кадр UART 8N1 для символа «{char}» (код ASCII **{hex}**, **_HEX_** — шестнадцатеричная система).",
     "sub": "Переведи 0x.. в двоичный вид по тетрадам, затем ставь биты младшим вперёд. Старт-бит 0, стоп-бит 1."
    },
-   "no": 121
+   "no": 146
   },
   {
    "id": "w4-t1",
-   "no": 122,
+   "no": 147,
    "type": "T05",
    "engine": "choice",
    "level": "О",
@@ -123943,7 +125896,7 @@
   },
   {
    "id": "w4-t2",
-   "no": 123,
+   "no": 148,
    "type": "Q",
    "engine": "input",
    "level": "О",
@@ -124801,7 +126754,7 @@
   },
   {
    "id": "w4-t3",
-   "no": 124,
+   "no": 149,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -126100,7 +128053,7 @@
   },
   {
    "id": "w4-t4",
-   "no": 125,
+   "no": 150,
    "type": "T17",
    "engine": "input",
    "level": "Б",
@@ -127078,7 +129031,7 @@
   },
   {
    "id": "w4-t5",
-   "no": 126,
+   "no": 151,
    "type": "Q",
    "engine": "input",
    "level": "О",
@@ -128377,7 +130330,7 @@
   },
   {
    "id": "w4-t6",
-   "no": 127,
+   "no": 152,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -132395,7 +134348,7 @@
   },
   {
    "id": "w4-t7",
-   "no": 128,
+   "no": 153,
    "type": "T04",
    "engine": "match",
    "level": "Б",
@@ -138657,7 +140610,7 @@
   },
   {
    "id": "w4-t8",
-   "no": 129,
+   "no": 154,
    "type": "T04",
    "engine": "match",
    "level": "Б",
@@ -144919,7 +146872,7 @@
   },
   {
    "id": "w4-t9",
-   "no": 130,
+   "no": 155,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -148937,7 +150890,7 @@
   },
   {
    "id": "w4-t10",
-   "no": 131,
+   "no": 156,
    "type": "T08",
    "engine": "diag",
    "level": "О",
@@ -163036,7 +164989,7 @@
   },
   {
    "id": "w4-t11",
-   "no": 132,
+   "no": 157,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -167183,7 +169136,7 @@
     ],
     "okText": "Верно. Адрес ведомого {hex} = {dec}."
    },
-   "no": 133
+   "no": 158
   },
   {
    "id": "w4-mbaddrb",
@@ -167317,7 +169270,7 @@
     "sub": "Учебный стенд RS-485 настроен на 8N1. Старт-бит 0, затем биты младшим вперёд, стоп-бит 1.",
     "okText": "Верно. Адрес {hex}: старт 0, биты младшим вперёд, стоп 1."
    },
-   "no": 134
+   "no": 159
   },
   {
    "id": "w4-mbbin",
@@ -167439,11 +169392,11 @@
      252
     ]
    },
-   "no": 135
+   "no": 160
   },
   {
    "id": "w5-t1",
-   "no": 136,
+   "no": 161,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -170085,7 +172038,7 @@
   },
   {
    "id": "w5-t2",
-   "no": 137,
+   "no": 162,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -172227,7 +174180,7 @@
   },
   {
    "id": "w5-t3",
-   "no": 138,
+   "no": 163,
    "type": "T17",
    "engine": "input",
    "level": "Б",
@@ -173085,7 +175038,7 @@
   },
   {
    "id": "w5-t4",
-   "no": 139,
+   "no": 164,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -174385,7 +176338,7 @@
   },
   {
    "id": "w5-t5",
-   "no": 140,
+   "no": 165,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -178405,7 +180358,7 @@
   },
   {
    "id": "w5-t6",
-   "no": 141,
+   "no": 166,
    "type": "T17",
    "engine": "input",
    "level": "Р",
@@ -179704,7 +181657,7 @@
   },
   {
    "id": "w5-t7",
-   "no": 142,
+   "no": 167,
    "type": "T04",
    "engine": "match",
    "level": "О",
@@ -186127,7 +188080,7 @@
   },
   {
    "id": "w5-t8",
-   "no": 143,
+   "no": 168,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -190145,7 +192098,7 @@
   },
   {
    "id": "w5-t9",
-   "no": 144,
+   "no": 169,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -194163,7 +196116,7 @@
   },
   {
    "id": "w5-t10",
-   "no": 145,
+   "no": 170,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -195463,7 +197416,7 @@
   },
   {
    "id": "w5-t11",
-   "no": 146,
+   "no": 171,
    "type": "T08",
    "engine": "diag",
    "level": "О",
@@ -208282,7 +210235,7 @@
   },
   {
    "id": "w6-t1",
-   "no": 147,
+   "no": 172,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -209139,7 +211092,7 @@
   },
   {
    "id": "w6-t2",
-   "no": 148,
+   "no": 173,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -210181,7 +212134,7 @@
   },
   {
    "id": "w6-t3",
-   "no": 149,
+   "no": 174,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -214200,7 +216153,7 @@
   },
   {
    "id": "w6-t4",
-   "no": 150,
+   "no": 175,
    "type": "T17",
    "engine": "input",
    "level": "Б",
@@ -215498,7 +217451,7 @@
   },
   {
    "id": "w6-t5",
-   "no": 151,
+   "no": 176,
    "type": "T17",
    "engine": "input",
    "level": "Р",
@@ -216478,7 +218431,7 @@
   },
   {
    "id": "w6-t6",
-   "no": 152,
+   "no": 177,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -220496,7 +222449,7 @@
   },
   {
    "id": "w6-t7",
-   "no": 153,
+   "no": 178,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -224514,7 +226467,7 @@
   },
   {
    "id": "w6-t8",
-   "no": 154,
+   "no": 179,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -228532,7 +230485,7 @@
   },
   {
    "id": "w6-t9",
-   "no": 155,
+   "no": 180,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -232550,7 +234503,7 @@
   },
   {
    "id": "w6-t10",
-   "no": 156,
+   "no": 181,
    "type": "T08",
    "engine": "diag",
    "level": "О",
@@ -245369,7 +247322,7 @@
   },
   {
    "id": "w7-t1",
-   "no": 157,
+   "no": 182,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -248011,7 +249964,7 @@
   },
   {
    "id": "w7-t2",
-   "no": 158,
+   "no": 183,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -249068,7 +251021,7 @@
   },
   {
    "id": "w7-t3",
-   "no": 159,
+   "no": 184,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -253086,7 +255039,7 @@
   },
   {
    "id": "w7-t4",
-   "no": 160,
+   "no": 185,
    "type": "Q",
    "engine": "input",
    "level": "О",
@@ -254384,7 +256337,7 @@
   },
   {
    "id": "w7-t5",
-   "no": 161,
+   "no": 186,
    "type": "Q",
    "engine": "input",
    "level": "О",
@@ -255682,7 +257635,7 @@
   },
   {
    "id": "w7-t6",
-   "no": 162,
+   "no": 187,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -256612,7 +258565,7 @@
   },
   {
    "id": "w7-t7",
-   "no": 163,
+   "no": 188,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -257462,7 +259415,7 @@
   },
   {
    "id": "w7-t8",
-   "no": 164,
+   "no": 189,
    "type": "T04",
    "engine": "match",
    "level": "Б",
@@ -265376,7 +267329,7 @@
   },
   {
    "id": "w7-t9",
-   "no": 165,
+   "no": 190,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -269394,7 +271347,7 @@
   },
   {
    "id": "w7-t10",
-   "no": 166,
+   "no": 191,
    "type": "T08",
    "engine": "diag",
    "level": "О",
@@ -281573,7 +283526,7 @@
   },
   {
    "id": "w7-t11",
-   "no": 167,
+   "no": 192,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -285591,7 +287544,7 @@
   },
   {
    "id": "w8-t1",
-   "no": 168,
+   "no": 193,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -288210,7 +290163,7 @@
   },
   {
    "id": "w8-t2",
-   "no": 169,
+   "no": 194,
    "type": "Q",
    "engine": "choice",
    "level": "Б",
@@ -292228,7 +294181,7 @@
   },
   {
    "id": "w8-t3",
-   "no": 170,
+   "no": 195,
    "type": "T17",
    "engine": "input",
    "level": "Б",
@@ -293080,7 +295033,7 @@
   },
   {
    "id": "w8-t4",
-   "no": 171,
+   "no": 196,
    "type": "Q",
    "engine": "choice",
    "level": "О",
@@ -297098,7 +299051,7 @@
   },
   {
    "id": "w8-t5",
-   "no": 172,
+   "no": 197,
    "type": "T17",
    "engine": "input",
    "level": "Б",
@@ -297956,7 +299909,7 @@
   },
   {
    "id": "w8-t6",
-   "no": 173,
+   "no": 198,
    "type": "T17",
    "engine": "input",
    "level": "Р",
@@ -298936,7 +300889,7 @@
   },
   {
    "id": "w8-t7",
-   "no": 174,
+   "no": 199,
    "type": "T17",
    "engine": "input",
    "level": "О",
@@ -300236,7 +302189,7 @@
   },
   {
    "id": "w8-t8",
-   "no": 175,
+   "no": 200,
    "type": "T04",
    "engine": "match",
    "level": "Б",
@@ -307706,7 +309659,7 @@
   },
   {
    "id": "w8-t9",
-   "no": 176,
+   "no": 201,
    "type": "T04",
    "engine": "match",
    "level": "Б",
@@ -314241,7 +316194,7 @@
   },
   {
    "id": "w8-t10",
-   "no": 177,
+   "no": 202,
    "type": "T08",
    "engine": "diag",
    "level": "О",
@@ -326436,10 +328389,11 @@
      {
       "id": "ant",
       "title": "Найди антенну Wi-Fi / Bluetooth.",
-      "needZones": [
-       "antenna"
-      ],
-      "sub": "Зигзаг дорожки или керамическая антенна на краю модуля."
+      "sub": "Зигзаг дорожки или керамическая антенна на краю модуля.",
+      "anyOf": [
+       "antenna",
+       "ant_chip"
+      ]
      },
      {
       "id": "module",
@@ -326457,7 +328411,7 @@
     "label": "Лекция 1.2, п. 53 «Wi-Fi у микроконтроллеров»",
     "url": null
    },
-   "no": 178
+   "no": 203
   },
   {
    "id": "w8-wificmp",
@@ -326484,7 +328438,11 @@
        "mcu"
       ],
       "title": "Какая плата может подключиться к Wi-Fi без доп. модулей?",
-      "okText": "Верно. У неё модуль с антенной; у другой только МК без радиочасти."
+      "okText": "Верно. У неё модуль с антенной; у другой только МК без радиочасти.",
+      "notZones": [
+       "ant_chip",
+       "ant_conn"
+      ]
      }
     ]
    },
@@ -326492,7 +328450,7 @@
     "label": "Лекция 1.2, п. 53 «Wi-Fi у микроконтроллеров»",
     "url": null
    },
-   "no": 179
+   "no": 204
   },
   {
    "id": "g-usbc",
@@ -326531,7 +328489,7 @@
      }
     ]
    },
-   "no": 180
+   "no": 205
   },
   {
    "id": "mz-mode",
@@ -326783,7 +328741,7 @@
      }
     }
    ],
-   "no": 181
+   "no": 206
   },
   {
    "id": "oz-spi",
@@ -326944,7 +328902,7 @@
      }
     }
    ],
-   "no": 182
+   "no": 207
   },
   {
    "id": "sv-fast",
@@ -327029,7 +328987,7 @@
      }
     }
    ],
-   "no": 183
+   "no": 208
   },
   {
    "id": "g-micro",
@@ -327067,7 +329025,7 @@
      }
     ]
    },
-   "no": 184
+   "no": 209
   },
   {
    "id": "mz-sync",
@@ -327319,7 +329277,7 @@
      }
     }
    ],
-   "no": 185
+   "no": 210
   },
   {
    "id": "oz-i2cread",
@@ -328584,7 +330542,7 @@
      }
     }
    ],
-   "no": 186
+   "no": 211
   },
   {
    "id": "sv-5v",
@@ -328680,7 +330638,7 @@
      }
     }
    ],
-   "no": 187
+   "no": 212
   },
   {
    "id": "g-mini",
@@ -328718,7 +330676,7 @@
      }
     ]
    },
-   "no": 188
+   "no": 213
   },
   {
    "id": "mz-out",
@@ -328970,7 +330928,7 @@
      }
     }
    ],
-   "no": 189
+   "no": 214
   },
   {
    "id": "oz-1w",
@@ -329843,7 +331801,7 @@
      }
     }
    ],
-   "no": 190
+   "no": 215
   },
   {
    "id": "sv-fp",
@@ -329917,7 +331875,7 @@
      }
     }
    ],
-   "no": 191
+   "no": 216
   },
   {
    "id": "g-usbb",
@@ -329955,7 +331913,7 @@
      }
     ]
    },
-   "no": 192
+   "no": 217
   },
   {
    "id": "mz-gpio",
@@ -330677,7 +332635,7 @@
      }
     }
    ],
-   "no": 193
+   "no": 218
   },
   {
    "id": "oz-mbframe",
@@ -331234,7 +333192,7 @@
      }
     }
    ],
-   "no": 194
+   "no": 219
   },
   {
    "id": "sv-xtal8",
@@ -331313,7 +333271,7 @@
      }
     }
    ],
-   "no": 195
+   "no": 220
   },
   {
    "id": "g-bridge",
@@ -331351,7 +333309,7 @@
      }
     ]
    },
-   "no": 196
+   "no": 221
   },
   {
    "id": "mz-baud",
@@ -332073,7 +334031,7 @@
      }
     }
    ],
-   "no": 197
+   "no": 222
   },
   {
    "id": "oz-mbx",
@@ -332630,7 +334588,7 @@
      }
     }
    ],
-   "no": 198
+   "no": 223
   },
   {
    "id": "sv-xtal20",
@@ -332709,7 +334667,7 @@
      }
     }
    ],
-   "no": 199
+   "no": 224
   },
   {
    "id": "g-swd",
@@ -332746,7 +334704,7 @@
      }
     ]
    },
-   "no": 200
+   "no": 225
   },
   {
    "id": "mz-rs232",
@@ -332921,7 +334879,7 @@
      }
     }
    ],
-   "no": 201
+   "no": 226
   },
   {
    "id": "oz-can",
@@ -333826,7 +335784,7 @@
      }
     }
    ],
-   "no": 202
+   "no": 227
   },
   {
    "id": "sv-adc10",
@@ -333941,7 +335899,7 @@
      }
     }
    ],
-   "no": 203
+   "no": 228
   },
   {
    "id": "g-icsp",
@@ -333979,7 +335937,7 @@
      }
     ]
    },
-   "no": 204
+   "no": 229
   },
   {
    "id": "mz-spimode",
@@ -334154,7 +336112,7 @@
      }
     }
    ],
-   "no": 205
+   "no": 230
   },
   {
    "id": "oz-canterm",
@@ -334315,7 +336273,7 @@
      }
     }
    ],
-   "no": 206
+   "no": 231
   },
   {
    "id": "sv-adc11",
@@ -334414,7 +336372,7 @@
      }
     }
    ],
-   "no": 207
+   "no": 232
   },
   {
    "id": "g-boot",
@@ -334451,7 +336409,7 @@
      }
     ]
    },
-   "no": 208
+   "no": 233
   },
   {
    "id": "mz-spinames",
@@ -334703,7 +336661,7 @@
      }
     }
    ],
-   "no": 209
+   "no": 234
   },
   {
    "id": "oz-opto",
@@ -335260,7 +337218,7 @@
      }
     }
    ],
-   "no": 210
+   "no": 235
   },
   {
    "id": "sv-adcsat",
@@ -335321,7 +337279,7 @@
      }
     }
    ],
-   "no": 211
+   "no": 236
   },
   {
    "id": "g-reset",
@@ -335359,7 +337317,7 @@
      }
     ]
    },
-   "no": 212
+   "no": 237
   },
   {
    "id": "mz-addr",
@@ -336081,7 +338039,7 @@
      }
     }
    ],
-   "no": 213
+   "no": 238
   },
   {
    "id": "oz-ipnet",
@@ -336242,7 +338200,7 @@
      }
     }
    ],
-   "no": 214
+   "no": 239
   },
   {
    "id": "lz-read",
@@ -336461,7 +338419,7 @@
      "labels": true
     }
    ],
-   "no": 215
+   "no": 240
   },
   {
    "id": "g-ldo33",
@@ -336499,7 +338457,7 @@
      }
     ]
    },
-   "no": 216
+   "no": 241
   },
   {
    "id": "mz-i2cmode",
@@ -336751,7 +338709,7 @@
      }
     }
    ],
-   "no": 217
+   "no": 242
   },
   {
    "id": "oz-t568b",
@@ -337648,7 +339606,7 @@
      }
     }
    ],
-   "no": 218
+   "no": 243
   },
   {
    "id": "lz-write",
@@ -337847,7 +339805,7 @@
      "labels": true
     }
    ],
-   "no": 219
+   "no": 244
   },
   {
    "id": "g-ldo5",
@@ -337884,7 +339842,7 @@
      }
     ]
    },
-   "no": 220
+   "no": 245
   },
   {
    "id": "mz-i2clim",
@@ -338136,7 +340094,7 @@
      }
     }
    ],
-   "no": 221
+   "no": 246
   },
   {
    "id": "oz-t568a",
@@ -339037,7 +340995,7 @@
      }
     }
    ],
-   "no": 222
+   "no": 247
   },
   {
    "id": "lz-absent",
@@ -339236,7 +341194,7 @@
      "labels": true
     }
    ],
-   "no": 223
+   "no": 248
   },
   {
    "id": "g-dc",
@@ -339273,7 +341231,7 @@
      }
     ]
    },
-   "no": 224
+   "no": 249
   },
   {
    "id": "mz-i2s",
@@ -339448,7 +341406,7 @@
      }
     }
    ],
-   "no": 225
+   "no": 250
   },
   {
    "id": "oz-nolink",
@@ -339609,7 +341567,7 @@
      }
     }
    ],
-   "no": 226
+   "no": 251
   },
   {
    "id": "lz-raw",
@@ -339848,7 +341806,7 @@
      "labels": false
     }
    ],
-   "no": 227
+   "no": 252
   },
   {
    "id": "g-hdrd",
@@ -339886,7 +341844,7 @@
      }
     ]
    },
-   "no": 228
+   "no": 253
   },
   {
    "id": "mz-1w",
@@ -340138,7 +342096,7 @@
      }
     }
    ],
-   "no": 229
+   "no": 254
   },
   {
    "id": "oz-range",
@@ -340180,7 +342138,7 @@
      }
     }
    ],
-   "no": 230
+   "no": 255
   },
   {
    "id": "lz-addr8",
@@ -340359,7 +342317,7 @@
      "labels": true
     }
    ],
-   "no": 231
+   "no": 256
   },
   {
    "id": "g-hdra",
@@ -340397,7 +342355,7 @@
      }
     ]
    },
-   "no": 232
+   "no": 257
   },
   {
    "id": "mz-usbpins",
@@ -340649,7 +342607,7 @@
      }
     }
    ],
-   "no": 233
+   "no": 258
   },
   {
    "id": "oz-speed",
@@ -341206,7 +343164,7 @@
      }
     }
    ],
-   "no": 234
+   "no": 259
   },
   {
    "id": "pz-sens",
@@ -341480,7 +343438,7 @@
      ]
     }
    ],
-   "no": 235
+   "no": 260
   },
   {
    "id": "g-hdrp",
@@ -341518,7 +343476,7 @@
      }
     ]
    },
-   "no": 236
+   "no": 261
   },
   {
    "id": "mz-adc",
@@ -342240,7 +344198,7 @@
      }
     }
    ],
-   "no": 237
+   "no": 262
   },
   {
    "id": "oz-espboot",
@@ -342401,7 +344359,7 @@
      }
     }
    ],
-   "no": 238
+   "no": 263
   },
   {
    "id": "pz-can",
@@ -342609,7 +344567,7 @@
      ]
     }
    ],
-   "no": 239
+   "no": 264
   },
   {
    "id": "g-ant",
@@ -342635,18 +344593,19 @@
      {
       "id": "ant",
       "title": "Найди антенну Wi-Fi / Bluetooth.",
-      "needZones": [
-       "antenna"
-      ],
       "errors": {
        "module": "E-MCU-PART"
       },
       "okText": "Верно. Над антенной не кладут медь и провода — иначе связь хуже.",
-      "defaultError": "E-MCU-PART"
+      "defaultError": "E-MCU-PART",
+      "anyOf": [
+       "antenna",
+       "ant_chip"
+      ]
      }
     ]
    },
-   "no": 240
+   "no": 265
   },
   {
    "id": "mz-volt",
@@ -342898,7 +344857,7 @@
      }
     }
    ],
-   "no": 241
+   "no": 266
   },
   {
    "id": "oz-uartrx",
@@ -343455,7 +345414,7 @@
      }
     }
    ],
-   "no": 242
+   "no": 267
   },
   {
    "id": "pq-espadc",
@@ -343584,7 +345543,7 @@
      }
     }
    ],
-   "no": 243
+   "no": 268
   },
   {
    "id": "g-xtal",
@@ -343610,19 +345569,20 @@
      {
       "id": "xtal",
       "title": "Найди кварцевый резонатор.",
-      "needZones": [
-       "crystal"
-      ],
       "errors": {
        "ldo_33": "E-MCU-CLK",
        "uart": "E-MCU-CLK"
       },
       "okText": "Верно. Кварц задаёт точную частоту: без неё не работают USB, CAN и точные скорости UART.",
-      "defaultError": "E-MCU-CLK"
+      "defaultError": "E-MCU-CLK",
+      "anyOf": [
+       "crystal",
+       "crystal_other"
+      ]
      }
     ]
    },
-   "no": 244
+   "no": 269
   },
   {
    "id": "mz-wires",
@@ -344344,7 +346304,7 @@
      }
     }
    ],
-   "no": 245
+   "no": 270
   },
   {
    "id": "oz-div",
@@ -344505,7 +346465,7 @@
      }
     }
    ],
-   "no": 246
+   "no": 271
   },
   {
    "id": "pq-espdac",
@@ -344634,7 +346594,7 @@
      }
     }
    ],
-   "no": 247
+   "no": 272
   },
   {
    "id": "g-ledpwr",
@@ -344671,7 +346631,7 @@
      }
     ]
    },
-   "no": 248
+   "no": 273
   },
   {
    "id": "mz-dist",
@@ -344923,7 +346883,7 @@
      }
     }
    ],
-   "no": 249
+   "no": 274
   },
   {
    "id": "oz-pcb",
@@ -345808,7 +347768,7 @@
      }
     }
    ],
-   "no": 250
+   "no": 275
   },
   {
    "id": "pq-espspi",
@@ -345992,7 +347952,7 @@
      }
     }
    ],
-   "no": 251
+   "no": 276
   },
   {
    "id": "g-leduser",
@@ -346029,7 +347989,7 @@
      }
     ]
    },
-   "no": 252
+   "no": 277
   },
   {
    "id": "mz-485",
@@ -346281,7 +348241,7 @@
      }
     }
    ],
-   "no": 253
+   "no": 278
   },
   {
    "id": "oz-canarb",
@@ -346838,7 +348798,7 @@
      }
     }
    ],
-   "no": 254
+   "no": 279
   },
   {
    "id": "pq-unobus",
@@ -346998,7 +348958,7 @@
      }
     }
    ],
-   "no": 255
+   "no": 280
   },
   {
    "id": "g-ds-rec",
@@ -347037,7 +348997,7 @@
      }
     ]
    },
-   "no": 256
+   "no": 281
   },
   {
    "id": "mz-mbexc",
@@ -347289,7 +349249,7 @@
      }
     }
    ],
-   "no": 257
+   "no": 282
   },
   {
    "id": "oz-optoin",
@@ -347846,7 +349806,7 @@
      }
     }
    ],
-   "no": 258
+   "no": 283
   },
   {
    "id": "pq-unopwm",
@@ -348006,7 +349966,7 @@
      }
     }
    ],
-   "no": 259
+   "no": 284
   },
   {
    "id": "g-ds-temp",
@@ -348043,7 +350003,7 @@
      }
     ]
    },
-   "no": 260
+   "no": 285
   },
   {
    "id": "mz-mbfield",
@@ -348295,7 +350255,7 @@
      }
     }
    ],
-   "no": 261
+   "no": 286
   },
   {
    "id": "oz-loratx",
@@ -348852,7 +350812,7 @@
      }
     }
    ],
-   "no": 262
+   "no": 287
   },
   {
    "id": "pq-unopwr",
@@ -349012,7 +350972,7 @@
      }
     }
    ],
-   "no": 263
+   "no": 288
   },
   {
    "id": "g-ds-timing",
@@ -349050,7 +351010,7 @@
      }
     ]
    },
-   "no": 264
+   "no": 289
   },
   {
    "id": "mz-canfld",
@@ -350712,7 +352672,7 @@
      }
     }
    ],
-   "no": 265
+   "no": 290
   },
   {
    "id": "oz-wifi",
@@ -350873,7 +352833,7 @@
      }
     }
    ],
-   "no": 266
+   "no": 291
   },
   {
    "id": "pq-nucleo",
@@ -351080,7 +353040,7 @@
      }
     }
    ],
-   "no": 267
+   "no": 292
   },
   {
    "id": "g-ds-xtal",
@@ -351117,7 +353077,7 @@
      }
     ]
    },
-   "no": 268
+   "no": 293
   },
   {
    "id": "mz-canarb",
@@ -351369,7 +353329,7 @@
      }
     }
    ],
-   "no": 269
+   "no": 294
   },
   {
    "id": "dz-lsb",
@@ -351395,7 +353355,7 @@
     "count": 100,
     "seed": "dz-lsb"
    },
-   "no": 270
+   "no": 295
   },
   {
    "id": "g-pins",
@@ -351432,7 +353392,7 @@
      }
     ]
    },
-   "no": 271
+   "no": 296
   },
   {
    "id": "mz-canlen",
@@ -351607,7 +353567,7 @@
      }
     }
    ],
-   "no": 272
+   "no": 297
   },
   {
    "id": "dz-hex",
@@ -351633,7 +353593,7 @@
     "count": 100,
     "seed": "dz-hex"
    },
-   "no": 273
+   "no": 298
   },
   {
    "id": "g-stlink",
@@ -351670,7 +353630,7 @@
      }
     ]
    },
-   "no": 274
+   "no": 299
   },
   {
    "id": "mz-pc817",
@@ -351845,7 +353805,7 @@
      }
     }
    ],
-   "no": 275
+   "no": 300
   },
   {
    "id": "dz-hex2",
@@ -351871,7 +353831,7 @@
     "count": 100,
     "seed": "dz-hex2"
    },
-   "no": 276
+   "no": 301
   },
   {
    "id": "g-btnuser",
@@ -351909,7 +353869,7 @@
      }
     ]
    },
-   "no": 277
+   "no": 302
   },
   {
    "id": "mz-optopar",
@@ -352161,7 +354121,7 @@
      }
     }
    ],
-   "no": 278
+   "no": 303
   },
   {
    "id": "dz-lsb3",
@@ -352187,7 +354147,7 @@
     "count": 100,
     "seed": "dz-lsb3"
    },
-   "no": 279
+   "no": 304
   },
   {
    "id": "s2-usb",
@@ -352268,13 +354228,14 @@
       "id": "xtal",
       "title": "Найди кварц (без него USB не работает).",
       "accept": [
-       "crystal"
+       "crystal",
+       "crystal_other"
       ],
       "errors": {}
      }
     ]
    },
-   "no": 280
+   "no": 305
   },
   {
    "id": "mz-ipr",
@@ -352526,7 +354487,7 @@
      }
     }
    ],
-   "no": 281
+   "no": 306
   },
   {
    "id": "dz-spihex",
@@ -352570,7 +354531,7 @@
     ],
     "seed": "dz-spihex"
    },
-   "no": 282
+   "no": 307
   },
   {
    "id": "s2-hdr",
@@ -352655,7 +354616,7 @@
      }
     ]
    },
-   "no": 283
+   "no": 308
   },
   {
    "id": "mz-mask",
@@ -354317,7 +356278,7 @@
      }
     }
    ],
-   "no": 284
+   "no": 309
   },
   {
    "id": "dz-spi2",
@@ -354353,7 +356314,7 @@
     ],
     "seed": "dz-spi2"
    },
-   "no": 285
+   "no": 310
   },
   {
    "id": "s2-pwr",
@@ -354431,7 +356392,7 @@
      }
     ]
    },
-   "no": 286
+   "no": 311
   },
   {
    "id": "mz-hosts",
@@ -356093,7 +358054,7 @@
      }
     }
    ],
-   "no": 287
+   "no": 312
   },
   {
    "id": "dz-uhex",
@@ -356177,7 +358138,7 @@
      187
     ]
    },
-   "no": 288
+   "no": 313
   },
   {
    "id": "mz-net",
@@ -356899,7 +358860,7 @@
      }
     }
    ],
-   "no": 289
+   "no": 314
   },
   {
    "id": "dz-udigit",
@@ -356922,7 +358883,7 @@
     "sub": "Цифры ASCII: «0» = 0x30 … «9» = 0x39. Биты — младшим вперёд.",
     "chars": "0123456789"
    },
-   "no": 290
+   "no": 315
   },
   {
    "id": "mz-wifich",
@@ -357174,7 +359135,7 @@
      }
     }
    ],
-   "no": 291
+   "no": 316
   },
   {
    "id": "mz-lambda",
@@ -357349,7 +359310,7 @@
      }
     }
    ],
-   "no": 292
+   "no": 317
   },
   {
    "id": "mz-lora",
@@ -357601,7 +359562,7 @@
      }
     }
    ],
-   "no": 293
+   "no": 318
   },
   {
    "id": "mz-xtal",
@@ -357853,7 +359814,7 @@
      }
     }
    ],
-   "no": 294
+   "no": 319
   },
   {
    "id": "wz-485",
@@ -357996,7 +359957,7 @@
      ]
     }
    ],
-   "no": 295
+   "no": 320
   },
   {
    "id": "mz-typec",
@@ -358718,7 +360679,7 @@
      }
     }
    ],
-   "no": 296
+   "no": 321
   },
   {
    "id": "wz-can",
@@ -358853,7 +360814,7 @@
      ]
     }
    ],
-   "no": 297
+   "no": 322
   },
   {
    "id": "mz-esp",
@@ -359105,7 +361066,7 @@
      }
     }
    ],
-   "no": 298
+   "no": 323
   },
   {
    "id": "wz-opto",
@@ -359241,7 +361202,7 @@
      ]
     }
    ],
-   "no": 299
+   "no": 324
   },
   {
    "id": "mz-refdes",
@@ -361140,7 +363101,7 @@
      }
     }
    ],
-   "no": 300
+   "no": 325
   },
   {
    "id": "wz-shift",
@@ -361265,7 +363226,7 @@
      ]
     }
    ],
-   "no": 301
+   "no": 326
   },
   {
    "id": "mz-gnd",
@@ -361517,7 +363478,7 @@
      }
     }
    ],
-   "no": 302
+   "no": 327
   },
   {
    "id": "wz-w5500",
@@ -361626,7 +363587,7 @@
      ]
     }
    ],
-   "no": 303
+   "no": 328
   },
   {
    "id": "mz-obv",
@@ -362348,7 +364309,7 @@
      }
     }
    ],
-   "no": 304
+   "no": 329
   },
   {
    "id": "wz-lora",
@@ -362457,7 +364418,7 @@
      ]
     }
    ],
-   "no": 305
+   "no": 330
   },
   {
    "id": "mz-erc",
@@ -362632,7 +364593,7 @@
      }
     }
    ],
-   "no": 306
+   "no": 331
   },
   {
    "id": "wz-ch340",
@@ -362730,7 +364691,7 @@
      ]
     }
    ],
-   "no": 307
+   "no": 332
   },
   {
    "id": "mz-uartcfg",
@@ -362982,7 +364943,7 @@
      }
     }
    ],
-   "no": 308
+   "no": 333
   },
   {
    "id": "mz-select",
@@ -363704,7 +365665,7 @@
      }
     }
    ],
-   "no": 309
+   "no": 334
   },
   {
    "id": "mz-serial",
@@ -363879,7 +365840,7 @@
      }
     }
    ],
-   "no": 310
+   "no": 335
   },
   {
    "id": "k1-lab1",
@@ -364137,7 +366098,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 311
+   "no": 336
   },
   {
    "id": "k1-l1whatis",
@@ -364203,7 +366164,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 312
+   "no": 337
   },
   {
    "id": "k1-lab1case",
@@ -364439,7 +366400,7 @@
     "label": "Лекция 1.2, п. 61 «Охлаждение и воздушный поток»",
     "url": null
    },
-   "no": 313
+   "no": 338
   },
   {
    "id": "k1-l1cool",
@@ -364645,7 +366606,7 @@
     "label": "Лекция 1.2, п. 61 «Охлаждение и воздушный поток»",
     "url": null
    },
-   "no": 314
+   "no": 339
   },
   {
    "id": "k1-q-air",
@@ -368663,7 +370624,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 315
+   "no": 340
   },
   {
    "id": "k1-l1all",
@@ -368772,7 +370733,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 316
+   "no": 341
   },
   {
    "id": "k1-l1slot",
@@ -368913,7 +370874,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 317
+   "no": 342
   },
   {
    "id": "k1-l1count",
@@ -369022,7 +370983,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 318
+   "no": 343
   },
   {
    "id": "k1-q-psu",
@@ -371540,7 +373501,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 319
+   "no": 344
   },
   {
    "id": "k1-q-cable",
@@ -375558,7 +377519,7 @@
     }
    ],
    "draft": "текст на проверку заказчика (раунд 4, кабели и разъёмы)",
-   "no": 320
+   "no": 345
   },
   {
    "id": "k1-lab1front",
@@ -375735,7 +377696,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 321
+   "no": 346
   },
   {
    "id": "k1-l1drive",
@@ -375842,7 +377803,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 322
+   "no": 347
   },
   {
    "id": "k1-q-drive",
@@ -378360,7 +380321,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 323
+   "no": 348
   },
   {
    "id": "k1-l1tag",
@@ -378537,7 +380498,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 324
+   "no": 349
   },
   {
    "id": "k1-l1compare",
@@ -378622,7 +380583,7 @@
     "label": "Лекция 1.2, п. 57 «Системный блок: где что стоит»",
     "url": null
    },
-   "no": 325
+   "no": 350
   },
   {
    "id": "k1-l1defect",
@@ -378691,7 +380652,7 @@
     "label": "Лекция 1.2, п. 64 «Осмотр, обслуживание и неисправности системного блока»",
     "url": null
    },
-   "no": 326
+   "no": 351
   },
   {
    "id": "k1-q-to",
@@ -381209,7 +383170,7 @@
     }
    ],
    "draft": "текст на проверку заказчика",
-   "no": 327
+   "no": 352
   },
   {
    "id": "k1-mp-cable",
@@ -381931,7 +383892,7 @@
      }
     }
    ],
-   "no": 328
+   "no": 353
   },
   {
    "id": "k1-op-build",
@@ -382956,7 +384917,7 @@
      }
     }
    ],
-   "no": 329
+   "no": 354
   },
   {
    "id": "k1-mp-role",
@@ -384618,7 +386579,7 @@
      }
     }
    ],
-   "no": 330
+   "no": 355
   },
   {
    "id": "k1-op-start",
@@ -385175,7 +387136,7 @@
      }
     }
    ],
-   "no": 331
+   "no": 356
   },
   {
    "id": "k1-op-paste",
@@ -385972,7 +387933,7 @@
      }
     }
    ],
-   "no": 332
+   "no": 357
   },
   {
    "id": "k1-mp-cool",
@@ -386224,7 +388185,7 @@
      }
     }
    ],
-   "no": 333
+   "no": 358
   },
   {
    "id": "k1-mp-cabfail",
@@ -386476,7 +388437,7 @@
      }
     }
    ],
-   "no": 334
+   "no": 359
   },
   {
    "id": "k1-w1-mbchip",
@@ -386511,7 +388472,7 @@
     "label": "Лекция 1.2, п. 60 «Микросхемы платы: чипсет, мосты, VRM, Super I/O»",
     "url": null
    },
-   "no": 335
+   "no": 360
   },
   {
    "id": "k1-w1-mbnb",
@@ -386554,7 +388515,7 @@
     "label": "Лекция 1.2, п. 60 «Микросхемы платы: чипсет, мосты, VRM, Super I/O»",
     "url": null
    },
-   "no": 336
+   "no": 361
   },
   {
    "id": "k1-w1-mbbus",
@@ -386671,7 +388632,7 @@
     "label": "Лекция 1.2, п. 60 «Микросхемы платы: чипсет, мосты, VRM, Super I/O»",
     "url": null
    },
-   "no": 337
+   "no": 362
   },
   {
    "id": "k1-w3-t8",
@@ -396349,7 +398310,7 @@
      }
     }
    ],
-   "no": 338
+   "no": 363
   },
   {
    "id": "k1-w3-t11",
@@ -399742,7 +401703,7 @@
      }
     }
    ],
-   "no": 339
+   "no": 364
   },
   {
    "id": "k1-y-mcuflash",
@@ -400299,7 +402260,7 @@
      }
     }
    ],
-   "no": 340
+   "no": 365
   },
   {
    "id": "k1-y-bootmcu",
@@ -400856,7 +402817,7 @@
      }
     }
    ],
-   "no": 341
+   "no": 366
   },
   {
    "id": "k1-f-mb-chipset",
@@ -400898,7 +402859,7 @@
      "retro"
     ]
    },
-   "no": 342
+   "no": 367
   },
   {
    "id": "k1-f-mb-nb",
@@ -400936,7 +402897,7 @@
     ],
     "skipEra": []
    },
-   "no": 343
+   "no": 368
   },
   {
    "id": "k1-f-mb-vrm",
@@ -400976,7 +402937,7 @@
      "retro"
     ]
    },
-   "no": 344
+   "no": 369
   },
   {
    "id": "k1-f-mb-sio",
@@ -401015,7 +402976,7 @@
     ],
     "skipEra": []
    },
-   "no": 345
+   "no": 370
   },
   {
    "id": "k1-y-cpuinstall",
@@ -401572,7 +403533,7 @@
      }
     }
    ],
-   "no": 346
+   "no": 371
   },
   {
    "id": "k1-y-ramup",
@@ -401733,7 +403694,7 @@
      }
     }
    ],
-   "no": 347
+   "no": 372
   },
   {
    "id": "k1-y-cpupower",
@@ -401894,7 +403855,7 @@
      }
     }
    ],
-   "no": 348
+   "no": 373
   },
   {
    "id": "k1-y-mbinstall",
@@ -402055,7 +404016,7 @@
      }
     }
    ],
-   "no": 349
+   "no": 374
   },
   {
    "id": "k1-y-boot",
@@ -402612,7 +404573,7 @@
      }
     }
    ],
-   "no": 350
+   "no": 375
   },
   {
    "id": "k1-x-volt",
@@ -402864,7 +404825,7 @@
      }
     }
    ],
-   "no": 351
+   "no": 376
   },
   {
    "id": "k1-f-pc-psu",
@@ -402906,7 +404867,7 @@
      "retro"
     ]
    },
-   "no": 352
+   "no": 377
   },
   {
    "id": "k1-f-pc-gpu",
@@ -402946,7 +404907,7 @@
      "retro"
     ]
    },
-   "no": 353
+   "no": 378
   },
   {
    "id": "k1-f-pc-cooler",
@@ -402988,7 +404949,7 @@
      "retro"
     ]
    },
-   "no": 354
+   "no": 379
   },
   {
    "id": "k1-f-pc-ram",
@@ -403030,7 +404991,7 @@
      "retro"
     ]
    },
-   "no": 355
+   "no": 380
   },
   {
    "id": "k1-f-pc-mb",
@@ -403068,7 +405029,7 @@
      "retro"
     ]
    },
-   "no": 356
+   "no": 381
   },
   {
    "id": "k1-f-pc-cage",
@@ -403109,7 +405070,7 @@
      "retro"
     ]
    },
-   "no": 357
+   "no": 382
   },
   {
    "id": "k1-f-pc-hdd",
@@ -403150,7 +405111,7 @@
      "retro"
     ]
    },
-   "no": 358
+   "no": 383
   },
   {
    "id": "k1-f-pc-bay",
@@ -403191,7 +405152,7 @@
      "retro"
     ]
    },
-   "no": 359
+   "no": 384
   },
   {
    "id": "k1-f-pc-rearfan",
@@ -403232,7 +405193,7 @@
      "retro"
     ]
    },
-   "no": 360
+   "no": 385
   },
   {
    "id": "k1-f-pc-cables",
@@ -403272,7 +405233,7 @@
      "retro"
     ]
    },
-   "no": 361
+   "no": 386
   },
   {
    "id": "k1-f-pc-ioshield",
@@ -403312,7 +405273,7 @@
      "retro"
     ]
    },
-   "no": 362
+   "no": 387
   },
   {
    "id": "k1-f-pc-slots",
@@ -403352,7 +405313,7 @@
      "retro"
     ]
    },
-   "no": 363
+   "no": 388
   },
   {
    "id": "k1-f-pc-aio",
@@ -403393,7 +405354,7 @@
      "retro"
     ]
    },
-   "no": 364
+   "no": 389
   },
   {
    "id": "k1-m-cpu-data",
@@ -403437,7 +405398,7 @@
      }
     }
    ],
-   "no": 365
+   "no": 390
   },
   {
    "id": "k1-m-cooler-where",
@@ -403481,7 +405442,7 @@
      }
     }
    ],
-   "no": 366
+   "no": 391
   },
   {
    "id": "k1-m-cpufan",
@@ -403525,7 +405486,7 @@
      }
     }
    ],
-   "no": 367
+   "no": 392
   },
   {
    "id": "k1-m-cooler-pwr",
@@ -403569,7 +405530,7 @@
      }
     }
    ],
-   "no": 368
+   "no": 393
   },
   {
    "id": "k1-m-cooler-data",
@@ -403613,7 +405574,7 @@
      }
     }
    ],
-   "no": 369
+   "no": 394
   },
   {
    "id": "k1-m-aio-what",
@@ -403657,7 +405618,7 @@
      }
     }
    ],
-   "no": 370
+   "no": 395
   },
   {
    "id": "k1-m-aio-pump",
@@ -403701,7 +405662,7 @@
      }
     }
    ],
-   "no": 371
+   "no": 396
   },
   {
    "id": "k1-m-aio-fans",
@@ -403745,7 +405706,7 @@
      }
     }
    ],
-   "no": 372
+   "no": 397
   },
   {
    "id": "k1-m-ram-pwr",
@@ -403789,7 +405750,7 @@
      }
     }
    ],
-   "no": 373
+   "no": 398
   },
   {
    "id": "k1-m-ram-data",
@@ -403833,7 +405794,7 @@
      }
     }
    ],
-   "no": 374
+   "no": 399
   },
   {
    "id": "k1-m-mb-where",
@@ -403877,7 +405838,7 @@
      }
     }
    ],
-   "no": 375
+   "no": 400
   },
   {
    "id": "k1-m-mb-data",
@@ -403921,7 +405882,7 @@
      }
     }
    ],
-   "no": 376
+   "no": 401
   },
   {
    "id": "k1-m-psu-where",
@@ -403965,7 +405926,7 @@
      }
     }
    ],
-   "no": 377
+   "no": 402
   },
   {
    "id": "k1-m-psu-pwr",
@@ -404009,7 +405970,7 @@
      }
     }
    ],
-   "no": 378
+   "no": 403
   },
   {
    "id": "k1-m-psu-data",
@@ -404053,7 +406014,7 @@
      }
     }
    ],
-   "no": 379
+   "no": 404
   },
   {
    "id": "k1-m-gpu-pwr",
@@ -404097,7 +406058,7 @@
      }
     }
    ],
-   "no": 380
+   "no": 405
   },
   {
    "id": "k1-m-gpu-data",
@@ -404141,7 +406102,7 @@
      }
     }
    ],
-   "no": 381
+   "no": 406
   },
   {
    "id": "k1-m-sata-data",
@@ -404185,7 +406146,7 @@
      }
     }
    ],
-   "no": 382
+   "no": 407
   },
   {
    "id": "k1-m-sata-pwr",
@@ -404229,7 +406190,7 @@
      }
     }
    ],
-   "no": 383
+   "no": 408
   },
   {
    "id": "k1-m-sata-trans",
@@ -404273,7 +406234,7 @@
      }
     }
    ],
-   "no": 384
+   "no": 409
   },
   {
    "id": "k1-m-m2-where",
@@ -404317,7 +406278,7 @@
      }
     }
    ],
-   "no": 385
+   "no": 410
   },
   {
    "id": "k1-m-m2-data",
@@ -404361,7 +406322,7 @@
      }
     }
    ],
-   "no": 386
+   "no": 411
   },
   {
    "id": "k1-m-fan-where",
@@ -404405,7 +406366,7 @@
      }
     }
    ],
-   "no": 387
+   "no": 412
   },
   {
    "id": "k1-m-fan-pwr",
@@ -404449,7 +406410,7 @@
      }
     }
    ],
-   "no": 388
+   "no": 413
   },
   {
    "id": "k1-m-fp-pwr",
@@ -404493,7 +406454,7 @@
      }
     }
    ],
-   "no": 389
+   "no": 414
   },
   {
    "id": "k1-m-fp-usb3",
@@ -404537,7 +406498,7 @@
      }
     }
    ],
-   "no": 390
+   "no": 415
   },
   {
    "id": "k1-m-fp-audio",
@@ -404581,7 +406542,7 @@
      }
     }
    ],
-   "no": 391
+   "no": 416
   },
   {
    "id": "k1-m-odd",
@@ -404625,7 +406586,7 @@
      }
     }
    ],
-   "no": 392
+   "no": 417
   },
   {
    "id": "k1-m-fp-led",
@@ -404669,7 +406630,7 @@
      }
     }
    ],
-   "no": 393
+   "no": 418
   },
   {
    "id": "k1-m-fp-usb2",
@@ -404713,7 +406674,7 @@
      }
     }
    ],
-   "no": 394
+   "no": 419
   },
   {
    "id": "k1-m-fp-data",
@@ -404757,7 +406718,7 @@
      }
     }
    ],
-   "no": 395
+   "no": 420
   },
   {
    "id": "k1-wire-pc-psu",
@@ -404998,7 +406959,7 @@
      ]
     }
    ],
-   "no": 396
+   "no": 421
   },
   {
    "id": "k1-wire-pc-fans",
@@ -405227,7 +407188,7 @@
      ]
     }
    ],
-   "no": 397
+   "no": 422
   },
   {
    "id": "k1-wire-pc-front",
@@ -405414,7 +407375,7 @@
      ]
     }
    ],
-   "no": 398
+   "no": 423
   },
   {
    "id": "k1-wz-sata",
@@ -405515,7 +407476,7 @@
      ]
     }
    ],
-   "no": 399
+   "no": 424
   },
   {
    "id": "k1-wz-gpu",
@@ -405596,7 +407557,7 @@
      ]
     }
    ],
-   "no": 400
+   "no": 425
   },
   {
    "id": "m-uart-where",
@@ -405642,7 +407603,7 @@
      }
     }
    ],
-   "no": 401
+   "no": 426
   },
   {
    "id": "m-uart-data",
@@ -405688,7 +407649,7 @@
      }
     }
    ],
-   "no": 402
+   "no": 427
   },
   {
    "id": "m-uart-speed",
@@ -405734,7 +407695,7 @@
      }
     }
    ],
-   "no": 403
+   "no": 428
   },
   {
    "id": "m-spi-where",
@@ -405780,7 +407741,7 @@
      }
     }
    ],
-   "no": 404
+   "no": 429
   },
   {
    "id": "m-spi-data",
@@ -405826,7 +407787,7 @@
      }
     }
    ],
-   "no": 405
+   "no": 430
   },
   {
    "id": "m-i2c-where",
@@ -405872,7 +407833,7 @@
      }
     }
    ],
-   "no": 406
+   "no": 431
   },
   {
    "id": "m-i2c-pwr",
@@ -405918,7 +407879,7 @@
      }
     }
    ],
-   "no": 407
+   "no": 432
   },
   {
    "id": "m-i2c-data",
@@ -405964,7 +407925,7 @@
      }
     }
    ],
-   "no": 408
+   "no": 433
   },
   {
    "id": "m-1w-where",
@@ -406010,7 +407971,7 @@
      }
     }
    ],
-   "no": 409
+   "no": 434
   },
   {
    "id": "m-usb-where",
@@ -406056,7 +408017,7 @@
      }
     }
    ],
-   "no": 410
+   "no": 435
   },
   {
    "id": "m-usb-pwr",
@@ -406102,7 +408063,7 @@
      }
     }
    ],
-   "no": 411
+   "no": 436
   },
   {
    "id": "m-usb-data",
@@ -406148,7 +408109,7 @@
      }
     }
    ],
-   "no": 412
+   "no": 437
   },
   {
    "id": "m-typec-rd",
@@ -406194,7 +408155,7 @@
      }
     }
    ],
-   "no": 413
+   "no": 438
   },
   {
    "id": "m-typec-dp",
@@ -406240,7 +408201,7 @@
      }
     }
    ],
-   "no": 414
+   "no": 439
   },
   {
    "id": "m-485-where",
@@ -406286,7 +408247,7 @@
      }
     }
    ],
-   "no": 415
+   "no": 440
   },
   {
    "id": "m-485-term",
@@ -406332,7 +408293,7 @@
      }
     }
    ],
-   "no": 416
+   "no": 441
   },
   {
    "id": "m-can-where",
@@ -406378,7 +408339,7 @@
      }
     }
    ],
-   "no": 417
+   "no": 442
   },
   {
    "id": "m-can-data",
@@ -406424,7 +408385,7 @@
      }
     }
    ],
-   "no": 418
+   "no": 443
   },
   {
    "id": "m-lvl-5v",
@@ -406470,7 +408431,7 @@
      }
     }
    ],
-   "no": 419
+   "no": 444
   },
   {
    "id": "m-xtal-where",
@@ -406516,7 +408477,7 @@
      }
     }
    ],
-   "no": 420
+   "no": 445
   },
   {
    "id": "m-xtal-why",
@@ -406562,7 +408523,7 @@
      }
     }
    ],
-   "no": 421
+   "no": 446
   },
   {
    "id": "m-strap",
@@ -406608,7 +408569,7 @@
      }
     }
    ],
-   "no": 422
+   "no": 447
   },
   {
    "id": "m-swd",
@@ -406654,7 +408615,7 @@
      }
     }
    ],
-   "no": 423
+   "no": 448
   },
   {
    "id": "m-bridge",
@@ -406700,7 +408661,7 @@
      }
     }
    ],
-   "no": 424
+   "no": 449
   },
   {
    "id": "m-adc-where",
@@ -406746,7 +408707,7 @@
      }
     }
    ],
-   "no": 425
+   "no": 450
   },
   {
    "id": "k1-m-cpu-where",
@@ -406792,7 +408753,7 @@
      }
     }
    ],
-   "no": 426
+   "no": 451
   },
   {
    "id": "k1-m-cpu-pwr",
@@ -406838,7 +408799,7 @@
      }
     }
    ],
-   "no": 427
+   "no": 452
   },
   {
    "id": "k1-m-ram-where",
@@ -406884,7 +408845,7 @@
      }
     }
    ],
-   "no": 428
+   "no": 453
   },
   {
    "id": "k1-m-mb-pwr",
@@ -406930,7 +408891,7 @@
      }
     }
    ],
-   "no": 429
+   "no": 454
   },
   {
    "id": "k1-m-gpu-where",
@@ -406976,7 +408937,7 @@
      }
     }
    ],
-   "no": 430
+   "no": 455
   }
  ]
 }

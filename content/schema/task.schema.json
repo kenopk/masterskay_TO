@@ -113,6 +113,11 @@
   },
   "series": {
    "$ref": "#/$defs/series"
+  },
+  "bucket": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$",
+   "description": "§29 (01.01.2027): корзина задания — id из buckets его работы (в работе с buckets обязательно)"
   }
  },
  "oneOf": [

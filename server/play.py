@@ -275,7 +275,7 @@ def fit_user_runs(con, b, u) -> None:
     for r in con.execute("SELECT * FROM run WHERE user_id = ? AND mode = 'train' AND archived = 0 AND status = 'in_progress' "
                          "AND bank_version_id = ? AND work_order_id IS NOT NULL", (u["id"], b.id)).fetchall():
         wo = b.wo.get(r["work_order_id"])
-        if not wo or len(slot_keys(_queue(con, r["id"]))) <= per_run(wo):
+        if not wo or not off_plan(con, b, wo, r):   # §28/§29: больше perRun или не по корзинам
             continue
         if _untouched(con, r):
             con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
@@ -361,7 +361,25 @@ def run_keys(con, b, user, wo: dict, pass_no: int, reopens: int, keep: list[str]
         if pics and not any(all(p not in pseen for p in ps) for ps in pics):
             stale.add(k)
     seed = f"pick|{user['id']}|{wo['id']}|{pass_no}|{reopens}"
-    return pick.mix(pick.pick(keys, b.tasks, n, seed, seen, stale, keep=keep), b.tasks, seed, head=keep)
+    info: dict = {}
+    chosen = pick.pick(keys, b.tasks, n, seed, seen, stale, keep=keep, buckets=wo.get("buckets") or None, info=info,
+                       kinds=wo.get("bucketKinds"))
+    if info.get("short") or info.get("borrowed"):
+        # §29: в корзине заданий меньше её числа — добрано из других корзин того же типа (видно в журнале аудита)
+        audit(con, user["id"], "pick_short", f"wo:{wo['id']}", {"workOrder": wo["id"], **info})
+    return pick.mix(chosen, b.tasks, seed, head=keep)
+
+
+def off_plan(con, b, wo: dict, run, rk: list[str] | None = None) -> bool:
+    """Прохождение выдано не по нынешним правилам: заданий больше perRun (до §27) или не по корзинам работы
+    (до §29 — по 70/30). Такое при входе переводится: не начатое — заново, начатое — fit_run (ответы сохраняются)."""
+    rk = rk if rk is not None else slot_keys(_queue(con, run["id"]))
+    if len(rk) > per_run(wo):
+        return True
+    if not wo.get("buckets"):
+        return False
+    keys = [k for k in wo["tasks"] if k in b.tasks]
+    return pick.off_buckets(rk, keys, b.tasks, per_run(wo), wo["buckets"], set(_touched_keys(con, run)))
 
 
 def _base_order(b, wo: dict, keys: list[str]) -> bool:
@@ -380,7 +398,8 @@ def _touched_keys(con, run) -> list[str]:
 
 
 def fit_run(con, b, user, wo: dict, run) -> dict | None:
-    """§28: начатое прохождение со старым числом заданий (281, 340, 169) → perRun (100). Уже отвеченные (и с черновиком)
+    """§28: начатое прохождение со старым числом заданий (281, 340, 169) → perRun (100); §29: так же — прохождение,
+    выданное не по корзинам работы (1.1 до 01.01.2027 — по 70/30) → по корзинам. Уже отвеченные (и с черновиком)
     остаются — первыми, в прежнем порядке, со своими попытками, черновиками, флагами и возвратами (их строки очереди
     не трогаются: попытки с ответом неизменяемы, attempt.queue_pos указывает на них). Если таких больше perRun — остаются
     первые perRun по времени ответа; у остальных попытки остаются в журнале прохождения, но из номеров они уходят
@@ -389,7 +408,7 @@ def fit_run(con, b, user, wo: dict, run) -> dict | None:
     n = per_run(wo)
     q = _queue(con, run["id"])
     old = slot_keys(q)
-    if len(old) <= n or run["status"] != "in_progress" or run["mode"] != "train":
+    if run["status"] != "in_progress" or run["mode"] != "train" or not off_plan(con, b, wo, run, old):
         return None
     touched = _touched_keys(con, run)
     keep_set = set(touched[:n])
@@ -450,15 +469,17 @@ def start_work_order(req: Request):
     pass_no = 1
     if r and r["status"] == "in_progress":
         rk = slot_keys(_queue(con, r["id"]))
-        if (len(rk) > per_run(wo) or _base_order(b, wo, rk)) and _untouched(con, r):
+        off = off_plan(con, b, wo, r, rk)   # §29: больше perRun или не по корзинам работы
+        if (off or _base_order(b, wo, rk)) and _untouched(con, r):
             # §27/§28: прохождение со старым числом заданий (281, 340…) или на 100 в порядке базы, в котором ещё ничего
             # не начато, — тихо в архив (ничего не удаляется) и новое на perRun заданий вперемешку
             con.execute("UPDATE run SET archived = 1 WHERE id = ?", (r["id"],))
             audit(con, u["id"], "run_repick", f"run:{r['id']}", {"workOrder": wo["id"], "was": len(rk)})
             pass_no = r["pass_no"]
             r = None
-        elif len(rk) > per_run(wo):
-            # §28: начатое прохождение со старым числом заданий — на 100: отвеченные остаются, остальное добирается
+        elif off:
+            # §28/§29: начатое прохождение со старым числом заданий или не по корзинам — на 100 по правилам работы:
+            # отвеченные остаются, остальное добирается
             fit_run(con, b, u, wo, r)
             r = con.execute("SELECT * FROM run WHERE id = ?", (r["id"],)).fetchone()
     if not r:

@@ -181,12 +181,18 @@ test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 
     let last: AttemptView | null = null;
     let runId = 0;
     let freshEntries = 0;
+    let no = 1;   // §29: в 1.1 задания вперемешку из корзин — берём первое задание прохождения с ≥ 4 экземплярами с разными фото
     for (let k = 0; k < 10; k++) {
       const before = seenNow();
       const { run } = await api.startWorkOrder(wo);
       if (runId) assert.equal(run.id, runId, "то же прохождение — прогресс не теряется");
+      if (!runId) {
+        const items = (JSON.parse(kv.getItem("ksik-demo-v1")!).runs as { id: number; items: { taskKey: string }[] }[]).find((x) => x.id === run.id)!.items;
+        const leads = (key: string) => new Set(bank.tasks[key]!.instances.map((x) => instPhotos(x as never)[0]).filter(Boolean)).size;
+        no = 1 + Math.max(0, items.findIndex((it) => leads(it.taskKey) >= 4));
+      }
       runId = run.id;
-      const o = await api.openTask(run.id, 1);
+      const o = await api.openTask(run.id, no);
       assert.ok("attempt" in o, wo);
       last = o.attempt;
       const shown = o.attempt.photos?.length ? o.attempt.photos.map((p) => p.id) : [o.attempt.photo!.id];
@@ -222,7 +228,7 @@ test("§14.1а демо: 10 входов подряд в Лабу 1, Лабу 2 
     // черновик — при новом входе то же фото
     await api.saveDraft(last!.id, { marks: [] } as never);
     const { run } = await api.startWorkOrder(wo);
-    const o = await api.openTask(run.id, 1);
+    const o = await api.openTask(run.id, no);
     assert.ok("attempt" in o);
     assert.equal(firstPhoto(o.attempt), seen[seen.length - 1], `${wo}: черновик сохраняет фото`);
   }

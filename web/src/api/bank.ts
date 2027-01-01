@@ -8,6 +8,8 @@ export type BankTask = {
   title: string; sub: string | null; lecture: LectureRef | null; draft?: boolean;
   /** правка 30.12: обязательный вопрос (один экземпляр, у всех одинаковый) и подпись блока */
   mandatory?: boolean; block?: string;
+  /** §29 (01.01.2027): корзина задания — id из buckets его работы */
+  bucket?: string;
   instances: BankInstance[]; variantMap: number[];
 };
 export type BankZone = { id: string; name: string; poly?: [number, number][]; background?: true };
@@ -20,7 +22,12 @@ export type BankWorkOrder = { id: string; no: string; section: string; title: st
   /** правка 30.12: ключи обязательных вопросов работы */
   mandatory?: string[];
   /** §27 (31.12): сколько заданий выдаётся за одно прохождение (bank.json → tasksPerRun, по умолчанию 100; ≤ базы) */
-  perRun?: number };
+  perRun?: number;
+  /** §29 (01.01.2027): корзины работы — id → сколько выдать за прохождение (сумма = perRun); вместо 70/30 */
+  buckets?: Record<string, number>;
+  bucketTitles?: Record<string, string>;
+  /** §29: тип корзины для добора при нехватке — "text" / "interactive" (иначе по большинству её заданий) */
+  bucketKinds?: Record<string, string> };
 export type BankChapter = {
   id: string; no: number; title: string; room: string; pk: string[];
   /** §12.6: глава-черновик (текст пометки) и просмотр без допуска */

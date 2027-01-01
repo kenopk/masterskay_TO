@@ -15,7 +15,7 @@
     "typecheck": "tsc -p tsconfig.tests.json",
     "test:web": "node --test \"tests/web/*.test.ts\"",
     "test:server": "python3 -m unittest discover -s tests/server -t . -v",
-    "test": "npm run typecheck && npm run test:web && npm run test:server",
+    "test": "node tools/run_tests.mjs",
     "tokens": "python3 -I tools/tokens_to_css.py web/styles/tokens.source.json web/styles/tokens.css",
     "dev:server": "KSIK_DEV=1 python3 -m server.app"
   },

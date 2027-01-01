@@ -389,6 +389,8 @@ class Build:
             "instances": pub_instances,
             "variantMap": [0] * VARIANTS if mandatory else [H(f"instance|{key}|{v}") % n for v in range(1, VARIANTS + 1)],
         }
+        if isinstance(task.get("bucket"), str) and task["bucket"]:
+            self.tasks[key]["bucket"] = task["bucket"]   # §29: корзина (проверка — в buckets_setting работы)
         if mandatory:
             self.tasks[key]["mandatory"] = True
             if isinstance(task.get("block"), str) and task["block"].strip():
@@ -828,6 +830,46 @@ class Build:
             self.warn(where, f"обязательных {mand} > perRun {v}: в прохождение пойдут все обязательные")
         return min(v, total)
 
+    BUCKET_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+    def buckets_setting(self, wo: dict, per_run: int, total: int, where: str) -> dict | None:
+        """§29 (решение заказчика 01.01.2027 для 1.1): корзины работы buckets = {id: сколько выдать}, сумма = perRun.
+        У каждого задания такой работы — bucket из этих id (иначе оно никогда не выдаётся); в работе без buckets поле
+        bucket — ошибка. В корзине заданий меньше числа — предупреждение (добор из других корзин того же типа)."""
+        bks = wo.get("buckets")
+        tasks = wo.get("tasks", [])
+        if bks is None:
+            for t in tasks:
+                if "bucket" in t:
+                    self.err(f"{where}/{t.get('id')}", "bucket у задания, а у работы нет buckets")
+            return None
+        if not isinstance(bks, dict) or not bks:
+            self.err(where, "buckets: нужен объект {id корзины: число}")
+            return None
+        ok = True
+        for b, v in bks.items():
+            if not isinstance(b, str) or not self.BUCKET_RE.match(b):
+                self.err(where, f"buckets: id {b!r} — латиница в нижнем регистре, цифры, дефис")
+                ok = False
+            if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                self.err(where, f"buckets.{b} = {v!r}: нужно целое ≥ 0")
+                ok = False
+        if not ok:
+            return None
+        if total > per_run and sum(bks.values()) != per_run:
+            self.err(where, f"buckets: сумма {sum(bks.values())} ≠ perRun {per_run}")
+        cnt = {b: 0 for b in bks}
+        for t in tasks:
+            b = t.get("bucket")
+            if b not in bks:
+                self.err(f"{where}/{t.get('id')}", f"bucket = {b!r}: нужен один из {', '.join(bks)}")
+            else:
+                cnt[b] += 1
+        for b, v in bks.items():
+            if cnt[b] < v:
+                self.warn(where, f"корзина {b}: заданий {cnt[b]} < {v} — недостающее добирается из других корзин того же типа")
+        return dict(bks)
+
     def number_by_lecture(self, chapters: list[dict], lecture_chapters: list[dict]) -> None:
         """Правка заказчика 31.12: «у лекций и работ должен быть один и тот же номер». Номер работы = номер лекции её
         участка (lectureId); работа без лекции сохраняет номер по позиции. id работ не меняются (на них прогресс).
@@ -1040,6 +1082,17 @@ class Build:
                         "draft": any(bool(t.get("draft")) for t in wo["tasks"]),
                         # правка 31.12 (§27): сколько заданий выдаётся за одно прохождение (база не урезается)
                         "perRun": self.per_run(wo, len(keys), wo_file)}
+                bks = self.buckets_setting(wo, card["perRun"], len(keys), wo_file)
+                if bks:   # §29: выдача по корзинам вместо 70/30
+                    card["buckets"] = bks
+                    kd = wo.get("bucketKinds")
+                    if kd is not None:
+                        if not isinstance(kd, dict) or any(b not in bks or v not in ("text", "interactive") for b, v in kd.items()):
+                            self.err(wo_file, "bucketKinds: {id корзины: \"text\" | \"interactive\"}")
+                        else:
+                            card["bucketKinds"] = dict(kd)
+                    if isinstance(wo.get("bucketTitles"), dict):
+                        card["bucketTitles"] = {b: str(t) for b, t in wo["bucketTitles"].items() if b in bks}
                 mand = [k for k in keys if self.tasks.get(k, {}).get("mandatory")]
                 if mand:   # правка 30.12: обязательные вопросы работы (зачёт — только когда все решены с первой попытки)
                     card["mandatory"] = mand

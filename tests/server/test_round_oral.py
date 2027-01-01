@@ -178,7 +178,9 @@ class Captcha(Base):
         self.assertIn("challenge", js["error"])                      # новый вызов сразу в ответе
         ch = c.post("/api/auth/challenge", {"purpose": "login"})[1]["challenge"]
         self.assertEqual((ch["bits"], ch["question"]), (4, None))   # без подозрения — только невидимая проверка
-        self.assertIsNone(c.post("/api/auth/login", {"login": "petrov", "password": PW, "proof": {"id": ch["id"], "nonce": "x"}})[0] == 200 or None)
+        # неверный nonce (в тестах bits = 4: «x» подходил к случайному токену с вероятностью 1/16 — тест «плавал»)
+        wrong = next(f"x{i}" for i in range(1000) if not captcha.pow_ok(ch["id"], f"x{i}", ch["bits"]))
+        self.assertNotEqual(c.post("/api/auth/login", {"login": "petrov", "password": PW, "proof": {"id": ch["id"], "nonce": wrong}})[0], 200)
         ch = c.post("/api/auth/challenge", {"purpose": "login"})[1]["challenge"]
         bad = next(str(i) for i in range(1000) if not captcha.pow_ok(ch["id"], str(i), ch["bits"]))
         self.assertEqual(c.post("/api/auth/login", {"login": "petrov", "password": PW, "proof": {"id": ch["id"], "nonce": bad}})[1]["error"]["code"], "captcha_failed")

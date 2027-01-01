@@ -23858,8 +23858,8 @@
     },
     "errors": {
      "13": "E-PCIE-ENC",
-     "12,8": "E-PCIE-ENC",
-     "12.8": "E-PCIE-ENC"
+     "12.8": "E-PCIE-ENC",
+     "12,8": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 32·0,9846 ÷ (2.5·0,8) ≈ 15,75."
@@ -23871,8 +23871,8 @@
     },
     "errors": {
      "6": "E-PCIE-ENC",
-     "6.2": "E-PCIE-ENC",
      "6,2": "E-PCIE-ENC",
+     "6.2": "E-PCIE-ENC",
      "50.8": "E-PCIE-CALC",
      "51": "E-PCIE-CALC",
      "50,8": "E-PCIE-CALC"
@@ -23887,8 +23887,8 @@
     },
     "errors": {
      "6": "E-PCIE-ENC",
-     "6.2": "E-PCIE-ENC",
      "6,2": "E-PCIE-ENC",
+     "6.2": "E-PCIE-ENC",
      "50.8": "E-PCIE-CALC",
      "51": "E-PCIE-CALC",
      "50,8": "E-PCIE-CALC"
@@ -23915,8 +23915,8 @@
     },
     "errors": {
      "6": "E-PCIE-ENC",
-     "6.2": "E-PCIE-ENC",
      "6,2": "E-PCIE-ENC",
+     "6.2": "E-PCIE-ENC",
      "50.8": "E-PCIE-CALC",
      "51": "E-PCIE-CALC",
      "50,8": "E-PCIE-CALC"
@@ -23930,9 +23930,9 @@
      "tol": 0.06
     },
     "errors": {
-     "12.7": "E-PCIE-CALC",
      "12,7": "E-PCIE-CALC",
-     "13": "E-PCIE-CALC"
+     "13": "E-PCIE-CALC",
+     "12.7": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 15,754 ГБ/с ≈ 1,6 с."
@@ -23943,9 +23943,9 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-PCIE-CALC",
+     "3.2": "E-PCIE-CALC",
      "3,2": "E-PCIE-CALC",
-     "3.2": "E-PCIE-CALC"
+     "3": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 63,015 ГБ/с ≈ 0,4 с."
@@ -23957,9 +23957,9 @@
     },
     "errors": {
      "25": "E-PCIE-ENC",
+     "203.1": "E-PCIE-CALC",
      "203": "E-PCIE-CALC",
-     "203,1": "E-PCIE-CALC",
-     "203.1": "E-PCIE-CALC"
+     "203,1": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 50 ÷ 1,969 ГБ/с ≈ 25,4 с."
@@ -23983,10 +23983,10 @@
     },
     "errors": {
      "8": "E-PCIE-CALC",
-     "7.88": "E-PCIE-CALC",
      "7,88": "E-PCIE-CALC",
-     "7,9": "E-PCIE-CALC",
+     "7.88": "E-PCIE-CALC",
      "7.9": "E-PCIE-CALC",
+     "7,9": "E-PCIE-CALC",
      "16": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -23998,11 +23998,11 @@
      "tol": 0.011
     },
     "errors": {
+     "32": "E-PCIE-CALC",
+     "31,5": "E-PCIE-CALC",
+     "31,51": "E-PCIE-CALC",
      "31.5": "E-PCIE-CALC",
      "31.51": "E-PCIE-CALC",
-     "31,5": "E-PCIE-CALC",
-     "32": "E-PCIE-CALC",
-     "31,51": "E-PCIE-CALC",
      "64": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24014,9 +24014,9 @@
      "tol": 0.06
     },
     "errors": {
-     "12.7": "E-PCIE-CALC",
      "12,7": "E-PCIE-CALC",
-     "13": "E-PCIE-CALC"
+     "13": "E-PCIE-CALC",
+     "12.7": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 15,754 ГБ/с ≈ 1,6 с."
@@ -24028,8 +24028,8 @@
     },
     "errors": {
      "6.4": "E-PCIE-ENC",
-     "6": "E-PCIE-ENC",
-     "6,4": "E-PCIE-ENC"
+     "6,4": "E-PCIE-ENC",
+     "6": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 32·0,9846 ÷ (5·0,8) ≈ 7,88."
@@ -24040,9 +24040,9 @@
      "tol": 0.06
     },
     "errors": {
-     "20.3": "E-PCIE-CALC",
      "20,3": "E-PCIE-CALC",
-     "20": "E-PCIE-CALC"
+     "20": "E-PCIE-CALC",
+     "20.3": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 10 ÷ 3,938 ГБ/с ≈ 2,5 с."
@@ -24054,9 +24054,9 @@
     },
     "errors": {
      "25": "E-PCIE-ENC",
+     "203.1": "E-PCIE-CALC",
      "203": "E-PCIE-CALC",
-     "203,1": "E-PCIE-CALC",
-     "203.1": "E-PCIE-CALC"
+     "203,1": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 100 ÷ 3,938 ГБ/с ≈ 25,4 с."
@@ -24137,9 +24137,9 @@
     },
     "errors": {
      "100": "E-PCIE-ENC",
+     "812.5": "E-PCIE-CALC",
      "812,5": "E-PCIE-CALC",
-     "812": "E-PCIE-CALC",
-     "812.5": "E-PCIE-CALC"
+     "812": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 100 ÷ 0,985 ГБ/с ≈ 101,6 с."
@@ -24150,9 +24150,9 @@
      "tol": 0.06
     },
     "errors": {
+     "1,3": "E-PCIE-CALC",
      "1.3": "E-PCIE-CALC",
-     "1": "E-PCIE-CALC",
-     "1,3": "E-PCIE-CALC"
+     "1": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 10 ÷ 63,015 ГБ/с ≈ 0,2 с."
@@ -24183,9 +24183,9 @@
      "tol": 0.06
     },
     "errors": {
+     "6.3": "E-PCIE-CALC",
      "6,3": "E-PCIE-CALC",
-     "6": "E-PCIE-CALC",
-     "6.3": "E-PCIE-CALC"
+     "6": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 31,508 ГБ/с ≈ 0,8 с."
@@ -24196,10 +24196,10 @@
      "tol": 0.011
     },
     "errors": {
+     "3,9": "E-PCIE-CALC",
      "3.9": "E-PCIE-CALC",
      "3.94": "E-PCIE-CALC",
      "3,94": "E-PCIE-CALC",
-     "3,9": "E-PCIE-CALC",
      "4": "E-PCIE-CALC",
      "8": "E-PCIE-ENC"
     },
@@ -24213,8 +24213,8 @@
     },
     "errors": {
      "6": "E-PCIE-ENC",
-     "6.2": "E-PCIE-ENC",
      "6,2": "E-PCIE-ENC",
+     "6.2": "E-PCIE-ENC",
      "50.8": "E-PCIE-CALC",
      "51": "E-PCIE-CALC",
      "50,8": "E-PCIE-CALC"
@@ -24240,11 +24240,11 @@
      "tol": 0.06
     },
     "errors": {
+     "12.5": "E-PCIE-ENC",
      "12": "E-PCIE-ENC",
      "12,5": "E-PCIE-ENC",
-     "12.5": "E-PCIE-ENC",
-     "102": "E-PCIE-CALC",
      "101,6": "E-PCIE-CALC",
+     "102": "E-PCIE-CALC",
      "101.6": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24256,10 +24256,10 @@
      "tol": 0.011
     },
     "errors": {
+     "3,9": "E-PCIE-CALC",
      "3.9": "E-PCIE-CALC",
      "3.94": "E-PCIE-CALC",
      "3,94": "E-PCIE-CALC",
-     "3,9": "E-PCIE-CALC",
      "4": "E-PCIE-CALC",
      "8": "E-PCIE-ENC"
     },
@@ -24285,8 +24285,8 @@
     },
     "errors": {
      "6.4": "E-PCIE-ENC",
-     "6": "E-PCIE-ENC",
-     "6,4": "E-PCIE-ENC"
+     "6,4": "E-PCIE-ENC",
+     "6": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 16·0,9846 ÷ (2.5·0,8) ≈ 7,88."
@@ -24297,9 +24297,9 @@
      "tol": 0.06
     },
     "errors": {
+     "2": "E-PCIE-CALC",
      "2.5": "E-PCIE-CALC",
-     "2,5": "E-PCIE-CALC",
-     "2": "E-PCIE-CALC"
+     "2,5": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 10 ÷ 31,508 ГБ/с ≈ 0,3 с."
@@ -24310,9 +24310,9 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-PCIE-ENC",
-     "3,1": "E-PCIE-ENC",
      "3.1": "E-PCIE-ENC",
+     "3,1": "E-PCIE-ENC",
+     "3": "E-PCIE-ENC",
      "25,4": "E-PCIE-CALC",
      "25.4": "E-PCIE-CALC",
      "25": "E-PCIE-CALC"
@@ -24326,9 +24326,9 @@
      "tol": 0.06
     },
     "errors": {
+     "5,1": "E-PCIE-CALC",
      "5.1": "E-PCIE-CALC",
-     "5": "E-PCIE-CALC",
-     "5,1": "E-PCIE-CALC"
+     "5": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 10 ÷ 15,754 ГБ/с ≈ 0,6 с."
@@ -24352,9 +24352,9 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-PCIE-ENC",
-     "3,1": "E-PCIE-ENC",
      "3.1": "E-PCIE-ENC",
+     "3,1": "E-PCIE-ENC",
+     "3": "E-PCIE-ENC",
      "25,4": "E-PCIE-CALC",
      "25.4": "E-PCIE-CALC",
      "25": "E-PCIE-CALC"
@@ -24369,8 +24369,8 @@
     },
     "errors": {
      "50": "E-PCIE-ENC",
-     "406.2": "E-PCIE-CALC",
      "406": "E-PCIE-CALC",
+     "406.2": "E-PCIE-CALC",
      "406,2": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24383,8 +24383,8 @@
     },
     "errors": {
      "1,2": "E-PCIE-ENC",
-     "1": "E-PCIE-ENC",
      "1.2": "E-PCIE-ENC",
+     "1": "E-PCIE-ENC",
      "10,2": "E-PCIE-CALC",
      "10.2": "E-PCIE-CALC",
      "10": "E-PCIE-CALC"
@@ -24398,9 +24398,9 @@
      "tol": 0.06
     },
     "errors": {
-     "12.7": "E-PCIE-CALC",
      "12,7": "E-PCIE-CALC",
-     "13": "E-PCIE-CALC"
+     "13": "E-PCIE-CALC",
+     "12.7": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 15,754 ГБ/с ≈ 1,6 с."
@@ -24423,13 +24423,13 @@
      "tol": 0.011
     },
     "errors": {
-     "0": "E-PCIE-CALC",
      "0,5": "E-PCIE-CALC",
      "0.5": "E-PCIE-CALC",
-     "1.2": "E-PCIE-ENC",
+     "0": "E-PCIE-CALC",
      "1,25": "E-PCIE-ENC",
-     "1,2": "E-PCIE-ENC",
-     "1.25": "E-PCIE-ENC"
+     "1.2": "E-PCIE-ENC",
+     "1.25": "E-PCIE-ENC",
+     "1,2": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. В одну сторону ≈ 0,5 ГБ/с, в обе ≈ 1 ГБ/с."
@@ -24452,9 +24452,9 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-PCIE-ENC",
-     "3,1": "E-PCIE-ENC",
      "3.1": "E-PCIE-ENC",
+     "3,1": "E-PCIE-ENC",
+     "3": "E-PCIE-ENC",
      "25,4": "E-PCIE-CALC",
      "25.4": "E-PCIE-CALC",
      "25": "E-PCIE-CALC"
@@ -24468,9 +24468,9 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-PCIE-ENC",
-     "3,1": "E-PCIE-ENC",
      "3.1": "E-PCIE-ENC",
+     "3,1": "E-PCIE-ENC",
+     "3": "E-PCIE-ENC",
      "25,4": "E-PCIE-CALC",
      "25.4": "E-PCIE-CALC",
      "25": "E-PCIE-CALC"
@@ -24497,11 +24497,11 @@
      "tol": 0.06
     },
     "errors": {
+     "12.5": "E-PCIE-ENC",
      "12": "E-PCIE-ENC",
      "12,5": "E-PCIE-ENC",
-     "12.5": "E-PCIE-ENC",
-     "102": "E-PCIE-CALC",
      "101,6": "E-PCIE-CALC",
+     "102": "E-PCIE-CALC",
      "101.6": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24513,9 +24513,9 @@
      "tol": 0.06
     },
     "errors": {
+     "6.3": "E-PCIE-CALC",
      "6,3": "E-PCIE-CALC",
-     "6": "E-PCIE-CALC",
-     "6.3": "E-PCIE-CALC"
+     "6": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 31,508 ГБ/с ≈ 0,8 с."
@@ -24527,10 +24527,10 @@
     },
     "errors": {
      "8": "E-PCIE-CALC",
-     "7.88": "E-PCIE-CALC",
      "7,88": "E-PCIE-CALC",
-     "7,9": "E-PCIE-CALC",
+     "7.88": "E-PCIE-CALC",
      "7.9": "E-PCIE-CALC",
+     "7,9": "E-PCIE-CALC",
      "16": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24542,14 +24542,14 @@
      "tol": 0.011
     },
     "errors": {
-     "0": "E-PCIE-CALC",
-     "0,25": "E-PCIE-CALC",
-     "0,2": "E-PCIE-CALC",
      "0.25": "E-PCIE-CALC",
      "0.2": "E-PCIE-CALC",
-     "0,6": "E-PCIE-ENC",
-     "0,62": "E-PCIE-ENC",
+     "0,25": "E-PCIE-CALC",
+     "0": "E-PCIE-CALC",
+     "0,2": "E-PCIE-CALC",
      "0.6": "E-PCIE-ENC",
+     "0,62": "E-PCIE-ENC",
+     "0,6": "E-PCIE-ENC",
      "1": "E-PCIE-ENC",
      "0.62": "E-PCIE-ENC"
     },
@@ -24563,9 +24563,9 @@
     },
     "errors": {
      "25": "E-PCIE-ENC",
+     "203.1": "E-PCIE-CALC",
      "203": "E-PCIE-CALC",
-     "203,1": "E-PCIE-CALC",
-     "203.1": "E-PCIE-CALC"
+     "203,1": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 100 ÷ 3,938 ГБ/с ≈ 25,4 с."
@@ -24576,9 +24576,9 @@
      "tol": 0.011
     },
     "errors": {
-     "3": "E-PCIE-ENC",
+     "3.2": "E-PCIE-ENC",
      "3,2": "E-PCIE-ENC",
-     "3.2": "E-PCIE-ENC"
+     "3": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 8·0,9846 ÷ (2.5·0,8) ≈ 3,94."
@@ -24613,9 +24613,9 @@
      "tol": 0.011
     },
     "errors": {
-     "3": "E-PCIE-ENC",
+     "3.2": "E-PCIE-ENC",
      "3,2": "E-PCIE-ENC",
-     "3.2": "E-PCIE-ENC"
+     "3": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 16·0,9846 ÷ (5·0,8) ≈ 3,94."
@@ -24627,8 +24627,8 @@
     },
     "errors": {
      "50": "E-PCIE-ENC",
-     "406.2": "E-PCIE-CALC",
      "406": "E-PCIE-CALC",
+     "406.2": "E-PCIE-CALC",
      "406,2": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24641,8 +24641,8 @@
     },
     "errors": {
      "1,2": "E-PCIE-ENC",
-     "1": "E-PCIE-ENC",
      "1.2": "E-PCIE-ENC",
+     "1": "E-PCIE-ENC",
      "10,2": "E-PCIE-CALC",
      "10.2": "E-PCIE-CALC",
      "10": "E-PCIE-CALC"
@@ -24656,9 +24656,9 @@
      "tol": 0.06
     },
     "errors": {
-     "12.7": "E-PCIE-CALC",
      "12,7": "E-PCIE-CALC",
-     "13": "E-PCIE-CALC"
+     "13": "E-PCIE-CALC",
+     "12.7": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 50 ÷ 31,508 ГБ/с ≈ 1,6 с."
@@ -24669,10 +24669,10 @@
      "tol": 0.011
     },
     "errors": {
+     "3,9": "E-PCIE-CALC",
      "3.9": "E-PCIE-CALC",
      "3.94": "E-PCIE-CALC",
      "3,94": "E-PCIE-CALC",
-     "3,9": "E-PCIE-CALC",
      "4": "E-PCIE-CALC",
      "8": "E-PCIE-ENC"
     },
@@ -24711,9 +24711,9 @@
      "tol": 0.06
     },
     "errors": {
-     "12.7": "E-PCIE-CALC",
      "12,7": "E-PCIE-CALC",
-     "13": "E-PCIE-CALC"
+     "13": "E-PCIE-CALC",
+     "12.7": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 100 ÷ 63,015 ГБ/с ≈ 1,6 с."
@@ -24748,11 +24748,11 @@
      "tol": 0.011
     },
     "errors": {
+     "32": "E-PCIE-CALC",
+     "31,5": "E-PCIE-CALC",
+     "31,51": "E-PCIE-CALC",
      "31.5": "E-PCIE-CALC",
      "31.51": "E-PCIE-CALC",
-     "31,5": "E-PCIE-CALC",
-     "32": "E-PCIE-CALC",
-     "31,51": "E-PCIE-CALC",
      "64": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24777,8 +24777,8 @@
     },
     "errors": {
      "6": "E-PCIE-ENC",
-     "6.2": "E-PCIE-ENC",
      "6,2": "E-PCIE-ENC",
+     "6.2": "E-PCIE-ENC",
      "50.8": "E-PCIE-CALC",
      "51": "E-PCIE-CALC",
      "50,8": "E-PCIE-CALC"
@@ -24800,9 +24800,9 @@
      "tol": 0.011
     },
     "errors": {
-     "0.98": "E-PCIE-CALC",
-     "1": "E-PCIE-CALC",
      "0,98": "E-PCIE-CALC",
+     "1": "E-PCIE-CALC",
+     "0.98": "E-PCIE-CALC",
      "2": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24816,8 +24816,8 @@
     "errors": {
      "5": "E-PCIE-ENC",
      "40,6": "E-PCIE-CALC",
-     "41": "E-PCIE-CALC",
-     "40.6": "E-PCIE-CALC"
+     "40.6": "E-PCIE-CALC",
+     "41": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 10 ÷ 1,969 ГБ/с ≈ 5,1 с."
@@ -24837,8 +24837,8 @@
     },
     "errors": {
      "13": "E-PCIE-ENC",
-     "12,8": "E-PCIE-ENC",
-     "12.8": "E-PCIE-ENC"
+     "12.8": "E-PCIE-ENC",
+     "12,8": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 32·0,9846 ÷ (2.5·0,8) ≈ 15,75."
@@ -24888,8 +24888,8 @@
     },
     "errors": {
      "6.4": "E-PCIE-ENC",
-     "6": "E-PCIE-ENC",
-     "6,4": "E-PCIE-ENC"
+     "6,4": "E-PCIE-ENC",
+     "6": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-ENC",
     "okText": "Верно. 32·0,9846 ÷ (5·0,8) ≈ 7,88."
@@ -24901,9 +24901,9 @@
     },
     "errors": {
      "25": "E-PCIE-ENC",
+     "203.1": "E-PCIE-CALC",
      "203": "E-PCIE-CALC",
-     "203,1": "E-PCIE-CALC",
-     "203.1": "E-PCIE-CALC"
+     "203,1": "E-PCIE-CALC"
     },
     "defaultError": "E-PCIE-CALC",
     "okText": "Верно. 25 ÷ 0,985 ГБ/с ≈ 25,4 с."
@@ -24914,9 +24914,9 @@
      "tol": 0.011
     },
     "errors": {
-     "63,02": "E-PCIE-CALC",
      "63.02": "E-PCIE-CALC",
      "63": "E-PCIE-CALC",
+     "63,02": "E-PCIE-CALC",
      "128": "E-PCIE-ENC"
     },
     "defaultError": "E-PCIE-CALC",
@@ -24961,17 +24961,17 @@
      "tol": 0.06
     },
     "errors": {
-     "1": "E-BW-BITS",
      "0,8": "E-BW-BITS",
+     "1": "E-BW-BITS",
      "0.8": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.006": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,006": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.006": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
-     "3": "E-BW-SPEED",
+     "0,01": "E-BW-UNITS",
+     "3.2": "E-BW-SPEED",
      "3,2": "E-BW-SPEED",
-     "3.2": "E-BW-SPEED"
+     "3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 5 Гбит/с ≈ 6,4 с."
@@ -24982,17 +24982,17 @@
      "tol": 0.06
     },
     "errors": {
-     "1": "E-BW-BITS",
      "0,8": "E-BW-BITS",
+     "1": "E-BW-BITS",
      "0.8": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.006": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,006": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.006": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 8 ГБ × 8 = 64 Гбит ÷ 10 Гбит/с ≈ 6,4 с."
@@ -25003,13 +25003,13 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
-     "0.4": "E-BW-BITS",
      "0,4": "E-BW-BITS",
+     "0.4": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,003": "E-BW-UNITS",
      "0.003": "E-BW-UNITS",
-     "1": "E-BW-SPEED",
      "0,8": "E-BW-SPEED",
+     "1": "E-BW-SPEED",
      "0.8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25022,14 +25022,14 @@
     },
     "errors": {
      "20": "E-BW-BITS",
+     "0.2": "E-BW-UNITS",
+     "0.16": "E-BW-UNITS",
+     "0,16": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,2": "E-BW-UNITS",
-     "0.16": "E-BW-UNITS",
-     "0.2": "E-BW-UNITS",
-     "0,16": "E-BW-UNITS",
-     "27": "E-BW-SPEED",
+     "26,7": "E-BW-SPEED",
      "26.7": "E-BW-SPEED",
-     "26,7": "E-BW-SPEED"
+     "27": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 20 ГБ × 8 = 160 Гбит ÷ 1 Гбит/с ≈ 160 с."
@@ -25040,14 +25040,14 @@
      "tol": 0.06
     },
     "errors": {
+     "2": "E-BW-BITS",
      "2.5": "E-BW-BITS",
      "2,5": "E-BW-BITS",
-     "2": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
-     "33.3": "E-BW-SPEED",
+     "0,02": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "33": "E-BW-SPEED",
+     "33.3": "E-BW-SPEED",
      "33,3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25059,13 +25059,13 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0.2": "E-BW-BITS",
      "0,2": "E-BW-BITS",
-     "0.002": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,002": "E-BW-UNITS",
-     "1": "E-BW-SPEED",
+     "0.002": "E-BW-UNITS",
      "0,8": "E-BW-SPEED",
+     "1": "E-BW-SPEED",
      "0.8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25078,14 +25078,14 @@
     },
     "errors": {
      "12": "E-BW-BITS",
-     "0,1": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.096": "E-BW-UNITS",
-     "0,096": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
+     "0.096": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0,096": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "19,2": "E-BW-SPEED",
      "19": "E-BW-SPEED",
-     "19.2": "E-BW-SPEED",
-     "19,2": "E-BW-SPEED"
+     "19.2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 12 ГБ × 8 = 96 Гбит ÷ 1 Гбит/с ≈ 96 с."
@@ -25096,17 +25096,17 @@
      "tol": 0.06
     },
     "errors": {
+     "2.4": "E-BW-BITS",
      "2,4": "E-BW-BITS",
      "2": "E-BW-BITS",
-     "2.4": "E-BW-BITS",
      "0.02": "E-BW-UNITS",
      "0": "E-BW-UNITS",
+     "0,019": "E-BW-UNITS",
      "0.019": "E-BW-UNITS",
      "0,02": "E-BW-UNITS",
-     "0,019": "E-BW-UNITS",
+     "4.8": "E-BW-SPEED",
      "5": "E-BW-SPEED",
-     "4,8": "E-BW-SPEED",
-     "4.8": "E-BW-SPEED"
+     "4,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 6 ГБ × 8 = 48 Гбит ÷ 2,5 Гбит/с ≈ 19,2 с."
@@ -25118,16 +25118,16 @@
     },
     "errors": {
      "6": "E-BW-BITS",
-     "6.2": "E-BW-BITS",
      "6,2": "E-BW-BITS",
-     "0,05": "E-BW-UNITS",
+     "6.2": "E-BW-BITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
+     "0,05": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.05": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "4.8": "E-BW-SPEED",
      "5": "E-BW-SPEED",
-     "4,8": "E-BW-SPEED",
-     "4.8": "E-BW-SPEED"
+     "4,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 3 ГБ × 8 = 24 Гбит ÷ 0,48 Гбит/с ≈ 50 с."
@@ -25138,14 +25138,14 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-BW-BITS",
-     "3,2": "E-BW-BITS",
      "3.2": "E-BW-BITS",
+     "3,2": "E-BW-BITS",
+     "3": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
+     "0.026": "E-BW-UNITS",
      "0,026": "E-BW-UNITS",
      "0,03": "E-BW-UNITS",
-     "0.026": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
      "43": "E-BW-SPEED",
      "42,7": "E-BW-SPEED",
      "42.7": "E-BW-SPEED"
@@ -25159,17 +25159,17 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-BW-BITS",
      "3,3": "E-BW-BITS",
      "3.3": "E-BW-BITS",
+     "3": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,03": "E-BW-UNITS",
      "0,027": "E-BW-UNITS",
      "0.027": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
-     "333.3": "E-BW-SPEED",
+     "0,03": "E-BW-UNITS",
+     "333": "E-BW-SPEED",
      "333,3": "E-BW-SPEED",
-     "333": "E-BW-SPEED"
+     "333.3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 20 ГБ × 8 = 160 Гбит ÷ 6 Гбит/с ≈ 26,7 с."
@@ -25181,16 +25181,16 @@
     },
     "errors": {
      "13": "E-BW-BITS",
-     "12,8": "E-BW-BITS",
      "12.8": "E-BW-BITS",
-     "0,102": "E-BW-UNITS",
-     "0,1": "E-BW-UNITS",
+     "12,8": "E-BW-BITS",
      "0.102": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
-     "85": "E-BW-SPEED",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,102": "E-BW-UNITS",
      "85.3": "E-BW-SPEED",
-     "85,3": "E-BW-SPEED"
+     "85,3": "E-BW-SPEED",
+     "85": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 64 ГБ × 8 = 512 Гбит ÷ 5 Гбит/с ≈ 102,4 с."
@@ -25201,15 +25201,15 @@
      "tol": 0.06
     },
     "errors": {
+     "12.5": "E-BW-BITS",
      "12": "E-BW-BITS",
      "12,5": "E-BW-BITS",
-     "12.5": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "4.8": "E-BW-SPEED",
      "5": "E-BW-SPEED",
-     "4,8": "E-BW-SPEED",
-     "4.8": "E-BW-SPEED"
+     "4,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 6 ГБ × 8 = 48 Гбит ÷ 0,48 Гбит/с ≈ 100 с."
@@ -25220,15 +25220,15 @@
      "tol": 0.06
     },
     "errors": {
-     "83,3": "E-BW-BITS",
      "83": "E-BW-BITS",
+     "83,3": "E-BW-BITS",
      "83.3": "E-BW-BITS",
+     "0.67": "E-BW-UNITS",
      "0,67": "E-BW-UNITS",
      "0.7": "E-BW-UNITS",
-     "0,7": "E-BW-UNITS",
-     "0,667": "E-BW-UNITS",
      "1": "E-BW-UNITS",
-     "0.67": "E-BW-UNITS",
+     "0,667": "E-BW-UNITS",
+     "0,7": "E-BW-UNITS",
      "0.667": "E-BW-UNITS",
      "320": "E-BW-SPEED"
     },
@@ -25241,14 +25241,14 @@
      "tol": 0.06
     },
     "errors": {
-     "1,7": "E-BW-BITS",
      "1.7": "E-BW-BITS",
      "2": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
+     "1,7": "E-BW-BITS",
+     "0.013": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "0,013": "E-BW-UNITS",
-     "0.013": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "32": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25261,14 +25261,14 @@
     },
     "errors": {
      "2": "E-BW-BITS",
-     "0,016": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0,016": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.016": "E-BW-UNITS",
+     "0,02": "E-BW-UNITS",
      "6.4": "E-BW-SPEED",
-     "6": "E-BW-SPEED",
-     "6,4": "E-BW-SPEED"
+     "6,4": "E-BW-SPEED",
+     "6": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 2 ГБ × 8 = 16 Гбит ÷ 1 Гбит/с ≈ 16 с."
@@ -25280,18 +25280,18 @@
     },
     "errors": {
      "6.4": "E-BW-BITS",
-     "6": "E-BW-BITS",
      "6,4": "E-BW-BITS",
-     "0,05": "E-BW-UNITS",
+     "6": "E-BW-BITS",
+     "0.1": "E-BW-UNITS",
+     "0.051": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0,051": "E-BW-UNITS",
-     "0.051": "E-BW-UNITS",
+     "0,05": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.05": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 16 ГБ × 8 = 128 Гбит ÷ 2,5 Гбит/с ≈ 51,2 с."
@@ -25303,10 +25303,10 @@
     },
     "errors": {
      "1,2": "E-BW-BITS",
-     "1": "E-BW-BITS",
      "1.2": "E-BW-BITS",
-     "0": "E-BW-UNITS",
+     "1": "E-BW-BITS",
      "0,01": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "48": "E-BW-SPEED"
     },
@@ -25320,11 +25320,11 @@
     },
     "errors": {
      "4": "E-BW-BITS",
-     "0,032": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,03": "E-BW-UNITS",
      "0.032": "E-BW-UNITS",
      "0.03": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,032": "E-BW-UNITS",
+     "0,03": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25339,16 +25339,16 @@
      "133,3": "E-BW-BITS",
      "133.3": "E-BW-BITS",
      "133": "E-BW-BITS",
-     "1,1": "E-BW-UNITS",
-     "1,067": "E-BW-UNITS",
-     "1.067": "E-BW-UNITS",
-     "1.1": "E-BW-UNITS",
-     "1": "E-BW-UNITS",
      "1,07": "E-BW-UNITS",
      "1.07": "E-BW-UNITS",
-     "51,2": "E-BW-SPEED",
+     "1.1": "E-BW-UNITS",
+     "1,1": "E-BW-UNITS",
+     "1": "E-BW-UNITS",
+     "1.067": "E-BW-UNITS",
+     "1,067": "E-BW-UNITS",
+     "51.2": "E-BW-SPEED",
      "51": "E-BW-SPEED",
-     "51.2": "E-BW-SPEED"
+     "51,2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 64 ГБ × 8 = 512 Гбит ÷ 0,48 Гбит/с ≈ 1066,7 с."
@@ -25359,14 +25359,14 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-BW-BITS",
-     "3,2": "E-BW-BITS",
      "3.2": "E-BW-BITS",
+     "3,2": "E-BW-BITS",
+     "3": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
+     "0.026": "E-BW-UNITS",
      "0,026": "E-BW-UNITS",
      "0,03": "E-BW-UNITS",
-     "0.026": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
      "64": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25379,9 +25379,9 @@
     },
     "errors": {
      "5": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.04": "E-BW-UNITS",
      "0,04": "E-BW-UNITS",
+     "0.04": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25394,16 +25394,16 @@
     },
     "errors": {
      "64": "E-BW-BITS",
-     "0,5": "E-BW-UNITS",
+     "0.512": "E-BW-UNITS",
      "0.5": "E-BW-UNITS",
+     "1": "E-BW-UNITS",
+     "0,51": "E-BW-UNITS",
+     "0,5": "E-BW-UNITS",
      "0,512": "E-BW-UNITS",
      "0.51": "E-BW-UNITS",
-     "1": "E-BW-UNITS",
-     "0.512": "E-BW-UNITS",
-     "0,51": "E-BW-UNITS",
-     "51,2": "E-BW-SPEED",
+     "51.2": "E-BW-SPEED",
      "51": "E-BW-SPEED",
-     "51.2": "E-BW-SPEED"
+     "51,2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 64 ГБ × 8 = 512 Гбит ÷ 1 Гбит/с ≈ 512 с."
@@ -25415,11 +25415,11 @@
     },
     "errors": {
      "2": "E-BW-BITS",
-     "0,016": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0,016": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.016": "E-BW-UNITS",
+     "0,02": "E-BW-UNITS",
      "96": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25434,11 +25434,11 @@
      "1,6": "E-BW-BITS",
      "2": "E-BW-BITS",
      "1.6": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
+     "0.013": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "0,013": "E-BW-UNITS",
-     "0.013": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "133,3": "E-BW-SPEED",
      "133.3": "E-BW-SPEED",
      "133": "E-BW-SPEED"
@@ -25452,14 +25452,14 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
-     "0.4": "E-BW-BITS",
      "0,4": "E-BW-BITS",
+     "0.4": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,003": "E-BW-UNITS",
      "0.003": "E-BW-UNITS",
+     "66.7": "E-BW-SPEED",
      "66,7": "E-BW-SPEED",
-     "67": "E-BW-SPEED",
-     "66.7": "E-BW-SPEED"
+     "67": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 10 Гбит/с ≈ 3,2 с."
@@ -25470,9 +25470,9 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0,3": "E-BW-BITS",
      "0.3": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,003": "E-BW-UNITS",
      "0.003": "E-BW-UNITS",
      "16": "E-BW-SPEED"
@@ -25486,14 +25486,14 @@
      "tol": 0.06
     },
     "errors": {
-     "1": "E-BW-BITS",
      "0,8": "E-BW-BITS",
+     "1": "E-BW-BITS",
      "0.8": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.006": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,006": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.006": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "64": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25506,10 +25506,10 @@
     },
     "errors": {
      "1,2": "E-BW-BITS",
-     "1": "E-BW-BITS",
      "1.2": "E-BW-BITS",
-     "0": "E-BW-UNITS",
+     "1": "E-BW-BITS",
      "0,01": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "16": "E-BW-SPEED"
     },
@@ -25523,11 +25523,11 @@
     },
     "errors": {
      "10": "E-BW-BITS",
-     "0,08": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.08": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0,08": "E-BW-UNITS",
      "320": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25540,11 +25540,11 @@
     },
     "errors": {
      "40": "E-BW-BITS",
-     "0.3": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.32": "E-BW-UNITS",
-     "0,3": "E-BW-UNITS",
      "0,32": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,3": "E-BW-UNITS",
+     "0.3": "E-BW-UNITS",
+     "0.32": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25559,13 +25559,13 @@
      "16,7": "E-BW-BITS",
      "16.7": "E-BW-BITS",
      "17": "E-BW-BITS",
-     "0,1": "E-BW-UNITS",
-     "0,13": "E-BW-UNITS",
-     "0.13": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,133": "E-BW-UNITS",
-     "0.133": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
+     "0.133": "E-BW-UNITS",
+     "0.13": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,13": "E-BW-UNITS",
      "320": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25578,11 +25578,11 @@
     },
     "errors": {
      "2": "E-BW-BITS",
-     "0,016": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0,016": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.016": "E-BW-UNITS",
+     "0,02": "E-BW-UNITS",
      "8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25595,8 +25595,8 @@
     },
     "errors": {
      "100": "E-BW-BITS",
-     "1": "E-BW-UNITS",
      "0,8": "E-BW-UNITS",
+     "1": "E-BW-UNITS",
      "0.8": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
@@ -25609,19 +25609,19 @@
      "tol": 0.06
     },
     "errors": {
+     "66.7": "E-BW-BITS",
      "66,7": "E-BW-BITS",
      "67": "E-BW-BITS",
-     "66.7": "E-BW-BITS",
-     "0,5": "E-BW-UNITS",
-     "0.5": "E-BW-UNITS",
      "0.533": "E-BW-UNITS",
-     "0,53": "E-BW-UNITS",
-     "0,533": "E-BW-UNITS",
+     "0.5": "E-BW-UNITS",
      "1": "E-BW-UNITS",
+     "0,5": "E-BW-UNITS",
+     "0,533": "E-BW-UNITS",
+     "0,53": "E-BW-UNITS",
      "0.53": "E-BW-UNITS",
-     "102.4": "E-BW-SPEED",
      "102,4": "E-BW-SPEED",
-     "102": "E-BW-SPEED"
+     "102": "E-BW-SPEED",
+     "102.4": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 32 ГБ × 8 = 256 Гбит ÷ 0,48 Гбит/с ≈ 533,3 с."
@@ -25632,16 +25632,16 @@
      "tol": 0.06
     },
     "errors": {
-     "20,8": "E-BW-BITS",
      "20.8": "E-BW-BITS",
+     "20,8": "E-BW-BITS",
      "21": "E-BW-BITS",
-     "0.17": "E-BW-UNITS",
-     "0,17": "E-BW-UNITS",
      "0,167": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,2": "E-BW-UNITS",
      "0.2": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.17": "E-BW-UNITS",
+     "0,2": "E-BW-UNITS",
      "0.167": "E-BW-UNITS",
+     "0,17": "E-BW-UNITS",
      "8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25654,12 +25654,12 @@
     },
     "errors": {
      "25": "E-BW-BITS",
-     "0": "E-BW-UNITS",
      "0.2": "E-BW-UNITS",
      "0,2": "E-BW-UNITS",
-     "416,7": "E-BW-SPEED",
+     "0": "E-BW-UNITS",
      "416.7": "E-BW-SPEED",
-     "417": "E-BW-SPEED"
+     "417": "E-BW-SPEED",
+     "416,7": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 25 ГБ × 8 = 200 Гбит ÷ 1 Гбит/с ≈ 200 с."
@@ -25671,14 +25671,14 @@
     },
     "errors": {
      "4": "E-BW-BITS",
-     "0,032": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,03": "E-BW-UNITS",
      "0.032": "E-BW-UNITS",
      "0.03": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,032": "E-BW-UNITS",
+     "0,03": "E-BW-UNITS",
+     "66.7": "E-BW-SPEED",
      "66,7": "E-BW-SPEED",
-     "67": "E-BW-SPEED",
-     "66.7": "E-BW-SPEED"
+     "67": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 1 Гбит/с ≈ 32 с."
@@ -25689,14 +25689,14 @@
      "tol": 0.06
     },
     "errors": {
-     "4,2": "E-BW-BITS",
      "4": "E-BW-BITS",
+     "4,2": "E-BW-BITS",
      "4.2": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.033": "E-BW-UNITS",
      "0,033": "E-BW-UNITS",
      "0,03": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
      "1,6": "E-BW-SPEED",
      "2": "E-BW-SPEED",
      "1.6": "E-BW-SPEED"
@@ -25711,16 +25711,16 @@
     },
     "errors": {
      "16": "E-BW-BITS",
-     "0,128": "E-BW-UNITS",
-     "0,1": "E-BW-UNITS",
-     "0,13": "E-BW-UNITS",
-     "0.13": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.128": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
+     "0.128": "E-BW-UNITS",
+     "0.13": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,13": "E-BW-UNITS",
+     "0,128": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 16 ГБ × 8 = 128 Гбит ÷ 1 Гбит/с ≈ 128 с."
@@ -25732,14 +25732,14 @@
     },
     "errors": {
      "2": "E-BW-BITS",
-     "0,016": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0,016": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.016": "E-BW-UNITS",
-     "333.3": "E-BW-SPEED",
+     "0,02": "E-BW-UNITS",
+     "333": "E-BW-SPEED",
      "333,3": "E-BW-SPEED",
-     "333": "E-BW-SPEED"
+     "333.3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 20 ГБ × 8 = 160 Гбит ÷ 10 Гбит/с ≈ 16 с."
@@ -25750,17 +25750,17 @@
      "tol": 0.06
     },
     "errors": {
-     "1": "E-BW-BITS",
      "0,8": "E-BW-BITS",
+     "1": "E-BW-BITS",
      "0.8": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.006": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,006": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.006": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
-     "3": "E-BW-SPEED",
+     "0,01": "E-BW-UNITS",
+     "3.2": "E-BW-SPEED",
      "3,2": "E-BW-SPEED",
-     "3.2": "E-BW-SPEED"
+     "3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 2 ГБ × 8 = 16 Гбит ÷ 2,5 Гбит/с ≈ 6,4 с."
@@ -25772,12 +25772,12 @@
     },
     "errors": {
      "25": "E-BW-BITS",
-     "0": "E-BW-UNITS",
      "0.2": "E-BW-UNITS",
      "0,2": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "19,2": "E-BW-SPEED",
      "19": "E-BW-SPEED",
-     "19.2": "E-BW-SPEED",
-     "19,2": "E-BW-SPEED"
+     "19.2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 12 ГБ × 8 = 96 Гбит ÷ 0,48 Гбит/с ≈ 200 с."
@@ -25789,9 +25789,9 @@
     },
     "errors": {
      "5": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.04": "E-BW-UNITS",
      "0,04": "E-BW-UNITS",
+     "0.04": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "400": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25803,16 +25803,16 @@
      "tol": 0.06
     },
     "errors": {
-     "6.7": "E-BW-BITS",
      "7": "E-BW-BITS",
      "6,7": "E-BW-BITS",
-     "0.053": "E-BW-UNITS",
-     "0,05": "E-BW-UNITS",
-     "0,1": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,053": "E-BW-UNITS",
-     "0.05": "E-BW-UNITS",
+     "6.7": "E-BW-BITS",
      "0.1": "E-BW-UNITS",
+     "0,053": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0,05": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.05": "E-BW-UNITS",
+     "0.053": "E-BW-UNITS",
      "64": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25824,14 +25824,14 @@
      "tol": 0.06
     },
     "errors": {
-     "1": "E-BW-BITS",
      "0,8": "E-BW-BITS",
+     "1": "E-BW-BITS",
      "0.8": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.007": "E-BW-UNITS",
      "0,007": "E-BW-UNITS",
+     "0.007": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25844,9 +25844,9 @@
     },
     "errors": {
      "50": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.4": "E-BW-UNITS",
      "0,4": "E-BW-UNITS",
+     "0.4": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "833.3": "E-BW-SPEED",
      "833": "E-BW-SPEED",
      "833,3": "E-BW-SPEED"
@@ -25860,11 +25860,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0.2": "E-BW-BITS",
      "0,2": "E-BW-BITS",
-     "0.001": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,001": "E-BW-UNITS",
+     "0.001": "E-BW-UNITS",
      "16,7": "E-BW-SPEED",
      "16.7": "E-BW-SPEED",
      "17": "E-BW-SPEED"
@@ -25879,11 +25879,11 @@
     },
     "errors": {
      "1": "E-BW-BITS",
-     "0.008": "E-BW-UNITS",
-     "0,01": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0.01": "E-BW-UNITS",
      "0,008": "E-BW-UNITS",
+     "0.008": "E-BW-UNITS",
+     "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "16,7": "E-BW-SPEED",
      "16.7": "E-BW-SPEED",
      "17": "E-BW-SPEED"
@@ -25897,14 +25897,14 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
-     "0.1": "E-BW-BITS",
      "0,1": "E-BW-BITS",
-     "0.001": "E-BW-UNITS",
+     "0.1": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,001": "E-BW-UNITS",
-     "3": "E-BW-SPEED",
+     "0.001": "E-BW-UNITS",
+     "3.2": "E-BW-SPEED",
      "3,2": "E-BW-SPEED",
-     "3.2": "E-BW-SPEED"
+     "3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 1 ГБ × 8 = 8 Гбит ÷ 10 Гбит/с ≈ 0,8 с."
@@ -25916,18 +25916,18 @@
     },
     "errors": {
      "6.4": "E-BW-BITS",
-     "6": "E-BW-BITS",
      "6,4": "E-BW-BITS",
-     "0,05": "E-BW-UNITS",
+     "6": "E-BW-BITS",
+     "0.1": "E-BW-UNITS",
+     "0.051": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0,051": "E-BW-UNITS",
-     "0.051": "E-BW-UNITS",
+     "0,05": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.05": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
      "26": "E-BW-SPEED",
-     "25.6": "E-BW-SPEED",
-     "25,6": "E-BW-SPEED"
+     "25,6": "E-BW-SPEED",
+     "25.6": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 32 ГБ × 8 = 256 Гбит ÷ 5 Гбит/с ≈ 51,2 с."
@@ -25938,11 +25938,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0,3": "E-BW-BITS",
      "0.3": "E-BW-BITS",
-     "0.002": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,002": "E-BW-UNITS",
+     "0.002": "E-BW-UNITS",
      "4": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -25955,14 +25955,14 @@
     },
     "errors": {
      "1,2": "E-BW-BITS",
-     "1": "E-BW-BITS",
      "1.2": "E-BW-BITS",
-     "0": "E-BW-UNITS",
+     "1": "E-BW-BITS",
      "0,01": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "4.8": "E-BW-SPEED",
      "5": "E-BW-SPEED",
-     "4,8": "E-BW-SPEED",
-     "4.8": "E-BW-SPEED"
+     "4,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 3 ГБ × 8 = 24 Гбит ÷ 2,5 Гбит/с ≈ 9,6 с."
@@ -25974,16 +25974,16 @@
     },
     "errors": {
      "8": "E-BW-BITS",
-     "0.06": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
+     "0.064": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,064": "E-BW-UNITS",
-     "0.064": "E-BW-UNITS",
      "0,06": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
-     "10,7": "E-BW-SPEED",
+     "0.06": "E-BW-UNITS",
      "10.7": "E-BW-SPEED",
-     "11": "E-BW-SPEED"
+     "11": "E-BW-SPEED",
+     "10,7": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 8 ГБ × 8 = 64 Гбит ÷ 1 Гбит/с ≈ 64 с."
@@ -25994,11 +25994,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0,3": "E-BW-BITS",
      "0.3": "E-BW-BITS",
-     "0.002": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,002": "E-BW-UNITS",
+     "0.002": "E-BW-UNITS",
      "50": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26010,19 +26010,19 @@
      "tol": 0.06
     },
     "errors": {
-     "8.3": "E-BW-BITS",
      "8,3": "E-BW-BITS",
      "8": "E-BW-BITS",
-     "0,1": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.07": "E-BW-UNITS",
-     "0.067": "E-BW-UNITS",
-     "0,067": "E-BW-UNITS",
+     "8.3": "E-BW-BITS",
      "0.1": "E-BW-UNITS",
      "0,07": "E-BW-UNITS",
-     "3": "E-BW-SPEED",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.067": "E-BW-UNITS",
+     "0.07": "E-BW-UNITS",
+     "0,067": "E-BW-UNITS",
+     "3.2": "E-BW-SPEED",
      "3,2": "E-BW-SPEED",
-     "3.2": "E-BW-SPEED"
+     "3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 0,48 Гбит/с ≈ 66,7 с."
@@ -26033,14 +26033,14 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0,5": "E-BW-BITS",
      "0.5": "E-BW-BITS",
-     "0.004": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,004": "E-BW-UNITS",
+     "0.004": "E-BW-UNITS",
+     "2.4": "E-BW-SPEED",
      "2,4": "E-BW-SPEED",
-     "2": "E-BW-SPEED",
-     "2.4": "E-BW-SPEED"
+     "2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 3 ГБ × 8 = 24 Гбит ÷ 6 Гбит/с ≈ 4 с."
@@ -26052,11 +26052,11 @@
     },
     "errors": {
      "1": "E-BW-BITS",
-     "0.008": "E-BW-UNITS",
-     "0,01": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0.01": "E-BW-UNITS",
      "0,008": "E-BW-UNITS",
+     "0.008": "E-BW-UNITS",
+     "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "48": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26071,14 +26071,14 @@
      "1,6": "E-BW-BITS",
      "2": "E-BW-BITS",
      "1.6": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
+     "0.013": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "0,013": "E-BW-UNITS",
-     "0.013": "E-BW-UNITS",
-     "5": "E-BW-SPEED",
+     "0,01": "E-BW-UNITS",
+     "5.3": "E-BW-SPEED",
      "5,3": "E-BW-SPEED",
-     "5.3": "E-BW-SPEED"
+     "5": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 2,5 Гбит/с ≈ 12,8 с."
@@ -26090,15 +26090,15 @@
     },
     "errors": {
      "16": "E-BW-BITS",
-     "0,128": "E-BW-UNITS",
-     "0,1": "E-BW-UNITS",
-     "0,13": "E-BW-UNITS",
-     "0.13": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.128": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
-     "666.7": "E-BW-SPEED",
+     "0.128": "E-BW-UNITS",
+     "0.13": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,13": "E-BW-UNITS",
+     "0,128": "E-BW-UNITS",
      "666,7": "E-BW-SPEED",
+     "666.7": "E-BW-SPEED",
      "667": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26111,14 +26111,14 @@
     },
     "errors": {
      "3": "E-BW-BITS",
+     "0,024": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0.024": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,02": "E-BW-UNITS",
-     "0.024": "E-BW-UNITS",
-     "0,024": "E-BW-UNITS",
+     "2.4": "E-BW-SPEED",
      "2,4": "E-BW-SPEED",
-     "2": "E-BW-SPEED",
-     "2.4": "E-BW-SPEED"
+     "2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 3 ГБ × 8 = 24 Гбит ÷ 1 Гбит/с ≈ 24 с."
@@ -26130,9 +26130,9 @@
     },
     "errors": {
      "5": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.04": "E-BW-UNITS",
      "0,04": "E-BW-UNITS",
+     "0.04": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26145,11 +26145,11 @@
     },
     "errors": {
      "4": "E-BW-BITS",
-     "0,032": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,03": "E-BW-UNITS",
      "0.032": "E-BW-UNITS",
      "0.03": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,032": "E-BW-UNITS",
+     "0,03": "E-BW-UNITS",
      "64": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26161,17 +26161,17 @@
      "tol": 0.06
     },
     "errors": {
+     "2.1": "E-BW-BITS",
      "2,1": "E-BW-BITS",
      "2": "E-BW-BITS",
-     "2.1": "E-BW-BITS",
      "0.02": "E-BW-UNITS",
+     "0.017": "E-BW-UNITS",
      "0,017": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,02": "E-BW-UNITS",
-     "0.017": "E-BW-UNITS",
-     "3": "E-BW-SPEED",
+     "3.2": "E-BW-SPEED",
      "3,2": "E-BW-SPEED",
-     "3.2": "E-BW-SPEED"
+     "3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 1 ГБ × 8 = 8 Гбит ÷ 0,48 Гбит/с ≈ 16,7 с."
@@ -26185,14 +26185,14 @@
      "0,7": "E-BW-BITS",
      "0.7": "E-BW-BITS",
      "1": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.005": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,005": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,005": "E-BW-UNITS",
+     "0.005": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 6 Гбит/с ≈ 5,3 с."
@@ -26203,14 +26203,14 @@
      "tol": 0.06
     },
     "errors": {
+     "2": "E-BW-BITS",
      "2.5": "E-BW-BITS",
      "2,5": "E-BW-BITS",
-     "2": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
-     "33.3": "E-BW-SPEED",
+     "0,02": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "33": "E-BW-SPEED",
+     "33.3": "E-BW-SPEED",
      "33,3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26222,14 +26222,14 @@
      "tol": 0.06
     },
     "errors": {
-     "5": "E-BW-BITS",
-     "5,3": "E-BW-BITS",
      "5.3": "E-BW-BITS",
+     "5,3": "E-BW-BITS",
+     "5": "E-BW-BITS",
+     "0.04": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,04": "E-BW-UNITS",
-     "0,043": "E-BW-UNITS",
-     "0.04": "E-BW-UNITS",
      "0.043": "E-BW-UNITS",
+     "0,043": "E-BW-UNITS",
      "533": "E-BW-SPEED",
      "533.3": "E-BW-SPEED",
      "533,3": "E-BW-SPEED"
@@ -26244,13 +26244,13 @@
     },
     "errors": {
      "2": "E-BW-BITS",
-     "0,016": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0,016": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.016": "E-BW-UNITS",
-     "83,3": "E-BW-SPEED",
+     "0,02": "E-BW-UNITS",
      "83": "E-BW-SPEED",
+     "83,3": "E-BW-SPEED",
      "83.3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26263,11 +26263,11 @@
     },
     "errors": {
      "10": "E-BW-BITS",
-     "0,08": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.08": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0,08": "E-BW-UNITS",
      "20": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26280,18 +26280,18 @@
     },
     "errors": {
      "6.4": "E-BW-BITS",
-     "6": "E-BW-BITS",
      "6,4": "E-BW-BITS",
-     "0,05": "E-BW-UNITS",
+     "6": "E-BW-BITS",
+     "0.1": "E-BW-UNITS",
+     "0.051": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0,051": "E-BW-UNITS",
-     "0.051": "E-BW-UNITS",
+     "0,05": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.05": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "1067": "E-BW-SPEED",
      "1066.7": "E-BW-SPEED",
-     "1066,7": "E-BW-SPEED",
-     "1067": "E-BW-SPEED"
+     "1066,7": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 64 ГБ × 8 = 512 Гбит ÷ 10 Гбит/с ≈ 51,2 с."
@@ -26303,13 +26303,13 @@
     },
     "errors": {
      "1": "E-BW-BITS",
-     "0.008": "E-BW-UNITS",
-     "0,01": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0.01": "E-BW-UNITS",
      "0,008": "E-BW-UNITS",
-     "83,3": "E-BW-SPEED",
+     "0.008": "E-BW-UNITS",
+     "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "83": "E-BW-SPEED",
+     "83,3": "E-BW-SPEED",
      "83.3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26322,13 +26322,13 @@
     },
     "errors": {
      "8": "E-BW-BITS",
-     "0.06": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
+     "0.064": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,064": "E-BW-UNITS",
-     "0.064": "E-BW-UNITS",
      "0,06": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0.06": "E-BW-UNITS",
      "16": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26340,19 +26340,19 @@
      "tol": 0.06
     },
     "errors": {
-     "33.3": "E-BW-BITS",
      "33": "E-BW-BITS",
+     "33.3": "E-BW-BITS",
      "33,3": "E-BW-BITS",
-     "0.3": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,27": "E-BW-UNITS",
      "0.27": "E-BW-UNITS",
      "0.267": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0,3": "E-BW-UNITS",
+     "0.3": "E-BW-UNITS",
      "0,267": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 16 ГБ × 8 = 128 Гбит ÷ 0,48 Гбит/с ≈ 266,7 с."
@@ -26364,11 +26364,11 @@
     },
     "errors": {
      "4": "E-BW-BITS",
-     "0,032": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,03": "E-BW-UNITS",
      "0.032": "E-BW-UNITS",
      "0.03": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,032": "E-BW-UNITS",
+     "0,03": "E-BW-UNITS",
      "53.3": "E-BW-SPEED",
      "53": "E-BW-SPEED",
      "53,3": "E-BW-SPEED"
@@ -26383,13 +26383,13 @@
     },
     "errors": {
      "1": "E-BW-BITS",
-     "0.008": "E-BW-UNITS",
-     "0,01": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0.01": "E-BW-UNITS",
      "0,008": "E-BW-UNITS",
-     "166,7": "E-BW-SPEED",
+     "0.008": "E-BW-UNITS",
+     "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "166.7": "E-BW-SPEED",
+     "166,7": "E-BW-SPEED",
      "167": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26402,11 +26402,11 @@
     },
     "errors": {
      "10": "E-BW-BITS",
-     "0,08": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.08": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0,08": "E-BW-UNITS",
      "400": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26419,14 +26419,14 @@
     },
     "errors": {
      "2": "E-BW-BITS",
-     "0,016": "E-BW-UNITS",
      "0.02": "E-BW-UNITS",
+     "0,016": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0.016": "E-BW-UNITS",
-     "333.3": "E-BW-SPEED",
+     "0,02": "E-BW-UNITS",
+     "333": "E-BW-SPEED",
      "333,3": "E-BW-SPEED",
-     "333": "E-BW-SPEED"
+     "333.3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 20 ГБ × 8 = 160 Гбит ÷ 10 Гбит/с ≈ 16 с."
@@ -26440,13 +26440,13 @@
      "52": "E-BW-BITS",
      "52.1": "E-BW-BITS",
      "52,1": "E-BW-BITS",
+     "0,4": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,417": "E-BW-UNITS",
+     "0,42": "E-BW-UNITS",
      "0.42": "E-BW-UNITS",
      "0.4": "E-BW-UNITS",
-     "0,42": "E-BW-UNITS",
      "0.417": "E-BW-UNITS",
-     "0,4": "E-BW-UNITS",
+     "0,417": "E-BW-UNITS",
      "40": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26458,11 +26458,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
-     "0.1": "E-BW-BITS",
      "0,1": "E-BW-BITS",
-     "0.001": "E-BW-UNITS",
+     "0.1": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,001": "E-BW-UNITS",
+     "0.001": "E-BW-UNITS",
      "1,6": "E-BW-SPEED",
      "2": "E-BW-SPEED",
      "1.6": "E-BW-SPEED"
@@ -26476,13 +26476,13 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0.2": "E-BW-BITS",
      "0,2": "E-BW-BITS",
-     "0.002": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,002": "E-BW-UNITS",
-     "33.3": "E-BW-SPEED",
+     "0.002": "E-BW-UNITS",
      "33": "E-BW-SPEED",
+     "33.3": "E-BW-SPEED",
      "33,3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26495,15 +26495,15 @@
     },
     "errors": {
      "8": "E-BW-BITS",
-     "0.06": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
+     "0.064": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,064": "E-BW-UNITS",
-     "0.064": "E-BW-UNITS",
      "0,06": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
-     "666.7": "E-BW-SPEED",
+     "0.06": "E-BW-UNITS",
      "666,7": "E-BW-SPEED",
+     "666.7": "E-BW-SPEED",
      "667": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26518,14 +26518,14 @@
      "0.6": "E-BW-BITS",
      "0,6": "E-BW-BITS",
      "1": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.005": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,005": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,005": "E-BW-UNITS",
+     "0.005": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
+     "19,2": "E-BW-SPEED",
      "19": "E-BW-SPEED",
-     "19.2": "E-BW-SPEED",
-     "19,2": "E-BW-SPEED"
+     "19.2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 6 ГБ × 8 = 48 Гбит ÷ 10 Гбит/с ≈ 4,8 с."
@@ -26536,19 +26536,19 @@
      "tol": 0.06
     },
     "errors": {
-     "10,7": "E-BW-BITS",
      "10.7": "E-BW-BITS",
      "11": "E-BW-BITS",
-     "0.09": "E-BW-UNITS",
+     "10,7": "E-BW-BITS",
+     "0.1": "E-BW-UNITS",
+     "0,09": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0.09": "E-BW-UNITS",
      "0.085": "E-BW-UNITS",
-     "0,09": "E-BW-UNITS",
      "0,085": "E-BW-UNITS",
-     "51,2": "E-BW-SPEED",
+     "51.2": "E-BW-SPEED",
      "51": "E-BW-SPEED",
-     "51.2": "E-BW-SPEED"
+     "51,2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 64 ГБ × 8 = 512 Гбит ÷ 6 Гбит/с ≈ 85,3 с."
@@ -26560,11 +26560,11 @@
     },
     "errors": {
      "4": "E-BW-BITS",
-     "0,032": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0,03": "E-BW-UNITS",
      "0.032": "E-BW-UNITS",
      "0.03": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,032": "E-BW-UNITS",
+     "0,03": "E-BW-UNITS",
      "64": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26576,16 +26576,16 @@
      "tol": 0.06
     },
     "errors": {
+     "10.4": "E-BW-BITS",
      "10,4": "E-BW-BITS",
      "10": "E-BW-BITS",
-     "10.4": "E-BW-BITS",
-     "0,08": "E-BW-UNITS",
-     "0.083": "E-BW-UNITS",
+     "0,083": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.08": "E-BW-UNITS",
-     "0,083": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0.083": "E-BW-UNITS",
+     "0,08": "E-BW-UNITS",
      "4": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26598,10 +26598,10 @@
     },
     "errors": {
      "1,2": "E-BW-BITS",
-     "1": "E-BW-BITS",
      "1.2": "E-BW-BITS",
-     "0": "E-BW-UNITS",
+     "1": "E-BW-BITS",
      "0,01": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "96": "E-BW-SPEED"
     },
@@ -26615,11 +26615,11 @@
     },
     "errors": {
      "6": "E-BW-BITS",
+     "0,048": "E-BW-UNITS",
      "0,05": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.05": "E-BW-UNITS",
      "0.048": "E-BW-UNITS",
-     "0,048": "E-BW-UNITS",
      "8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26631,19 +26631,19 @@
      "tol": 0.06
     },
     "errors": {
-     "42": "E-BW-BITS",
-     "41,7": "E-BW-BITS",
      "41.7": "E-BW-BITS",
-     "0.333": "E-BW-UNITS",
-     "0.3": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
+     "41,7": "E-BW-BITS",
+     "42": "E-BW-BITS",
      "0,33": "E-BW-UNITS",
-     "0,333": "E-BW-UNITS",
-     "0.33": "E-BW-UNITS",
+     "0.333": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0,3": "E-BW-UNITS",
-     "27": "E-BW-SPEED",
+     "0.3": "E-BW-UNITS",
+     "0.33": "E-BW-UNITS",
+     "0,333": "E-BW-UNITS",
+     "26,7": "E-BW-SPEED",
      "26.7": "E-BW-SPEED",
-     "26,7": "E-BW-SPEED"
+     "27": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 20 ГБ × 8 = 160 Гбит ÷ 0,48 Гбит/с ≈ 333,3 с."
@@ -26654,17 +26654,17 @@
      "tol": 0.06
     },
     "errors": {
-     "4,2": "E-BW-BITS",
      "4": "E-BW-BITS",
+     "4,2": "E-BW-BITS",
      "4.2": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.033": "E-BW-UNITS",
      "0,033": "E-BW-UNITS",
      "0,03": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
-     "416,7": "E-BW-SPEED",
      "416.7": "E-BW-SPEED",
-     "417": "E-BW-SPEED"
+     "417": "E-BW-SPEED",
+     "416,7": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 25 ГБ × 8 = 200 Гбит ÷ 6 Гбит/с ≈ 33,3 с."
@@ -26675,11 +26675,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0,5": "E-BW-BITS",
      "0.5": "E-BW-BITS",
-     "0.004": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,004": "E-BW-UNITS",
+     "0.004": "E-BW-UNITS",
      "16": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26692,11 +26692,11 @@
     },
     "errors": {
      "1": "E-BW-BITS",
-     "0.008": "E-BW-UNITS",
-     "0,01": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0.01": "E-BW-UNITS",
      "0,008": "E-BW-UNITS",
+     "0.008": "E-BW-UNITS",
+     "0.01": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26708,13 +26708,13 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
-     "0.4": "E-BW-BITS",
      "0,4": "E-BW-BITS",
+     "0.4": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,003": "E-BW-UNITS",
      "0.003": "E-BW-UNITS",
-     "33.3": "E-BW-SPEED",
      "33": "E-BW-SPEED",
+     "33.3": "E-BW-SPEED",
      "33,3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26726,17 +26726,17 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-BW-BITS",
-     "3,2": "E-BW-BITS",
      "3.2": "E-BW-BITS",
+     "3,2": "E-BW-BITS",
+     "3": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
+     "0.026": "E-BW-UNITS",
      "0,026": "E-BW-UNITS",
      "0,03": "E-BW-UNITS",
-     "0.026": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 16 ГБ × 8 = 128 Гбит ÷ 5 Гбит/с ≈ 25,6 с."
@@ -26747,14 +26747,14 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-BW-BITS",
-     "3,2": "E-BW-BITS",
      "3.2": "E-BW-BITS",
+     "3,2": "E-BW-BITS",
+     "3": "E-BW-BITS",
+     "0.03": "E-BW-UNITS",
      "0": "E-BW-UNITS",
+     "0.026": "E-BW-UNITS",
      "0,026": "E-BW-UNITS",
      "0,03": "E-BW-UNITS",
-     "0.026": "E-BW-UNITS",
-     "0.03": "E-BW-UNITS",
      "533": "E-BW-SPEED",
      "533.3": "E-BW-SPEED",
      "533,3": "E-BW-SPEED"
@@ -26768,14 +26768,14 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
-     "0.4": "E-BW-BITS",
      "0,4": "E-BW-BITS",
+     "0.4": "E-BW-BITS",
+     "0": "E-BW-BITS",
      "0,003": "E-BW-UNITS",
      "0.003": "E-BW-UNITS",
-     "5": "E-BW-SPEED",
+     "5.3": "E-BW-SPEED",
      "5,3": "E-BW-SPEED",
-     "5.3": "E-BW-SPEED"
+     "5": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 4 ГБ × 8 = 32 Гбит ÷ 10 Гбит/с ≈ 3,2 с."
@@ -26786,16 +26786,16 @@
      "tol": 0.06
     },
     "errors": {
+     "2.4": "E-BW-BITS",
      "2,4": "E-BW-BITS",
      "2": "E-BW-BITS",
-     "2.4": "E-BW-BITS",
      "0.02": "E-BW-UNITS",
      "0": "E-BW-UNITS",
+     "0,019": "E-BW-UNITS",
      "0.019": "E-BW-UNITS",
      "0,02": "E-BW-UNITS",
-     "0,019": "E-BW-UNITS",
-     "38.4": "E-BW-SPEED",
      "38": "E-BW-SPEED",
+     "38.4": "E-BW-SPEED",
      "38,4": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26810,11 +26810,11 @@
      "0.6": "E-BW-BITS",
      "0,6": "E-BW-BITS",
      "1": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.005": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,005": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,005": "E-BW-UNITS",
+     "0.005": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "50": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26827,15 +26827,15 @@
     },
     "errors": {
      "104.2": "E-BW-BITS",
-     "104": "E-BW-BITS",
      "104,2": "E-BW-BITS",
-     "0,833": "E-BW-UNITS",
-     "0.83": "E-BW-UNITS",
+     "104": "E-BW-BITS",
      "0.8": "E-BW-UNITS",
      "1": "E-BW-UNITS",
+     "0.83": "E-BW-UNITS",
      "0,83": "E-BW-UNITS",
-     "0.833": "E-BW-UNITS",
+     "0,833": "E-BW-UNITS",
      "0,8": "E-BW-UNITS",
+     "0.833": "E-BW-UNITS",
      "40": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26848,18 +26848,18 @@
     },
     "errors": {
      "6.4": "E-BW-BITS",
-     "6": "E-BW-BITS",
      "6,4": "E-BW-BITS",
-     "0,05": "E-BW-UNITS",
+     "6": "E-BW-BITS",
+     "0.1": "E-BW-UNITS",
+     "0.051": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0,051": "E-BW-UNITS",
-     "0.051": "E-BW-UNITS",
+     "0,05": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.05": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "204.8": "E-BW-SPEED",
      "205": "E-BW-SPEED",
-     "204,8": "E-BW-SPEED",
-     "204.8": "E-BW-SPEED"
+     "204,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 64 ГБ × 8 = 512 Гбит ÷ 10 Гбит/с ≈ 51,2 с."
@@ -26870,13 +26870,13 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0.2": "E-BW-BITS",
      "0,2": "E-BW-BITS",
-     "0.002": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,002": "E-BW-UNITS",
-     "33.3": "E-BW-SPEED",
+     "0.002": "E-BW-UNITS",
      "33": "E-BW-SPEED",
+     "33.3": "E-BW-SPEED",
      "33,3": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26891,16 +26891,16 @@
      "16,7": "E-BW-BITS",
      "16.7": "E-BW-BITS",
      "17": "E-BW-BITS",
-     "0,1": "E-BW-UNITS",
-     "0,13": "E-BW-UNITS",
-     "0.13": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0,133": "E-BW-UNITS",
-     "0.133": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
+     "0.133": "E-BW-UNITS",
+     "0.13": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,13": "E-BW-UNITS",
      "26": "E-BW-SPEED",
-     "25.6": "E-BW-SPEED",
-     "25,6": "E-BW-SPEED"
+     "25,6": "E-BW-SPEED",
+     "25.6": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 8 ГБ × 8 = 64 Гбит ÷ 0,48 Гбит/с ≈ 133,3 с."
@@ -26911,11 +26911,11 @@
      "tol": 0.06
     },
     "errors": {
-     "0": "E-BW-BITS",
      "0,5": "E-BW-BITS",
      "0.5": "E-BW-BITS",
-     "0.004": "E-BW-UNITS",
+     "0": "E-BW-BITS",
      "0,004": "E-BW-UNITS",
+     "0.004": "E-BW-UNITS",
      "40": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26928,9 +26928,9 @@
     },
     "errors": {
      "5": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.04": "E-BW-UNITS",
      "0,04": "E-BW-UNITS",
+     "0.04": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "20": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26943,11 +26943,11 @@
     },
     "errors": {
      "20": "E-BW-BITS",
+     "0.2": "E-BW-UNITS",
+     "0.16": "E-BW-UNITS",
+     "0,16": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,2": "E-BW-UNITS",
-     "0.16": "E-BW-UNITS",
-     "0.2": "E-BW-UNITS",
-     "0,16": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26962,11 +26962,11 @@
      "0.6": "E-BW-BITS",
      "0,6": "E-BW-BITS",
      "1": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
-     "0.005": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,005": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
+     "0,005": "E-BW-UNITS",
+     "0.005": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "48": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -26979,16 +26979,16 @@
     },
     "errors": {
      "32": "E-BW-BITS",
-     "0.3": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0.26": "E-BW-UNITS",
-     "0,26": "E-BW-UNITS",
-     "0.256": "E-BW-UNITS",
-     "0,3": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
      "0,256": "E-BW-UNITS",
-     "102.4": "E-BW-SPEED",
+     "0,3": "E-BW-UNITS",
+     "0.3": "E-BW-UNITS",
+     "0.256": "E-BW-UNITS",
+     "0,26": "E-BW-UNITS",
      "102,4": "E-BW-SPEED",
-     "102": "E-BW-SPEED"
+     "102": "E-BW-SPEED",
+     "102.4": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 32 ГБ × 8 = 256 Гбит ÷ 1 Гбит/с ≈ 256 с."
@@ -27000,14 +27000,14 @@
     },
     "errors": {
      "10": "E-BW-BITS",
-     "0,08": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.08": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
-     "1667": "E-BW-SPEED",
+     "0,08": "E-BW-UNITS",
+     "1666.7": "E-BW-SPEED",
      "1666,7": "E-BW-SPEED",
-     "1666.7": "E-BW-SPEED"
+     "1667": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 100 ГБ × 8 = 800 Гбит ÷ 10 Гбит/с ≈ 80 с."
@@ -27019,13 +27019,13 @@
     },
     "errors": {
      "26": "E-BW-BITS",
-     "25.6": "E-BW-BITS",
      "25,6": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0.205": "E-BW-UNITS",
-     "0,2": "E-BW-UNITS",
-     "0,205": "E-BW-UNITS",
+     "25.6": "E-BW-BITS",
      "0.2": "E-BW-UNITS",
+     "0.205": "E-BW-UNITS",
+     "0,205": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,2": "E-BW-UNITS",
      "512": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -27037,17 +27037,17 @@
      "tol": 0.06
     },
     "errors": {
-     "3": "E-BW-BITS",
      "2,7": "E-BW-BITS",
      "2.7": "E-BW-BITS",
-     "0.021": "E-BW-UNITS",
+     "3": "E-BW-BITS",
      "0.02": "E-BW-UNITS",
      "0": "E-BW-UNITS",
-     "0,02": "E-BW-UNITS",
      "0,021": "E-BW-UNITS",
+     "0.021": "E-BW-UNITS",
+     "0,02": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 16 ГБ × 8 = 128 Гбит ÷ 6 Гбит/с ≈ 21,3 с."
@@ -27059,11 +27059,11 @@
     },
     "errors": {
      "20": "E-BW-BITS",
+     "0.2": "E-BW-UNITS",
+     "0.16": "E-BW-UNITS",
+     "0,16": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0,2": "E-BW-UNITS",
-     "0.16": "E-BW-UNITS",
-     "0.2": "E-BW-UNITS",
-     "0,16": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -27075,17 +27075,17 @@
      "tol": 0.06
     },
     "errors": {
+     "1,3": "E-BW-BITS",
      "1.3": "E-BW-BITS",
      "1": "E-BW-BITS",
-     "1,3": "E-BW-BITS",
      "0.011": "E-BW-UNITS",
-     "0,01": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "0,011": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "13": "E-BW-SPEED",
-     "12,8": "E-BW-SPEED",
-     "12.8": "E-BW-SPEED"
+     "12.8": "E-BW-SPEED",
+     "12,8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 8 ГБ × 8 = 64 Гбит ÷ 6 Гбит/с ≈ 10,7 с."
@@ -27097,11 +27097,11 @@
     },
     "errors": {
      "40": "E-BW-BITS",
-     "0.3": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.32": "E-BW-UNITS",
-     "0,3": "E-BW-UNITS",
      "0,32": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,3": "E-BW-UNITS",
+     "0.3": "E-BW-UNITS",
+     "0.32": "E-BW-UNITS",
      "53.3": "E-BW-SPEED",
      "53": "E-BW-SPEED",
      "53,3": "E-BW-SPEED"
@@ -27115,13 +27115,13 @@
      "tol": 0.06
     },
     "errors": {
+     "4.8": "E-BW-BITS",
      "5": "E-BW-BITS",
      "4,8": "E-BW-BITS",
-     "4.8": "E-BW-BITS",
-     "0": "E-BW-UNITS",
-     "0,038": "E-BW-UNITS",
-     "0,04": "E-BW-UNITS",
      "0.04": "E-BW-UNITS",
+     "0,038": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,04": "E-BW-UNITS",
      "0.038": "E-BW-UNITS",
      "96": "E-BW-SPEED"
     },
@@ -27137,11 +27137,11 @@
      "1,6": "E-BW-BITS",
      "2": "E-BW-BITS",
      "1.6": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
+     "0.013": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "0,013": "E-BW-UNITS",
-     "0.013": "E-BW-UNITS",
+     "0,01": "E-BW-UNITS",
      "266,7": "E-BW-SPEED",
      "266.7": "E-BW-SPEED",
      "267": "E-BW-SPEED"
@@ -27156,11 +27156,11 @@
     },
     "errors": {
      "10": "E-BW-BITS",
-     "0,08": "E-BW-UNITS",
+     "0.1": "E-BW-UNITS",
      "0,1": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.08": "E-BW-UNITS",
-     "0.1": "E-BW-UNITS",
+     "0,08": "E-BW-UNITS",
      "8": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
@@ -27175,14 +27175,14 @@
      "1,6": "E-BW-BITS",
      "2": "E-BW-BITS",
      "1.6": "E-BW-BITS",
-     "0,01": "E-BW-UNITS",
+     "0.013": "E-BW-UNITS",
      "0": "E-BW-UNITS",
      "0.01": "E-BW-UNITS",
      "0,013": "E-BW-UNITS",
-     "0.013": "E-BW-UNITS",
-     "51,2": "E-BW-SPEED",
+     "0,01": "E-BW-UNITS",
+     "51.2": "E-BW-SPEED",
      "51": "E-BW-SPEED",
-     "51.2": "E-BW-SPEED"
+     "51,2": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 16 ГБ × 8 = 128 Гбит ÷ 10 Гбит/с ≈ 12,8 с."
@@ -27193,16 +27193,16 @@
      "tol": 0.06
     },
     "errors": {
-     "8.3": "E-BW-BITS",
      "8,3": "E-BW-BITS",
      "8": "E-BW-BITS",
-     "0,1": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
-     "0.07": "E-BW-UNITS",
-     "0.067": "E-BW-UNITS",
-     "0,067": "E-BW-UNITS",
+     "8.3": "E-BW-BITS",
      "0.1": "E-BW-UNITS",
      "0,07": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0.067": "E-BW-UNITS",
+     "0.07": "E-BW-UNITS",
+     "0,067": "E-BW-UNITS",
      "833.3": "E-BW-SPEED",
      "833": "E-BW-SPEED",
      "833,3": "E-BW-SPEED"
@@ -27216,15 +27216,15 @@
      "tol": 0.06
     },
     "errors": {
-     "208,3": "E-BW-BITS",
-     "208": "E-BW-BITS",
      "208.3": "E-BW-BITS",
+     "208": "E-BW-BITS",
+     "208,3": "E-BW-BITS",
      "1,667": "E-BW-UNITS",
-     "1.7": "E-BW-UNITS",
      "1,67": "E-BW-UNITS",
+     "1.7": "E-BW-UNITS",
+     "1.67": "E-BW-UNITS",
      "2": "E-BW-UNITS",
      "1,7": "E-BW-UNITS",
-     "1.67": "E-BW-UNITS",
      "1.667": "E-BW-UNITS",
      "80": "E-BW-SPEED"
     },
@@ -27238,16 +27238,16 @@
     },
     "errors": {
      "13": "E-BW-BITS",
-     "12,8": "E-BW-BITS",
      "12.8": "E-BW-BITS",
-     "0,102": "E-BW-UNITS",
-     "0,1": "E-BW-UNITS",
+     "12,8": "E-BW-BITS",
      "0.102": "E-BW-UNITS",
-     "0": "E-BW-UNITS",
      "0.1": "E-BW-UNITS",
+     "0,1": "E-BW-UNITS",
+     "0": "E-BW-UNITS",
+     "0,102": "E-BW-UNITS",
      "26": "E-BW-SPEED",
-     "25.6": "E-BW-SPEED",
-     "25,6": "E-BW-SPEED"
+     "25,6": "E-BW-SPEED",
+     "25.6": "E-BW-SPEED"
     },
     "defaultError": "E-BW-SPEED",
     "okText": "Верно. 32 ГБ × 8 = 256 Гбит ÷ 2,5 Гбит/с ≈ 102,4 с."

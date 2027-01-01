@@ -10,7 +10,11 @@ import { H } from "./variants.ts";
 export const TEXT_ENGINES = new Set(["choice", "input", "uart", "scope"]);
 export const INTERACTIVE_PCT = 70;
 
-export type PickMeta = { mandatory?: boolean; engine?: string | null; type?: string | null; lecture?: { label?: string | null } | null };
+export type PickMeta = { mandatory?: boolean; engine?: string | null; type?: string | null; lecture?: { label?: string | null } | null;
+  /** §29: корзина задания (id из buckets работы) */
+  bucket?: string | null };
+/** §29: раскладка по корзинам (для аудита) */
+export type BucketInfo = { buckets: Record<string, number>; outside: number; short: Record<string, number>; borrowed: Record<string, number> };
 
 export const isInteractive = (engine: string | null | undefined): boolean => !TEXT_ENGINES.has(engine ?? "");
 export const topicOf = (m: PickMeta): string => m.lecture?.label || m.type || "";
@@ -20,6 +24,12 @@ export async function pickTasks(o: {
   seen?: ReadonlySet<string>; stale?: ReadonlySet<string>; interactivePct?: number;
   /** §28: задания, которые остаются (перевод начатого прохождения на 100 — уже отвеченные), не больше n */
   keep?: readonly string[];
+  /** §29: корзины работы (id → сколько выдать, сумма = n) — вместо 70/30 */
+  buckets?: Readonly<Record<string, number>> | null;
+  /** §29: сюда пишется раскладка по корзинам и нехватка */
+  info?: Partial<BucketInfo>;
+  /** §29: тип корзины для добора (bucketKinds работы: id → "text" / "interactive"), иначе — по большинству */
+  kinds?: Readonly<Record<string, string>> | null;
 }): Promise<string[]> {
   const { keys, meta, n, seed } = o;
   if (keys.length <= n) return [...keys];
@@ -28,6 +38,7 @@ export async function pickTasks(o: {
   const kset = new Set(o.keep ?? []);
   const fixed = keys.filter((k) => kset.has(k));
   fixed.push(...keys.filter((k) => meta(k).mandatory && !kset.has(k)).slice(0, Math.max(0, n - fixed.length)));
+  if (o.buckets && Object.keys(o.buckets).length) return pickBuckets(keys, meta, n, seed, seen, stale, fixed, o.buckets, o.info, o.kinds);
   const fset = new Set(fixed);
   const mand = fixed;
   const rest = Math.max(0, n - mand.length);
@@ -67,6 +78,112 @@ function spread(cands: string[], m: number, meta: (k: string) => PickMeta, h: Ma
     out.push(k);
   }
   return out;
+}
+
+export const bucketOf = (m: PickMeta | undefined): string => m?.bucket || "";
+const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+
+/** §29 = server/pick.py bucket_kinds: true — интерактивная (большинство её заданий), false — текстовая, null — пустая */
+export function bucketKinds(keys: string[], meta: (k: string) => PickMeta, buckets: Readonly<Record<string, number>>,
+  kinds?: Readonly<Record<string, string>> | null): Record<string, boolean | null> {
+  const out: Record<string, boolean | null> = {};
+  for (const b of Object.keys(buckets)) {
+    const kd = kinds && own(kinds, b) ? kinds[b] : undefined;
+    if (kd === "text" || kd === "interactive") { out[b] = kd === "interactive"; continue; }
+    const ks = keys.filter((k) => bucketOf(meta(k)) === b);
+    out[b] = ks.length ? 2 * ks.filter((k) => isInteractive(meta(k).engine)).length >= ks.length : null;
+  }
+  return out;
+}
+
+/** §29 = server/pick.py _pick_buckets: из каждой корзины — её число (обязательные и оставленные — в счёт своей),
+ *  нехватка — из остатка других корзин того же типа, затем любого; оставленных больше числа — снимается с корзин,
+ *  где больше всего осталось добрать. */
+async function pickBuckets(keys: string[], meta: (k: string) => PickMeta, n: number, seed: string,
+  seen: ReadonlySet<string>, stale: ReadonlySet<string>, fixed: string[], buckets: Readonly<Record<string, number>>,
+  info?: Partial<BucketInfo>, kindsOf?: Readonly<Record<string, string>> | null): Promise<string[]> {
+  const fset = new Set(fixed);
+  const order = Object.keys(buckets);
+  const inB: Record<string, string[]> = {};
+  for (const b of order) inB[b] = keys.filter((k) => bucketOf(meta(k)) === b);
+  const kinds = bucketKinds(keys, meta, buckets, kindsOf);
+  const want: Record<string, number> = {}, deficit: Record<string, number> = {}, short: Record<string, number> = {};
+  for (const b of order) {
+    const fb = fixed.filter((k) => bucketOf(meta(k)) === b).length;
+    short[b] = Math.max(0, buckets[b]! - inB[b]!.length);
+    want[b] = Math.max(0, Math.min(buckets[b]!, inB[b]!.length) - fb);
+    deficit[b] = short[b]!;
+  }
+  const slots = Math.max(0, n - fixed.length);
+  const sum = (r: Record<string, number>) => Object.values(r).reduce((a, v) => a + v, 0);
+  let over = sum(want) + sum(deficit) - slots;
+  const rev = [...order].reverse();
+  for (const b of rev) { const cut = over > 0 ? Math.min(over, deficit[b]!) : 0; deficit[b]! -= cut; over -= cut; }
+  while (over > 0) {
+    let b = rev[0]!;
+    for (const x of rev) if (want[x]! > want[b]!) b = x;   // max по reversed: при равенстве — первая в обратном порядке
+    if (want[b]! <= 0) break;
+    want[b]! -= 1; over -= 1;
+  }
+  const h = new Map<string, number>();
+  for (const k of keys) if (!fset.has(k)) h.set(k, await H(`${seed}|${k}`));
+  const taken = new Map<string, number>();
+  const chosen = [...fixed];
+  for (const b of order) chosen.push(...spread(inB[b]!.filter((k) => !fset.has(k)), want[b]!, meta, h, seen, stale, taken));
+  const borrowed: Record<string, number> = {};
+  for (const b of order) {
+    const d = deficit[b]!;
+    if (d <= 0) continue;
+    const cs = new Set(chosen);
+    const pool = order.filter((x) => x !== b).flatMap((x) => inB[x]!.filter((k) => !cs.has(k)));
+    const same = pool.filter((k) => kinds[b] == null || isInteractive(meta(k).engine) === kinds[b]);
+    const got = spread(same, d, meta, h, seen, stale, taken);
+    if (got.length < d) { const gs = new Set(got); got.push(...spread(pool.filter((k) => !gs.has(k)), d - got.length, meta, h, seen, stale, taken)); }
+    chosen.push(...got);
+    if (got.length) borrowed[b] = got.length;
+  }
+  if (info) {
+    const counts: Record<string, number> = {};
+    for (const k of chosen) { const b = bucketOf(meta(k)); counts[b] = (counts[b] ?? 0) + 1; }
+    info.buckets = Object.fromEntries(order.map((b) => [b, counts[b] ?? 0]));
+    info.outside = Object.entries(counts).filter(([b]) => !(b && own(buckets, b))).reduce((a, [, v]) => a + v, 0);
+    info.short = Object.fromEntries(Object.entries(short).filter(([, v]) => v));
+    info.borrowed = borrowed;
+  }
+  const cs = new Set(chosen);
+  return keys.filter((k) => cs.has(k));
+}
+
+/** §29 = server/pick.py bucket_caps */
+export function bucketCaps(keys: string[], meta: (k: string) => PickMeta, n: number, buckets: Readonly<Record<string, number>>): Record<string, number> {
+  const order = Object.keys(buckets);
+  const inB: Record<string, string[]> = {};
+  for (const b of order) inB[b] = keys.filter((k) => bucketOf(meta(k)) === b);
+  const short = order.reduce((a, b) => a + Math.max(0, buckets[b]! - inB[b]!.length), 0);
+  const caps: Record<string, number> = {};
+  for (const b of order) {
+    const q = Math.min(buckets[b]!, inB[b]!.length);
+    caps[b] = Math.max(q + Math.min(inB[b]!.length - q, short), Math.min(n, inB[b]!.filter((k) => meta(k).mandatory).length));
+  }
+  return caps;
+}
+
+/** §29 = server/pick.py off_buckets: прохождение выдано не по корзинам и это не объясняется уже начатыми заданиями */
+export function offBuckets(run: readonly string[], keys: string[], meta: (k: string) => PickMeta | undefined, n: number,
+  buckets: Readonly<Record<string, number>> | null | undefined, touched: ReadonlySet<string>): boolean {
+  if (!buckets || !Object.keys(buckets).length || keys.length <= n) return false;
+  const caps = bucketCaps(keys, (k) => meta(k) ?? {}, n, buckets);
+  const kset = new Set(keys);
+  const cnt = new Map<string, number>(), tch = new Map<string, number>();
+  for (const k of run) {
+    if (!meta(k)) continue;   // задания нет в банке — task_gone (§24), не «не по корзинам»
+    let b = kset.has(k) ? bucketOf(meta(k)) : "";   // ушло в другую работу — вне корзин
+    if (!own(buckets, b)) b = "";
+    cnt.set(b, (cnt.get(b) ?? 0) + 1);
+    if (touched.has(k) || meta(k)?.mandatory) tch.set(b, (tch.get(b) ?? 0) + 1);   // оставленные при переводе + обязательные
+  }
+  for (const [b, c] of cnt) if (c > Math.max(caps[b] ?? 0, tch.get(b) ?? 0)) return true;
+  return false;
 }
 
 async function parts(total: number, runs: number, cap: number, seed: string, tag: string): Promise<number[]> {

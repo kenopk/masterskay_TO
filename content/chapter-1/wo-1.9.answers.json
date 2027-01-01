@@ -7970,9 +7970,9 @@
     },
     "errors": {
      "520": "E-MCU-SIZE",
-     "128": "E-MCU-COLUMN",
+     "127,5": "E-MCU-COLUMN",
      "127.5": "E-MCU-COLUMN",
-     "127,5": "E-MCU-COLUMN"
+     "128": "E-MCU-COLUMN"
     },
     "defaultError": "E-MCU-SIZE",
     "okText": "Верно. 512 − 8 = 504 КБ."
@@ -8180,9 +8180,9 @@
     },
     "errors": {
      "72": "E-MCU-SIZE",
-     "19.5": "E-MCU-COLUMN",
+     "19,5": "E-MCU-COLUMN",
      "20": "E-MCU-COLUMN",
-     "19,5": "E-MCU-COLUMN"
+     "19.5": "E-MCU-COLUMN"
     },
     "defaultError": "E-MCU-SIZE",
     "okText": "Верно. 64 − 8 = 56 КБ."
@@ -8205,9 +8205,9 @@
     },
     "errors": {
      "1032": "E-MCU-SIZE",
+     "255.5": "E-MCU-COLUMN",
      "256": "E-MCU-COLUMN",
-     "255,5": "E-MCU-COLUMN",
-     "255.5": "E-MCU-COLUMN"
+     "255,5": "E-MCU-COLUMN"
     },
     "defaultError": "E-MCU-SIZE",
     "okText": "Верно. 1 024 − 8 = 1 016 КБ."
@@ -8619,9 +8619,9 @@
     },
     "errors": {
      "2056": "E-MCU-SIZE",
+     "1023.5": "E-MCU-COLUMN",
      "1024": "E-MCU-COLUMN",
-     "1023,5": "E-MCU-COLUMN",
-     "1023.5": "E-MCU-COLUMN"
+     "1023,5": "E-MCU-COLUMN"
     },
     "defaultError": "E-MCU-SIZE",
     "okText": "Верно. 2 048 − 8 = 2 040 КБ."
@@ -10296,9 +10296,9 @@
      "tol": 0.05
     },
     "errors": {
+     "17.2": "E-CACHE-PERCORE",
      "17,2": "E-CACHE-PERCORE",
      "17": "E-CACHE-PERCORE",
-     "17.2": "E-CACHE-PERCORE",
      "276": "E-CACHE-SHARED",
      "36.5": "E-CACHE-UNITS",
      "36,5": "E-CACHE-UNITS",
@@ -10326,9 +10326,9 @@
      "tol": 0.05
     },
     "errors": {
+     "12.5": "E-CACHE-PERCORE",
      "12": "E-CACHE-PERCORE",
      "12,5": "E-CACHE-PERCORE",
-     "12.5": "E-CACHE-PERCORE",
      "100": "E-CACHE-SHARED",
      "16,1": "E-CACHE-UNITS",
      "16.1": "E-CACHE-UNITS",
@@ -10343,12 +10343,12 @@
      "tol": 0.05
     },
     "errors": {
-     "25.2": "E-CACHE-PERCORE",
-     "25": "E-CACHE-PERCORE",
      "25,2": "E-CACHE-PERCORE",
+     "25": "E-CACHE-PERCORE",
+     "25.2": "E-CACHE-PERCORE",
      "404": "E-CACHE-SHARED",
-     "44.5": "E-CACHE-UNITS",
      "44,5": "E-CACHE-UNITS",
+     "44.5": "E-CACHE-UNITS",
      "20504": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10362,8 +10362,8 @@
     "errors": {
      "98": "E-CACHE-PERCORE",
      "1176": "E-CACHE-SHARED",
-     "120.6": "E-CACHE-UNITS",
      "120,6": "E-CACHE-UNITS",
+     "120.6": "E-CACHE-UNITS",
      "121": "E-CACHE-UNITS",
      "24672": "E-CACHE-UNITS"
     },
@@ -10401,12 +10401,12 @@
      "tol": 0.05
     },
     "errors": {
-     "13.2": "E-CACHE-PERCORE",
      "13": "E-CACHE-PERCORE",
      "13,2": "E-CACHE-PERCORE",
+     "13.2": "E-CACHE-PERCORE",
      "53": "E-CACHE-SHARED",
-     "17,1": "E-CACHE-UNITS",
      "17.1": "E-CACHE-UNITS",
+     "17,1": "E-CACHE-UNITS",
      "5132": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10432,9 +10432,9 @@
     },
     "errors": {
      "256": "E-CACHE-PERCORE",
+     "2": "E-CACHE-UNITS",
      "2.5": "E-CACHE-UNITS",
      "2,5": "E-CACHE-UNITS",
-     "2": "E-CACHE-UNITS",
      "81920": "E-CACHE-SHARED"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10483,9 +10483,9 @@
      "tol": 0.05
     },
     "errors": {
-     "96": "E-CACHE-PERCORE",
      "96.5": "E-CACHE-PERCORE",
      "96,5": "E-CACHE-PERCORE",
+     "96": "E-CACHE-PERCORE",
      "965": "E-CACHE-SHARED",
      "101.1": "E-CACHE-UNITS",
      "101,1": "E-CACHE-UNITS",
@@ -10502,9 +10502,9 @@
     "errors": {
      "32": "E-CACHE-SHARED",
      "320": "E-CACHE-SHARED",
+     "3276.8": "E-CACHE-UNITS",
      "3277": "E-CACHE-UNITS",
-     "3276,8": "E-CACHE-UNITS",
-     "3276.8": "E-CACHE-UNITS"
+     "3276,8": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 32 МБ ÷ 10 = 3,2 МБ на ядро."
@@ -10530,8 +10530,8 @@
     "errors": {
      "96": "E-CACHE-SHARED",
      "960": "E-CACHE-SHARED",
-     "9830.4": "E-CACHE-UNITS",
      "9830,4": "E-CACHE-UNITS",
+     "9830.4": "E-CACHE-UNITS",
      "9830": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
@@ -10543,8 +10543,8 @@
      "tol": 0.05
     },
     "errors": {
-     "8": "E-CACHE-PERCORE",
      "8,2": "E-CACHE-PERCORE",
+     "8": "E-CACHE-PERCORE",
      "8.2": "E-CACHE-PERCORE",
      "99": "E-CACHE-SHARED",
      "11.1": "E-CACHE-UNITS",
@@ -10562,8 +10562,8 @@
     "errors": {
      "10": "E-CACHE-PERCORE",
      "100": "E-CACHE-SHARED",
-     "28,5": "E-CACHE-UNITS",
      "28.5": "E-CACHE-UNITS",
+     "28,5": "E-CACHE-UNITS",
      "20488": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10577,9 +10577,9 @@
     "errors": {
      "66": "E-CACHE-PERCORE",
      "1056": "E-CACHE-SHARED",
+     "96,8": "E-CACHE-UNITS",
      "97": "E-CACHE-UNITS",
      "96.8": "E-CACHE-UNITS",
-     "96,8": "E-CACHE-UNITS",
      "32832": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10617,12 +10617,12 @@
      "tol": 0.05
     },
     "errors": {
+     "24.2": "E-CACHE-PERCORE",
      "24": "E-CACHE-PERCORE",
      "24,2": "E-CACHE-PERCORE",
-     "24.2": "E-CACHE-PERCORE",
      "582": "E-CACHE-SHARED",
-     "30.1": "E-CACHE-UNITS",
      "30,1": "E-CACHE-UNITS",
+     "30.1": "E-CACHE-UNITS",
      "6168": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10636,8 +10636,8 @@
     "errors": {
      "6": "E-CACHE-SHARED",
      "60": "E-CACHE-SHARED",
-     "614,4": "E-CACHE-UNITS",
      "614": "E-CACHE-UNITS",
+     "614,4": "E-CACHE-UNITS",
      "614.4": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
@@ -10649,9 +10649,9 @@
      "tol": 0.05
     },
     "errors": {
+     "16.5": "E-CACHE-PERCORE",
      "16,5": "E-CACHE-PERCORE",
      "16": "E-CACHE-PERCORE",
-     "16.5": "E-CACHE-PERCORE",
      "33": "E-CACHE-SHARED",
      "1040": "E-CACHE-UNITS"
     },
@@ -10704,11 +10704,11 @@
     "errors": {
      "16": "E-CACHE-SHARED",
      "192": "E-CACHE-SHARED",
-     "1365,3": "E-CACHE-UNITS",
      "1365,33": "E-CACHE-UNITS",
-     "1365.33": "E-CACHE-UNITS",
      "1365.3": "E-CACHE-UNITS",
-     "1365": "E-CACHE-UNITS"
+     "1365,3": "E-CACHE-UNITS",
+     "1365": "E-CACHE-UNITS",
+     "1365.33": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 16 МБ ÷ 12 = 1,33 МБ на ядро."
@@ -10719,12 +10719,12 @@
      "tol": 0.05
     },
     "errors": {
+     "7": "E-CACHE-PERCORE",
      "7.2": "E-CACHE-PERCORE",
      "7,2": "E-CACHE-PERCORE",
-     "7": "E-CACHE-PERCORE",
      "87": "E-CACHE-SHARED",
-     "21,4": "E-CACHE-UNITS",
      "21.4": "E-CACHE-UNITS",
+     "21,4": "E-CACHE-UNITS",
      "15366": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10739,12 +10739,12 @@
      "12": "E-CACHE-PERCORE",
      "12.2": "E-CACHE-PERCORE",
      "12,2": "E-CACHE-PERCORE",
+     "122,5": "E-CACHE-SHARED",
      "122": "E-CACHE-SHARED",
      "122.5": "E-CACHE-SHARED",
-     "122,5": "E-CACHE-SHARED",
-     "15": "E-CACHE-UNITS",
-     "14,6": "E-CACHE-UNITS",
      "14.6": "E-CACHE-UNITS",
+     "14,6": "E-CACHE-UNITS",
+     "15": "E-CACHE-UNITS",
      "2572": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10781,8 +10781,8 @@
      "tol": 0.05
     },
     "errors": {
-     "8": "E-CACHE-PERCORE",
      "8,2": "E-CACHE-PERCORE",
+     "8": "E-CACHE-PERCORE",
      "8.2": "E-CACHE-PERCORE",
      "33": "E-CACHE-SHARED",
      "1032": "E-CACHE-UNITS"
@@ -10796,9 +10796,9 @@
      "tol": 0.05
     },
     "errors": {
+     "6.5": "E-CACHE-PERCORE",
      "6": "E-CACHE-PERCORE",
      "6,5": "E-CACHE-PERCORE",
-     "6.5": "E-CACHE-PERCORE",
      "39": "E-CACHE-SHARED",
      "9.1": "E-CACHE-UNITS",
      "9,1": "E-CACHE-UNITS",
@@ -10816,9 +10816,9 @@
      "32.2": "E-CACHE-PERCORE",
      "32,2": "E-CACHE-PERCORE",
      "32": "E-CACHE-PERCORE",
-     "194": "E-CACHE-SHARED",
-     "193,5": "E-CACHE-SHARED",
      "193.5": "E-CACHE-SHARED",
+     "193,5": "E-CACHE-SHARED",
+     "194": "E-CACHE-SHARED",
      "1568": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10833,8 +10833,8 @@
      "8": "E-CACHE-PERCORE",
      "192": "E-CACHE-SHARED",
      "55": "E-CACHE-UNITS",
-     "55,2": "E-CACHE-UNITS",
      "55.2": "E-CACHE-UNITS",
+     "55,2": "E-CACHE-UNITS",
      "49158": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10848,8 +10848,8 @@
     "errors": {
      "17": "E-CACHE-PERCORE",
      "136": "E-CACHE-SHARED",
-     "24,2": "E-CACHE-UNITS",
      "24.2": "E-CACHE-UNITS",
+     "24,2": "E-CACHE-UNITS",
      "8208": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10864,11 +10864,11 @@
      "16.2": "E-CACHE-PERCORE",
      "16,2": "E-CACHE-PERCORE",
      "16": "E-CACHE-PERCORE",
-     "162": "E-CACHE-SHARED",
      "162.5": "E-CACHE-SHARED",
      "162,5": "E-CACHE-SHARED",
-     "19": "E-CACHE-UNITS",
+     "162": "E-CACHE-SHARED",
      "18.6": "E-CACHE-UNITS",
+     "19": "E-CACHE-UNITS",
      "18,6": "E-CACHE-UNITS",
      "2576": "E-CACHE-UNITS"
     },
@@ -10936,8 +10936,8 @@
      "64,2": "E-CACHE-PERCORE",
      "64": "E-CACHE-PERCORE",
      "1542": "E-CACHE-SHARED",
-     "70,1": "E-CACHE-UNITS",
      "70.1": "E-CACHE-UNITS",
+     "70,1": "E-CACHE-UNITS",
      "6208": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -10964,8 +10964,8 @@
     "errors": {
      "38": "E-CACHE-PERCORE",
      "228": "E-CACHE-SHARED",
-     "48,3": "E-CACHE-UNITS",
      "48.3": "E-CACHE-UNITS",
+     "48,3": "E-CACHE-UNITS",
      "12324": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11030,8 +11030,8 @@
     "errors": {
      "14": "E-CACHE-PERCORE",
      "140": "E-CACHE-SHARED",
-     "32.5": "E-CACHE-UNITS",
      "32,5": "E-CACHE-UNITS",
+     "32.5": "E-CACHE-UNITS",
      "20492": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11044,8 +11044,8 @@
     },
     "errors": {
      "65": "E-CACHE-PERCORE",
-     "65.2": "E-CACHE-PERCORE",
      "65,2": "E-CACHE-PERCORE",
+     "65.2": "E-CACHE-PERCORE",
      "261": "E-CACHE-SHARED",
      "69,1": "E-CACHE-UNITS",
      "69.1": "E-CACHE-UNITS",
@@ -11146,9 +11146,9 @@
      "tol": 0.05
     },
     "errors": {
-     "96": "E-CACHE-PERCORE",
      "96.5": "E-CACHE-PERCORE",
      "96,5": "E-CACHE-PERCORE",
+     "96": "E-CACHE-PERCORE",
      "386": "E-CACHE-SHARED",
      "2144": "E-CACHE-UNITS"
     },
@@ -11163,8 +11163,8 @@
     "errors": {
      "18": "E-CACHE-PERCORE",
      "36": "E-CACHE-SHARED",
-     "20.1": "E-CACHE-UNITS",
      "20,1": "E-CACHE-UNITS",
+     "20.1": "E-CACHE-UNITS",
      "4112": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11178,11 +11178,11 @@
     "errors": {
      "16": "E-CACHE-SHARED",
      "384": "E-CACHE-SHARED",
-     "682.7": "E-CACHE-UNITS",
-     "682.67": "E-CACHE-UNITS",
      "683": "E-CACHE-UNITS",
+     "682.7": "E-CACHE-UNITS",
      "682,7": "E-CACHE-UNITS",
-     "682,67": "E-CACHE-UNITS"
+     "682,67": "E-CACHE-UNITS",
+     "682.67": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 16 МБ ÷ 24 = 0,67 МБ на ядро."
@@ -11195,9 +11195,9 @@
     "errors": {
      "26": "E-CACHE-PERCORE",
      "312": "E-CACHE-SHARED",
-     "48.6": "E-CACHE-UNITS",
      "48,6": "E-CACHE-UNITS",
      "49": "E-CACHE-UNITS",
+     "48.6": "E-CACHE-UNITS",
      "24600": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11210,9 +11210,9 @@
     },
     "errors": {
      "256": "E-CACHE-PERCORE",
+     "2": "E-CACHE-UNITS",
      "2.5": "E-CACHE-UNITS",
      "2,5": "E-CACHE-UNITS",
-     "2": "E-CACHE-UNITS",
      "983040": "E-CACHE-SHARED"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11238,14 +11238,14 @@
     },
     "errors": {
      "65": "E-CACHE-PERCORE",
-     "65.2": "E-CACHE-PERCORE",
      "65,2": "E-CACHE-PERCORE",
+     "65.2": "E-CACHE-PERCORE",
+     "130,5": "E-CACHE-SHARED",
      "130.5": "E-CACHE-SHARED",
      "130": "E-CACHE-SHARED",
-     "130,5": "E-CACHE-SHARED",
+     "66.6": "E-CACHE-UNITS",
      "67": "E-CACHE-UNITS",
      "66,6": "E-CACHE-UNITS",
-     "66.6": "E-CACHE-UNITS",
      "2624": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11321,9 +11321,9 @@
      "tol": 0.05
     },
     "errors": {
-     "96": "E-CACHE-PERCORE",
      "96.5": "E-CACHE-PERCORE",
      "96,5": "E-CACHE-PERCORE",
+     "96": "E-CACHE-PERCORE",
      "772": "E-CACHE-SHARED",
      "100.1": "E-CACHE-UNITS",
      "100,1": "E-CACHE-UNITS",
@@ -11366,9 +11366,9 @@
      "tol": 0.05
     },
     "errors": {
-     "25.2": "E-CACHE-PERCORE",
-     "25": "E-CACHE-PERCORE",
      "25,2": "E-CACHE-PERCORE",
+     "25": "E-CACHE-PERCORE",
+     "25.2": "E-CACHE-PERCORE",
      "252.5": "E-CACHE-SHARED",
      "252": "E-CACHE-SHARED",
      "252,5": "E-CACHE-SHARED",
@@ -11431,8 +11431,8 @@
      "16,2": "E-CACHE-PERCORE",
      "16": "E-CACHE-PERCORE",
      "195": "E-CACHE-SHARED",
-     "19,1": "E-CACHE-UNITS",
      "19.1": "E-CACHE-UNITS",
+     "19,1": "E-CACHE-UNITS",
      "3088": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11445,8 +11445,8 @@
     },
     "errors": {
      "96.2": "E-CACHE-PERCORE",
-     "96": "E-CACHE-PERCORE",
      "96,2": "E-CACHE-PERCORE",
+     "96": "E-CACHE-PERCORE",
      "770": "E-CACHE-SHARED",
      "2144": "E-CACHE-UNITS"
     },
@@ -11459,15 +11459,15 @@
      "tol": 0.05
     },
     "errors": {
-     "97": "E-CACHE-PERCORE",
-     "97.2": "E-CACHE-PERCORE",
      "97,2": "E-CACHE-PERCORE",
-     "972": "E-CACHE-SHARED",
+     "97.2": "E-CACHE-PERCORE",
+     "97": "E-CACHE-PERCORE",
      "972.5": "E-CACHE-SHARED",
      "972,5": "E-CACHE-SHARED",
+     "972": "E-CACHE-SHARED",
+     "109": "E-CACHE-UNITS",
      "108,8": "E-CACHE-UNITS",
      "108.8": "E-CACHE-UNITS",
-     "109": "E-CACHE-UNITS",
      "12896": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11492,9 +11492,9 @@
     },
     "errors": {
      "1280": "E-CACHE-PERCORE",
+     "12.5": "E-CACHE-UNITS",
      "12": "E-CACHE-UNITS",
      "12,5": "E-CACHE-UNITS",
-     "12.5": "E-CACHE-UNITS",
      "655360": "E-CACHE-SHARED"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11547,8 +11547,8 @@
     "errors": {
      "26": "E-CACHE-PERCORE",
      "624": "E-CACHE-SHARED",
-     "73.2": "E-CACHE-UNITS",
      "73": "E-CACHE-UNITS",
+     "73.2": "E-CACHE-UNITS",
      "73,2": "E-CACHE-UNITS",
      "49176": "E-CACHE-UNITS"
     },
@@ -11602,8 +11602,8 @@
     },
     "errors": {
      "36.5": "E-CACHE-PERCORE",
-     "36,5": "E-CACHE-PERCORE",
      "36": "E-CACHE-PERCORE",
+     "36,5": "E-CACHE-PERCORE",
      "73": "E-CACHE-SHARED",
      "1060": "E-CACHE-UNITS"
     },
@@ -11616,9 +11616,9 @@
      "tol": 0.05
     },
     "errors": {
-     "97": "E-CACHE-PERCORE",
-     "97.2": "E-CACHE-PERCORE",
      "97,2": "E-CACHE-PERCORE",
+     "97.2": "E-CACHE-PERCORE",
+     "97": "E-CACHE-PERCORE",
      "778": "E-CACHE-SHARED",
      "106,2": "E-CACHE-UNITS",
      "106.2": "E-CACHE-UNITS",
@@ -11635,9 +11635,9 @@
     "errors": {
      "8": "E-CACHE-SHARED",
      "80": "E-CACHE-SHARED",
-     "819": "E-CACHE-UNITS",
+     "819,2": "E-CACHE-UNITS",
      "819.2": "E-CACHE-UNITS",
-     "819,2": "E-CACHE-UNITS"
+     "819": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 8 МБ ÷ 10 = 0,8 МБ на ядро."
@@ -11650,9 +11650,9 @@
     "errors": {
      "16": "E-CACHE-SHARED",
      "160": "E-CACHE-SHARED",
+     "1638": "E-CACHE-UNITS",
      "1638.4": "E-CACHE-UNITS",
-     "1638,4": "E-CACHE-UNITS",
-     "1638": "E-CACHE-UNITS"
+     "1638,4": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 16 МБ ÷ 10 = 1,6 МБ на ядро."
@@ -11675,9 +11675,9 @@
      "tol": 0.05
     },
     "errors": {
+     "24,5": "E-CACHE-PERCORE",
      "24.5": "E-CACHE-PERCORE",
      "24": "E-CACHE-PERCORE",
-     "24,5": "E-CACHE-PERCORE",
      "392": "E-CACHE-SHARED",
      "32.2": "E-CACHE-UNITS",
      "32,2": "E-CACHE-UNITS",
@@ -11694,8 +11694,8 @@
     "errors": {
      "17": "E-CACHE-PERCORE",
      "204": "E-CACHE-SHARED",
-     "28,3": "E-CACHE-UNITS",
      "28.3": "E-CACHE-UNITS",
+     "28,3": "E-CACHE-UNITS",
      "12304": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11798,9 +11798,9 @@
      "16.2": "E-CACHE-PERCORE",
      "16,2": "E-CACHE-PERCORE",
      "16": "E-CACHE-PERCORE",
+     "97,5": "E-CACHE-SHARED",
      "98": "E-CACHE-SHARED",
      "97.5": "E-CACHE-SHARED",
-     "97,5": "E-CACHE-SHARED",
      "1552": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -11814,9 +11814,9 @@
     "errors": {
      "8": "E-CACHE-SHARED",
      "80": "E-CACHE-SHARED",
-     "819": "E-CACHE-UNITS",
+     "819,2": "E-CACHE-UNITS",
      "819.2": "E-CACHE-UNITS",
-     "819,2": "E-CACHE-UNITS"
+     "819": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 8 МБ ÷ 10 = 0,8 МБ на ядро."
@@ -11829,9 +11829,9 @@
     "errors": {
      "8": "E-CACHE-SHARED",
      "80": "E-CACHE-SHARED",
-     "819": "E-CACHE-UNITS",
+     "819,2": "E-CACHE-UNITS",
      "819.2": "E-CACHE-UNITS",
-     "819,2": "E-CACHE-UNITS"
+     "819": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 8 МБ ÷ 10 = 0,8 МБ на ядро."
@@ -11856,11 +11856,11 @@
     "errors": {
      "64": "E-CACHE-SHARED",
      "384": "E-CACHE-SHARED",
-     "10922.67": "E-CACHE-UNITS",
-     "10922,67": "E-CACHE-UNITS",
+     "10922,7": "E-CACHE-UNITS",
      "10922.7": "E-CACHE-UNITS",
      "10923": "E-CACHE-UNITS",
-     "10922,7": "E-CACHE-UNITS"
+     "10922,67": "E-CACHE-UNITS",
+     "10922.67": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 64 МБ ÷ 6 = 10,67 МБ на ядро."
@@ -11998,9 +11998,9 @@
      "tol": 0.05
     },
     "errors": {
+     "24,5": "E-CACHE-PERCORE",
      "24.5": "E-CACHE-PERCORE",
      "24": "E-CACHE-PERCORE",
-     "24,5": "E-CACHE-PERCORE",
      "392": "E-CACHE-SHARED",
      "32.2": "E-CACHE-UNITS",
      "32,2": "E-CACHE-UNITS",
@@ -12029,9 +12029,9 @@
     },
     "errors": {
      "1280": "E-CACHE-PERCORE",
+     "12.5": "E-CACHE-UNITS",
      "12": "E-CACHE-UNITS",
      "12,5": "E-CACHE-UNITS",
-     "12.5": "E-CACHE-UNITS",
      "122880": "E-CACHE-SHARED"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -12060,9 +12060,9 @@
      "96": "E-CACHE-SHARED",
      "2730,7": "E-CACHE-UNITS",
      "2730,67": "E-CACHE-UNITS",
+     "2730.67": "E-CACHE-UNITS",
      "2730.7": "E-CACHE-UNITS",
-     "2731": "E-CACHE-UNITS",
-     "2730.67": "E-CACHE-UNITS"
+     "2731": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 16 МБ ÷ 6 = 2,67 МБ на ядро."
@@ -12086,12 +12086,12 @@
      "tol": 0.05
     },
     "errors": {
+     "7": "E-CACHE-PERCORE",
      "7.2": "E-CACHE-PERCORE",
      "7,2": "E-CACHE-PERCORE",
-     "7": "E-CACHE-PERCORE",
-     "44": "E-CACHE-SHARED",
      "43.5": "E-CACHE-SHARED",
      "43,5": "E-CACHE-SHARED",
+     "44": "E-CACHE-SHARED",
      "13.7": "E-CACHE-UNITS",
      "14": "E-CACHE-UNITS",
      "13,7": "E-CACHE-UNITS",
@@ -12134,11 +12134,11 @@
     "errors": {
      "8": "E-CACHE-SHARED",
      "96": "E-CACHE-SHARED",
-     "682.7": "E-CACHE-UNITS",
-     "682.67": "E-CACHE-UNITS",
      "683": "E-CACHE-UNITS",
+     "682.7": "E-CACHE-UNITS",
      "682,7": "E-CACHE-UNITS",
-     "682,67": "E-CACHE-UNITS"
+     "682,67": "E-CACHE-UNITS",
+     "682.67": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 8 МБ ÷ 12 = 0,67 МБ на ядро."
@@ -12226,8 +12226,8 @@
      "tol": 0.05
     },
     "errors": {
-     "32.5": "E-CACHE-PERCORE",
      "32,5": "E-CACHE-PERCORE",
+     "32.5": "E-CACHE-PERCORE",
      "32": "E-CACHE-PERCORE",
      "65": "E-CACHE-SHARED",
      "1056": "E-CACHE-UNITS"
@@ -12279,15 +12279,15 @@
      "tol": 0.05
     },
     "errors": {
-     "97": "E-CACHE-PERCORE",
-     "97.2": "E-CACHE-PERCORE",
      "97,2": "E-CACHE-PERCORE",
+     "97.2": "E-CACHE-PERCORE",
+     "97": "E-CACHE-PERCORE",
      "584": "E-CACHE-SHARED",
-     "583,5": "E-CACHE-SHARED",
      "583.5": "E-CACHE-SHARED",
+     "583,5": "E-CACHE-SHARED",
      "103.7": "E-CACHE-UNITS",
-     "104": "E-CACHE-UNITS",
      "103,7": "E-CACHE-UNITS",
+     "104": "E-CACHE-UNITS",
      "7776": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -12301,9 +12301,9 @@
     "errors": {
      "64": "E-CACHE-SHARED",
      "640": "E-CACHE-SHARED",
-     "6553.6": "E-CACHE-UNITS",
      "6554": "E-CACHE-UNITS",
-     "6553,6": "E-CACHE-UNITS"
+     "6553,6": "E-CACHE-UNITS",
+     "6553.6": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 64 МБ ÷ 10 = 6,4 МБ на ядро."
@@ -12342,9 +12342,9 @@
     "errors": {
      "12": "E-CACHE-SHARED",
      "120": "E-CACHE-SHARED",
+     "1229": "E-CACHE-UNITS",
      "1228.8": "E-CACHE-UNITS",
-     "1228,8": "E-CACHE-UNITS",
-     "1229": "E-CACHE-UNITS"
+     "1228,8": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-SHARED",
     "okText": "Верно. L3 общий: 12 МБ ÷ 10 = 1,2 МБ на ядро."
@@ -12355,9 +12355,9 @@
      "tol": 0.05
     },
     "errors": {
-     "97": "E-CACHE-PERCORE",
-     "97.2": "E-CACHE-PERCORE",
      "97,2": "E-CACHE-PERCORE",
+     "97.2": "E-CACHE-PERCORE",
+     "97": "E-CACHE-PERCORE",
      "389": "E-CACHE-SHARED",
      "101.1": "E-CACHE-UNITS",
      "101,1": "E-CACHE-UNITS",
@@ -12400,11 +12400,11 @@
     },
     "errors": {
      "36.2": "E-CACHE-PERCORE",
-     "36,2": "E-CACHE-PERCORE",
      "36": "E-CACHE-PERCORE",
+     "36,2": "E-CACHE-PERCORE",
      "435": "E-CACHE-SHARED",
-     "39,1": "E-CACHE-UNITS",
      "39.1": "E-CACHE-UNITS",
+     "39,1": "E-CACHE-UNITS",
      "3108": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -12418,8 +12418,8 @@
     "errors": {
      "37": "E-CACHE-PERCORE",
      "444": "E-CACHE-SHARED",
-     "48,3": "E-CACHE-UNITS",
      "48.3": "E-CACHE-UNITS",
+     "48,3": "E-CACHE-UNITS",
      "12324": "E-CACHE-UNITS"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -12432,9 +12432,9 @@
     },
     "errors": {
      "1280": "E-CACHE-PERCORE",
+     "2": "E-CACHE-UNITS",
      "2.5": "E-CACHE-UNITS",
      "2,5": "E-CACHE-UNITS",
-     "2": "E-CACHE-UNITS",
      "12288": "E-CACHE-SHARED"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -12472,9 +12472,9 @@
     },
     "errors": {
      "1280": "E-CACHE-PERCORE",
+     "12.5": "E-CACHE-UNITS",
      "12": "E-CACHE-UNITS",
      "12,5": "E-CACHE-UNITS",
-     "12.5": "E-CACHE-UNITS",
      "245760": "E-CACHE-SHARED"
     },
     "defaultError": "E-CACHE-PERCORE",
@@ -12537,8 +12537,8 @@
     },
     "errors": {
      "36.5": "E-CACHE-PERCORE",
-     "36,5": "E-CACHE-PERCORE",
      "36": "E-CACHE-PERCORE",
+     "36,5": "E-CACHE-PERCORE",
      "292": "E-CACHE-SHARED",
      "40,1": "E-CACHE-UNITS",
      "40.1": "E-CACHE-UNITS",
@@ -12594,13 +12594,13 @@
     },
     "errors": {
      "256": "E-ADDR-CELL",
-     "536,87": "E-ADDR-UNITS",
      "536,871": "E-ADDR-UNITS",
+     "536.87": "E-ADDR-UNITS",
      "537": "E-ADDR-UNITS",
+     "536.871": "E-ADDR-UNITS",
+     "536,87": "E-ADDR-UNITS",
      "536.9": "E-ADDR-UNITS",
      "536,9": "E-ADDR-UNITS",
-     "536.871": "E-ADDR-UNITS",
-     "536.87": "E-ADDR-UNITS",
      "112": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12613,13 +12613,13 @@
     },
     "errors": {
      "512": "E-ADDR-CELL",
-     "2097.15": "E-ADDR-UNITS",
      "2097.2": "E-ADDR-UNITS",
-     "2097,15": "E-ADDR-UNITS",
      "2097": "E-ADDR-UNITS",
-     "2097,152": "E-ADDR-UNITS",
+     "2097,15": "E-ADDR-UNITS",
+     "2097.15": "E-ADDR-UNITS",
      "2097.152": "E-ADDR-UNITS",
      "2097,2": "E-ADDR-UNITS",
+     "2097,152": "E-ADDR-UNITS",
      "152": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12644,11 +12644,11 @@
      "tol": 0
     },
     "errors": {
-     "8,6": "E-ADDR-UNITS",
-     "8.6": "E-ADDR-UNITS",
-     "9": "E-ADDR-UNITS",
-     "8,59": "E-ADDR-UNITS",
      "8.59": "E-ADDR-UNITS",
+     "8,59": "E-ADDR-UNITS",
+     "9": "E-ADDR-UNITS",
+     "8.6": "E-ADDR-UNITS",
+     "8,6": "E-ADDR-UNITS",
      "66": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12660,15 +12660,15 @@
      "tol": 0
     },
     "errors": {
-     "0": "E-ADDR-CELL",
-     "0,25": "E-ADDR-CELL",
-     "0,2": "E-ADDR-CELL",
      "0.25": "E-ADDR-CELL",
      "0.2": "E-ADDR-CELL",
+     "0,25": "E-ADDR-CELL",
+     "0": "E-ADDR-CELL",
+     "0,2": "E-ADDR-CELL",
      "1,049": "E-ADDR-UNITS",
      "1.049": "E-ADDR-UNITS",
-     "1.05": "E-ADDR-UNITS",
      "1,05": "E-ADDR-UNITS",
+     "1.05": "E-ADDR-UNITS",
      "144": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12680,15 +12680,15 @@
      "tol": 0
     },
     "errors": {
-     "0": "E-ADDR-CELL",
      "0,5": "E-ADDR-CELL",
      "0.5": "E-ADDR-CELL",
-     "2.147": "E-ADDR-UNITS",
+     "0": "E-ADDR-CELL",
+     "2.1": "E-ADDR-UNITS",
+     "2,147": "E-ADDR-UNITS",
      "2,15": "E-ADDR-UNITS",
      "2.15": "E-ADDR-UNITS",
      "2,1": "E-ADDR-UNITS",
-     "2,147": "E-ADDR-UNITS",
-     "2.1": "E-ADDR-UNITS",
+     "2.147": "E-ADDR-UNITS",
      "232": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12701,13 +12701,13 @@
     },
     "errors": {
      "128": "E-ADDR-CELL",
-     "262": "E-ADDR-UNITS",
-     "262,144": "E-ADDR-UNITS",
+     "262.144": "E-ADDR-UNITS",
      "262,1": "E-ADDR-UNITS",
      "262.1": "E-ADDR-UNITS",
+     "262,144": "E-ADDR-UNITS",
      "262,14": "E-ADDR-UNITS",
-     "262.144": "E-ADDR-UNITS",
      "262.14": "E-ADDR-UNITS",
+     "262": "E-ADDR-UNITS",
      "68": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12732,13 +12732,13 @@
      "tol": 0
     },
     "errors": {
-     "131,07": "E-ADDR-UNITS",
-     "131.07": "E-ADDR-UNITS",
-     "131,072": "E-ADDR-UNITS",
-     "131.1": "E-ADDR-UNITS",
-     "131.072": "E-ADDR-UNITS",
      "131,1": "E-ADDR-UNITS",
      "131": "E-ADDR-UNITS",
+     "131.072": "E-ADDR-UNITS",
+     "131,072": "E-ADDR-UNITS",
+     "131.07": "E-ADDR-UNITS",
+     "131.1": "E-ADDR-UNITS",
+     "131,07": "E-ADDR-UNITS",
      "34": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12764,11 +12764,11 @@
     },
     "errors": {
      "2048": "E-ADDR-CELL",
-     "4294,967": "E-ADDR-UNITS",
-     "4294,97": "E-ADDR-UNITS",
      "4294.967": "E-ADDR-UNITS",
      "4295": "E-ADDR-UNITS",
+     "4294,97": "E-ADDR-UNITS",
      "4294.97": "E-ADDR-UNITS",
+     "4294,967": "E-ADDR-UNITS",
      "124": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12793,13 +12793,13 @@
      "tol": 0
     },
     "errors": {
-     "268,4": "E-ADDR-UNITS",
-     "268": "E-ADDR-UNITS",
-     "268.435": "E-ADDR-UNITS",
-     "268,44": "E-ADDR-UNITS",
-     "268.4": "E-ADDR-UNITS",
      "268.44": "E-ADDR-UNITS",
+     "268.4": "E-ADDR-UNITS",
+     "268,44": "E-ADDR-UNITS",
      "268,435": "E-ADDR-UNITS",
+     "268.435": "E-ADDR-UNITS",
+     "268": "E-ADDR-UNITS",
+     "268,4": "E-ADDR-UNITS",
      "56": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12825,12 +12825,12 @@
     },
     "errors": {
      "8": "E-ADDR-CELL",
-     "16.38": "E-ADDR-UNITS",
-     "16.4": "E-ADDR-UNITS",
      "16,4": "E-ADDR-UNITS",
      "16,384": "E-ADDR-UNITS",
-     "16.384": "E-ADDR-UNITS",
      "16,38": "E-ADDR-UNITS",
+     "16.38": "E-ADDR-UNITS",
+     "16.384": "E-ADDR-UNITS",
+     "16.4": "E-ADDR-UNITS",
      "52": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12856,11 +12856,11 @@
     },
     "errors": {
      "8": "E-ADDR-CELL",
-     "34": "E-ADDR-UNITS",
-     "34,36": "E-ADDR-UNITS",
      "34.4": "E-ADDR-UNITS",
-     "34.36": "E-ADDR-UNITS",
+     "34": "E-ADDR-UNITS",
      "34,4": "E-ADDR-UNITS",
+     "34,36": "E-ADDR-UNITS",
+     "34.36": "E-ADDR-UNITS",
      "264": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12873,11 +12873,11 @@
     },
     "errors": {
      "1024": "E-ADDR-CELL",
-     "4294,967": "E-ADDR-UNITS",
-     "4294,97": "E-ADDR-UNITS",
      "4294.967": "E-ADDR-UNITS",
      "4295": "E-ADDR-UNITS",
+     "4294,97": "E-ADDR-UNITS",
      "4294.97": "E-ADDR-UNITS",
+     "4294,967": "E-ADDR-UNITS",
      "240": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12890,11 +12890,11 @@
     },
     "errors": {
      "1024": "E-ADDR-CELL",
-     "4194.3": "E-ADDR-UNITS",
      "4194.304": "E-ADDR-UNITS",
+     "4194": "E-ADDR-UNITS",
+     "4194.3": "E-ADDR-UNITS",
      "4194,3": "E-ADDR-UNITS",
      "4194,304": "E-ADDR-UNITS",
-     "4194": "E-ADDR-UNITS",
      "160": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12906,13 +12906,13 @@
      "tol": 0
     },
     "errors": {
-     "262": "E-ADDR-UNITS",
-     "262,144": "E-ADDR-UNITS",
+     "262.144": "E-ADDR-UNITS",
      "262,1": "E-ADDR-UNITS",
      "262.1": "E-ADDR-UNITS",
+     "262,144": "E-ADDR-UNITS",
      "262,14": "E-ADDR-UNITS",
-     "262.144": "E-ADDR-UNITS",
      "262.14": "E-ADDR-UNITS",
+     "262": "E-ADDR-UNITS",
      "36": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12926,12 +12926,12 @@
     "errors": {
      "256": "E-ADDR-CELL",
      "1073.74": "E-ADDR-UNITS",
-     "1073,74": "E-ADDR-UNITS",
+     "1074": "E-ADDR-UNITS",
      "1073.742": "E-ADDR-UNITS",
      "1073,7": "E-ADDR-UNITS",
-     "1073,742": "E-ADDR-UNITS",
-     "1074": "E-ADDR-UNITS",
+     "1073,74": "E-ADDR-UNITS",
      "1073.7": "E-ADDR-UNITS",
+     "1073,742": "E-ADDR-UNITS",
      "224": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12944,13 +12944,13 @@
     },
     "errors": {
      "128": "E-ADDR-CELL",
-     "536,87": "E-ADDR-UNITS",
      "536,871": "E-ADDR-UNITS",
+     "536.87": "E-ADDR-UNITS",
      "537": "E-ADDR-UNITS",
+     "536.871": "E-ADDR-UNITS",
+     "536,87": "E-ADDR-UNITS",
      "536.9": "E-ADDR-UNITS",
      "536,9": "E-ADDR-UNITS",
-     "536.871": "E-ADDR-UNITS",
-     "536.87": "E-ADDR-UNITS",
      "216": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12962,13 +12962,13 @@
      "tol": 0
     },
     "errors": {
-     "536,87": "E-ADDR-UNITS",
      "536,871": "E-ADDR-UNITS",
+     "536.87": "E-ADDR-UNITS",
      "537": "E-ADDR-UNITS",
+     "536.871": "E-ADDR-UNITS",
+     "536,87": "E-ADDR-UNITS",
      "536.9": "E-ADDR-UNITS",
      "536,9": "E-ADDR-UNITS",
-     "536.871": "E-ADDR-UNITS",
-     "536.87": "E-ADDR-UNITS",
      "58": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -12980,12 +12980,12 @@
      "tol": 0
     },
     "errors": {
-     "4,194": "E-ADDR-UNITS",
-     "4.19": "E-ADDR-UNITS",
      "4,2": "E-ADDR-UNITS",
-     "4.194": "E-ADDR-UNITS",
+     "4.19": "E-ADDR-UNITS",
+     "4,194": "E-ADDR-UNITS",
      "4.2": "E-ADDR-UNITS",
      "4,19": "E-ADDR-UNITS",
+     "4.194": "E-ADDR-UNITS",
      "44": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13010,13 +13010,13 @@
      "tol": 0
     },
     "errors": {
-     "134,2": "E-ADDR-UNITS",
+     "134,22": "E-ADDR-UNITS",
      "134.2": "E-ADDR-UNITS",
+     "134,218": "E-ADDR-UNITS",
+     "134,2": "E-ADDR-UNITS",
+     "134": "E-ADDR-UNITS",
      "134.22": "E-ADDR-UNITS",
      "134.218": "E-ADDR-UNITS",
-     "134,218": "E-ADDR-UNITS",
-     "134": "E-ADDR-UNITS",
-     "134,22": "E-ADDR-UNITS",
      "54": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13028,13 +13028,13 @@
      "tol": 0
     },
     "errors": {
-     "0": "E-ADDR-CELL",
      "0,5": "E-ADDR-CELL",
      "0.5": "E-ADDR-CELL",
-     "2,1": "E-ADDR-UNITS",
-     "2.097": "E-ADDR-UNITS",
-     "2,097": "E-ADDR-UNITS",
+     "0": "E-ADDR-CELL",
      "2.1": "E-ADDR-UNITS",
+     "2,097": "E-ADDR-UNITS",
+     "2.097": "E-ADDR-UNITS",
+     "2,1": "E-ADDR-UNITS",
      "152": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13060,11 +13060,11 @@
     },
     "errors": {
      "16": "E-ADDR-CELL",
-     "34": "E-ADDR-UNITS",
-     "34,36": "E-ADDR-UNITS",
      "34.4": "E-ADDR-UNITS",
-     "34.36": "E-ADDR-UNITS",
+     "34": "E-ADDR-UNITS",
      "34,4": "E-ADDR-UNITS",
+     "34,36": "E-ADDR-UNITS",
+     "34.36": "E-ADDR-UNITS",
      "136": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13077,12 +13077,12 @@
     },
     "errors": {
      "1073.74": "E-ADDR-UNITS",
-     "1073,74": "E-ADDR-UNITS",
+     "1074": "E-ADDR-UNITS",
      "1073.742": "E-ADDR-UNITS",
      "1073,7": "E-ADDR-UNITS",
-     "1073,742": "E-ADDR-UNITS",
-     "1074": "E-ADDR-UNITS",
+     "1073,74": "E-ADDR-UNITS",
      "1073.7": "E-ADDR-UNITS",
+     "1073,742": "E-ADDR-UNITS",
      "60": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13095,12 +13095,12 @@
     },
     "errors": {
      "1": "E-ADDR-CELL",
-     "4,29": "E-ADDR-UNITS",
-     "4,295": "E-ADDR-UNITS",
      "4,3": "E-ADDR-UNITS",
+     "4,29": "E-ADDR-UNITS",
+     "4.3": "E-ADDR-UNITS",
+     "4,295": "E-ADDR-UNITS",
      "4.295": "E-ADDR-UNITS",
      "4.29": "E-ADDR-UNITS",
-     "4.3": "E-ADDR-UNITS",
      "240": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13139,11 +13139,11 @@
     },
     "errors": {
      "4": "E-ADDR-CELL",
-     "8,6": "E-ADDR-UNITS",
-     "8.6": "E-ADDR-UNITS",
-     "9": "E-ADDR-UNITS",
-     "8,59": "E-ADDR-UNITS",
      "8.59": "E-ADDR-UNITS",
+     "8,59": "E-ADDR-UNITS",
+     "9": "E-ADDR-UNITS",
+     "8.6": "E-ADDR-UNITS",
+     "8,6": "E-ADDR-UNITS",
      "128": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13155,13 +13155,13 @@
      "tol": 0
     },
     "errors": {
-     "0": "E-ADDR-CELL",
      "0,5": "E-ADDR-CELL",
      "0.5": "E-ADDR-CELL",
+     "0": "E-ADDR-CELL",
      "1,049": "E-ADDR-UNITS",
      "1.049": "E-ADDR-UNITS",
-     "1.05": "E-ADDR-UNITS",
      "1,05": "E-ADDR-UNITS",
+     "1.05": "E-ADDR-UNITS",
      "76": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13174,11 +13174,11 @@
     },
     "errors": {
      "2": "E-ADDR-CELL",
-     "8,6": "E-ADDR-UNITS",
-     "8.6": "E-ADDR-UNITS",
-     "9": "E-ADDR-UNITS",
-     "8,59": "E-ADDR-UNITS",
      "8.59": "E-ADDR-UNITS",
+     "8,59": "E-ADDR-UNITS",
+     "9": "E-ADDR-UNITS",
+     "8.6": "E-ADDR-UNITS",
+     "8,6": "E-ADDR-UNITS",
      "248": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13191,13 +13191,13 @@
     },
     "errors": {
      "8": "E-ADDR-CELL",
-     "16,8": "E-ADDR-UNITS",
-     "16.8": "E-ADDR-UNITS",
      "16,78": "E-ADDR-UNITS",
-     "16,777": "E-ADDR-UNITS",
-     "16.78": "E-ADDR-UNITS",
-     "16.777": "E-ADDR-UNITS",
      "17": "E-ADDR-UNITS",
+     "16,8": "E-ADDR-UNITS",
+     "16.78": "E-ADDR-UNITS",
+     "16,777": "E-ADDR-UNITS",
+     "16.8": "E-ADDR-UNITS",
+     "16.777": "E-ADDR-UNITS",
      "92": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13211,12 +13211,12 @@
     "errors": {
      "32": "E-ADDR-CELL",
      "65,54": "E-ADDR-UNITS",
-     "65.54": "E-ADDR-UNITS",
-     "65.536": "E-ADDR-UNITS",
+     "65,5": "E-ADDR-UNITS",
      "66": "E-ADDR-UNITS",
      "65,536": "E-ADDR-UNITS",
+     "65.54": "E-ADDR-UNITS",
      "65.5": "E-ADDR-UNITS",
-     "65,5": "E-ADDR-UNITS",
+     "65.536": "E-ADDR-UNITS",
      "60": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13228,13 +13228,13 @@
      "tol": 0
     },
     "errors": {
-     "16,8": "E-ADDR-UNITS",
-     "16.8": "E-ADDR-UNITS",
      "16,78": "E-ADDR-UNITS",
-     "16,777": "E-ADDR-UNITS",
-     "16.78": "E-ADDR-UNITS",
-     "16.777": "E-ADDR-UNITS",
      "17": "E-ADDR-UNITS",
+     "16,8": "E-ADDR-UNITS",
+     "16.78": "E-ADDR-UNITS",
+     "16,777": "E-ADDR-UNITS",
+     "16.8": "E-ADDR-UNITS",
+     "16.777": "E-ADDR-UNITS",
      "48": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13247,13 +13247,13 @@
     },
     "errors": {
      "16": "E-ADDR-CELL",
+     "68,72": "E-ADDR-UNITS",
+     "68.719": "E-ADDR-UNITS",
+     "68.7": "E-ADDR-UNITS",
+     "68,719": "E-ADDR-UNITS",
+     "68,7": "E-ADDR-UNITS",
      "69": "E-ADDR-UNITS",
      "68.72": "E-ADDR-UNITS",
-     "68,72": "E-ADDR-UNITS",
-     "68.7": "E-ADDR-UNITS",
-     "68.719": "E-ADDR-UNITS",
-     "68,7": "E-ADDR-UNITS",
-     "68,719": "E-ADDR-UNITS",
      "272": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13280,12 +13280,12 @@
     "errors": {
      "16": "E-ADDR-CELL",
      "65,54": "E-ADDR-UNITS",
-     "65.54": "E-ADDR-UNITS",
-     "65.536": "E-ADDR-UNITS",
+     "65,5": "E-ADDR-UNITS",
      "66": "E-ADDR-UNITS",
      "65,536": "E-ADDR-UNITS",
+     "65.54": "E-ADDR-UNITS",
      "65.5": "E-ADDR-UNITS",
-     "65,5": "E-ADDR-UNITS",
+     "65.536": "E-ADDR-UNITS",
      "112": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13298,11 +13298,11 @@
     },
     "errors": {
      "2048": "E-ADDR-CELL",
-     "4194.3": "E-ADDR-UNITS",
      "4194.304": "E-ADDR-UNITS",
+     "4194": "E-ADDR-UNITS",
+     "4194.3": "E-ADDR-UNITS",
      "4194,3": "E-ADDR-UNITS",
      "4194,304": "E-ADDR-UNITS",
-     "4194": "E-ADDR-UNITS",
      "84": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13367,13 +13367,13 @@
     },
     "errors": {
      "16": "E-ADDR-CELL",
-     "32.8": "E-ADDR-UNITS",
-     "33": "E-ADDR-UNITS",
-     "32.768": "E-ADDR-UNITS",
-     "32.77": "E-ADDR-UNITS",
-     "32,77": "E-ADDR-UNITS",
      "32,768": "E-ADDR-UNITS",
+     "32.768": "E-ADDR-UNITS",
+     "33": "E-ADDR-UNITS",
      "32,8": "E-ADDR-UNITS",
+     "32,77": "E-ADDR-UNITS",
+     "32.8": "E-ADDR-UNITS",
+     "32.77": "E-ADDR-UNITS",
      "56": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13426,12 +13426,12 @@
     "errors": {
      "512": "E-ADDR-CELL",
      "1048.6": "E-ADDR-UNITS",
-     "1048,576": "E-ADDR-UNITS",
-     "1049": "E-ADDR-UNITS",
+     "1048,6": "E-ADDR-UNITS",
      "1048.576": "E-ADDR-UNITS",
      "1048.58": "E-ADDR-UNITS",
      "1048,58": "E-ADDR-UNITS",
-     "1048,6": "E-ADDR-UNITS",
+     "1049": "E-ADDR-UNITS",
+     "1048,576": "E-ADDR-UNITS",
      "76": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13443,13 +13443,13 @@
      "tol": 0
     },
     "errors": {
-     "2097.15": "E-ADDR-UNITS",
      "2097.2": "E-ADDR-UNITS",
-     "2097,15": "E-ADDR-UNITS",
      "2097": "E-ADDR-UNITS",
-     "2097,152": "E-ADDR-UNITS",
+     "2097,15": "E-ADDR-UNITS",
+     "2097.15": "E-ADDR-UNITS",
      "2097.152": "E-ADDR-UNITS",
      "2097,2": "E-ADDR-UNITS",
+     "2097,152": "E-ADDR-UNITS",
      "42": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13476,11 +13476,11 @@
     "errors": {
      "4": "E-ADDR-CELL",
      "8,2": "E-ADDR-UNITS",
+     "8.2": "E-ADDR-UNITS",
+     "8,192": "E-ADDR-UNITS",
      "8.19": "E-ADDR-UNITS",
      "8.192": "E-ADDR-UNITS",
      "8,19": "E-ADDR-UNITS",
-     "8.2": "E-ADDR-UNITS",
-     "8,192": "E-ADDR-UNITS",
      "48": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13519,13 +13519,13 @@
     },
     "errors": {
      "1024": "E-ADDR-CELL",
+     "2147,48": "E-ADDR-UNITS",
+     "2147,484": "E-ADDR-UNITS",
+     "2147.484": "E-ADDR-UNITS",
+     "2147": "E-ADDR-UNITS",
      "2147.48": "E-ADDR-UNITS",
      "2147.5": "E-ADDR-UNITS",
-     "2147,484": "E-ADDR-UNITS",
-     "2147": "E-ADDR-UNITS",
-     "2147.484": "E-ADDR-UNITS",
      "2147,5": "E-ADDR-UNITS",
-     "2147,48": "E-ADDR-UNITS",
      "120": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13538,10 +13538,10 @@
     },
     "errors": {
      "1": "E-ADDR-CELL",
-     "2,1": "E-ADDR-UNITS",
-     "2.097": "E-ADDR-UNITS",
-     "2,097": "E-ADDR-UNITS",
      "2.1": "E-ADDR-UNITS",
+     "2,097": "E-ADDR-UNITS",
+     "2.097": "E-ADDR-UNITS",
+     "2,1": "E-ADDR-UNITS",
      "80": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13553,10 +13553,10 @@
      "tol": 0
     },
     "errors": {
-     "2,1": "E-ADDR-UNITS",
-     "2.097": "E-ADDR-UNITS",
-     "2,097": "E-ADDR-UNITS",
      "2.1": "E-ADDR-UNITS",
+     "2,097": "E-ADDR-UNITS",
+     "2.097": "E-ADDR-UNITS",
+     "2,1": "E-ADDR-UNITS",
      "42": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13569,10 +13569,10 @@
     },
     "errors": {
      "17,18": "E-ADDR-UNITS",
-     "17.2": "E-ADDR-UNITS",
-     "17,2": "E-ADDR-UNITS",
-     "17.18": "E-ADDR-UNITS",
      "17": "E-ADDR-UNITS",
+     "17.2": "E-ADDR-UNITS",
+     "17.18": "E-ADDR-UNITS",
+     "17,2": "E-ADDR-UNITS",
      "68": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13586,10 +13586,10 @@
     "errors": {
      "8": "E-ADDR-CELL",
      "17,18": "E-ADDR-UNITS",
-     "17.2": "E-ADDR-UNITS",
-     "17,2": "E-ADDR-UNITS",
-     "17.18": "E-ADDR-UNITS",
      "17": "E-ADDR-UNITS",
+     "17.2": "E-ADDR-UNITS",
+     "17.18": "E-ADDR-UNITS",
+     "17,2": "E-ADDR-UNITS",
      "132": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13602,13 +13602,13 @@
     },
     "errors": {
      "64": "E-ADDR-CELL",
-     "268,4": "E-ADDR-UNITS",
-     "268": "E-ADDR-UNITS",
-     "268.435": "E-ADDR-UNITS",
-     "268,44": "E-ADDR-UNITS",
-     "268.4": "E-ADDR-UNITS",
      "268.44": "E-ADDR-UNITS",
+     "268.4": "E-ADDR-UNITS",
+     "268,44": "E-ADDR-UNITS",
      "268,435": "E-ADDR-UNITS",
+     "268.435": "E-ADDR-UNITS",
+     "268": "E-ADDR-UNITS",
+     "268,4": "E-ADDR-UNITS",
      "208": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13620,11 +13620,11 @@
      "tol": 0
     },
     "errors": {
-     "34": "E-ADDR-UNITS",
-     "34,36": "E-ADDR-UNITS",
      "34.4": "E-ADDR-UNITS",
-     "34.36": "E-ADDR-UNITS",
+     "34": "E-ADDR-UNITS",
      "34,4": "E-ADDR-UNITS",
+     "34,36": "E-ADDR-UNITS",
+     "34.36": "E-ADDR-UNITS",
      "70": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13636,13 +13636,13 @@
      "tol": 0
     },
     "errors": {
-     "67.109": "E-ADDR-UNITS",
-     "67": "E-ADDR-UNITS",
-     "67,109": "E-ADDR-UNITS",
-     "67,1": "E-ADDR-UNITS",
      "67.1": "E-ADDR-UNITS",
-     "67,11": "E-ADDR-UNITS",
+     "67.109": "E-ADDR-UNITS",
+     "67,109": "E-ADDR-UNITS",
      "67.11": "E-ADDR-UNITS",
+     "67,1": "E-ADDR-UNITS",
+     "67": "E-ADDR-UNITS",
+     "67,11": "E-ADDR-UNITS",
      "52": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13655,13 +13655,13 @@
     },
     "errors": {
      "32": "E-ADDR-CELL",
+     "68,72": "E-ADDR-UNITS",
+     "68.719": "E-ADDR-UNITS",
+     "68.7": "E-ADDR-UNITS",
+     "68,719": "E-ADDR-UNITS",
+     "68,7": "E-ADDR-UNITS",
      "69": "E-ADDR-UNITS",
      "68.72": "E-ADDR-UNITS",
-     "68,72": "E-ADDR-UNITS",
-     "68.7": "E-ADDR-UNITS",
-     "68.719": "E-ADDR-UNITS",
-     "68,7": "E-ADDR-UNITS",
-     "68,719": "E-ADDR-UNITS",
      "140": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13699,13 +13699,13 @@
      "tol": 0
     },
     "errors": {
-     "32.8": "E-ADDR-UNITS",
-     "33": "E-ADDR-UNITS",
-     "32.768": "E-ADDR-UNITS",
-     "32.77": "E-ADDR-UNITS",
-     "32,77": "E-ADDR-UNITS",
      "32,768": "E-ADDR-UNITS",
+     "32.768": "E-ADDR-UNITS",
+     "33": "E-ADDR-UNITS",
      "32,8": "E-ADDR-UNITS",
+     "32,77": "E-ADDR-UNITS",
+     "32.8": "E-ADDR-UNITS",
+     "32.77": "E-ADDR-UNITS",
      "30": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13718,13 +13718,13 @@
     },
     "errors": {
      "256": "E-ADDR-CELL",
-     "524.3": "E-ADDR-UNITS",
-     "524": "E-ADDR-UNITS",
-     "524,3": "E-ADDR-UNITS",
-     "524.288": "E-ADDR-UNITS",
      "524.29": "E-ADDR-UNITS",
      "524,29": "E-ADDR-UNITS",
+     "524,3": "E-ADDR-UNITS",
+     "524": "E-ADDR-UNITS",
+     "524.3": "E-ADDR-UNITS",
      "524,288": "E-ADDR-UNITS",
+     "524.288": "E-ADDR-UNITS",
      "72": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13749,13 +13749,13 @@
      "tol": 0
     },
     "errors": {
+     "2147,48": "E-ADDR-UNITS",
+     "2147,484": "E-ADDR-UNITS",
+     "2147.484": "E-ADDR-UNITS",
+     "2147": "E-ADDR-UNITS",
      "2147.48": "E-ADDR-UNITS",
      "2147.5": "E-ADDR-UNITS",
-     "2147,484": "E-ADDR-UNITS",
-     "2147": "E-ADDR-UNITS",
-     "2147.484": "E-ADDR-UNITS",
      "2147,5": "E-ADDR-UNITS",
-     "2147,48": "E-ADDR-UNITS",
      "62": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13767,13 +13767,13 @@
      "tol": 0
     },
     "errors": {
+     "68,72": "E-ADDR-UNITS",
+     "68.719": "E-ADDR-UNITS",
+     "68.7": "E-ADDR-UNITS",
+     "68,719": "E-ADDR-UNITS",
+     "68,7": "E-ADDR-UNITS",
      "69": "E-ADDR-UNITS",
      "68.72": "E-ADDR-UNITS",
-     "68,72": "E-ADDR-UNITS",
-     "68.7": "E-ADDR-UNITS",
-     "68.719": "E-ADDR-UNITS",
-     "68,7": "E-ADDR-UNITS",
-     "68,719": "E-ADDR-UNITS",
      "72": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13787,8 +13787,8 @@
     "errors": {
      "1,049": "E-ADDR-UNITS",
      "1.049": "E-ADDR-UNITS",
-     "1.05": "E-ADDR-UNITS",
      "1,05": "E-ADDR-UNITS",
+     "1.05": "E-ADDR-UNITS",
      "40": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13800,11 +13800,11 @@
      "tol": 0
     },
     "errors": {
-     "4294,967": "E-ADDR-UNITS",
-     "4294,97": "E-ADDR-UNITS",
      "4294.967": "E-ADDR-UNITS",
      "4295": "E-ADDR-UNITS",
+     "4294,97": "E-ADDR-UNITS",
      "4294.97": "E-ADDR-UNITS",
+     "4294,967": "E-ADDR-UNITS",
      "64": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13829,11 +13829,11 @@
      "tol": 0
     },
     "errors": {
-     "8.389": "E-ADDR-UNITS",
-     "8,39": "E-ADDR-UNITS",
-     "8,4": "E-ADDR-UNITS",
      "8,389": "E-ADDR-UNITS",
+     "8,4": "E-ADDR-UNITS",
+     "8,39": "E-ADDR-UNITS",
      "8.39": "E-ADDR-UNITS",
+     "8.389": "E-ADDR-UNITS",
      "8.4": "E-ADDR-UNITS",
      "46": "E-ADDR-LINEAR"
     },
@@ -13873,13 +13873,13 @@
     },
     "errors": {
      "128": "E-ADDR-CELL",
-     "268,4": "E-ADDR-UNITS",
-     "268": "E-ADDR-UNITS",
-     "268.435": "E-ADDR-UNITS",
-     "268,44": "E-ADDR-UNITS",
-     "268.4": "E-ADDR-UNITS",
      "268.44": "E-ADDR-UNITS",
+     "268.4": "E-ADDR-UNITS",
+     "268,44": "E-ADDR-UNITS",
      "268,435": "E-ADDR-UNITS",
+     "268.435": "E-ADDR-UNITS",
+     "268": "E-ADDR-UNITS",
+     "268,4": "E-ADDR-UNITS",
      "108": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13891,17 +13891,17 @@
      "tol": 0
     },
     "errors": {
-     "0": "E-ADDR-CELL",
-     "0,25": "E-ADDR-CELL",
-     "0,2": "E-ADDR-CELL",
      "0.25": "E-ADDR-CELL",
      "0.2": "E-ADDR-CELL",
-     "1,1": "E-ADDR-UNITS",
-     "1,074": "E-ADDR-UNITS",
-     "1.1": "E-ADDR-UNITS",
+     "0,25": "E-ADDR-CELL",
+     "0": "E-ADDR-CELL",
+     "0,2": "E-ADDR-CELL",
      "1,07": "E-ADDR-UNITS",
      "1.07": "E-ADDR-UNITS",
+     "1.1": "E-ADDR-UNITS",
+     "1,1": "E-ADDR-UNITS",
      "1.074": "E-ADDR-UNITS",
+     "1,074": "E-ADDR-UNITS",
      "224": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13914,13 +13914,13 @@
     },
     "errors": {
      "512": "E-ADDR-CELL",
+     "2147,48": "E-ADDR-UNITS",
+     "2147,484": "E-ADDR-UNITS",
+     "2147.484": "E-ADDR-UNITS",
+     "2147": "E-ADDR-UNITS",
      "2147.48": "E-ADDR-UNITS",
      "2147.5": "E-ADDR-UNITS",
-     "2147,484": "E-ADDR-UNITS",
-     "2147": "E-ADDR-UNITS",
-     "2147.484": "E-ADDR-UNITS",
      "2147,5": "E-ADDR-UNITS",
-     "2147,48": "E-ADDR-UNITS",
      "232": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13959,13 +13959,13 @@
     },
     "errors": {
      "32": "E-ADDR-CELL",
-     "131,07": "E-ADDR-UNITS",
-     "131.07": "E-ADDR-UNITS",
-     "131,072": "E-ADDR-UNITS",
-     "131.1": "E-ADDR-UNITS",
-     "131.072": "E-ADDR-UNITS",
      "131,1": "E-ADDR-UNITS",
      "131": "E-ADDR-UNITS",
+     "131.072": "E-ADDR-UNITS",
+     "131,072": "E-ADDR-UNITS",
+     "131.07": "E-ADDR-UNITS",
+     "131.1": "E-ADDR-UNITS",
+     "131,07": "E-ADDR-UNITS",
      "120": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -13991,12 +13991,12 @@
     },
     "errors": {
      "2": "E-ADDR-CELL",
-     "4,194": "E-ADDR-UNITS",
-     "4.19": "E-ADDR-UNITS",
      "4,2": "E-ADDR-UNITS",
-     "4.194": "E-ADDR-UNITS",
+     "4.19": "E-ADDR-UNITS",
+     "4,194": "E-ADDR-UNITS",
      "4.2": "E-ADDR-UNITS",
      "4,19": "E-ADDR-UNITS",
+     "4.194": "E-ADDR-UNITS",
      "84": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14008,12 +14008,12 @@
      "tol": 0
     },
     "errors": {
-     "1,1": "E-ADDR-UNITS",
-     "1,074": "E-ADDR-UNITS",
-     "1.1": "E-ADDR-UNITS",
      "1,07": "E-ADDR-UNITS",
      "1.07": "E-ADDR-UNITS",
+     "1.1": "E-ADDR-UNITS",
+     "1,1": "E-ADDR-UNITS",
      "1.074": "E-ADDR-UNITS",
+     "1,074": "E-ADDR-UNITS",
      "60": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14025,15 +14025,15 @@
      "tol": 0
     },
     "errors": {
-     "0": "E-ADDR-CELL",
      "0,5": "E-ADDR-CELL",
      "0.5": "E-ADDR-CELL",
-     "1,1": "E-ADDR-UNITS",
-     "1,074": "E-ADDR-UNITS",
-     "1.1": "E-ADDR-UNITS",
+     "0": "E-ADDR-CELL",
      "1,07": "E-ADDR-UNITS",
      "1.07": "E-ADDR-UNITS",
+     "1.1": "E-ADDR-UNITS",
+     "1,1": "E-ADDR-UNITS",
      "1.074": "E-ADDR-UNITS",
+     "1,074": "E-ADDR-UNITS",
      "116": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14058,12 +14058,12 @@
      "tol": 0
     },
     "errors": {
-     "16.38": "E-ADDR-UNITS",
-     "16.4": "E-ADDR-UNITS",
      "16,4": "E-ADDR-UNITS",
      "16,384": "E-ADDR-UNITS",
-     "16.384": "E-ADDR-UNITS",
      "16,38": "E-ADDR-UNITS",
+     "16.38": "E-ADDR-UNITS",
+     "16.384": "E-ADDR-UNITS",
+     "16.4": "E-ADDR-UNITS",
      "28": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14101,13 +14101,13 @@
     },
     "errors": {
      "8": "E-ADDR-CELL",
+     "33,55": "E-ADDR-UNITS",
      "33,554": "E-ADDR-UNITS",
      "34": "E-ADDR-UNITS",
-     "33.55": "E-ADDR-UNITS",
-     "33.6": "E-ADDR-UNITS",
      "33,6": "E-ADDR-UNITS",
      "33.554": "E-ADDR-UNITS",
-     "33,55": "E-ADDR-UNITS",
+     "33.6": "E-ADDR-UNITS",
+     "33.55": "E-ADDR-UNITS",
      "184": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14120,13 +14120,13 @@
     },
     "errors": {
      "64": "E-ADDR-CELL",
-     "274.9": "E-ADDR-UNITS",
-     "274,9": "E-ADDR-UNITS",
-     "274,88": "E-ADDR-UNITS",
-     "275": "E-ADDR-UNITS",
-     "274.878": "E-ADDR-UNITS",
      "274.88": "E-ADDR-UNITS",
      "274,878": "E-ADDR-UNITS",
+     "274.878": "E-ADDR-UNITS",
+     "274.9": "E-ADDR-UNITS",
+     "274,88": "E-ADDR-UNITS",
+     "274,9": "E-ADDR-UNITS",
+     "275": "E-ADDR-UNITS",
      "288": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14139,13 +14139,13 @@
     },
     "errors": {
      "32": "E-ADDR-CELL",
-     "134,2": "E-ADDR-UNITS",
+     "134,22": "E-ADDR-UNITS",
      "134.2": "E-ADDR-UNITS",
+     "134,218": "E-ADDR-UNITS",
+     "134,2": "E-ADDR-UNITS",
+     "134": "E-ADDR-UNITS",
      "134.22": "E-ADDR-UNITS",
      "134.218": "E-ADDR-UNITS",
-     "134,218": "E-ADDR-UNITS",
-     "134": "E-ADDR-UNITS",
-     "134,22": "E-ADDR-UNITS",
      "200": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14158,13 +14158,13 @@
     },
     "errors": {
      "64": "E-ADDR-CELL",
-     "134,2": "E-ADDR-UNITS",
+     "134,22": "E-ADDR-UNITS",
      "134.2": "E-ADDR-UNITS",
+     "134,218": "E-ADDR-UNITS",
+     "134,2": "E-ADDR-UNITS",
+     "134": "E-ADDR-UNITS",
      "134.22": "E-ADDR-UNITS",
      "134.218": "E-ADDR-UNITS",
-     "134,218": "E-ADDR-UNITS",
-     "134": "E-ADDR-UNITS",
-     "134,22": "E-ADDR-UNITS",
      "104": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14203,12 +14203,12 @@
     },
     "errors": {
      "32": "E-ADDR-CELL",
-     "137": "E-ADDR-UNITS",
-     "137,44": "E-ADDR-UNITS",
-     "137,4": "E-ADDR-UNITS",
-     "137.4": "E-ADDR-UNITS",
      "137.44": "E-ADDR-UNITS",
      "137,439": "E-ADDR-UNITS",
+     "137,44": "E-ADDR-UNITS",
+     "137.4": "E-ADDR-UNITS",
+     "137": "E-ADDR-UNITS",
+     "137,4": "E-ADDR-UNITS",
      "137.439": "E-ADDR-UNITS",
      "280": "E-ADDR-LINEAR"
     },
@@ -14222,13 +14222,13 @@
     },
     "errors": {
      "1024": "E-ADDR-CELL",
-     "2097.15": "E-ADDR-UNITS",
      "2097.2": "E-ADDR-UNITS",
-     "2097,15": "E-ADDR-UNITS",
      "2097": "E-ADDR-UNITS",
-     "2097,152": "E-ADDR-UNITS",
+     "2097,15": "E-ADDR-UNITS",
+     "2097.15": "E-ADDR-UNITS",
      "2097.152": "E-ADDR-UNITS",
      "2097,2": "E-ADDR-UNITS",
+     "2097,152": "E-ADDR-UNITS",
      "80": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14241,11 +14241,11 @@
     },
     "errors": {
      "2": "E-ADDR-CELL",
-     "8.389": "E-ADDR-UNITS",
-     "8,39": "E-ADDR-UNITS",
-     "8,4": "E-ADDR-UNITS",
      "8,389": "E-ADDR-UNITS",
+     "8,4": "E-ADDR-UNITS",
+     "8,39": "E-ADDR-UNITS",
      "8.39": "E-ADDR-UNITS",
+     "8.389": "E-ADDR-UNITS",
      "8.4": "E-ADDR-UNITS",
      "168": "E-ADDR-LINEAR"
     },
@@ -14272,12 +14272,12 @@
     },
     "errors": {
      "1": "E-ADDR-CELL",
-     "4,194": "E-ADDR-UNITS",
-     "4.19": "E-ADDR-UNITS",
      "4,2": "E-ADDR-UNITS",
-     "4.194": "E-ADDR-UNITS",
+     "4.19": "E-ADDR-UNITS",
+     "4,194": "E-ADDR-UNITS",
      "4.2": "E-ADDR-UNITS",
      "4,19": "E-ADDR-UNITS",
+     "4.194": "E-ADDR-UNITS",
      "160": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14290,11 +14290,11 @@
     },
     "errors": {
      "4": "E-ADDR-CELL",
-     "8.389": "E-ADDR-UNITS",
-     "8,39": "E-ADDR-UNITS",
-     "8,4": "E-ADDR-UNITS",
      "8,389": "E-ADDR-UNITS",
+     "8,4": "E-ADDR-UNITS",
+     "8,39": "E-ADDR-UNITS",
      "8.39": "E-ADDR-UNITS",
+     "8.389": "E-ADDR-UNITS",
      "8.4": "E-ADDR-UNITS",
      "88": "E-ADDR-LINEAR"
     },
@@ -14320,11 +14320,11 @@
      "tol": 0
     },
     "errors": {
-     "4194.3": "E-ADDR-UNITS",
      "4194.304": "E-ADDR-UNITS",
+     "4194": "E-ADDR-UNITS",
+     "4194.3": "E-ADDR-UNITS",
      "4194,3": "E-ADDR-UNITS",
      "4194,304": "E-ADDR-UNITS",
-     "4194": "E-ADDR-UNITS",
      "44": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14337,12 +14337,12 @@
     },
     "errors": {
      "1": "E-ADDR-CELL",
-     "2.147": "E-ADDR-UNITS",
+     "2.1": "E-ADDR-UNITS",
+     "2,147": "E-ADDR-UNITS",
      "2,15": "E-ADDR-UNITS",
      "2.15": "E-ADDR-UNITS",
      "2,1": "E-ADDR-UNITS",
-     "2,147": "E-ADDR-UNITS",
-     "2.1": "E-ADDR-UNITS",
+     "2.147": "E-ADDR-UNITS",
      "120": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14355,12 +14355,12 @@
     },
     "errors": {
      "2": "E-ADDR-CELL",
-     "4,29": "E-ADDR-UNITS",
-     "4,295": "E-ADDR-UNITS",
      "4,3": "E-ADDR-UNITS",
+     "4,29": "E-ADDR-UNITS",
+     "4.3": "E-ADDR-UNITS",
+     "4,295": "E-ADDR-UNITS",
      "4.295": "E-ADDR-UNITS",
      "4.29": "E-ADDR-UNITS",
-     "4.3": "E-ADDR-UNITS",
      "124": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14373,12 +14373,12 @@
     },
     "errors": {
      "4": "E-ADDR-CELL",
-     "16.38": "E-ADDR-UNITS",
-     "16.4": "E-ADDR-UNITS",
      "16,4": "E-ADDR-UNITS",
      "16,384": "E-ADDR-UNITS",
-     "16.384": "E-ADDR-UNITS",
      "16,38": "E-ADDR-UNITS",
+     "16.38": "E-ADDR-UNITS",
+     "16.384": "E-ADDR-UNITS",
+     "16.4": "E-ADDR-UNITS",
      "96": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14429,13 +14429,13 @@
      "tol": 0
     },
     "errors": {
-     "524.3": "E-ADDR-UNITS",
-     "524": "E-ADDR-UNITS",
-     "524,3": "E-ADDR-UNITS",
-     "524.288": "E-ADDR-UNITS",
      "524.29": "E-ADDR-UNITS",
      "524,29": "E-ADDR-UNITS",
+     "524,3": "E-ADDR-UNITS",
+     "524": "E-ADDR-UNITS",
+     "524.3": "E-ADDR-UNITS",
      "524,288": "E-ADDR-UNITS",
+     "524.288": "E-ADDR-UNITS",
      "38": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14448,12 +14448,12 @@
     },
     "errors": {
      "1048.6": "E-ADDR-UNITS",
-     "1048,576": "E-ADDR-UNITS",
-     "1049": "E-ADDR-UNITS",
+     "1048,6": "E-ADDR-UNITS",
      "1048.576": "E-ADDR-UNITS",
      "1048.58": "E-ADDR-UNITS",
      "1048,58": "E-ADDR-UNITS",
-     "1048,6": "E-ADDR-UNITS",
+     "1049": "E-ADDR-UNITS",
+     "1048,576": "E-ADDR-UNITS",
      "40": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14466,13 +14466,13 @@
     },
     "errors": {
      "4": "E-ADDR-CELL",
-     "16,8": "E-ADDR-UNITS",
-     "16.8": "E-ADDR-UNITS",
      "16,78": "E-ADDR-UNITS",
-     "16,777": "E-ADDR-UNITS",
-     "16.78": "E-ADDR-UNITS",
-     "16.777": "E-ADDR-UNITS",
      "17": "E-ADDR-UNITS",
+     "16,8": "E-ADDR-UNITS",
+     "16.78": "E-ADDR-UNITS",
+     "16,777": "E-ADDR-UNITS",
+     "16.8": "E-ADDR-UNITS",
+     "16.777": "E-ADDR-UNITS",
      "176": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14484,13 +14484,13 @@
      "tol": 0
     },
     "errors": {
+     "33,55": "E-ADDR-UNITS",
      "33,554": "E-ADDR-UNITS",
      "34": "E-ADDR-UNITS",
-     "33.55": "E-ADDR-UNITS",
-     "33.6": "E-ADDR-UNITS",
      "33,6": "E-ADDR-UNITS",
      "33.554": "E-ADDR-UNITS",
-     "33,55": "E-ADDR-UNITS",
+     "33.6": "E-ADDR-UNITS",
+     "33.55": "E-ADDR-UNITS",
      "50": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14502,10 +14502,10 @@
      "tol": 0
     },
     "errors": {
+     "4.1": "E-ADDR-UNITS",
+     "4.096": "E-ADDR-UNITS",
      "4,096": "E-ADDR-UNITS",
      "4,1": "E-ADDR-UNITS",
-     "4.096": "E-ADDR-UNITS",
-     "4.1": "E-ADDR-UNITS",
      "24": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14531,13 +14531,13 @@
     },
     "errors": {
      "64": "E-ADDR-CELL",
-     "131,07": "E-ADDR-UNITS",
-     "131.07": "E-ADDR-UNITS",
-     "131,072": "E-ADDR-UNITS",
-     "131.1": "E-ADDR-UNITS",
-     "131.072": "E-ADDR-UNITS",
      "131,1": "E-ADDR-UNITS",
-     "131": "E-ADDR-UNITS"
+     "131": "E-ADDR-UNITS",
+     "131.072": "E-ADDR-UNITS",
+     "131,072": "E-ADDR-UNITS",
+     "131.07": "E-ADDR-UNITS",
+     "131.1": "E-ADDR-UNITS",
+     "131,07": "E-ADDR-UNITS"
     },
     "defaultError": "E-ADDR-UNITS",
     "okText": "Верно. 2^16 ячеек × 2 Б = 128 КБ."
@@ -14549,12 +14549,12 @@
     },
     "errors": {
      "65,54": "E-ADDR-UNITS",
-     "65.54": "E-ADDR-UNITS",
-     "65.536": "E-ADDR-UNITS",
+     "65,5": "E-ADDR-UNITS",
      "66": "E-ADDR-UNITS",
      "65,536": "E-ADDR-UNITS",
+     "65.54": "E-ADDR-UNITS",
      "65.5": "E-ADDR-UNITS",
-     "65,5": "E-ADDR-UNITS",
+     "65.536": "E-ADDR-UNITS",
      "32": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14580,13 +14580,13 @@
     },
     "errors": {
      "64": "E-ADDR-CELL",
-     "262": "E-ADDR-UNITS",
-     "262,144": "E-ADDR-UNITS",
+     "262.144": "E-ADDR-UNITS",
      "262,1": "E-ADDR-UNITS",
      "262.1": "E-ADDR-UNITS",
+     "262,144": "E-ADDR-UNITS",
      "262,14": "E-ADDR-UNITS",
-     "262.144": "E-ADDR-UNITS",
      "262.14": "E-ADDR-UNITS",
+     "262": "E-ADDR-UNITS",
      "128": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14600,12 +14600,12 @@
     "errors": {
      "256": "E-ADDR-CELL",
      "1048.6": "E-ADDR-UNITS",
-     "1048,576": "E-ADDR-UNITS",
-     "1049": "E-ADDR-UNITS",
+     "1048,6": "E-ADDR-UNITS",
      "1048.576": "E-ADDR-UNITS",
      "1048.58": "E-ADDR-UNITS",
      "1048,58": "E-ADDR-UNITS",
-     "1048,6": "E-ADDR-UNITS",
+     "1049": "E-ADDR-UNITS",
+     "1048,576": "E-ADDR-UNITS",
      "144": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14632,12 +14632,12 @@
     "errors": {
      "512": "E-ADDR-CELL",
      "1073.74": "E-ADDR-UNITS",
-     "1073,74": "E-ADDR-UNITS",
+     "1074": "E-ADDR-UNITS",
      "1073.742": "E-ADDR-UNITS",
      "1073,7": "E-ADDR-UNITS",
-     "1073,742": "E-ADDR-UNITS",
-     "1074": "E-ADDR-UNITS",
+     "1073,74": "E-ADDR-UNITS",
      "1073.7": "E-ADDR-UNITS",
+     "1073,742": "E-ADDR-UNITS",
      "116": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14649,12 +14649,12 @@
      "tol": 0
     },
     "errors": {
-     "2.147": "E-ADDR-UNITS",
+     "2.1": "E-ADDR-UNITS",
+     "2,147": "E-ADDR-UNITS",
      "2,15": "E-ADDR-UNITS",
      "2.15": "E-ADDR-UNITS",
      "2,1": "E-ADDR-UNITS",
-     "2,147": "E-ADDR-UNITS",
-     "2.1": "E-ADDR-UNITS",
+     "2.147": "E-ADDR-UNITS",
      "62": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14667,11 +14667,11 @@
     },
     "errors": {
      "8,2": "E-ADDR-UNITS",
+     "8.2": "E-ADDR-UNITS",
+     "8,192": "E-ADDR-UNITS",
      "8.19": "E-ADDR-UNITS",
      "8.192": "E-ADDR-UNITS",
      "8,19": "E-ADDR-UNITS",
-     "8.2": "E-ADDR-UNITS",
-     "8,192": "E-ADDR-UNITS",
      "26": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14698,10 +14698,10 @@
     "errors": {
      "4": "E-ADDR-CELL",
      "17,18": "E-ADDR-UNITS",
-     "17.2": "E-ADDR-UNITS",
-     "17,2": "E-ADDR-UNITS",
-     "17.18": "E-ADDR-UNITS",
      "17": "E-ADDR-UNITS",
+     "17.2": "E-ADDR-UNITS",
+     "17.18": "E-ADDR-UNITS",
+     "17,2": "E-ADDR-UNITS",
      "256": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14714,13 +14714,13 @@
     },
     "errors": {
      "128": "E-ADDR-CELL",
-     "524.3": "E-ADDR-UNITS",
-     "524": "E-ADDR-UNITS",
-     "524,3": "E-ADDR-UNITS",
-     "524.288": "E-ADDR-UNITS",
      "524.29": "E-ADDR-UNITS",
      "524,29": "E-ADDR-UNITS",
+     "524,3": "E-ADDR-UNITS",
+     "524": "E-ADDR-UNITS",
+     "524.3": "E-ADDR-UNITS",
      "524,288": "E-ADDR-UNITS",
+     "524.288": "E-ADDR-UNITS",
      "136": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14733,12 +14733,12 @@
     },
     "errors": {
      "64": "E-ADDR-CELL",
-     "137": "E-ADDR-UNITS",
-     "137,44": "E-ADDR-UNITS",
-     "137,4": "E-ADDR-UNITS",
-     "137.4": "E-ADDR-UNITS",
      "137.44": "E-ADDR-UNITS",
      "137,439": "E-ADDR-UNITS",
+     "137,44": "E-ADDR-UNITS",
+     "137.4": "E-ADDR-UNITS",
+     "137": "E-ADDR-UNITS",
+     "137,4": "E-ADDR-UNITS",
      "137.439": "E-ADDR-UNITS",
      "144": "E-ADDR-LINEAR"
     },
@@ -14752,13 +14752,13 @@
     },
     "errors": {
      "32": "E-ADDR-CELL",
-     "67.109": "E-ADDR-UNITS",
-     "67": "E-ADDR-UNITS",
-     "67,109": "E-ADDR-UNITS",
-     "67,1": "E-ADDR-UNITS",
      "67.1": "E-ADDR-UNITS",
-     "67,11": "E-ADDR-UNITS",
+     "67.109": "E-ADDR-UNITS",
+     "67,109": "E-ADDR-UNITS",
      "67.11": "E-ADDR-UNITS",
+     "67,1": "E-ADDR-UNITS",
+     "67": "E-ADDR-UNITS",
+     "67,11": "E-ADDR-UNITS",
      "100": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14771,13 +14771,13 @@
     },
     "errors": {
      "16": "E-ADDR-CELL",
-     "67.109": "E-ADDR-UNITS",
-     "67": "E-ADDR-UNITS",
-     "67,109": "E-ADDR-UNITS",
-     "67,1": "E-ADDR-UNITS",
      "67.1": "E-ADDR-UNITS",
-     "67,11": "E-ADDR-UNITS",
+     "67.109": "E-ADDR-UNITS",
+     "67,109": "E-ADDR-UNITS",
      "67.11": "E-ADDR-UNITS",
+     "67,1": "E-ADDR-UNITS",
+     "67": "E-ADDR-UNITS",
+     "67,11": "E-ADDR-UNITS",
      "192": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14790,13 +14790,13 @@
     },
     "errors": {
      "16": "E-ADDR-CELL",
+     "33,55": "E-ADDR-UNITS",
      "33,554": "E-ADDR-UNITS",
      "34": "E-ADDR-UNITS",
-     "33.55": "E-ADDR-UNITS",
-     "33.6": "E-ADDR-UNITS",
      "33,6": "E-ADDR-UNITS",
      "33.554": "E-ADDR-UNITS",
-     "33,55": "E-ADDR-UNITS",
+     "33.6": "E-ADDR-UNITS",
+     "33.55": "E-ADDR-UNITS",
      "96": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14821,12 +14821,12 @@
      "tol": 0
     },
     "errors": {
-     "4,29": "E-ADDR-UNITS",
-     "4,295": "E-ADDR-UNITS",
      "4,3": "E-ADDR-UNITS",
+     "4,29": "E-ADDR-UNITS",
+     "4.3": "E-ADDR-UNITS",
+     "4,295": "E-ADDR-UNITS",
      "4.295": "E-ADDR-UNITS",
      "4.29": "E-ADDR-UNITS",
-     "4.3": "E-ADDR-UNITS",
      "64": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -14839,13 +14839,13 @@
     },
     "errors": {
      "8": "E-ADDR-CELL",
-     "32.8": "E-ADDR-UNITS",
-     "33": "E-ADDR-UNITS",
-     "32.768": "E-ADDR-UNITS",
-     "32.77": "E-ADDR-UNITS",
-     "32,77": "E-ADDR-UNITS",
      "32,768": "E-ADDR-UNITS",
+     "32.768": "E-ADDR-UNITS",
+     "33": "E-ADDR-UNITS",
      "32,8": "E-ADDR-UNITS",
+     "32,77": "E-ADDR-UNITS",
+     "32.8": "E-ADDR-UNITS",
+     "32.77": "E-ADDR-UNITS",
      "104": "E-ADDR-LINEAR"
     },
     "defaultError": "E-ADDR-UNITS",
@@ -29894,6 +29894,3082 @@
     ],
     "defaultError": "E-R9-Y-ADCBITS",
     "okText": "Верно. Шаг получившегося АЦП должен быть не больше нужного."
+   }
+  },
+  "k11-o-die-look": {
+   "c01": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-DIE-THEORY",
+    "okText": "Верно. Кэш — массив одинаковых ячеек памяти."
+   },
+   "c02": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-DIE-THEORY",
+    "okText": "Верно. Ядра повторяются, по их числу считают ядра."
+   },
+   "c03": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-DIE-THEORY",
+    "okText": "Верно. К площадкам приваривают проволочки к выводам."
+   },
+   "c04": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-DIE-THEORY",
+    "okText": "Верно. PHY формирует сигналы, которые уходят к выводам."
+   }
+  },
+  "k11-o-die-gpu": {
+   "c01": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-DIE-GPU",
+    "okText": "Верно. GPU — тысячи простых вычислителей, собранных в кластеры."
+   },
+   "c02": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-DIE-GPU",
+    "okText": "Верно. Чем шире шина памяти, тем длиннее PHY."
+   },
+   "c03": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-DIE-GPU",
+    "okText": "Верно. ЦП — мало сложных ядер, GPU — много простых."
+   }
+  },
+  "k11-o-chiplet": {
+   "c01": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-DIE-IO",
+    "okText": "Верно. CCD — кристалл с ядрами."
+   },
+   "c02": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-DIE-IO",
+    "okText": "Верно. Ядер на I/O-кристалле нет."
+   },
+   "c03": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-DIE-IO",
+    "okText": "Верно. По Infinity Fabric идут данные между кристаллами."
+   }
+  },
+  "k11-o-mcu-die": {
+   "c01": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-MCU-MEM",
+    "okText": "Верно. Кэш L3 нужен многоядерным процессорам ПК."
+   },
+   "c02": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-MCU-MEM",
+    "okText": "Верно. Чем больше объём, тем больше площадь массива."
+   },
+   "c03": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-MCU-MEM",
+    "okText": "Верно."
+   },
+   "c04": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-MCU-MEM",
+    "okText": "Верно. Это стандартные ячейки логики."
+   }
+  },
+  "k11-o-progmem": {
+   "c01": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-MCU-PROG",
+    "okText": "Верно."
+   },
+   "c02": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-MCU-PROG",
+    "okText": "Верно."
+   },
+   "c03": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-MCU-PROG",
+    "okText": "Верно. Поэтому такие МК делают большими партиями."
+   },
+   "c04": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-MCU-PROG",
+    "okText": "Верно. One-time programmable."
+   }
+  },
+  "k11-o-mark": {
+   "c01": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно. R — 64 вывода, V — 100."
+   },
+   "c02": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно. B — 128 КБ."
+   },
+   "c03": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно. Последняя цифра 6 — диапазон −40…+85 °C."
+   },
+   "c04": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно. У ATmega первые цифры — объём флеш в КБ."
+   }
+  },
+  "k11-o-pin1": {
+   "c01": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   },
+   "c02": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   },
+   "c03": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно. QFN паяют феном или в печи."
+   },
+   "c04": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   },
+   "c05": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   }
+  },
+  "k11-o-module": {
+   "c01": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-BOARD-MCU",
+    "okText": "Верно. Антенна — рядом с экраном, на плате модуля."
+   },
+   "c02": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-BOARD-MCU",
+    "okText": "Верно. CH340 только передаёт данные между USB и UART."
+   },
+   "c03": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-BOARD-MCU",
+    "okText": "Верно."
+   }
+  },
+  "k11-o-ds": {
+   "c01": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-DS",
+    "okText": "Верно. Absolute maximum — предел, а не рабочее значение."
+   },
+   "c02": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-DS",
+    "okText": "Верно."
+   },
+   "c03": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-DS",
+    "okText": "Верно."
+   },
+   "c04": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-DS",
+    "okText": "Верно."
+   },
+   "c05": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-DS",
+    "okText": "Верно."
+   }
+  },
+  "k11-o-cpu-old": {
+   "c01": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-DIE-OLD",
+    "okText": "Верно. Тысячи транзисторов против миллиардов."
+   },
+   "c02": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-DIE-OLD",
+    "okText": "Верно."
+   },
+   "c03": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-DIE-OLD",
+    "okText": "Верно. Команды разной длины."
+   }
+  },
+  "k11-o-isa-die": {
+   "c01": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-ISA",
+    "okText": "Верно."
+   },
+   "c02": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-ISA",
+    "okText": "Верно."
+   },
+   "c03": {
+    "correct": [
+     "o3"
+    ],
+    "defaultError": "E-R11-ISA",
+    "okText": "Верно. Внутри команды разбиваются на простые микрооперации."
+   }
+  },
+  "k11-o-wifi": {
+   "c01": {
+    "correct": [
+     "o2"
+    ],
+    "defaultError": "E-R11-WIFI",
+    "okText": "Верно."
+   },
+   "c02": {
+    "correct": [
+     "o1"
+    ],
+    "defaultError": "E-R11-WIFI",
+    "okText": "Верно."
+   },
+   "c03": {
+    "correct": [
+     "o4"
+    ],
+    "defaultError": "E-R11-WIFI",
+    "okText": "Верно. У RP2040 радио нет."
+   }
+  },
+  "k11-n-l3core": {
+   "n01": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно. 32 / 8 = 4."
+   },
+   "n02": {
+    "number": {
+     "value": 2,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно. 8 / 4 = 2."
+   },
+   "n03": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно."
+   },
+   "n04": {
+    "number": {
+     "value": 3072,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно. 6 × 512 = 3072."
+   }
+  },
+  "k11-n-threads": {
+   "n01": {
+    "number": {
+     "value": 16,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно."
+   },
+   "n02": {
+    "number": {
+     "value": 6,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно."
+   },
+   "n03": {
+    "number": {
+     "value": 8,
+     "tol": 0
+    },
+    "defaultError": "E-R11-CALC",
+    "okText": "Верно."
+   }
+  },
+  "k11-n-pins": {
+   "n01": {
+    "number": {
+     "value": 12,
+     "tol": 0
+    },
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно. 48 / 4 = 12."
+   },
+   "n02": {
+    "number": {
+     "value": 16,
+     "tol": 0
+    },
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   },
+   "n03": {
+    "number": {
+     "value": 14,
+     "tol": 0
+    },
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   },
+   "n04": {
+    "number": {
+     "value": 4,
+     "tol": 0
+    },
+    "defaultError": "E-R11-PKG",
+    "okText": "Верно."
+   }
+  },
+  "k11-b-w1-t3": {
+   "nano-gravitech-usb-all": {
+    "targets": [
+     "usb_b",
+     "usb_a"
+    ],
+    "focus": {
+     "x": 0.205,
+     "y": 0.5,
+     "w": 0.586,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "leds_2": "E-MCU-ALL",
+     "led_power_2": "E-MCU-ALL",
+     "led_user_2": "E-MCU-ALL",
+     "leds": "E-MCU-ALL",
+     "led_power": "E-MCU-ALL",
+     "led_user": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   }
+  },
+  "k11-n-mark": {
+   "n01": {
+    "number": {
+     "value": 32,
+     "tol": 0
+    },
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно."
+   },
+   "n02": {
+    "number": {
+     "value": 256,
+     "tol": 0
+    },
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно."
+   },
+   "n03": {
+    "number": {
+     "value": 64,
+     "tol": 0
+    },
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно."
+   },
+   "n04": {
+    "number": {
+     "value": 128,
+     "tol": 0
+    },
+    "defaultError": "E-R11-MARK",
+    "okText": "Верно."
+   }
+  },
+  "k11-m-w1-t1": {
+   "zen2-ccd-14": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "pcie": "E-DIE-IOD",
+     "adc": "E-DIE-MCU",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-16": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "sb": "E-DIE-SB",
+     "adc": "E-DIE-MCU",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-16": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-2": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "l2": "E-DIE-L2L3",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-6": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "flash": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-15": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sata": "E-DIE-SB",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-6": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-10": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "flash": "E-DIE-MCU",
+     "pcie": "E-DIE-IOD",
+     "nb": "E-DIE-NB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-8": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "sb": "E-DIE-SB",
+     "eeprom": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-7": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "adc": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-12": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "ddr": "E-DIE-IOD",
+     "sb": "E-DIE-SB",
+     "adc": "E-DIE-MCU",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-12": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "flash": "E-DIE-MCU",
+     "eeprom": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-3": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "nb": "E-DIE-NB",
+     "eeprom": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-9": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "nb": "E-DIE-NB",
+     "eeprom": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-11": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "ddr": "E-DIE-IOD",
+     "nb": "E-DIE-NB",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-13": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "eeprom": "E-DIE-MCU",
+     "sata": "E-DIE-SB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "skylake-4": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "flash": "E-DIE-MCU",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-2": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "phy": "E-DIE-MCU",
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-9": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-5": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "ddr": "E-DIE-IOD",
+     "flash": "E-DIE-MCU",
+     "pcie": "E-DIE-IOD",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-15": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "sb": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-16": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "flash": "E-DIE-MCU",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-13": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "pcie": "E-DIE-IOD",
+     "nb": "E-DIE-NB",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-11": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "nb": "E-DIE-NB",
+     "sata": "E-DIE-SB",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "zen2-ccd-15": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "adc": "E-DIE-MCU",
+     "rf": "E-DIE-MCU",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-1": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "nb": "E-DIE-NB",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-14": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "sata": "E-DIE-SB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-6": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "flash": "E-DIE-MCU",
+     "pcie": "E-DIE-IOD",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-7": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "pcie": "E-DIE-IOD",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-10": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "phy": "E-DIE-MCU",
+     "sata": "E-DIE-SB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-14": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "flash": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-1": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-13": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "gpu": "E-DIE-GPU",
+     "nb": "E-DIE-NB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-3": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "ddr": "E-DIE-IOD",
+     "flash": "E-DIE-MCU",
+     "adc": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-4": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "adc": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-7": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "gpu": "E-DIE-GPU",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-10": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l2": "E-DIE-L2L3",
+     "nb": "E-DIE-NB",
+     "sata": "E-DIE-SB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-8": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "phy": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-12": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "sb": "E-DIE-SB",
+     "nb": "E-DIE-NB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-8": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "ddr": "E-DIE-IOD",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "zen2-ccd-9": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "gpu": "E-DIE-GPU",
+     "sb": "E-DIE-SB",
+     "flash": "E-DIE-MCU",
+     "rf": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "esp32-11": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "phy": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "pcie": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "esp32-5": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "gpu": "E-DIE-GPU",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "skylake-5": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "flash": "E-DIE-MCU",
+     "eeprom": "E-DIE-MCU",
+     "sata": "E-DIE-SB"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-4": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "phy": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   },
+   "zen2-ccd-2": {
+    "accept": {
+     "core1a": [
+      "core"
+     ],
+     "core1b": [
+      "core"
+     ],
+     "core1c": [
+      "core"
+     ],
+     "core1d": [
+      "core"
+     ],
+     "core2a": [
+      "core"
+     ],
+     "core2b": [
+      "core"
+     ],
+     "core2c": [
+      "core"
+     ],
+     "core2d": [
+      "core"
+     ],
+     "l3_1": [
+      "l3"
+     ],
+     "l3_2": [
+      "l3"
+     ],
+     "fabric": [
+      "fabric"
+     ]
+    },
+    "errors": {
+     "sb": "E-DIE-SB",
+     "flash": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "usb": "E-DIE-IOD"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 8 ядер в двух комплексах CCX, у каждого свой L3, посередине Infinity Fabric."
+   },
+   "skylake-1": {
+    "accept": {
+     "gpu": [
+      "gpu"
+     ],
+     "l3a": [
+      "l3"
+     ],
+     "l3b": [
+      "l3"
+     ],
+     "l3c": [
+      "l3"
+     ],
+     "core1": [
+      "core"
+     ],
+     "core2": [
+      "core"
+     ],
+     "core3": [
+      "core"
+     ],
+     "core4": [
+      "core"
+     ],
+     "sa": [
+      "sa"
+     ],
+     "phy": [
+      "phy"
+     ]
+    },
+    "errors": {
+     "l1": "E-DIE-L1",
+     "adc": "E-DIE-MCU",
+     "nb": "E-DIE-NB",
+     "eeprom": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. 4 ядра, 3 полосы общего L3, графика, системный агент, интерфейс памяти."
+   },
+   "esp32-3": {
+    "accept": {
+     "pads_left": [
+      "pads"
+     ],
+     "pads_top": [
+      "pads"
+     ],
+     "pads_right": [
+      "pads"
+     ],
+     "pads_bottom": [
+      "pads"
+     ],
+     "rf": [
+      "rf"
+     ],
+     "digital": [
+      "digital"
+     ]
+    },
+    "errors": {
+     "l3": "E-DIE-MCU",
+     "phy": "E-DIE-MCU",
+     "hdmi": "E-DIE-MCU"
+    },
+    "defaultError": "E-LABEL-WRONG",
+    "okText": "Верно. По краям площадки, слева сверху радиочасть с катушками, остальное цифровая часть."
+   }
+  },
+  "k11-n-level": {
+   "n01": {
+    "number": {
+     "value": 1.4,
+     "tol": 0.01
+    },
+    "defaultError": "E-R11-LEVEL",
+    "okText": "Верно. Нужен делитель или преобразователь уровней."
+   },
+   "n02": {
+    "number": {
+     "value": 3.33,
+     "tol": 0.05
+    },
+    "defaultError": "E-R11-LEVEL",
+    "okText": "Верно. 5 × 2 / 3 ≈ 3,33 В — безопасно для входа 3,3 В."
+   }
+  },
+  "k11-m-w1-t2": {
+   "zen2-iod-ddr": {
+    "targets": [
+     "ddr_phy"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 0.86
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "pcie_phy": "E-DIE-PHYIO",
+     "soc": "E-DIE-PHYIO"
+    },
+    "defaultError": "E-DIE-PHYIO",
+    "okText": "Верно. Через этот PHY идут сигналы к модулям DDR4."
+   },
+   "zen2-ccd-core": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d",
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-CORE",
+     "l3_2": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это ядро Zen 2."
+   },
+   "1986ve91t-logic": {
+    "targets": [
+     "logic"
+    ],
+    "focus": {
+     "x": 0.04,
+     "y": 0.32,
+     "w": 0.92,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это цифровая логика."
+   },
+   "skylake-l3": {
+    "targets": [
+     "l3a",
+     "l3b",
+     "l3c"
+    ],
+    "focus": {
+     "x": 0.332,
+     "y": 0.0,
+     "w": 0.537,
+     "h": 1.0
+    },
+    "errors": {
+     "core1": "E-DIE-L3",
+     "core2": "E-DIE-L3",
+     "core3": "E-DIE-L3",
+     "core4": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это полоса общего кэша L3."
+   },
+   "skylake-gpu": {
+    "targets": [
+     "gpu"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "sa": "E-DIE-GPU",
+     "core1": "E-DIE-GPU",
+     "core2": "E-DIE-GPU",
+     "core3": "E-DIE-GPU",
+     "core4": "E-DIE-GPU"
+    },
+    "defaultError": "E-DIE-GPU",
+    "okText": "Верно. Встроенная графика занимает почти треть кристалла."
+   },
+   "skylake-core": {
+    "targets": [
+     "core1",
+     "core2",
+     "core3",
+     "core4"
+    ],
+    "focus": {
+     "x": 0.349,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "l3a": "E-DIE-CORE",
+     "l3b": "E-DIE-CORE",
+     "l3c": "E-DIE-CORE",
+     "gpu": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это одно из четырёх ядер."
+   },
+   "ps5-ccx-l3": {
+    "targets": [
+     "l3"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.05,
+     "w": 0.5,
+     "h": 0.84
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "apu_rest": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это общий L3 комплекса CCX."
+   },
+   "skylake-phy": {
+    "targets": [
+     "phy"
+    ],
+    "focus": {
+     "x": 0.168,
+     "y": 0.0,
+     "w": 0.832,
+     "h": 0.5
+    },
+    "defaultError": "E-DIE-PHY",
+    "okText": "Верно. По этой полосе идут сигналы к модулям DDR."
+   },
+   "zen2-ccd-core1": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-CORE",
+     "l3_2": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE",
+     "core2a": "E-DIE-CORE",
+     "core2b": "E-DIE-CORE",
+     "core2c": "E-DIE-CORE",
+     "core2d": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это ядро верхнего комплекса CCX."
+   },
+   "ny8a051-pads": {
+    "targets": [
+     "pads_top",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.3,
+     "y": 0.0,
+     "w": 0.7,
+     "h": 0.99
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "logic": "E-DIE-PADS",
+     "otp": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это площадки разварки."
+   },
+   "ny8a051-logic": {
+    "targets": [
+     "logic"
+    ],
+    "focus": {
+     "x": 0.12,
+     "y": 0.15,
+     "w": 0.53,
+     "h": 0.62
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "otp": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это цифровая логика."
+   },
+   "zen2-iod-pcie": {
+    "targets": [
+     "pcie_phy"
+    ],
+    "focus": {
+     "x": 0.2,
+     "y": 0.5,
+     "w": 0.73,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "ddr_phy": "E-DIE-PHYIO",
+     "soc": "E-DIE-PHYIO"
+    },
+    "defaultError": "E-DIE-PHYIO",
+    "okText": "Верно. Через этот PHY идут линии PCIe 4.0."
+   },
+   "esp32-digital": {
+    "targets": [
+     "digital"
+    ],
+    "focus": {
+     "x": 0.005,
+     "y": 0.01,
+     "w": 0.985,
+     "h": 0.98
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rf": "E-DIE-LOGIC"
+    },
+    "defaultError": "E-DIE-LOGIC",
+    "okText": "Верно. Это цифровая часть под заполнением металла."
+   },
+   "1986ve91t-pads": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_right",
+     "pads_bottom"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "logic": "E-DIE-PADS"
+    },
+    "defaultError": "E-DIE-PADS",
+    "okText": "Верно. Это контактные площадки и ячейки ввода-вывода."
+   },
+   "zen5-ccd-l3": {
+    "targets": [
+     "l3"
+    ],
+    "focus": {
+     "x": 0.247,
+     "y": 0.065,
+     "w": 0.5,
+     "h": 0.935
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "fabric": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это общий L3: его делят все 8 ядер."
+   },
+   "zen2-ccd-core2": {
+    "targets": [
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.455,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-CORE",
+     "l3_2": "E-DIE-CORE",
+     "fabric": "E-DIE-CORE",
+     "core1a": "E-DIE-CORE",
+     "core1b": "E-DIE-CORE",
+     "core1c": "E-DIE-CORE",
+     "core1d": "E-DIE-CORE"
+    },
+    "defaultError": "E-DIE-CORE",
+    "okText": "Верно. Это ядро нижнего комплекса CCX."
+   },
+   "zen2-ccd-l3": {
+    "targets": [
+     "l3_1",
+     "l3_2"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "core1a": "E-DIE-L3",
+     "core1b": "E-DIE-L3",
+     "core1c": "E-DIE-L3",
+     "core1d": "E-DIE-L3",
+     "core2a": "E-DIE-L3",
+     "core2b": "E-DIE-L3",
+     "core2c": "E-DIE-L3",
+     "core2d": "E-DIE-L3"
+    },
+    "defaultError": "E-DIE-L3",
+    "okText": "Верно. Это общий L3 комплекса CCX."
+   },
+   "zen2-ccd-fabric": {
+    "targets": [
+     "fabric"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.25,
+     "w": 1.0,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l3_1": "E-DIE-FABRIC",
+     "l3_2": "E-DIE-FABRIC"
+    },
+    "defaultError": "E-DIE-FABRIC",
+    "okText": "Верно. По Infinity Fabric кристалл CCD связан с I/O-кристаллом."
+   }
+  },
+  "k11-m-w1-t3": {
+   "zen2-ccd-ccx2-all": {
+    "targets": [
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.455,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "core1c": "E-DIE-ALL",
+     "core1a": "E-DIE-ALL",
+     "core1b": "E-DIE-ALL",
+     "core1d": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL",
+     "l3_2": "E-DIE-ALL",
+     "l3_1": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. В комплексе CCX четыре ядра вокруг общего L3."
+   },
+   "skylake-cores-all": {
+    "targets": [
+     "core1",
+     "core2",
+     "core3",
+     "core4"
+    ],
+    "focus": {
+     "x": 0.349,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "gpu": "E-DIE-ALL",
+     "l3a": "E-DIE-ALL",
+     "l3b": "E-DIE-ALL",
+     "l3c": "E-DIE-ALL",
+     "sa": "E-DIE-ALL",
+     "phy": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. У Core i7-6700 четыре ядра."
+   },
+   "ny8a051-pads-all": {
+    "targets": [
+     "pads_bottom",
+     "pads_top"
+    ],
+    "focus": {
+     "x": 0.3,
+     "y": 0.0,
+     "w": 0.7,
+     "h": 0.99
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "sram": "E-DIE-ALL",
+     "io_left": "E-DIE-ALL",
+     "analog": "E-DIE-ALL",
+     "decoder": "E-DIE-ALL",
+     "otp": "E-DIE-ALL",
+     "logic": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "sh79f1616-pads-all": {
+    "targets": [
+     "pads_top",
+     "pads_left",
+     "pads_bottom",
+     "pads_right"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "analog": "E-DIE-ALL",
+     "ram": "E-DIE-ALL",
+     "mixed": "E-DIE-ALL",
+     "logic": "E-DIE-ALL",
+     "flash": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "zen2-iod-phy-all": {
+    "targets": [
+     "ddr_phy",
+     "pcie_phy"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.98,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "umc": "E-DIE-ALL",
+     "misc_phy": "E-DIE-ALL",
+     "ifop": "E-DIE-ALL",
+     "io_right": "E-DIE-ALL",
+     "soc": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Оба PHY отмечены."
+   },
+   "1986ve91t-pads-all": {
+    "targets": [
+     "pads_right",
+     "pads_left",
+     "pads_bottom",
+     "pads_top"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "dac": "E-DIE-ALL",
+     "adc": "E-DIE-ALL",
+     "osc": "E-DIE-ALL",
+     "rom": "E-DIE-ALL",
+     "mem": "E-DIE-ALL",
+     "logic": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "skylake-l3-all": {
+    "targets": [
+     "l3a",
+     "l3b",
+     "l3c"
+    ],
+    "focus": {
+     "x": 0.332,
+     "y": 0.0,
+     "w": 0.537,
+     "h": 1.0
+    },
+    "errors": {
+     "gpu": "E-DIE-ALL",
+     "core1": "E-DIE-ALL",
+     "core2": "E-DIE-ALL",
+     "core3": "E-DIE-ALL",
+     "core4": "E-DIE-ALL",
+     "sa": "E-DIE-ALL",
+     "phy": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Все три полосы L3 отмечены."
+   },
+   "zen2-ccd-l3-all": {
+    "targets": [
+     "l3_1",
+     "l3_2"
+    ],
+    "focus": {
+     "x": 0.25,
+     "y": 0.0,
+     "w": 0.5,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "core2a": "E-DIE-ALL",
+     "core2c": "E-DIE-ALL",
+     "core1c": "E-DIE-ALL",
+     "core1a": "E-DIE-ALL",
+     "core1b": "E-DIE-ALL",
+     "core1d": "E-DIE-ALL",
+     "core2b": "E-DIE-ALL",
+     "core2d": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. У каждого CCX свой L3: два блока."
+   },
+   "esp32-pads-all": {
+    "targets": [
+     "pads_left",
+     "pads_top",
+     "pads_bottom",
+     "pads_right"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "rf": "E-DIE-ALL",
+     "digital": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "zen2-ccd-ccx1-all": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 0.545
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "core2a": "E-DIE-ALL",
+     "core2c": "E-DIE-ALL",
+     "core2b": "E-DIE-ALL",
+     "core2d": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL",
+     "l3_2": "E-DIE-ALL",
+     "l3_1": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. В комплексе CCX четыре ядра вокруг общего L3."
+   },
+   "mldr32f2-pads-all": {
+    "targets": [
+     "pads_right",
+     "pads_left",
+     "pads_bottom",
+     "pads_top"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "analog_br": "E-DIE-ALL",
+     "io_cells": "E-DIE-ALL",
+     "analog_r": "E-DIE-ALL",
+     "mem": "E-DIE-ALL",
+     "logic": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. Площадки идут по всему периметру кристалла."
+   },
+   "nano-gravitech-usb-all": {
+    "targets": [
+     "usb_b",
+     "usb_a"
+    ],
+    "focus": {
+     "x": 0.205,
+     "y": 0.5,
+     "w": 0.586,
+     "h": 0.5
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "btn_b": "E-MCU-ALL",
+     "btn_a": "E-MCU-ALL",
+     "icsp_b": "E-MCU-ALL",
+     "icsp_a": "E-MCU-ALL",
+     "leds_2": "E-MCU-ALL",
+     "led_power_2": "E-MCU-ALL",
+     "led_user_2": "E-MCU-ALL",
+     "leds": "E-MCU-ALL",
+     "led_power": "E-MCU-ALL",
+     "led_user": "E-MCU-ALL",
+     "mcu_b": "E-MCU-ALL",
+     "pins_l_b": "E-MCU-ALL",
+     "mcu_a": "E-MCU-ALL",
+     "pins_l_a": "E-MCU-ALL",
+     "pins_r_b": "E-MCU-ALL",
+     "pins_r_a": "E-MCU-ALL"
+    },
+    "defaultError": "E-MCU-ALL",
+    "okText": "Верно. Отмечено всё: 2."
+   },
+   "zen2-ccd-cores-all": {
+    "targets": [
+     "core1a",
+     "core1b",
+     "core1c",
+     "core1d",
+     "core2a",
+     "core2b",
+     "core2c",
+     "core2d"
+    ],
+    "focus": {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1.0,
+     "h": 1.0
+    },
+    "errors": {
+     "background": "E-FIND-MISS",
+     "l2_2a": "E-DIE-ALL",
+     "l2_2c": "E-DIE-ALL",
+     "l2_1a": "E-DIE-ALL",
+     "l2_1c": "E-DIE-ALL",
+     "l2_1d": "E-DIE-ALL",
+     "l2_1b": "E-DIE-ALL",
+     "l2_2d": "E-DIE-ALL",
+     "l2_2b": "E-DIE-ALL",
+     "fabric": "E-DIE-ALL",
+     "l3_2": "E-DIE-ALL",
+     "l3_1": "E-DIE-ALL"
+    },
+    "defaultError": "E-DIE-ALL",
+    "okText": "Верно. У Ryzen 5 3600 на кристалле 8 ядер (2 отключены)."
    }
   }
  }

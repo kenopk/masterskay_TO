@@ -65,7 +65,7 @@ def load_bank(con, folder: Path) -> str:
         wo_of = {k: wo["id"] for ch in pub["chapters"] for wo in ch["workOrders"] for k in wo["tasks"]}
         for key, t in pub["tasks"].items():
             meta = {k: t[k] for k in ("no", "level", "pk", "title", "sub", "lecture", "draft")}
-            meta.update({k: t[k] for k in ("mandatory", "block") if t.get(k)})   # правка 30.12: обязательный вопрос
+            meta.update({k: t[k] for k in ("mandatory", "block", "bucket") if t.get(k)})   # 30.12: обязательный; §29: корзина
             con.execute("INSERT INTO task VALUES (?, ?, ?, ?, ?, ?, ?)",
                         (bid, key, key.split("/")[0], wo_of.get(key), t["type"], t["engine"], json.dumps(meta, ensure_ascii=False)))
             for i, inst in enumerate(t["instances"]):
